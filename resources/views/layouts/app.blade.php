@@ -24,6 +24,7 @@
     @endif
     <link rel="stylesheet" href="{{ asset('css/unified.css') }}?v=1">
     @stack('styles')
+    <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
 </head>
 <body>
     @unless(request()->routeIs('login', 'register'))
