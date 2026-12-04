@@ -1,0 +1,691 @@
+/* =========================================================
+   JELAJAHI PROJECT - IOT PROJECT HUB
+   ========================================================= */
+
+.projects-page-wrapper {
+    background-color: #f8fafc;
+    color: #0f172a;
+    padding-bottom: 4rem;
+}
+
+.projects-page-wrapper .container {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    box-sizing: border-box;
+}
+
+/* 1. HERO & FILTER HEADER */
+.projects-hero {
+    background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+    padding: 2.25rem 0 1.5rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.projects-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 1.25rem;
+}
+
+.projects-breadcrumb a {
+    color: #475569;
+    text-decoration: none;
+}
+
+.projects-breadcrumb a:hover {
+    color: #1d4ed8;
+}
+
+.projects-breadcrumb .current {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.projects-hero-header {
+    max-width: 720px;
+    margin-bottom: 1.65rem;
+}
+
+.projects-badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+}
+
+.hero-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.hero-pill-badge.blue {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+}
+
+.dot-green {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #10b981;
+}
+
+.projects-hero-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #0f172a;
+    margin: 0 0 0.7rem;
+    letter-spacing: -0.02em;
+}
+
+.projects-hero-title .text-gradient {
+    color: #1d4ed8;
+}
+
+.projects-hero-subtitle {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: #475569;
+    margin: 0;
+}
+
+/* SEARCH BOX */
+.projects-search-box {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 0.45rem 0.5rem 0.45rem 1.1rem;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    margin-bottom: 1.15rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.projects-search-box:focus-within {
+    border-color: #1d4ed8;
+    box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.1);
+}
+
+.projects-search-box .search-icon {
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.projects-search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.95rem;
+    color: #0f172a;
+    background: transparent;
+}
+
+.search-clear-btn {
+    color: #94a3b8;
+    text-decoration: none;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.9rem;
+}
+
+.projects-search-submit {
+    background: #1d4ed8;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.65rem 1.3rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.projects-search-submit:hover {
+    background: #1e40af;
+}
+
+/* CATEGORY PILLS */
+.category-pills-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.35rem;
+}
+
+.cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.52rem 1.05rem;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #1e293b;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.cat-pill:hover {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+}
+
+.cat-pill .pill-count {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.cat-pill.active {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.cat-pill.active .pill-count {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+/* BARIS URUTKAN & RINGKASAN JUMLAH PROYEK */
+.sort-and-summary-row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+}
+
+.sort-control-inline {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    color: #334155;
+    font-weight: 500;
+}
+
+.sort-dropdown-inline {
+    padding: 0.5rem 0.95rem;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #0f172a;
+    cursor: pointer;
+    outline: none;
+}
+
+.sort-dropdown-inline:focus {
+    border-color: #1d4ed8;
+}
+
+.results-counter-text {
+    font-size: 0.88rem;
+    color: #475569;
+    margin-left: auto;
+}
+
+.results-counter-text strong {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+/* HORIZONTAL FILTER CARD */
+.horizontal-filter-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 1.35rem 1.5rem;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+.filter-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.filter-card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.reset-filter-link {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #1d4ed8;
+    text-decoration: none;
+    margin-left: 0.5rem;
+}
+
+.reset-filter-link:hover {
+    text-decoration: underline;
+}
+
+.btn-apply-filter-pill {
+    background: #1d4ed8;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    padding: 0.62rem 1.35rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+    transition: background 0.2s, transform 0.15s;
+}
+
+.btn-apply-filter-pill:hover {
+    background: #1e40af;
+    transform: translateY(-1px);
+}
+
+.filter-dropdowns-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.9rem;
+}
+
+.filter-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+}
+
+.filter-field-group label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    text-transform: uppercase;
+}
+
+.filter-select-box {
+    width: 100%;
+    padding: 0.62rem 0.85rem;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #0f172a;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.filter-select-box:focus {
+    border-color: #1d4ed8;
+}
+
+/* 2. GRID KARTU PROYEK */
+.projects-main-content {
+    padding-top: 2rem;
+}
+
+.projects-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.35rem;
+}
+
+.project-item-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-item-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.07);
+}
+
+.project-card-media {
+    position: relative;
+    height: 185px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.project-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-placeholder-art {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    color: #dbeafe;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.project-card-badges {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 2;
+}
+
+.badge-proj-cat {
+    padding: 0.28rem 0.68rem;
+    border-radius: 8px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+}
+
+.badge-proj-status {
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.badge-proj-status.ready {
+    background: #10b981;
+    color: #ffffff;
+}
+
+.badge-proj-status.busy {
+    background: #f59e0b;
+    color: #ffffff;
+}
+
+.project-card-body {
+    padding: 1.15rem 1.25rem 0.95rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-author-line {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #1d4ed8;
+    margin-bottom: 0.4rem;
+}
+
+.project-title {
+    font-size: 1.06rem;
+    font-weight: 700;
+    margin: 0 0 0.45rem;
+    line-height: 1.35;
+}
+
+.project-title a {
+    color: #0f172a;
+    text-decoration: none;
+}
+
+.project-title a:hover {
+    color: #1d4ed8;
+}
+
+.project-desc {
+    font-size: 0.84rem;
+    color: #64748b;
+    line-height: 1.5;
+    margin: 0;
+    flex: 1;
+}
+
+.project-card-footer {
+    padding: 0.85rem 1.25rem 1.15rem;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.project-rating-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    font-size: 0.84rem;
+    color: #0f172a;
+}
+
+.project-rating-box .star-icon {
+    color: #f59e0b;
+    font-size: 0.95rem;
+}
+
+.project-rating-box .rating-count {
+    color: #94a3b8;
+    font-size: 0.78rem;
+}
+
+.project-actions-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.inline-save-form {
+    margin: 0;
+    display: inline-flex;
+}
+
+.btn-save-heart {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #64748b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.btn-save-heart:hover,
+.btn-save-heart.saved {
+    border-color: #fecdd3;
+    background: #fff1f2;
+    color: #e11d48;
+}
+
+.btn-borrow-project {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #1d4ed8;
+    color: #ffffff;
+    padding: 0.52rem 1rem;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.btn-borrow-project:hover {
+    background: #1e40af;
+}
+
+/* 3. PAGINATION BAR (DISAMAKAN DENGAN KIT & KOMPONEN) */
+.projects-pagination-bar {
+    width: 100%;
+    margin-top: 2.25rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.projects-pagination-bar .page-nav-btn {
+    padding: 0.52rem 1rem;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.projects-pagination-bar .page-nav-btn:hover:not(.disabled) {
+    border-color: #1d4ed8;
+    color: #1d4ed8;
+}
+
+.projects-pagination-bar .page-nav-btn.disabled {
+    color: #94a3b8;
+    background: #f8fafc;
+    cursor: not-allowed;
+}
+
+.projects-pagination-bar .page-numbers-list {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.projects-pagination-bar .page-num-pill {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.84rem;
+    font-weight: 600;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.projects-pagination-bar .page-num-pill:hover:not(.active) {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+}
+
+.projects-pagination-bar .page-num-pill.active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+}
+
+/* EMPTY STATE */
+.empty-projects-state {
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 3.5rem 1.5rem;
+}
+
+.empty-projects-state .empty-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.btn-reset-empty {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.65rem 1.35rem;
+    background: #1d4ed8;
+    color: #ffffff;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .filter-dropdowns-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .projects-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .projects-page-wrapper .container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .projects-hero-title {
+        font-size: 1.65rem;
+    }
+    .filter-dropdowns-grid,
+    .projects-cards-grid {
+        grid-template-columns: 1fr;
+    }
+    .results-counter-text {
+        margin-left: 0;
+    }
+}

@@ -1,0 +1,248 @@
+{{-- NAVBAR SERAGAM UNTUK SEMUA HALAMAN --}}
+<header class="gh-navbar">
+    <div class="gh-container gh-nav-inner">
+        <a href="{{ auth()->check() && Route::has('dashboard') ? route('dashboard') : url('/') }}" class="gh-brand">
+            <span class="gh-brand-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="4" y="4" width="16" height="16" rx="3"/>
+                    <rect x="9" y="9" width="6" height="6" rx="1"/>
+                    <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+                </svg>
+            </span>
+            <span class="gh-brand-text">
+                <strong>IoT Hub</strong>
+                <small>KAMPUS UNSAP</small>
+            </span>
+        </a>
+
+        @auth
+            {{-- NAVBAR SAAT SUDAH LOGIN --}}
+            <nav class="gh-nav-links" id="ghNavMenu">
+                <a href="{{ Route::has('dashboard') ? route('dashboard') : url('/dashboard') }}"
+                   class="{{ request()->routeIs('dashboard') || request()->is('/') ? 'active' : '' }}">
+                    Beranda
+                </a>
+
+                <a href="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}"
+                   class="{{ request()->routeIs('projects.index', 'projects.show') ? 'active' : '' }}">
+                    Jelajahi Project
+                </a>
+
+                <a href="{{ Route::has('catalog.index') ? route('catalog.index') : url('/kits-komponen') }}"
+                   class="{{ request()->routeIs('catalog.*') ? 'active' : '' }}">
+                    Kit & Komponen
+                </a>
+
+                <a href="{{ Route::has('ai.index') ? route('ai.index') : url('/asisten-ai') }}"
+                   class="{{ request()->routeIs('ai.*') ? 'active' : '' }}">
+                    Asisten AI
+                </a>
+
+                <div class="gh-dropdown" id="globalPeminjamanDropdown">
+                    <button type="button"
+                            class="gh-dropdown-trigger {{ request()->routeIs('borrow.*', 'user.history') ? 'active' : '' }}"
+                            onclick="toggleGlobalPeminjamanMenu(event)">
+                        Peminjaman
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                    <div class="gh-dropdown-menu">
+                        <a href="{{ Route::has('borrow.index') ? route('borrow.index') : url('/peminjaman') }}" class="gh-dropdown-item">
+                            <span class="gh-dd-icon">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                            </span>
+                            <span class="gh-dd-text">
+                                <strong>Peminjaman Berlangsung</strong>
+                                <small>Cek tiket QR & status kit aktif</small>
+                            </span>
+                        </a>
+
+                        <a href="{{ Route::has('user.history') ? route('user.history') : url('/riwayat-transaksi') }}" class="gh-dropdown-item">
+                            <span class="gh-dd-icon">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                                </svg>
+                            </span>
+                            <span class="gh-dd-text">
+                                <strong>Riwayat Peminjaman</strong>
+                                <small>Arsip transaksi & pengembalian</small>
+                            </span>
+                        </a>
+
+                        <a href="{{ url('/#cara-kerja') }}" class="gh-dropdown-item">
+                            <span class="gh-dd-icon">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                                </svg>
+                            </span>
+                            <span class="gh-dd-text">
+                                <strong>Panduan Peminjaman</strong>
+                                <small>Alur scan QR & aturan loker</small>
+                            </span>
+                        </a>
+
+                        <a href="{{ Route::has('catalog.index') ? route('catalog.index') : url('/kits-komponen') }}" class="gh-dropdown-item">
+                            <span class="gh-dd-icon">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
+                                </svg>
+                            </span>
+                            <span class="gh-dd-text">
+                                <strong>Cari Perangkat</strong>
+                                <small>Cek stok sensor & mikrokontroler</small>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="{{ Route::has('about') ? route('about') : url('/tentang-kami') }}"
+                   class="{{ request()->routeIs('about') ? 'active' : '' }}">
+                    Tentang Lab
+                </a>
+            </nav>
+
+            <div class="gh-nav-actions">
+                <form action="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}" method="GET" class="gh-search-box">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input type="text" id="navSearchInput" name="q" placeholder="Cari..." value="{{ request('q') }}">
+                    <kbd>Ctrl K</kbd>
+                </form>
+
+                {{-- IKON LOVE (PROYEK DISUKAI -> DATABASE SAVED PROJECTS) --}}
+                <a href="{{ Route::has('projects.saved') ? route('projects.saved') : url('/proyek-tersimpan') }}"
+                   class="gh-icon-btn {{ request()->routeIs('projects.saved') ? 'active' : '' }}"
+                   title="Proyek Disukai">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="{{ request()->routeIs('projects.saved') ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                </a>
+
+                {{-- DROPDOWN PROFIL PENGGUNA (DARI DATABASE USERS) --}}
+                @php
+                    $userName = auth()->user()->name ?? 'Pengguna';
+                    $userInitial = strtoupper(substr($userName, 0, 1));
+                @endphp
+                <div class="gh-profile-wrap" id="globalUserProfileDropdown">
+                    <button type="button" class="gh-profile-trigger" onclick="toggleGlobalProfileMenu(event)">
+                        <span class="gh-profile-avatar">{{ $userInitial }}</span>
+                        <span class="gh-profile-info">
+                            <strong>{{ \Illuminate\Support\Str::limit($userName, 16) }}</strong>
+                            <small>Pengguna IoT Hub</small>
+                        </span>
+                    </button>
+
+                    <div class="gh-profile-menu">
+                        <div class="gh-pm-header">
+                            <strong>{{ $userName }}</strong>
+                            <small>Pengguna IoT Hub</small>
+                        </div>
+
+                        <a href="{{ Route::has('user.profile') ? route('user.profile') : url('/profil-saya') }}" class="gh-pm-link">
+                            Profil Saya
+                        </a>
+
+                        <a href="{{ Route::has('projects.saved') ? route('projects.saved') : url('/proyek-tersimpan') }}" class="gh-pm-link">
+                            Proyek Disukai
+                        </a>
+
+                        <div class="gh-pm-divider"></div>
+
+                        <form action="{{ Route::has('logout') ? route('logout') : url('/logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="gh-pm-logout">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/>
+                                </svg>
+                                Keluar / Logout
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        @else
+            {{-- NAVBAR SAAT GUEST --}}
+            <nav class="gh-nav-links" id="ghNavMenu">
+                <a href="{{ url('/') }}" class="{{ request()->is('/') ? 'active' : '' }}">Beranda</a>
+                <a href="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}" class="{{ request()->routeIs('projects.*') ? 'active' : '' }}">Jelajahi Project</a>
+                <a href="{{ Route::has('catalog.index') ? route('catalog.index') : url('/kits-komponen') }}" class="{{ request()->routeIs('catalog.*') ? 'active' : '' }}">Kit & Komponen</a>
+                <a href="{{ url('/#cara-kerja') }}">Peminjaman Mandiri</a>
+                <a href="{{ Route::has('about') ? route('about') : url('/tentang-kami') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">Tentang Lab</a>
+            </nav>
+
+            <div class="gh-nav-actions">
+                <form action="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}" method="GET" class="gh-search-box">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input type="text" id="navSearchInput" name="q" placeholder="Cari..." value="{{ request('q') }}">
+                    <kbd>Ctrl K</kbd>
+                </form>
+                <a href="{{ Route::has('login') ? route('login') : url('/login') }}" class="gh-btn-ghost">Masuk</a>
+                <a href="{{ Route::has('register') ? route('register') : url('/register') }}" class="gh-btn-primary">Daftar Akun</a>
+            </div>
+        @endauth
+
+        <button type="button" class="gh-nav-toggle" id="ghNavToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="ghNavMenu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+    </div>
+</header>
+
+<script>
+    function toggleGlobalPeminjamanMenu(event) {
+        event.stopPropagation();
+        const dropdown = document.getElementById('globalPeminjamanDropdown');
+        const profileMenu = document.getElementById('globalUserProfileDropdown');
+        if (profileMenu) profileMenu.classList.remove('open');
+        if (dropdown) dropdown.classList.toggle('open');
+    }
+
+    function toggleGlobalProfileMenu(event) {
+        event.stopPropagation();
+        const profileMenu = document.getElementById('globalUserProfileDropdown');
+        const dropdown = document.getElementById('globalPeminjamanDropdown');
+        if (dropdown) dropdown.classList.remove('open');
+        if (profileMenu) profileMenu.classList.toggle('open');
+    }
+
+    document.addEventListener('click', function (e) {
+        const dropdown = document.getElementById('globalPeminjamanDropdown');
+        const profileMenu = document.getElementById('globalUserProfileDropdown');
+        if (dropdown && !dropdown.contains(e.target)) {
+            dropdown.classList.remove('open');
+        }
+        if (profileMenu && !profileMenu.contains(e.target)) {
+            profileMenu.classList.remove('open');
+        }
+    });
+
+    (function () {
+        const toggle = document.getElementById('ghNavToggle');
+        const header = document.querySelector('.gh-navbar');
+        if (!toggle || !header) return;
+        toggle.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const open = header.classList.toggle('gh-nav-open');
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (e) {
+            if (!header.contains(e.target)) {
+                header.classList.remove('gh-nav-open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    })();
+
+    document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            const searchInput = document.getElementById('navSearchInput');
+            if (searchInput) searchInput.focus();
+        }
+    });
+</script>

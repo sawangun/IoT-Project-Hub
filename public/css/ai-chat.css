@@ -1,0 +1,161 @@
+/* IoT Hub AI Assistant — memakai token desain portal (user-portal.css): --hub-ink, --hub-blue, --hub-line, 'Plus Jakarta Sans' & 'Plus Jakarta Sans'. */
+
+.ai-page{padding-top:20px;padding-bottom:40px}
+.ai-shell{display:grid;grid-template-columns:292px minmax(0,1fr);height:calc(100vh - 150px);min-height:580px;max-height:880px;background:#fff;border:1px solid var(--hub-line);border-radius:20px;box-shadow:0 16px 42px #1d4b8210;overflow:hidden;position:relative}
+
+/* ---------- Sidebar riwayat ---------- */
+.ai-sidebar{display:flex;flex-direction:column;min-height:0;background:#f8fafd;border-right:1px solid var(--hub-line)}
+.ai-sidebar-head{padding:16px 16px 12px}
+.ai-new{width:100%;cursor:pointer;font-family:inherit}
+.ai-history-label{padding:6px 20px 8px;font:800 11px 'Plus Jakarta Sans',sans-serif;color:#74829a;letter-spacing:.2px}
+.ai-history{flex:1;min-height:0;overflow-y:auto;padding:0 10px 12px;display:flex;flex-direction:column;gap:2px}
+.ai-history-empty{margin:10px;padding:14px;border:1px dashed #cfdced;border-radius:12px;font-size:11.5px;line-height:1.65;color:var(--hub-muted);background:#fff}
+.ai-history-empty a{color:var(--hub-blue);font-weight:750;text-decoration:none}
+.ai-conv{display:flex;align-items:center;gap:2px;border-radius:11px;border:1px solid transparent;transition:background .15s}
+.ai-conv:hover{background:#eef3fb}
+.ai-conv.is-active{background:#e6efff;border-color:#cfe0fb}
+.ai-conv-open{flex:1;min-width:0;text-align:left;border:0;background:none;padding:10px 6px 10px 12px;font:600 12.5px/1.4 'Plus Jakarta Sans',sans-serif;color:var(--hub-ink);cursor:pointer;display:flex;align-items:center;gap:6px;border-radius:11px}
+.ai-conv-open span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai-conv-pin-mark{flex:0 0 auto;width:13px;height:13px;color:var(--hub-blue)}
+.ai-conv-actions{display:flex;gap:1px;padding-right:5px;opacity:0;transition:opacity .15s}
+.ai-conv:hover .ai-conv-actions,.ai-conv:focus-within .ai-conv-actions,.ai-conv.is-active .ai-conv-actions{opacity:1}
+.ai-icon-btn{width:28px;height:28px;border:0;border-radius:8px;background:none;color:#6b7890;display:grid;place-items:center;cursor:pointer;font:700 11px 'Plus Jakarta Sans',sans-serif}
+.ai-icon-btn:hover{background:#dde8f8;color:var(--hub-ink)}
+.ai-icon-btn svg{width:15px;height:15px}
+.ai-icon-btn.is-on{color:var(--hub-blue)}
+.ai-icon-btn.danger:hover,.ai-icon-btn.confirming{background:#fde8e8;color:#b43d3d}
+.ai-icon-btn.confirming{width:auto;padding:0 8px}
+.ai-sidebar-foot{padding:12px 16px;border-top:1px solid var(--hub-line);font-size:11px;line-height:1.6;color:var(--hub-muted)}
+.ai-sidebar-foot a{color:var(--hub-blue);font-weight:750;text-decoration:none}
+
+/* ---------- Area chat ---------- */
+.ai-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.ai-main-head{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--hub-line)}
+.ai-main-head>div{flex:1;min-width:0}
+.ai-main-head h1{font:800 17px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.3px;margin:0}
+.ai-main-head p{margin:3px 0 0;font-size:11.5px;color:var(--hub-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-sidebar-toggle{display:none;width:38px;height:38px;border:1px solid var(--hub-line);border-radius:10px;background:#fff;color:var(--hub-ink);cursor:pointer;place-items:center}
+.ai-sidebar-toggle svg{width:18px;height:18px}
+
+.ai-status{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:20px;background:#edf2fa;color:#3f5470;font:700 11px 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.ai-status i{width:8px;height:8px;border-radius:50%;background:#9aa8bd;flex:0 0 auto}
+.ai-status[data-state=ok]{background:#e6f8ed;color:#167747}
+.ai-status[data-state=ok] i{background:#18b57c}
+.ai-status[data-state=fallback]{background:#fff4db;color:#8a5a00}
+.ai-status[data-state=fallback] i{background:#e0a100}
+.ai-status[data-state=error]{background:#fff0f0;color:#b43d3d}
+.ai-status[data-state=error] i{background:#d94a4a}
+.ai-status[data-state=busy]{background:#e8f1ff;color:#245eb4}
+.ai-status[data-state=busy] i{background:var(--hub-blue);animation:ai-pulse 1s ease-in-out infinite}
+@keyframes ai-pulse{50%{opacity:.25}}
+
+.ai-messages{flex:1;min-height:0;overflow-y:auto;padding:22px 24px;display:flex;flex-direction:column;gap:18px;scroll-behavior:smooth}
+
+/* Keadaan kosong */
+.ai-empty{margin:auto;max-width:640px;text-align:left;padding:8px 0}
+.ai-empty h2{font:800 26px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.8px;margin:0 0 8px}
+.ai-empty>p{font-size:13px;line-height:1.75;color:var(--hub-muted);margin:0 0 20px;max-width:560px}
+.ai-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ai-chip{text-align:left;padding:13px 14px;border:1px solid var(--hub-line);border-radius:13px;background:#fff;font:600 12px/1.55 'Plus Jakarta Sans',sans-serif;color:var(--hub-ink);cursor:pointer;transition:border-color .15s,background .15s}
+.ai-chip:hover{border-color:#b9d0f5;background:#f4f8ff}
+
+/* Gelembung */
+.ai-msg{display:flex;gap:11px;max-width:100%;min-width:0}
+.ai-msg.is-user{justify-content:flex-end}
+.ai-avatar{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#155bd0,#0d9eae);color:#fff;display:grid;place-items:center;font:800 11px 'Plus Jakarta Sans',sans-serif}
+.ai-bubble-wrap{min-width:0;max-width:min(760px,calc(100% - 46px))}
+.ai-msg.is-user .ai-bubble-wrap{max-width:min(620px,86%)}
+.ai-bubble{padding:13px 16px;border-radius:16px;font-size:13px;line-height:1.75;overflow-wrap:anywhere}
+.ai-msg.is-user .ai-bubble{background:var(--hub-blue);color:#fff;border-bottom-right-radius:5px;white-space:pre-wrap}
+.ai-msg.is-model .ai-bubble{background:#f5f8fd;border:1px solid var(--hub-line);border-top-left-radius:5px;color:var(--hub-ink)}
+.ai-msg.is-error .ai-bubble{background:#fff0f0;border-color:#f3c9c9;color:#8f2f2f}
+.ai-error-actions{margin-top:10px}
+.ai-retry{border:1px solid #e3b4b4;background:#fff;color:#8f2f2f;border-radius:9px;padding:7px 12px;font:700 11px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.ai-meta{margin:6px 4px 0;font-size:10.5px;color:#8492a8}
+
+.ai-typing{display:inline-flex;gap:5px;padding:4px 2px}
+.ai-typing i{width:7px;height:7px;border-radius:50%;background:#8aa4cc;animation:ai-bounce 1.1s infinite ease-in-out}
+.ai-typing i:nth-child(2){animation-delay:.15s}
+.ai-typing i:nth-child(3){animation-delay:.3s}
+@keyframes ai-bounce{0%,80%,100%{transform:translateY(0);opacity:.45}40%{transform:translateY(-5px);opacity:1}}
+
+/* ---------- Markdown ---------- */
+.ai-md>*:first-child{margin-top:0}
+.ai-md>*:last-child{margin-bottom:0}
+.ai-md p{margin:0 0 .85em}
+.ai-md h3,.ai-md h4,.ai-md h5,.ai-md h6{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.2px;line-height:1.35;margin:1.2em 0 .5em}
+.ai-md h3{font-size:16px}.ai-md h4{font-size:14.5px}.ai-md h5,.ai-md h6{font-size:13px}
+.ai-md ul,.ai-md ol{margin:0 0 .85em;padding-left:1.4em}
+.ai-md li{margin:.25em 0}
+.ai-md li>ul,.ai-md li>ol{margin:.3em 0 .2em}
+.ai-md a{color:var(--hub-blue);font-weight:650}
+.ai-md blockquote{margin:0 0 .85em;padding:8px 14px;border-left:3px solid #9dbcf0;background:#eef4fd;border-radius:0 10px 10px 0;color:#41587a}
+.ai-md hr{border:0;border-top:1px solid var(--hub-line);margin:1.1em 0}
+.ai-md :not(pre)>code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#e8eef9;color:#2c4f87;padding:2px 5px;border-radius:5px}
+.ai-md .ai-table-wrap{overflow-x:auto;margin:0 0 .9em;border:1px solid var(--hub-line);border-radius:11px;background:#fff}
+.ai-md table{border-collapse:collapse;width:100%;font-size:12px}
+.ai-md th{background:#eef3fb;text-align:left;font-weight:750;white-space:nowrap}
+.ai-md th,.ai-md td{padding:8px 12px;border-bottom:1px solid #e9eef6;vertical-align:top}
+.ai-md tr:last-child td{border-bottom:0}
+.ai-code{margin:0 0 .95em;border-radius:12px;overflow:hidden;background:#0d1b33;border:1px solid #1c3050}
+.ai-code-bar{display:flex;align-items:center;justify-content:space-between;padding:7px 8px 7px 14px;background:#142846;color:#9fb6d8;font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace}
+.ai-copy{border:0;border-radius:7px;background:#1f3a61;color:#d3e2f7;padding:5px 10px;font:700 11px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.ai-copy:hover{background:#2a4b7c}
+.ai-code pre{margin:0;padding:14px 16px;overflow-x:auto;tab-size:2}
+.ai-code code{font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#dbe7f8;background:none;padding:0;white-space:pre}
+
+/* ---------- Kartu rekomendasi ---------- */
+.ai-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:11px;margin-top:12px}
+.ai-card{display:flex;flex-direction:column;gap:9px;padding:14px;background:#fff;border:1px solid var(--hub-line);border-radius:14px;min-width:0}
+.ai-card-type{align-self:flex-start;font:800 10.5px 'Plus Jakarta Sans',sans-serif;padding:4px 9px;border-radius:20px;background:#e8f0ff;color:#2358b8}
+.ai-card.is-component .ai-card-type{background:#e2f8f8;color:#0c7f89}
+.ai-card h4{font:750 13.5px/1.4 'Plus Jakarta Sans',sans-serif;margin:0;overflow-wrap:anywhere}
+.ai-card-sub{font-size:11px;line-height:1.55;color:var(--hub-muted);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.ai-card-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.ai-card-row strong{font:800 16px 'Plus Jakarta Sans',sans-serif}
+.ai-buy{width:100%;padding:11px 14px;font-size:12px}
+.ai-buy-off{width:100%;text-align:center;padding:11px 14px;border-radius:10px;background:#f0f3f8;color:#8793a7;font:700 12px 'Plus Jakarta Sans',sans-serif}
+.ai-cards-note{margin:9px 2px 0;font-size:10.5px;line-height:1.6;color:#7a889e}
+.ai-cards-note a{color:var(--hub-blue);font-weight:750}
+
+/* ---------- Composer ---------- */
+.ai-composer{display:flex;align-items:flex-end;gap:10px;margin:0 20px;padding:9px 9px 9px 16px;border:1px solid #d3deee;border-radius:16px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.ai-composer:focus-within{border-color:#8db1ee;box-shadow:0 0 0 4px #2563EB14}
+.ai-composer textarea{flex:1;border:0;outline:0;resize:none;font:13px/1.6 'Plus Jakarta Sans',sans-serif;color:var(--hub-ink);padding:8px 0;max-height:160px;background:transparent}
+.ai-send{border:0;border-radius:11px;background:var(--hub-blue);color:#fff;width:42px;height:42px;display:grid;place-items:center;cursor:pointer;flex:0 0 auto;transition:opacity .15s,transform .15s}
+.ai-send svg{width:18px;height:18px}
+.ai-send:hover:not(:disabled){transform:translateY(-1px)}
+.ai-send:disabled{opacity:.4;cursor:not-allowed}
+.ai-disclaimer{margin:8px 20px 14px;font-size:10.5px;color:#8492a8;text-align:center;line-height:1.5}
+
+.ai-backdrop{display:none}
+
+.ai-shell button:focus-visible,.ai-shell a:focus-visible,.ai-shell textarea:focus-visible{outline:3px solid #2563EB42;outline-offset:2px}
+
+/* ---------- Responsif ---------- */
+@media(max-width:860px){
+  .ai-shell{grid-template-columns:1fr;height:calc(100vh - 120px);min-height:520px}
+  .ai-sidebar{position:absolute;inset:0 auto 0 0;width:min(312px,86%);z-index:20;transform:translateX(-102%);transition:transform .22s ease;box-shadow:12px 0 36px #12233f26}
+  .ai-shell.sidebar-open .ai-sidebar{transform:none}
+  .ai-shell.sidebar-open .ai-backdrop{display:block;position:absolute;inset:0;z-index:10;background:#12233f55}
+  .ai-sidebar-toggle{display:grid}
+  .ai-conv-actions{opacity:1}
+}
+@media(max-width:640px){
+  .ai-page .portal-container{width:calc(100% - 20px)}
+  .ai-messages{padding:16px 14px}
+  .ai-main-head{padding:12px 14px}
+  .ai-chips{grid-template-columns:1fr}
+  .ai-empty h2{font-size:22px}
+  .ai-composer{margin:0 12px}
+  .ai-disclaimer{margin:8px 12px 12px}
+  .ai-status span{display:none}
+  .ai-status{padding:9px}
+  .ai-avatar{width:30px;height:30px;border-radius:9px}
+  .ai-bubble-wrap{max-width:calc(100% - 40px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .ai-messages{scroll-behavior:auto}
+  .ai-sidebar{transition:none}
+  .ai-typing i,.ai-status[data-state=busy] i{animation:none}
+}

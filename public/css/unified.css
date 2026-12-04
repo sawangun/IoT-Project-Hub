@@ -1,0 +1,101 @@
+/* =========================================================
+   UNIFIED — menyamakan halaman area pengguna dengan desain
+   beranda (guest.css): Plus Jakarta Sans, biru #2563EB, kartu
+   18px dengan bayangan lembut, tombol 10px, latar #F8FAFC.
+   Dimuat terakhir pada layouts/app.blade.php.
+   ========================================================= */
+
+body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg-page); color: var(--text-main); }
+main { min-height: 60vh; }
+button, input, select, textarea { font-family: inherit; }
+
+/* Latar halaman: gradasi biru lembut seperti hero beranda */
+.portal-page, .history-page, .checkout-page, .about-page, .user-profile-page, .dash-page, .ai-page {
+    background: radial-gradient(circle at 80% 0%, #DBEAFE 0%, rgba(248, 250, 252, 0) 42%) no-repeat, var(--bg-page);
+}
+
+/* Judul */
+.portal-hero h1, .portal-page-heading h1, .catalog-hero h1, .borrowing-hero h1,
+.history-hero h1, .checkout-hero h1, .about-hero h1, .detail-main h1 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+}
+.portal-section-heading h2, .detail-section h2, .catalog-loan-guide h2, .portal-loan-summary h2 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+/* Eyebrow = pil biru seperti badge hero beranda */
+.portal-eyebrow, .portal-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-soft-blue);
+    border: 1px solid #BFDBFE;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+/* Tombol = gh-btn-primary / gh-btn-outline */
+.portal-btn {
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 18px;
+    box-shadow: none;
+}
+.portal-btn:hover { background: var(--primary-hover); border-color: var(--primary-hover); transform: none; box-shadow: none; }
+.portal-btn-light {
+    background: #fff;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-light);
+}
+.portal-btn-light:hover { background: var(--bg-soft-blue); border-color: var(--primary); color: var(--primary) !important; }
+
+/* Kartu = gh-feature-card */
+.portal-hero, .portal-stat, .catalog-summary > div, .borrow-stats > article, .portal-shortcut,
+.portal-project-card, .catalog-card, .portal-loan-summary, .catalog-loan-guide, .detail-main,
+.detail-aside-card, .borrow-history-card, .available-unit-card, .related-kit, .portal-empty,
+.history-card, .history-metrics article, .checkout-panel, .checkout-summary, .profile-panel,
+.dash-panel, .about-hero, .lab-cards > * {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+.portal-hero { background: linear-gradient(115deg, #fff 0%, var(--bg-soft-blue) 70%, #DBEAFE 100%); border-radius: var(--radius-xl); }
+.portal-shortcut:hover, .portal-project-card:hover, .catalog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+.portal-shortcut, .portal-project-card, .catalog-card { transition: transform 0.2s, box-shadow 0.2s; }
+
+/* Kartu gelap (hero kartu proyek/katalog) memakai biru merek */
+.project-card-art, .catalog-art { background: linear-gradient(135deg, #1E3A8A, var(--primary)); }
+
+/* Input & pencarian */
+.portal-search, .catalog-search { border-radius: 12px; border-color: var(--border-light); box-shadow: var(--shadow-sm); }
+.portal-search button { background: var(--primary); border-radius: 10px; font-weight: 600; }
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+.portal-search:focus-within {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+    border-color: var(--primary);
+}
+
+/* Tautan teks */
+.portal-text-link, .portal-project-copy > a, .catalog-card-link, .portal-notice > a, .detail-help-card a { color: var(--primary); }
+
+/* Badge status mengikuti palet beranda */
+.status-pill { font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+    .portal-shortcut, .portal-project-card, .catalog-card, .portal-btn { transition: none; }
+    .portal-shortcut:hover, .portal-project-card:hover, .catalog-card:hover { transform: none; }
+}
