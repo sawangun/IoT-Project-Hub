@@ -443,7 +443,7 @@
                                         </form>
 
                                         <a href="{{ $borrowProjectUrl }}" class="btn-borrow-project">
-                                            Pinjam ↗
+                                            Pinjam
                                         </a>
                                     @else
                                         <a href="{{ $loginUrl }}" class="btn-save-heart" title="Login untuk menyimpan">
@@ -452,7 +452,7 @@
                                             </svg>
                                         </a>
                                         <a href="{{ $detailUrl }}" class="btn-borrow-project">
-                                            Pinjam ↗
+                                            Pinjam
                                         </a>
                                     @endauth
                                 </div>
@@ -465,9 +465,9 @@
                 @if($paginatedProjects->hasPages())
                     <nav class="projects-pagination-bar" role="navigation" aria-label="Pagination Navigation">
                         @if($paginatedProjects->onFirstPage())
-                            <span class="page-nav-btn disabled">← Sebelumnya</span>
+                            <span class="page-nav-btn disabled">Sebelumnya</span>
                         @else
-                            <a href="{{ $paginatedProjects->previousPageUrl() }}" class="page-nav-btn">← Sebelumnya</a>
+                            <a href="{{ $paginatedProjects->previousPageUrl() }}" class="page-nav-btn">Sebelumnya</a>
                         @endif
 
                         <div class="page-numbers-list">
@@ -480,9 +480,9 @@
                         </div>
 
                         @if($paginatedProjects->hasMorePages())
-                            <a href="{{ $paginatedProjects->nextPageUrl() }}" class="page-nav-btn">Selanjutnya →</a>
+                            <a href="{{ $paginatedProjects->nextPageUrl() }}" class="page-nav-btn">Selanjutnya</a>
                         @else
-                            <span class="page-nav-btn disabled">Selanjutnya →</span>
+                            <span class="page-nav-btn disabled">Selanjutnya</span>
                         @endif
                     </nav>
                 @endif
