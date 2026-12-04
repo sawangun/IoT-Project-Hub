@@ -22,7 +22,7 @@
 
     <section class="pm-metrics">
         <article><div><small>TOTAL PROYEK</small><span class="metric-icon">◇</span></div><strong>{{ $totalProjects }}</strong><p>Termasuk draft dan publikasi</p></article>
-        <article><div><small>SUDAH TAYANG</small><span class="metric-icon teal">↗</span></div><strong>{{ $publishedProjects }}</strong><p><i></i> Terlihat di katalog admin</p></article>
+        <article><div><small>SUDAH TAYANG</small></div><strong>{{ $publishedProjects }}</strong><p><i></i> Terlihat di katalog admin</p></article>
         <article><div><small>DRAFT</small><span class="metric-icon violet">✎</span></div><strong>{{ $draftProjects }}</strong><p>Belum dipublikasikan</p></article>
         <article><div><small>KATEGORI</small><span class="metric-icon blue">⌘</span></div><strong>{{ $categories->count() }}</strong><p>Bidang proyek berbeda</p></article>
     </section>
@@ -44,7 +44,7 @@
                 <span class="pm-card-category">{{ $project['category'] }}</span><span class="pm-card-icon">{{ ['⌘','⌁','⌬','⌖','◉'][$loop->index % 5] }}</span><span class="pm-card-orbit"></span><span class="pm-card-orbit second"></span><span class="pm-card-code">SAWANGUN / IOT</span>
             </div>
             <div class="pm-card-body"><div class="pm-card-tags"><span>{{ $project['year'] }} · {{ $project['level'] }}</span><span class="pm-state {{ $project['status'] }}">{{ $project['status'] === 'published' ? '● Dipublikasikan' : '● Draft' }}</span></div><h3>{{ $project['title'] }}</h3><p>{{ $project['description'] }}</p><div class="pm-card-specs"><span>♙ {{ $project['team'] }}</span><span>▣ {{ $project['locker'] }}</span></div><small class="pm-modules-label">HARDWARE / KOMPONEN</small><div class="pm-tags">@foreach(explode(',', $project['hardware']) as $tag)<span>{{ trim($tag) }}</span>@endforeach</div>
-                <div class="pm-card-footer"><a class="pm-detail" href="{{ route('admin.projects.edit', $project['id']) }}">Edit detail ↗</a><form method="POST" action="{{ route('admin.projects.destroy', $project['id']) }}" onsubmit="return confirm('Hapus proyek ini dari Supabase?')">@csrf @method('DELETE')<button class="pm-icon-button" type="submit" aria-label="Hapus proyek" title="Hapus proyek">⌫</button></form></div>
+                <div class="pm-card-footer"><a class="pm-detail" href="{{ route('admin.projects.edit', $project['id']) }}">Edit detail</a><form method="POST" action="{{ route('admin.projects.destroy', $project['id']) }}" onsubmit="return confirm('Hapus proyek ini dari Supabase?')">@csrf @method('DELETE')<button class="pm-icon-button" type="submit" aria-label="Hapus proyek" title="Hapus proyek">⌫</button></form></div>
             </div>
         </article>
         @empty
