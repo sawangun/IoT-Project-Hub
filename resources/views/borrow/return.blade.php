@@ -64,7 +64,7 @@
         <section class="return-card return-form-section">
           <h2>Timestamp & Verifikasi Pengembalian</h2><p class="return-sub">Foto diberi cap waktu saat diambil. Sistem juga menyimpan waktu penerimaan berdasarkan jam server sebagai catatan resmi.</p>
           <div class="return-meta"><span>Waktu perangkat: <strong id="deviceTime">Menunggu kamera</strong></span><span>Waktu server: dicatat otomatis saat dikirim</span></div>
-          <div class="return-actions"><a class="return-back" href="{{ route('borrow.index') }}">← Batal / Kembali</a><button class="return-submit" id="submitReturn" type="submit" disabled>🔒 Kirim Bukti Pengembalian</button></div>
+          <div class="return-actions"><a class="return-back" href="{{ route('borrow.index') }}">Batal / Kembali</a><button class="return-submit" id="submitReturn" type="submit" disabled>🔒 Kirim Bukti Pengembalian</button></div>
           <p class="return-footnote">Dengan mengirim form ini, kamu menyatakan perangkat telah ditata kembali dan foto yang dikirim merupakan bukti aktual. Jika kondisi tidak normal, unit akan otomatis ditandai untuk pemeliharaan.</p>
         </section>
       </div>
