@@ -16,7 +16,7 @@
     <article class="stat-card">
         <div class="stat-head"><span>Total Projects</span><i class="stat-icon blue">◇</i></div>
         <strong>{{ $totalProjects }}</strong>
-        <small class="stat-note positive">↗ Data proyek pada katalog</small>
+        <small class="stat-note positive">Data proyek pada katalog</small>
     </article>
 
     <article class="stat-card">
@@ -91,7 +91,7 @@
     <article class="panel locker-panel" id="locker">
         <div class="section-heading">
             <div><h2>Smart Locker Status</h2><p>Status kompartemen loker</p></div>
-            <a href="#locker" class="small-link">Manage ↗</a>
+            <a href="#locker" class="small-link">Manage</a>
         </div>
 
         <div class="locker-legend">
