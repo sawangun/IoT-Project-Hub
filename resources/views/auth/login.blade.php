@@ -9,7 +9,7 @@
 @section('content')
 <section class="login-page">
     <div class="login-topline">
-        <a class="login-back" href="{{ route('home') }}">← Kembali ke Beranda</a>
+        <a class="login-back" href="{{ route('home') }}">Kembali ke Beranda</a>
         <span class="login-status"><i></i> PORTAL RISET & EKOSISTEM IoT</span>
         <span class="login-system">PDDikti SSO Node: Online</span>
     </div>
@@ -75,12 +75,12 @@
                 <div class="login-input-wrap"><span class="login-input-icon">⌑</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required><button class="login-show-password" type="button" aria-label="Tampilkan kata sandi" onclick="const p=document.getElementById('password'); p.type=p.type==='password'?'text':'password'; this.textContent=p.type==='password'?'◎':'◉';">◎</button></div>
 
                 <label class="login-remember"><input type="checkbox" name="remember" value="1"><span>Ingat saya di perangkat ini</span></label>
-                <button class="login-submit" type="submit">Masuk ke Akun <span>→</span></button>
+                <button class="login-submit" type="submit">Masuk ke Akun</button>
             </form>
 
             <p class="login-register">Belum memiliki akun? <a href="{{ route('register') }}">Daftar akun baru</a></p>
             <div class="login-security"><span>▣</span><p><strong>Akses aman untuk komunitas kampus</strong><small>Jangan bagikan kata sandi Anda kepada siapa pun.</small></p></div>
-            <a class="login-home-link" href="{{ route('home') }}">← Kembali ke beranda</a>
+            <a class="login-home-link" href="{{ route('home') }}">Kembali ke beranda</a>
         </section>
     </div>
     <p class="login-copyright">© {{ date('Y') }} IoT Project Hub · Platform kolaborasi riset kampus</p>

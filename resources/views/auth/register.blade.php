@@ -4,7 +4,7 @@
 @section('content')
 <section class="signup-page">
     <div class="signup-topline">
-        <a href="{{ route('home') }}" class="signup-back">← Kembali ke Beranda</a>
+        <a href="{{ route('home') }}" class="signup-back">Kembali ke Beranda</a>
         <span class="signup-status"><i></i> REGISTRASI EKOSISTEM PERANGKAT KERAS KAMPUS</span>
         <small>◈ PDDikti SSO Node: Online (v2.8.4)</small>
     </div>
@@ -59,7 +59,7 @@
 
                 <button class="signup-submit" type="submit">♙ &nbsp; Daftar & Masuk</button>
             </form>
-            <p class="signup-login">Sudah memiliki akun terdaftar? <a href="{{ route('login') }}">Masuk ke Akun Anda →</a></p>
+            <p class="signup-login">Sudah memiliki akun terdaftar? <a href="{{ route('login') }}">Masuk ke Akun Anda</a></p>
             <div class="signup-card-foot"><span>TLS 1.3 · 256-BIT ENCRYPTION</span><span>HARDWARE DISPENSER API: READY</span></div>
         </div>
     </div>

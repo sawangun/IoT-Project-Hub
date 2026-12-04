@@ -9,7 +9,7 @@
 @section('content')
 <section class="login-page">
     <div class="login-topline">
-        <a class="login-back" href="{{ route('login') }}">← Kembali ke Login</a>
+        <a class="login-back" href="{{ route('login') }}">Kembali ke Login</a>
         <span class="login-status"><i></i> PEMULIHAN AKUN</span>
         <span class="login-system">IoT Project Hub</span>
     </div>
@@ -29,9 +29,9 @@
                 <label for="password-confirmation">Konfirmasi kata sandi <span>*</span></label>
                 <div class="login-input-wrap"><span class="login-input-icon">⌑</span><input id="password-confirmation" type="password" autocomplete="new-password" minlength="8" required><button class="login-show-password" type="button" data-target="password-confirmation" aria-label="Tampilkan konfirmasi kata sandi">◎</button></div>
                 <p id="confirmation-hint" class="field-hint" aria-live="polite">Masukkan ulang kata sandi yang sama.</p>
-                <button id="reset-submit" class="login-submit" type="submit">Simpan Kata Sandi Baru <span>→</span></button>
+                <button id="reset-submit" class="login-submit" type="submit">Simpan Kata Sandi Baru</button>
             </form>
-            <a id="reset-login-link" class="login-home-link" href="{{ route('login') }}">← Kembali ke login</a>
+            <a id="reset-login-link" class="login-home-link" href="{{ route('login') }}">Kembali ke login</a>
         </section>
     </div>
     <p class="login-copyright">© {{ date('Y') }} IoT Project Hub</p>
@@ -151,7 +151,7 @@
             showError('Layanan pemulihan tidak dapat dihubungi. Periksa koneksi internet lalu coba lagi.');
         } finally {
             submit.disabled = false;
-            submit.innerHTML = 'Simpan Kata Sandi Baru <span>→</span>';
+            submit.innerHTML = 'Simpan Kata Sandi Baru';
         }
     });
 })();

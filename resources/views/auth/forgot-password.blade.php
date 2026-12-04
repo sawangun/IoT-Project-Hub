@@ -9,7 +9,7 @@
 @section('content')
 <section class="login-page">
     <div class="login-topline">
-        <a class="login-back" href="{{ route('login') }}">← Kembali ke Login</a>
+        <a class="login-back" href="{{ route('login') }}">Kembali ke Login</a>
         <span class="login-status"><i></i> PEMULIHAN AKUN</span>
         <span class="login-system">IoT Project Hub</span>
     </div>
@@ -46,9 +46,9 @@
                 @csrf
                 <label for="email">Email terdaftar <span>*</span></label>
                 <div class="login-input-wrap"><span class="login-input-icon">✉</span><input id="email" name="email" type="email" autocomplete="email" placeholder="nama@kampus.ac.id" value="{{ old('email') }}" required maxlength="255"></div>
-                <button class="login-submit" type="submit">Kirim Tautan Pemulihan <span>→</span></button>
+                <button class="login-submit" type="submit">Kirim Tautan Pemulihan</button>
             </form>
-            <a class="login-home-link" href="{{ route('login') }}">← Kembali ke login</a>
+            <a class="login-home-link" href="{{ route('login') }}">Kembali ke login</a>
         </section>
     </div>
     <p class="login-copyright">© {{ date('Y') }} IoT Project Hub</p>
