@@ -8,5 +8,8 @@ RUN mkdir -p bootstrap/cache storage/app/public storage/framework/cache/data sto
     && composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader \
     && if [ -d public/storage ] && [ ! -L public/storage ]; then cp -a public/storage/. storage/app/public/ && rm -r public/storage; fi \
     && php artisan storage:link
+# Render listens on a high port, so the binary needs no file capabilities.
+RUN setcap -r /usr/local/bin/frankenphp \
+    && frankenphp validate --config /app/Caddyfile --adapter caddyfile
 EXPOSE 10000
 CMD ["sh", "-c", "php artisan schedule:work & exec frankenphp run --config /app/Caddyfile --adapter caddyfile"]
