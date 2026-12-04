@@ -1,0 +1,55 @@
+.borrow-application-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(270px, .8fr);
+    gap: 22px;
+}
+
+:is(.borrow-application-grid, .checkout-two-col-grid, .gh-hero-grid,
+    .catalog-cards-grid, .projects-cards-grid) > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.qris-page {
+    max-width: 640px;
+    padding-block: clamp(24px, 5vw, 48px);
+}
+
+.qris-panel {
+    margin-top: 16px;
+    padding: clamp(18px, 4vw, 32px);
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.qris-panel > * { min-width: 0; max-width: 100%; margin: 0; }
+.qris-panel .portal-btn { white-space: normal; text-align: center; }
+.qris-panel img { justify-self: center; }
+
+:is(.gh-section-head, .portal-section-heading, .history-main) p {
+    margin-block-start: .5rem;
+    line-height: 1.6;
+}
+
+:is(.projects-pagination-bar, .catalog-pagination-bar) .page-numbers-list,
+.history-tabs, .history-filter, .filter-card-header {
+    flex-wrap: wrap;
+    row-gap: .65rem;
+}
+
+@media (max-width: 760px) {
+    .borrow-application-grid { grid-template-columns: minmax(0, 1fr); }
+    .portal-heading-row { align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+}
+
+@media (max-width: 480px) {
+    .gh-nav-inner, .gh-nav-actions { gap: 6px; }
+    .gh-cta-actions { flex-wrap: wrap; gap: 10px; }
+    .history-tabs a { white-space: normal; }
+    .history-filter { align-items: flex-start; }
+    .qris-panel form, .qris-panel .portal-btn { width: 100%; }
+    .projects-pagination-bar, .catalog-pagination-bar { justify-content: center; }
+}
