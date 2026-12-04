@@ -196,7 +196,7 @@
                             <strong>{{ $lockersCollection->count() > 0 ? $lockersCollection->count() . ' Unit Smart Locker Aktif' : 'Lab IoT Terpadu Aktif' }}</strong>
                         </div>
                         <a href="{{ $lockersUrl }}" class="btn-status-action">
-                            Cek Loker →
+                            Cek Loker
                         </a>
                     </div>
                 </div>
@@ -584,9 +584,9 @@
                 @if($paginatedItems->hasPages())
                     <div class="catalog-pagination-bar">
                         @if($paginatedItems->onFirstPage())
-                            <span class="page-nav-btn disabled">← Sebelumnya</span>
+                            <span class="page-nav-btn disabled">Sebelumnya</span>
                         @else
-                            <a href="{{ $paginatedItems->previousPageUrl() }}" class="page-nav-btn">← Sebelumnya</a>
+                            <a href="{{ $paginatedItems->previousPageUrl() }}" class="page-nav-btn">Sebelumnya</a>
                         @endif
 
                         <div class="page-numbers-list">
@@ -599,9 +599,9 @@
                         </div>
 
                         @if($paginatedItems->hasMorePages())
-                            <a href="{{ $paginatedItems->nextPageUrl() }}" class="page-nav-btn">Selanjutnya →</a>
+                            <a href="{{ $paginatedItems->nextPageUrl() }}" class="page-nav-btn">Selanjutnya</a>
                         @else
-                            <span class="page-nav-btn disabled">Selanjutnya →</span>
+                            <span class="page-nav-btn disabled">Selanjutnya</span>
                         @endif
                     </div>
                 @endif
