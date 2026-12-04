@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/guest.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
 </head>
 <body>
 
@@ -284,7 +285,7 @@
                                 @endif
 
                                 <a href="{{ Route::has('projects.show') ? route('projects.show', $project->id) : (Route::has('projects.index') ? route('projects.index') : url('/projects')) }}" class="gh-btn-primary gh-btn-block">
-                                    Pinjam Kit Proyek →
+                                    Pinjam Kit Proyek
                                 </a>
                             </div>
                         </article>
@@ -431,7 +432,7 @@
                             Tanya Asisten AI Sekarang
                         </a>
                         <a href="{{ Route::has('borrow.index') ? route('borrow.index') : url('/peminjaman') }}" class="gh-btn-glass">
-                            Ajukan Peminjaman →
+                            Ajukan Peminjaman
                         </a>
                     </div>
                 @else
@@ -443,7 +444,7 @@
                             Daftar Akun Mahasiswa Gratis
                         </a>
                         <a href="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}" class="gh-btn-glass">
-                            Eksplorasi Riset →
+                            Eksplorasi Riset
                         </a>
                     </div>
                 @endauth
