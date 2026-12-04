@@ -38,8 +38,8 @@
             <div class="profile-form-actions"><button type="reset" class="profile-cancel">Reset</button><button type="submit" class="profile-save">Simpan Perubahan</button></div>
           </form>
         </section>
-        <section class="profile-panel"><div class="profile-panel-title"><span>♡</span><div><h2>Proyek Disukai</h2><p>Proyek yang kamu tandai untuk dilihat kembali.</p></div><a href="{{ route('projects.saved') }}">Lihat semua ↗</a></div>
-          @forelse($savedProjects as $project)<a class="profile-saved-row" href="{{ route('projects.show', $project->id) }}"><span>♡</span><div><b>{{ $project->title }}</b><small>{{ ucfirst($project->difficulty) }} · {{ \Illuminate\Support\Str::limit($project->description, 80) }}</small></div><strong>→</strong></a>@empty<div class="profile-empty">Belum ada proyek disukai. Jelajahi proyek dan tekan ♡ untuk menyimpannya.</div>@endforelse
+        <section class="profile-panel"><div class="profile-panel-title"><span>♡</span><div><h2>Proyek Disukai</h2><p>Proyek yang kamu tandai untuk dilihat kembali.</p></div><a href="{{ route('projects.saved') }}">Lihat semua</a></div>
+          @forelse($savedProjects as $project)<a class="profile-saved-row" href="{{ route('projects.show', $project->id) }}"><span>♡</span><div><b>{{ $project->title }}</b><small>{{ ucfirst($project->difficulty) }} · {{ \Illuminate\Support\Str::limit($project->description, 80) }}</small></div></a>@empty<div class="profile-empty">Belum ada proyek disukai. Jelajahi proyek dan tekan ♡ untuk menyimpannya.</div>@endforelse
         </section>
       </main>
     </div>
