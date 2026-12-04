@@ -42,6 +42,8 @@ return [
     |
     */
 
+    'admin_whatsapp' => env('ADMIN_WHATSAPP_NUMBER'),
+
     'meldapay' => ['key' => env('MELDAPAY_API_KEY')],
 
     'postmark' => [
