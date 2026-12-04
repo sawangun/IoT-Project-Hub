@@ -483,12 +483,32 @@ class UserPortalController extends Controller
             ->leftJoin('components as c','c.id','=','oi.component_id')
             ->where('o.id',$order)->where('o.user_id',$profileId)
             ->select('o.*',
+                DB::raw("string_agg(concat(coalesce(k.name,c.name,'Item'), ' (', oi.qty, ' unit)'), chr(10) order by oi.id) as item_details"),
                 DB::raw("string_agg(coalesce(k.name,c.name,'Item'), ', ') as item_name"),
                 DB::raw("CASE WHEN COUNT(oi.kit_id) > 0 THEN 'kit' ELSE 'component' END as item_type"),
                 DB::raw('coalesce(sum(oi.qty),0)::int as quantity'))
             ->groupBy('o.id')->first();
         abort_unless($purchase,404);
-        return view($purchase->payment_method === 'qris' ? 'user.qris' : 'user.payment-simulation', compact('purchase'));
+        if ($purchase->payment_method !== 'qris') {
+            return view('user.payment-simulation', compact('purchase'));
+        }
+
+        $confirmationUrl = null;
+        $phone = preg_replace('/[\s()+-]/', '', (string) config('services.admin_whatsapp'));
+        if ($purchase->meldapay_status === 'paid' && preg_match('/^[1-9][0-9]{7,14}$/D', $phone)) {
+            $amount = number_format($purchase->meldapay_total, 0, ',', '.');
+            $message = implode("\n", [
+                'Halo Admin IoT Project Hub, saya ingin mengonfirmasi pembayaran QRIS.',
+                "ID pesanan: #{$purchase->id}",
+                "Invoice Meldapay: {$purchase->meldapay_id}",
+                'Rincian pesanan:',
+                $purchase->item_details,
+                "Total dibayar: Rp{$amount}",
+            ]);
+            $confirmationUrl = 'https://wa.me/'.$phone.'?text='.rawurlencode($message);
+        }
+
+        return view('user.qris', compact('purchase', 'confirmationUrl'));
     }
 
     /** Menandai pesanan sebagai lunas dalam mode demo; tidak memproses uang sungguhan. */
