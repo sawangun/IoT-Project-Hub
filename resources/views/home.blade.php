@@ -9,7 +9,7 @@
       <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mt-6 leading-tight">Eksplorasi Proyek IoT, Pinjam Hardware Mandiri & Bangun Portofolio Riset Kampus</h1>
       <p class="text-slate-600 mt-5 max-w-xl">Akses ratusan modul mikrokontroler presisi, sensor terkalibrasi, dan repositori skematik open-hardware. Buka kabinet loker lab otomatis menggunakan QR Code tanpa antrean birokrasi manual.</p>
       <div class="flex flex-wrap gap-3 mt-8">
-        <a href="{{ route('projects.index') }}" class="bg-blue-700 text-white font-semibold px-6 py-3 rounded-lg shadow-lg shadow-blue-600/20 hover:bg-blue-800">Mulai Eksplorasi Proyek →</a>
+        <a href="{{ route('projects.index') }}" class="bg-blue-700 text-white font-semibold px-6 py-3 rounded-lg shadow-lg shadow-blue-600/20 hover:bg-blue-800">Mulai Eksplorasi Proyek</a>
         <a href="{{ route('borrow.index') }}" class="bg-white border border-slate-200 font-semibold px-6 py-3 rounded-lg text-blue-700">▶ Lihat Cara Kerja Smart Locker</a>
       </div>
       <dl class="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-12">
@@ -50,7 +50,7 @@
         <div class="h-1.5 bg-slate-100 rounded mt-2"><div data-bar class="h-1.5 bg-blue-600 rounded" style="width: {{ round($l['ready'] / $l['total'] * 100) }}%"></div></div>
       </div>
     @endforeach
-    <a href="{{ route('lockers.index') }}" class="text-sm font-semibold border border-slate-200 rounded-lg px-4 py-2">Peta Loker ↗</a>
+    <a href="{{ route('lockers.index') }}" class="text-sm font-semibold border border-slate-200 rounded-lg px-4 py-2">Peta Loker</a>
   </div>
 </section>
 
@@ -79,7 +79,7 @@
       <p class="mono text-xs text-blue-700">PROJECT MARKETPLACE <span class="bg-blue-50 px-2 py-0.5 rounded ml-1">Tersedia di Kampus</span></p>
       <h2 class="text-3xl font-extrabold mt-2">Katalog Proyek & Modul Unggulan</h2>
     </div>
-    <a href="{{ route('projects.index') }}" class="text-sm font-semibold text-blue-700">Lihat Semua 120+ Proyek Terdaftar →</a>
+    <a href="{{ route('projects.index') }}" class="text-sm font-semibold text-blue-700">Lihat Semua 120+ Proyek Terdaftar</a>
   </div>
   <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
     @foreach ($projects as $project)
@@ -138,7 +138,7 @@
     <p class="text-blue-100 mt-4 max-w-2xl text-sm">Daftarkan akun mahasiswa Anda sekarang menggunakan Single Sign-On (SSO) Kampus dan nikmati akses instan ke seluruh ekosistem laboratorium smart locker tanpa biaya tambahan.</p>
     <div class="flex flex-wrap gap-3 mt-8">
       <a href="{{ route('register') }}" class="bg-white text-blue-800 font-semibold px-6 py-3 rounded-lg">🎓 Daftar Akun Mahasiswa (Gratis)</a>
-      <a href="{{ route('login') }}" class="bg-white/10 font-semibold px-6 py-3 rounded-lg">Masuk ke Akun →</a>
+      <a href="{{ route('login') }}" class="bg-white/10 font-semibold px-6 py-3 rounded-lg">Masuk ke Akun</a>
     </div>
   </div>
 </section>

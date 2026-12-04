@@ -3,7 +3,7 @@
 @push('styles')<link rel="stylesheet" href="{{ asset('css/admin-borrowings.css') }}?v=2">@endpush
 @section('content')
 <div class="br-page br-form-page">
-<a class="br-back" href="{{ route('admin.borrowings.index') }}">← Kembali ke daftar peminjaman</a>
+<a class="br-back" href="{{ route('admin.borrowings.index') }}">Kembali ke daftar peminjaman</a>
 <section class="br-heading br-form-heading"><div><p class="br-eyebrow">ADMIN / REGISTRASI PEMINJAMAN</p><h1>Formulir Peminjaman Hardware</h1><p>Pilih akun dan unit hardware yang terdaftar di Supabase.</p></div><span class="br-form-chip">Supabase Database</span></section>
 @if($errors->any())<div class="br-alert br-error"><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
 <form method="POST" action="{{ route('admin.borrowings.store') }}" class="br-create-layout">@csrf
