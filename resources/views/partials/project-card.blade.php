@@ -14,7 +14,7 @@
     <form method="POST" action="{{ route('borrow.store') }}" class="mt-auto pt-4">
       @csrf
       <input type="hidden" name="project_slug" value="{{ $project['slug'] }}">
-      <button class="text-xs font-semibold bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Masuk Untuk Pinjam ↗</button>
+      <button class="text-xs font-semibold bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Masuk Untuk Pinjam</button>
     </form>
   </div>
 </article>
