@@ -17,13 +17,13 @@
     </section>
     <section class="br-metrics">
         <article><div><small>TOTAL PEMINJAMAN</small><span class="br-metric-icon">⇄</span></div><strong>{{ $total }}</strong><p>Seluruh data di workspace ini</p></article>
-        <article><div><small>SEDANG DIPINJAM</small><span class="br-metric-icon mint">↗</span></div><strong>{{ $active }}</strong><p>Hardware berada di tangan peminjam</p></article>
+        <article><div><small>SEDANG DIPINJAM</small></div><strong>{{ $active }}</strong><p>Hardware berada di tangan peminjam</p></article>
         <article><div><small>PERLU PERSETUJUAN</small><span class="br-metric-icon amber">◷</span></div><strong>{{ $pending }}</strong><p>Periksa detail sebelum disetujui</p></article>
         <article><div><small>TERLAMBAT</small><span class="br-metric-icon rose">!</span></div><strong>{{ $overdue }}</strong><p>Perlu tindak lanjut dari admin</p></article>
     </section>
     <section class="br-workflow">
         <div class="br-workflow-title"><span class="br-small-icon">⌘</span><div><h2>Alur peminjaman hardware</h2><p>Langkah singkat dari pengajuan sampai barang kembali.</p></div><span class="br-workflow-badge">PANDUAN ADMIN</span></div>
-        <div class="br-steps"><div><span>01</span><b>Periksa pengajuan</b><small>Data peminjam & kebutuhan</small></div><i>→</i><div><span>02</span><b>Setujui peminjaman</b><small>Pastikan stok dan loker</small></div><i>→</i><div><span>03</span><b>Serahkan kit</b><small>Catat lokasi pengambilan</small></div><i>→</i><div><span>04</span><b>Konfirmasi kembali</b><small>Cek komponen lengkap</small></div></div>
+        <div class="br-steps"><div><span>01</span><b>Periksa pengajuan</b><small>Data peminjam & kebutuhan</small></div><div><span>02</span><b>Setujui peminjaman</b><small>Pastikan stok dan loker</small></div><div><span>03</span><b>Serahkan kit</b><small>Catat lokasi pengambilan</small></div><div><span>04</span><b>Konfirmasi kembali</b><small>Cek komponen lengkap</small></div></div>
     </section>
     <section class="br-table-section" id="borrowing-list">
         <div class="br-list-head"><div><h2>Daftar peminjaman</h2><p>Kelola status dan pantau batas waktu pengembalian.</p></div><span class="br-list-count">{{ $borrowings->count() }} data ditampilkan</span></div>
