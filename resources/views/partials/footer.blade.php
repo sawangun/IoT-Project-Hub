@@ -45,16 +45,16 @@
             <a href="{{ Route::has('borrow.index') ? route('borrow.index') : url('/peminjaman') }}">Peminjaman Berlangsung</a>
             <a href="{{ Route::has('user.history') ? route('user.history') : url('/riwayat-transaksi') }}">Riwayat Peminjaman</a>
             <a href="{{ url('/#cara-kerja') }}">Panduan Peminjaman</a>
-            <a href="{{ Route::has('catalog.index') ? route('catalog.index') : url('/kits-komponen') }}">Cari Perangkat</a>
+            <a href="{{ route('borrow.index', ['tab' => 'tersedia']) }}">Cari Perangkat</a>
         </div>
     </div>
 
     <div class="gh-container gh-footer-bottom">
         <span>© {{ date('Y') }} IoT Project Hub — Sawangun Digital. Dikembangkan untuk Ekosistem Riset Kampus.</span>
         <div>
-            <a href="#">Kebijakan Privasi</a>
-            <a href="#">Syarat & Ketentuan</a>
-            <a href="#">Status Sistem</a>
+            <a href="{{ route('service.info') }}#data">Penggunaan Data</a>
+            <a href="{{ route('service.info') }}#peminjaman">Ketentuan Peminjaman</a>
+            <a href="{{ url('/up') }}">Status Aplikasi</a>
         </div>
     </div>
 </footer>

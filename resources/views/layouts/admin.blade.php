@@ -24,6 +24,13 @@
     </div>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+            document.addEventListener('keydown', function (event) {
+                const search = document.querySelector('.admin-global-search input');
+                if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && search?.offsetWidth) {
+                    event.preventDefault();
+                    search.focus();
+                }
+            });
             document.querySelectorAll('[data-admin-profile-menu]').forEach(function (menu) {
                 const trigger = menu.querySelector('.admin-profile-trigger');
                 trigger?.addEventListener('click', function (event) {

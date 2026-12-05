@@ -25,7 +25,7 @@
 
     try {
         if (Schema::hasTable('kits')) {
-            $allKitsDb = DB::table('kits')->get()->map(function ($k) {
+            $allKitsDb = DB::table('kits')->whereIn('project_id', DB::table('projects')->where('status', 'published')->select('id'))->where('stock', '>', 0)->get()->map(function ($k) {
                 $rawImg = trim((string) ($k->thumbnail_url ?? $k->image_url ?? ''));
                 $img = ($rawImg !== '' && !preg_match('/^https?:\/\//i', $rawImg)) ? asset(ltrim($rawImg, '/')) : $rawImg;
 
@@ -45,7 +45,7 @@
         }
 
         if (Schema::hasTable('components')) {
-            $allComponentsDb = DB::table('components')->get()->map(function ($c) {
+            $allComponentsDb = DB::table('components')->where('stock', '>', 0)->get()->map(function ($c) {
                 $rawImg = trim((string) ($c->thumbnail_url ?? $c->image_url ?? ''));
                 $img = ($rawImg !== '' && !preg_match('/^https?:\/\//i', $rawImg)) ? asset(ltrim($rawImg, '/')) : $rawImg;
 
@@ -102,18 +102,12 @@
             $checkoutItems->push($m);
         } elseif ($qGenericId) {
             $key = ($qType === 'kit') ? ('kit-' . $qGenericId) : ('component-' . $qGenericId);
-            $m = $catalogMap[$key] ?? $catalogMap['kit-' . $qGenericId] ?? null;
+            $m = $catalogMap[$key] ?? null;
             if ($m) {
                 $m['qty'] = $reqQty;
                 $checkoutItems->push($m);
             }
         }
-    }
-
-    if ($checkoutItems->isEmpty() && $catalogPool->count() > 0) {
-        $firstItem = $catalogPool->first();
-        $firstItem['qty'] = 1;
-        $checkoutItems->push($firstItem);
     }
 
     $subtotal = $checkoutItems->sum(function ($item) {
@@ -143,20 +137,9 @@
         ];
     })->values();
 
-    if ($compartmentsList->isEmpty()) {
-        $compartmentsList = collect([
-            (object)['id' => 1, 'code' => 'A-01', 'available' => true],
-            (object)['id' => 2, 'code' => 'A-02', 'available' => true],
-            (object)['id' => 3, 'code' => 'A-03', 'available' => true],
-            (object)['id' => 4, 'code' => 'A-04', 'available' => true],
-            (object)['id' => 5, 'code' => 'B-01', 'available' => true],
-            (object)['id' => 6, 'code' => 'B-02', 'available' => true],
-        ]);
-    }
-
     $availableSlotsCount = $compartmentsList->where('available', true)->count();
-    $firstAvailableLocker = $compartmentsList->firstWhere('available', true) ?? $compartmentsList->first();
-    $firstLockerId = $firstAvailableLocker->id ?? 1;
+    $firstAvailableLocker = $compartmentsList->firstWhere('available', true);
+    $firstLockerId = $firstAvailableLocker->id ?? null;
 
     $catalogUrl = Route::has('catalog.index') ? route('catalog.index') : url('/kits-komponen');
     $processCheckoutUrl = Route::has('user.checkout.process')
@@ -223,6 +206,7 @@
                 const grandTxt = document.getElementById('grandTotalText');
                 const procTxt = document.getElementById('procedureAmountText');
 
+                document.getElementById('btnSubmitCheckout').disabled = rows.length === 0;
                 if (badge) badge.textContent = rows.length + ' Jenis Item';
                 if (lbl) lbl.textContent = 'Subtotal Produk (' + units + ' Unit)';
                 if (subTxt) subTxt.textContent = 'Rp ' + sub.toLocaleString('id-ID');
@@ -237,7 +221,7 @@
         <form action="{{ $processCheckoutUrl }}" method="POST" id="checkoutMainForm">
             @csrf
             <input type="hidden" name="checkout_key" value="{{ old('checkout_key', (string) \Illuminate\Support\Str::uuid()) }}">
-            <input type="hidden" name="pickup_method" id="selectedPickupMethod" value="smart_locker">
+            <input type="hidden" name="pickup_method" id="selectedPickupMethod" value="{{ $firstLockerId ? 'smart_locker' : 'lab_desk' }}">
             <input type="hidden" name="locker_id" id="selectedLockerId" value="{{ $firstLockerId }}">
             <input type="hidden" name="payment_method" id="selectedPaymentMethod" value="qris">
             <input type="hidden" name="qty" id="inputMainQty" value="{{ $checkoutItems->sum(fn($i) => max(1, (int)($i['qty'] ?? 1))) }}">
@@ -263,7 +247,7 @@
                         </div>
 
                         <div class="pickup-methods-grid" id="pickupMethodsContainer">
-                            <div role="button" tabindex="0" class="method-option-card active" data-value="smart_locker"
+                            <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" class="method-option-card {{ $firstLockerId ? 'active' : '' }}" data-value="smart_locker"
                                  onclick="document.querySelectorAll('#pickupMethodsContainer .method-option-card').forEach(c=>c.classList.remove('active')); this.classList.add('active'); document.getElementById('selectedPickupMethod').value='smart_locker';">
                                 <div class="method-card-top">
                                     <div class="method-icon-box blue">🗄️</div>
@@ -283,7 +267,7 @@
                                 </div>
                             </div>
 
-                            <div role="button" tabindex="0" class="method-option-card" data-value="lab_desk"
+                            <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" class="method-option-card {{ $firstLockerId ? '' : 'active' }}" data-value="lab_desk"
                                  onclick="document.querySelectorAll('#pickupMethodsContainer .method-option-card').forEach(c=>c.classList.remove('active')); this.classList.add('active'); document.getElementById('selectedPickupMethod').value='lab_desk';">
                                 <div class="method-card-top">
                                     <div class="method-icon-box blue">🧑‍🔬</div>
@@ -304,7 +288,7 @@
                             </div>
                         </div>
 
-                        <div class="locker-cabinet-selector" id="lockerLocationBlock">
+                        <div class="locker-cabinet-selector" id="lockerLocationBlock" @if(!$firstLockerId) style="display:none" @endif>
                             <div class="locker-single-summary">
                                 <div class="locker-info-left">
                                     <div class="locker-pin-badge">🗄️</div>
@@ -317,9 +301,9 @@
                             </div>
 
                             <div class="slot-pills-wrapper">
-                                <span class="slot-pills-lbl">PILIH SLOT KOMPARTEMEN:</span>
+                                <span class="slot-pills-lbl">PREFERENSI LOKER PENGAMBILAN:</span>
                                 <div class="slot-pills-row" id="cabinetsContainer">
-                                    @foreach($compartmentsList->take(12) as $slot)
+                                    @forelse($compartmentsList as $slot)
                                         <button type="button"
                                                 class="slot-chip-btn {{ (string)$slot->id === (string)$firstLockerId ? 'selected' : '' }}"
                                                 data-locker-id="{{ $slot->id }}"
@@ -327,7 +311,7 @@
                                                 onclick="document.querySelectorAll('#cabinetsContainer .slot-chip-btn').forEach(b=>b.classList.remove('selected')); this.classList.add('selected'); document.getElementById('selectedLockerId').value=this.dataset.lockerId;">
                                             {{ $slot->code }}
                                         </button>
-                                    @endforeach
+                                    @empty<p>Belum ada loker. Pilih pengambilan di meja lab.</p>@endforelse
                                 </div>
                             </div>
                         </div>
@@ -557,7 +541,7 @@
                         </div>
 
                         <div class="payment-channels-list" id="paymentChannelsContainer">
-                            <div role="button" tabindex="0" class="payment-channel-card active" data-value="qris"
+                            <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" class="payment-channel-card active" data-value="qris"
                                  onclick="document.querySelectorAll('#paymentChannelsContainer .payment-channel-card').forEach(c=>c.classList.remove('active')); this.classList.add('active'); document.getElementById('selectedPaymentMethod').value='qris';">
                                 <div class="pay-radio-circle"></div>
                                 <div class="pay-channel-info">
@@ -571,7 +555,7 @@
                                 <div class="pay-brand-icon">📱</div>
                             </div>
 
-                            <div role="button" tabindex="0" class="payment-channel-card" data-value="cod"
+                            <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" class="payment-channel-card" data-value="cod"
                                  onclick="document.querySelectorAll('#paymentChannelsContainer .payment-channel-card').forEach(c=>c.classList.remove('active')); this.classList.add('active'); document.getElementById('selectedPaymentMethod').value='cod';">
                                 <div class="pay-radio-circle"></div>
                                 <div class="pay-channel-info">
@@ -645,7 +629,7 @@
                             </div>
                         </div>
 
-                        <button type="submit" class="btn-pay-checkout" id="btnSubmitCheckout">
+                        <button type="submit" class="btn-pay-checkout" id="btnSubmitCheckout" @disabled($checkoutItems->isEmpty())>
                             🔒 Bayar & Konfirmasi Pengambilan
                         </button>
 

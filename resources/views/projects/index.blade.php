@@ -20,7 +20,7 @@
     }
 
     $lockersCollection = collect($lockers ?? []);
-    $savedIds = collect($savedProjectIds ?? [])->map(function ($id) {
+    $savedIds = collect($savedIds ?? [])->map(function ($id) {
         return (string) $id;
     })->all();
 
@@ -61,7 +61,7 @@
         $proto = (string) ($project->protocol ?? $project->network_protocol ?? '');
         $diff = (string) ($project->difficulty ?? $project->level ?? '');
         $lockerName = (string) ($project->locker_name ?? $project->location ?? 'Lab IoT Terpadu');
-        $isReady = (bool) ($project->is_available ?? ($project->stock ?? 1) > 0);
+        $isReady = (bool) ($project->available_count > 0);
 
         if ($activeCategory !== '' && strtolower($cat) !== strtolower($activeCategory)) {
             return false;
@@ -361,16 +361,14 @@
                             } else {
                                 $projImage = $rawImg;
                             }
-                            $isReady = (bool) ($project->is_available ?? ($project->stock ?? 1) > 0);
+                            $isReady = (bool) ($project->available_count > 0);
                             $isSaved = in_array((string) $projId, $savedIds, true);
 
                             $detailUrl = Route::has('projects.show')
                                 ? route('projects.show', $projSlug)
                                 : url('/projects/' . $projSlug);
 
-                            $borrowProjectUrl = Route::has('borrow.application')
-                                ? route('borrow.application', ['project_id' => $projId])
-                                : ($borrowBaseUrl . '?project_id=' . $projId);
+                            $borrowProjectUrl = route('borrow.create', $projId);
                         @endphp
 
                         <article class="project-item-card">
@@ -380,7 +378,7 @@
                                     @if($isReady)
                                         <span class="badge-proj-status ready">• Siap di Loker</span>
                                     @else
-                                        <span class="badge-proj-status busy">• Dipinjam</span>
+                                        <span class="badge-proj-status busy">Unit tidak tersedia</span>
                                     @endif
                                 </div>
 
@@ -429,7 +427,7 @@
 
                                 <div class="project-actions-group">
                                     @auth
-                                        <form action="{{ Route::has('projects.toggle-save') ? route('projects.toggle-save', $projId) : url('/projects/' . $projId . '/save') }}"
+                                        <form action="{{ route('projects.like', $projId) }}"
                                               method="POST"
                                               class="inline-save-form">
                                             @csrf

@@ -53,3 +53,77 @@
     .qris-panel form, .qris-panel .portal-btn { width: 100%; }
     .projects-pagination-bar, .catalog-pagination-bar { justify-content: center; }
 }
+
+.loan-application {
+    background: #f7f9ff;
+    padding-block: clamp(24px, 4vw, 48px) 64px;
+}
+
+.loan-application > .portal-container { max-width: 1120px; }
+.loan-intro { max-width: 810px; margin-block: 24px; }
+.loan-project {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 32px;
+    background: #dae1ff;
+    color: #004ac6;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.loan-intro h1, .borrowing-hero h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -.035em;
+    color: #181c21;
+    margin-block: 14px;
+}
+.loan-intro p { color: #434655; line-height: 1.6; }
+.loan-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 12px;
+    margin-bottom: 28px;
+    gap: 8px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 1px 4px #181c2114;
+}
+.loan-steps a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    color: #181c21;
+    font-weight: 700;
+    border-radius: 12px;
+    text-decoration: none;
+}
+.loan-steps span {
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    height: 40px;
+    background: #e5e8ef;
+    border-radius: 12px;
+    font-family: ui-monospace, monospace;
+}
+.loan-steps a:is(:hover, :focus-visible) { background: #eef2ff; }
+.loan-steps a:is(:hover, :focus-visible) span { background: #004ac6; color: white; }
+.loan-card { background: white; border-radius: 16px; padding: clamp(18px, 3vw, 28px); }
+.borrow-application-grid [id] { scroll-margin-top: 90px; }
+.loan-ticket-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px; }
+@media (max-width: 760px) {
+    .loan-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .loan-ticket-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.projects-search-box .projects-search-input,
+.catalog-search-form input[type="search"],
+.return-grid > * { min-width: 0; }
+
+@media (max-width: 800px) {
+    .return-page .return-grid { grid-template-columns: minmax(0, 1fr); }
+    .return-meta span { max-width: 100%; overflow-wrap: anywhere; }
+}
+.return-page .camera-frame { width: 100%; min-height: 0; }

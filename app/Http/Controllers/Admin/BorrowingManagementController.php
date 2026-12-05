@@ -24,7 +24,7 @@ class BorrowingManagementController extends Controller
                 'name'=>$r->name,'nim'=>$r->nim ?? '—','program'=>'—','project'=>$r->project_title,
                 'items'=>$r->serial_code,'locker'=>$r->locker_code ?? 'Belum dialokasikan',
                 'duration'=>\Carbon\Carbon::parse($r->start_date)->diffInDays(\Carbon\Carbon::parse($r->due_date)),
-                'start'=>$r->start_date,'due'=>$r->due_date,'status'=>$r->status,'notes'=>$r->notes ?? '',
+                'start'=>$r->start_date,'due'=>$r->due_date,'status'=>$r->status,'notes'=>$r->purpose ?? $r->notes ?? '',
                 'return_photo_path'=>$r->return_photo_path ?? null,'return_photo_taken_at'=>$r->return_photo_taken_at ?? null,
                 'return_condition'=>$r->return_condition ?? null,'return_notes'=>$r->return_notes ?? null,
             ]);
@@ -71,10 +71,10 @@ class BorrowingManagementController extends Controller
         abort_unless($unit && $unit->status === 'available',422,'Unit tidak tersedia.');
         $start = \Carbon\Carbon::parse($data['start']);
         DB::table('borrowings')->insert([
-            'user_id'=>$data['user_id'],'unit_id'=>$data['unit_id'],'locker_id'=>$data['locker_id'] ?: null,
+            'user_id'=>$data['user_id'],'unit_id'=>$data['unit_id'],'locker_id'=>$data['locker_id'] ?? null,
             'status'=>'pending','start_date'=>$start->toDateString(),
             'due_date'=>$start->copy()->addDays((int)$data['duration'])->toDateString(),
-            'notes'=>$data['notes'] ?? null,'created_at'=>now(),'updated_at'=>now(),
+            'purpose'=>$data['notes'] ?? null,'created_at'=>now(),'updated_at'=>now(),
         ]);
         return redirect()->route('admin.borrowings.index')->with('success','Pengajuan peminjaman berhasil dibuat di Supabase dengan status menunggu persetujuan.');
     }

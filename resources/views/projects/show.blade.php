@@ -21,9 +21,9 @@
     $projRating = number_format((float) ($project->rating ?? 5.0), 1);
     $projReviews = (int) ($project->reviews_count ?? 12);
     $projViews = (int) ($project->views_count ?? 148);
-    $projLocker = $project->locker_name ?? $project->location ?? 'Smart Locker Lab IoT Terpadu (Loker A-02)';
-    $isReady = (bool) ($project->is_available ?? ($project->stock ?? 1) > 0);
-    $projStock = (int) ($project->stock ?? 2);
+    $projLocker = $project->locker_name ?? $project->location ?? 'Lokasi tersedia pada tiket yang disetujui';
+    $projStock = $units->where('status', 'available')->count();
+    $isReady = $projStock > 0;
 
     // Deskripsi & Latar Belakang dari database
     $projSummary = $project->summary ?? $project->description ?? 'Prototipe sistem Internet of Things berbasis mikrokontroler yang dirancang untuk pemantauan sensor secara real-time, otomasi aktuator, serta integrasi dashboard cloud yang mudah direplikasi oleh mahasiswa.';
@@ -36,19 +36,14 @@
         : $rawMainImg;
 
     // URL GitHub & Dokumentasi
-    $githubUrl = $project->github_url ?? $project->repository_url ?? 'https://github.com/iot-project-hub';
+    $githubUrl = $project->repo_url ?? $project->github_url ?? $project->repository_url ?? 'https://github.com/iot-project-hub';
 
     // URL Aksi Aman
     $loginUrl = Route::has('login') ? route('login') : url('/login');
-    $borrowBaseUrl = Route::has('borrow.application')
-        ? route('borrow.application', ['project_id' => $projId])
-        : (Route::has('borrow.index') ? route('borrow.index') . '?project_id=' . $projId : url('/peminjaman?project_id=' . $projId));
+    $borrowBaseUrl = route('borrow.create', ['project' => $projId, 'duration' => 7]);
     $aiBaseUrl = Route::has('ai.index')
         ? route('ai.index', ['prompt' => 'Bantu jelaskan arsitektur dan cara kerja proyek: ' . $projTitle])
         : url('/asisten-ai?prompt=' . urlencode('Bantu jelaskan arsitektur dan cara kerja proyek: ' . $projTitle));
-
-    $savedIds = collect($savedProjectIds ?? [])->map(fn ($id) => (string) $id)->all();
-    $isSaved = in_array((string) $projId, $savedIds, true);
 
     // Data Metrik Utama
     $metrics = [
@@ -219,7 +214,7 @@
                     </a>
 
                     @auth
-                        <form action="{{ Route::has('projects.toggle-save') ? route('projects.toggle-save', $projId) : url('/projects/' . $projId . '/save') }}" method="POST" style="margin:0;">
+                        <form action="{{ route('projects.like', $projId) }}" method="POST" style="margin:0;">
                             @csrf
                             <button type="submit" class="btn-outline-action {{ $isSaved ? 'saved' : '' }}">
                                 {{ $isSaved ? '♥ Tersimpan' : '♡ Simpan' }}
@@ -485,7 +480,7 @@ void setup() {
                                 <span class="banner-stock-pill">{{ $isReady ? $projStock . ' Kit Ready' : 'Dipinjam' }}</span>
                             </div>
                             <h3>Pinjam Kit Hardware Proyek</h3>
-                            <p>Ambil langsung di Smart Locker Lab melalui verifikasi QR statis petugas.</p>
+                            <p>Tunjukkan tiket QR kepada admin saat mengambil perangkat.</p>
                         </div>
 
                         <div class="borrow-card-body">
@@ -506,7 +501,7 @@ void setup() {
                                     <span class="locker-pin-icon">📍</span>
                                     <div>
                                         <strong>{{ $projLocker }}</strong>
-                                        <small>Jam Layanan Lab: 08.00 – 16.30 WIB</small>
+                                        <small>Periksa lokasi sebelum mengambil perangkat</small>
                                     </div>
                                 </div>
                             </div>
@@ -515,10 +510,10 @@ void setup() {
                             <div class="static-qr-notice-box">
                                 <div class="notice-head">
                                     <span class="notice-icon">🪪</span>
-                                    <strong>Verifikasi QR Statis Petugas Lab</strong>
+                                    <strong>Tiket pengambilan</strong>
                                 </div>
                                 <p>
-                                    Pengambilan dan pengembalian kit dilakukan dengan memindai <strong>QR Statis yang tersedia di meja/loker petugas lab</strong> setelah pengajuan disetujui.
+                                    Setelah pengajuan disetujui, buka tiket QR dari halaman Peminjaman Saya. Admin akan memindainya saat serah terima.
                                 </p>
                             </div>
 
@@ -526,12 +521,12 @@ void setup() {
                             <div class="borrow-cta-stack">
                                 @auth
                                     @if($isReady)
-                                        <a href="{{ $borrowBaseUrl }}&duration=7" id="btnProceedBorrow" class="btn-borrow-primary">
+                                        <a href="{{ $borrowBaseUrl }}" id="btnProceedBorrow" class="btn-borrow-primary">
                                             Ajukan Peminjaman Kit
                                         </a>
                                     @else
                                         <button type="button" class="btn-borrow-disabled" disabled>
-                                            Kit Sedang Dipinjam
+                                            Belum ada unit tersedia
                                         </button>
                                     @endif
                                 @else
