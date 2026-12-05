@@ -30,6 +30,8 @@ Route::get('/', function () {
     ]);
 })->name('home');
 
+Route::view('/informasi-layanan', 'guest.service-info')->name('service.info');
+
 // Autentikasi: guest = belum login, pengguna = akun biasa, admin = pengelola.
 Route::middleware("guest")->group(function () {
     Route::get("/login", [\App\Http\Controllers\AuthController::class, "showLogin"])->name("login");
@@ -113,7 +115,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         Route::get('/admin/users', 'index')->name('admin.users.index');
         Route::get('/admin/users/create', 'create')->name('admin.users.create');
         Route::post('/admin/users', 'store')->name('admin.users.store');
-        Route::get('/admin/users/{user}', 'show')->whereNumber('user')->name('admin.users.show');
+        Route::get('/admin/users/{user}', 'show')->whereUuid('user')->name('admin.users.show');
         Route::get('/admin/profile', 'profile')->name('admin.profile');
         Route::get('/admin/help-center', 'help')->name('admin.help');
     });

@@ -78,16 +78,11 @@ class UserPortalController extends Controller
         if (Schema::hasTable('kits') && Schema::hasTable('projects')) {
             $kitsQuery = DB::table('kits as k')->join('projects as p', 'p.id', '=', 'k.project_id')
                 ->where('p.status', 'published')
-                ->select('k.id', 'k.name', 'k.price', 'k.stock', 'p.id as project_id', 'p.title as project_title', 'p.difficulty', 'p.description as project_description');
-            if (Schema::hasColumn('kits', 'image_url')) $kitsQuery->addSelect('k.image_url');
-            if ($q !== '') $kitsQuery->where(function ($query) use ($q) { $query->where('k.name', 'ilike', "%{$q}%")->orWhere('p.title', 'ilike', "%{$q}%"); });
+                ->select('k.*', 'p.id as project_id', 'p.title as project_title', 'p.difficulty', 'p.description as project_description');
             $kits = $kitsQuery->orderBy('k.name')->get();
         }
         if (Schema::hasTable('components')) {
-            $componentsQuery = DB::table('components')->select('id', 'name', 'spec', 'price', 'stock', 'low_stock_limit', 'shopee_url');
-            if (Schema::hasColumn('components', 'image_url')) $componentsQuery->addSelect('image_url');
-            if ($q !== '') $componentsQuery->where(function ($query) use ($q) { $query->where('name', 'ilike', "%{$q}%")->orWhere('spec', 'ilike', "%{$q}%"); });
-            $components = $componentsQuery->orderBy('name')->get();
+            $components = DB::table('components')->orderBy('name')->get();
         }
 
         return view('catalog.index', compact('kits', 'components', 'q', 'type'));
@@ -400,6 +395,11 @@ class UserPortalController extends Controller
             'items.*.qty' => 'required|integer|min:1|max:9999',
             'payment_method' => 'required|in:qris,cod',
             'checkout_key' => 'nullable|uuid',
+            'pickup_method' => 'nullable|in:smart_locker,lab_desk',
+            'locker_id' => 'exclude_unless:pickup_method,smart_locker|required|integer',
+            'customer_name' => 'nullable|string|max:120',
+            'whatsapp' => 'nullable|string|max:32',
+            'notes' => 'nullable|string|max:200',
             'voucher_code' => 'nullable|in:IOTLAB10,MAHASISWA',
         ]);
 
@@ -410,8 +410,22 @@ class UserPortalController extends Controller
             if ($existing) {
                 return $existing;
             }
+            $pickup = null;
+            if (!empty($data['pickup_method'])) {
+                $pickup = ['method' => $data['pickup_method'], 'name' => $data['customer_name'] ?? null,
+                    'phone' => $data['whatsapp'] ?? null, 'notes' => $data['notes'] ?? null];
+                if ($pickup['method'] === 'smart_locker') {
+                    $locker = DB::table('lockers')->where('id', $data['locker_id'])
+                        ->where('status', 'available')->value('code');
+                    if (!$locker) {
+                        throw ValidationException::withMessages(['locker_id' => 'Loker sudah tidak tersedia. Pilih loker lain atau meja lab.']);
+                    }
+                    $pickup['locker'] = $locker;
+                }
+            }
             $id = DB::table('orders')->insertGetId([
                 'user_id' => $profileId, 'checkout_key' => $key, 'total' => 0,
+                'pickup_details' => $pickup ? json_encode($pickup, JSON_THROW_ON_ERROR) : null,
                 'payment_method' => $data['payment_method'], 'status' => 'pending',
                 'created_at' => now(), 'updated_at' => now(),
             ]);

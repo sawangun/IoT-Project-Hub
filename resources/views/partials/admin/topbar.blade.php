@@ -4,17 +4,16 @@
         <strong>Sawangun Admin</strong>
     </div>
 
-    <label class="topbar-search admin-global-search" aria-label="Pencarian admin">
+    <form class="topbar-search admin-global-search" role="search" method="GET" action="{{ route('admin.borrowings.index') }}">
         <span aria-hidden="true">⌕</span>
-        <input type="search" placeholder="Cari project, user, peminjaman..." autocomplete="off">
+        <input type="search" name="q" aria-label="Cari peminjaman berdasarkan proyek, peminjam, atau kode" placeholder="Cari proyek, peminjam, atau kode pinjaman" autocomplete="off">
         <kbd>Ctrl K</kbd>
-    </label>
+    </form>
 
     <div class="admin-header-actions">
-        <button class="admin-notification" type="button" aria-label="Notifikasi">
+        <a class="admin-notification" href="{{ route('admin.approvals.borrowings') }}" aria-label="Buka antrean persetujuan peminjaman">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-            <i></i>
-        </button>
+        </a>
 
         <div class="admin-profile-menu" data-admin-profile-menu>
             <button class="admin-profile-trigger" type="button" aria-haspopup="true" aria-expanded="false">

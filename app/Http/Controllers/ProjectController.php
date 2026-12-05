@@ -16,11 +16,17 @@ class ProjectController extends Controller
         $projects = collect();
         if (Schema::hasTable('projects')) {
             $query = DB::table('projects')->where('status', 'published');
-            if ($q !== '') $query->where(function ($builder) use ($q) {
-                $builder->where('title', 'ilike', "%{$q}%")->orWhere('description', 'ilike', "%{$q}%");
-            });
-            if (in_array($difficulty, ['pemula', 'menengah', 'mahir'], true)) $query->where('difficulty', $difficulty);
-            $projects = $query->orderByDesc('created_at')->paginate(9)->withQueryString();
+            if (Schema::hasTable('hardware_units')) {
+                $query->select('projects.*')->selectSub(
+                    DB::table('hardware_units')->selectRaw('COUNT(*)')
+                        ->whereColumn('project_id', 'projects.id')->where('status', 'available'),
+                    'available_count'
+                );
+            } else {
+                $query->select('projects.*')->selectRaw('0 as available_count');
+            }
+            // The catalogue filters and paginates this collection after applying all selections.
+            $projects = $query->orderByDesc('created_at')->get();
         }
         $savedIds = collect();
         if (auth()->check() && Schema::hasTable('saved_projects')) {

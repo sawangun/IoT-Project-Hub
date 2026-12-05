@@ -16,10 +16,13 @@
         <a href="{{ route('admin.users.index') }}" class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}"><span>♙</span>Users</a>
     </nav>
 
+    <nav class="admin-nav" aria-label="Transaksi">
+        <a href="{{ route('admin.purchase-orders.index') }}" class="{{ request()->routeIs('admin.purchase-orders.*') ? 'active' : '' }}">Pesanan pembelian</a>
+    </nav>
     <div class="sidebar-caption">MANAGEMENT</div>
     <nav class="admin-nav">
-        <a href="{{ route('admin.approvals.projects') }}" class="{{ request()->routeIs('admin.approvals.projects') ? 'active' : '' }}"><span>◉</span>Project Approval <em>3</em></a>
-        <a href="{{ route('admin.approvals.borrowings') }}" class="{{ request()->routeIs('admin.approvals.borrowings') ? 'active' : '' }}"><span>⇥</span>Borrowing Approval <em>7</em></a>
+        <a href="{{ route('admin.approvals.projects') }}" class="{{ request()->routeIs('admin.approvals.projects') ? 'active' : '' }}"><span>◉</span>Project Approval</a>
+        <a href="{{ route('admin.approvals.borrowings') }}" class="{{ request()->routeIs('admin.approvals.borrowings') ? 'active' : '' }}"><span>⇥</span>Borrowing Approval</a>
         <a href="{{ route('admin.qr.show') }}" class="{{ request()->routeIs('admin.qr.*') ? 'active' : '' }}"><span>▦</span>Scan QR Peminjaman</a>
         <a href="{{ route('admin.reports') }}" class="{{ request()->routeIs('admin.reports') ? 'active' : '' }}"><span>▤</span>Reports</a>
         <a href="{{ route('admin.activity') }}" class="{{ request()->routeIs('admin.activity') ? 'active' : '' }}"><span>◷</span>Activity Log</a>
