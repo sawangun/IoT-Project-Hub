@@ -119,3 +119,4 @@ pembelajaran dan pengembangan proyek IoT di lingkungan kampus. Dengan
 menggabungkan katalog referensi proyek, informasi perangkat, fasilitas
 laboratorium, dan panduan peminjaman, platform ini berupaya menciptakan
 ekosistem yang lebih terorganisasi dan mendukung inovasi mahasiswa.
+
