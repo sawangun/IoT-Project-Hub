@@ -100,7 +100,7 @@
 
                 <a href="{{ Route::has('about') ? route('about') : url('/tentang-kami') }}"
                    class="{{ request()->routeIs('about') ? 'active' : '' }}">
-                    Tentang Lab
+                    Tentang Kami
                 </a>
             </nav>
 
@@ -171,7 +171,7 @@
                 <a href="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}" class="{{ request()->routeIs('projects.*') ? 'active' : '' }}">Jelajahi Project</a>
                 <a href="{{ Route::has('catalog.index') ? route('catalog.index') : url('/kits-komponen') }}" class="{{ request()->routeIs('catalog.*') ? 'active' : '' }}">Kit & Komponen</a>
                 <a href="{{ url('/#cara-kerja') }}">Peminjaman Mandiri</a>
-                <a href="{{ Route::has('about') ? route('about') : url('/tentang-kami') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">Tentang Lab</a>
+                <a href="{{ Route::has('about') ? route('about') : url('/tentang-kami') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">Tentang Kami</a>
             </nav>
 
             <div class="gh-nav-actions">
