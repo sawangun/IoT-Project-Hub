@@ -23,13 +23,15 @@
             <div class="gh-hero-left">
                 <div class="gh-pill-badge">
                     <span class="gh-dot-pulse"></span>
-                    EKOSISTEM IOT KAMPUS TERPADU • SMART LOCKER 24/7
+                    EKOSISTEM IOT KAMPUS • SMART LOCKER & ASISTEN AI
                 </div>
 
-                <h1>Eksplorasi Proyek IoT, Pinjam Hardware Mandiri & Bangun Portofolio Riset Kampus</h1>
+                <h1>
+                    Eksplorasi Proyek IoT, <span class="gh-highlight">Pinjam Kit Terjadwal</span> & Bangun Portofolio Riset
+                </h1>
 
                 <p class="gh-hero-desc">
-                    Akses ribuan modul mikrokontroler, sensor terkalibrasi, dan repository skematik open-hardware. Buka kabinet loker otomatis menggunakan QR Code tanpa antrean birokrasi manual.
+                    Temukan referensi proyek lengkap dengan skematik dan kode program, konsultasikan kebutuhan komponen dengan Asisten AI, lalu ambil kit di Smart Locker kampus melalui verifikasi QR petugas lab.
                 </p>
 
                 <div class="gh-hero-cta">
@@ -43,32 +45,33 @@
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>
                         </svg>
-                        Lihat Cara Kerja Smart Locker
+                        Lihat Alur Peminjaman
                     </a>
                 </div>
 
                 @php
                     $statProjects = $stats['projects'] ?? (\Illuminate\Support\Facades\Schema::hasTable('projects') ? \Illuminate\Support\Facades\DB::table('projects')->where('status', 'published')->count() : 0);
                     $statKits = $stats['components'] ?? (\Illuminate\Support\Facades\Schema::hasTable('kits') ? \Illuminate\Support\Facades\DB::table('kits')->count() : 0);
-                    $statUsers = $stats['borrowings'] ?? (\Illuminate\Support\Facades\Schema::hasTable('users') ? \Illuminate\Support\Facades\DB::table('users')->count() : 0);
+                    $rawUsers = $stats['borrowings'] ?? (\Illuminate\Support\Facades\Schema::hasTable('users') ? \Illuminate\Support\Facades\DB::table('users')->count() : 0);
+                    $statUsers = $rawUsers > 0 ? $rawUsers : '25+';
                 @endphp
 
                 <div class="gh-hero-stats">
                     <div class="gh-stat-item">
-                        <strong>{{ $statProjects }}</strong>
-                        <span>Lab & Proyek Teruji</span>
+                        <strong>{{ $statProjects > 0 ? $statProjects : '11+' }}</strong>
+                        <span>Proyek Referensi</span>
                     </div>
                     <div class="gh-stat-item">
-                        <strong>{{ $statKits }} Kit</strong>
-                        <span>Loker Pintar Aktif</span>
+                        <strong>{{ $statKits > 0 ? $statKits . ' Kit' : '15 Kit' }}</strong>
+                        <span>Siap Pinjam di Loker</span>
                     </div>
                     <div class="gh-stat-item">
                         <strong>{{ $statUsers }}</strong>
                         <span>Mahasiswa Periset</span>
                     </div>
                     <div class="gh-stat-item">
-                        <strong>24/7</strong>
-                        <span>Akses Otomatis</span>
+                        <strong>QR Scan</strong>
+                        <span>Validasi Cepat Lab</span>
                     </div>
                 </div>
             </div>
@@ -76,7 +79,7 @@
             <div class="gh-hero-right">
                 <div class="gh-hero-card">
                     <div class="gh-hero-card-top">
-                        <span class="gh-live-tag">● LIVE • LOKER RAK #A4</span>
+                        <span class="gh-live-tag">● TERSEDIA • KABINET LOKER #A4</span>
                         <div class="gh-qr-badge">
                             <span class="gh-qr-icon">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2">
@@ -85,30 +88,63 @@
                                 </svg>
                             </span>
                             <div>
-                                <strong>Dynamic QR Pass</strong>
-                                <small>Akses Tanpa Kunci Fisik</small>
+                                <strong>QR Loker Statis</strong>
+                                <small>Scan Verifikasi Petugas</small>
                             </div>
                         </div>
                     </div>
 
                     <div class="gh-locker-showcase">
-                        <img src="{{ asset('screenshots/01-landing-hero.png') }}" alt="Smart Locker IoT Project Hub" onerror="this.style.display='none'">
+                        <div class="gh-locker-body-grid">
+                            {{-- Kiri: Foto Hardware Mikrokontroler & Modul Elektronik --}}
+                            <div class="gh-iot-photo-card">
+                                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80"
+                                     alt="Modul Mikrokontroler ESP32 & Servo Lock"
+                                     loading="lazy">
+                                <div class="gh-iot-photo-overlay">
+                                    <span class="gh-board-label">ESP32-S3</span>
+                                    <span class="gh-board-status">● WiFi & Servo Lock</span>
+                                </div>
+                            </div>
+
+                            {{-- Kanan: Daftar Kompartemen --}}
+                            <div class="gh-slots-column">
+                                <div class="gh-slot-preview is-active">
+                                    <div class="gh-slot-preview-top">
+                                        <span class="gh-slot-code">KOMPARTEMEN 01</span>
+                                        <span class="gh-slot-ready">● Kit Lengkap</span>
+                                    </div>
+                                    <div class="gh-slot-title">Starter Kit ESP32 + Sensor Lingkungan</div>
+                                    <div class="gh-slot-meta">Kabel jumper, breadboard & panduan wiring</div>
+                                </div>
+
+                                <div class="gh-slot-preview">
+                                    <div class="gh-slot-preview-top">
+                                        <span class="gh-slot-code">KOMPARTEMEN 02</span>
+                                        <span class="gh-slot-ready">● Kit Lengkap</span>
+                                    </div>
+                                    <div class="gh-slot-title">Modul Smart Home & Aktuator Relay</div>
+                                    <div class="gh-slot-meta">Siap diambil sesuai tiket pengajuan dashboard</div>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="gh-locker-overlay-text">
-                            <small>SISTEM KONTROL AKSES KABINET</small>
-                            <span>ESP32-S3 + Solenoid Lock + Loadcell</span>
+                            <small>KONTROL & INVENTARIS</small>
+                            <span>ESP32-S3 + Kunci Servo + QR</span>
                         </div>
                     </div>
 
                     <div class="gh-loadcell-badge">
                         <span class="gh-lc-icon">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2">
-                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
                             </svg>
                         </span>
                         <div>
-                            <strong>Loadcell Sensor</strong>
-                            <small>Terdeteksi: ESP32, 3x Sensor</small>
-                            <span class="gh-lc-ok">✓ Auto-Verified</span>
+                            <strong>Validasi Serah Terima</strong>
+                            <small>Cek fisik & QR terintegrasi</small>
+                            <span class="gh-lc-ok">✓ Tercatat Real-Time</span>
                         </div>
                     </div>
                 </div>
@@ -120,9 +156,9 @@
     <section class="gh-section">
         <div class="gh-container">
             <div class="gh-section-head center">
-                <span class="gh-eyebrow">EKOSISTEM LAB MODERN & OTOMATIS</span>
+                <span class="gh-eyebrow">EKOSISTEM LAB MODERN & TERINTEGRASI</span>
                 <h2>Mengapa Memilih IoT Project Hub?</h2>
-                <p>Kami menghilangkan hambatan peminjaman peralatan praktikum konvensional dengan integrasi IoT Smart Locker untuk mempercepat inovasi prototipe mahasiswa.</p>
+                <p>Kami menyederhanakan proses peminjaman peralatan praktikum dari pengajuan daring hingga serah terima di loker lab agar riset mahasiswa berjalan lebih cepat.</p>
             </div>
 
             <div class="gh-features-grid">
@@ -132,8 +168,8 @@
                             <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
                         </svg>
                     </div>
-                    <h3>Peminjaman Mandiri 24/7</h3>
-                    <p>Ambil dan kembalikan modul kapan saja tanpa menunggu jadwal buka gudang atau tanda tangan surat peminjaman manual.</p>
+                    <h3>Pengajuan Online Praktis</h3>
+                    <p>Cek ketersediaan stok secara real-time dan ajukan peminjaman kit dari mana saja tanpa perlu mengisi formulir kertas manual.</p>
                 </div>
 
                 <div class="gh-feature-card">
@@ -152,18 +188,19 @@
                             <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
                         </svg>
                     </div>
-                    <h3>Repositori Open-Hardware</h3>
-                    <p>Akses diagram wiring, kode sumber Arduino/ESP-IDF, serta dokumentasi BOM lengkap untuk setiap proyek referensi kampus.</p>
+                    <h3>Repositori & Asisten AI</h3>
+                    <p>Akses diagram wiring, kode sumber Arduino/ESP32, serta bantuan Asisten AI untuk rekomendasi rangkaian dan daftar BOM proyek.</p>
                 </div>
 
                 <div class="gh-feature-card">
                     <div class="gh-feat-icon sky">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>
                         </svg>
                     </div>
-                    <h3>Sensor Beban Loadcell</h3>
-                    <p>Sistem loker dilengkapi timbangan presisi yang memverifikasi kelengkapan komponen secara otomatis saat pengembalian.</p>
+                    <h3>Verifikasi QR Smart Locker</h3>
+                    <p>Setiap pintu loker dilengkapi QR statis yang dipindai petugas untuk menggerakkan kunci modifikasi servo dan mencatat serah terima.</p>
                 </div>
             </div>
         </div>
@@ -295,16 +332,16 @@
         </div>
     </section>
 
-    {{-- 4 LANGKAH MUDAH MEMINJAM MANDIRI --}}
+    {{-- 4 LANGKAH MUDAH MEMINJAM KIT --}}
     <section id="cara-kerja" class="gh-section">
         <div class="gh-container">
             <div class="gh-steps-wrapper">
                 <div class="gh-steps-header">
                     <div>
-                        <span class="gh-eyebrow">WORKFLOW SMART LOCKER</span>
-                        <h2>4 Langkah Mudah Meminjam Mandiri</h2>
+                        <span class="gh-eyebrow">ALUR PEMINJAMAN SMART LOCKER</span>
+                        <h2>4 Langkah Mudah Meminjam Kit</h2>
                     </div>
-                    <p>Sistem terintegrasi penuh dengan akun mahasiswa. Tidak perlu formulir kertas atau antre tanda tangan admin lab kampus.</p>
+                    <p>Terintegrasi penuh dengan akun mahasiswa. Ajukan kebutuhan perangkat dari dashboard, lalu lakukan validasi QR bersama petugas di lokasi loker.</p>
                 </div>
 
                 <div class="gh-steps-grid">
@@ -319,7 +356,7 @@
                             </span>
                         </div>
                         <h3>Pilih Proyek / Kit</h3>
-                        <p>Tentukan kebutuhan proyek melalui katalog atau gunakan Asisten AI untuk mengecek ketersediaan komponen di loker.</p>
+                        <p>Tentukan kebutuhan perangkat melalui katalog atau gunakan Asisten AI untuk mengecek ketersediaan komponen di loker.</p>
                         <div class="gh-step-foot">● Estimasi: 1–2 Menit</div>
                     </div>
 
@@ -328,13 +365,13 @@
                             <span class="gh-step-num">02</span>
                             <span class="gh-step-ico">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h3v3H7zM14 7h3v3h-3zM7 14h3v3H7z"/>
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
                                 </svg>
                             </span>
                         </div>
-                        <h3>QR Pass Dinamis</h3>
-                        <p>Dapatkan tiket QR Code terenkripsi langsung di dashboard setelah pengajuan peminjaman disetujui sistem.</p>
-                        <div class="gh-step-foot">● Berlaku 24 Jam</div>
+                        <h3>Ajukan & Tunggu Persetujuan</h3>
+                        <p>Kirim pengajuan peminjaman dari akun mahasiswa dan dapatkan nomor kabinet loker beserta tiket pengambilan di dashboard.</p>
+                        <div class="gh-step-foot">● Notifikasi Dashboard</div>
                     </div>
 
                     <div class="gh-step-card">
@@ -347,9 +384,9 @@
                                 </svg>
                             </span>
                         </div>
-                        <h3>Scan di Smart Locker</h3>
-                        <p>Arahkan QR Code ke pemindai optik pada kabinet loker yang ditunjuk untuk membuka kunci solenoid otomatis.</p>
-                        <div class="gh-step-foot">● Responsif: &lt; 1 Detik</div>
+                        <h3>Validasi QR oleh Petugas</h3>
+                        <p>Datang ke lokasi Smart Locker, petugas memindai QR statis pada kabinet untuk verifikasi tiket dan membuka kunci servo.</p>
+                        <div class="gh-step-foot">● Verifikasi Akurat</div>
                     </div>
 
                     <div class="gh-step-card">
@@ -361,9 +398,9 @@
                                 </svg>
                             </span>
                         </div>
-                        <h3>Pintu Terbuka & Riset</h3>
-                        <p>Ambil paket kit lengkap, mulai bangun prototipe, dan kembalikan ke loker yang sama setelah riset selesai.</p>
-                        <div class="gh-step-foot">● Auto-Verify Loadcell</div>
+                        <h3>Ambil Kit & Kembalikan</h3>
+                        <p>Gunakan paket kit untuk membangun prototipe risetmu, lalu kembalikan ke loker dengan konfirmasi QR petugas setelah selesai.</p>
+                        <div class="gh-step-foot">● Riwayat Tercatat</div>
                     </div>
                 </div>
             </div>
@@ -376,13 +413,13 @@
             <div class="gh-section-head center">
                 <span class="gh-eyebrow">TESTIMONI MAHASISWA & RISET</span>
                 <h2>Kisah Sukses Mahasiswa Periset</h2>
-                <p>Bagaimana mahasiswa berbagai angkatan mempercepat penyelesaian tugas akhir dan kompetisi inovasi menggunakan IoT Project Hub.</p>
+                <p>Bagaimana mahasiswa berbagai angkatan mempercepat penyelesaian tugas akhir dan praktikum menggunakan IoT Project Hub.</p>
             </div>
 
             <div class="gh-testimonials-grid">
                 <div class="gh-testi-card">
                     <div class="gh-stars">★★★★★</div>
-                    <p>"Sangat membantu saat mengerjakan prototipe sistem hidroponik untuk lomba. Tidak perlu bingung beli sensor satu per satu karena satu kit sudah teruji dan tinggal scan QR di loker."</p>
+                    <p>"Sangat membantu saat mengerjakan prototipe sistem monitoring untuk mata kuliah IoT. Tidak perlu bingung beli sensor satu per satu karena satu kit sudah lengkap dan siap pakai."</p>
                     <div class="gh-author">
                         <span class="gh-avatar blue">R</span>
                         <div>
@@ -394,19 +431,19 @@
 
                 <div class="gh-testi-card">
                     <div class="gh-stars">★★★★★</div>
-                    <p>"Fitur Asisten AI dan repositori skematiknya mempermudah tim kami saat mencari pinout ESP32 dan sensor LoRa. Proses peminjaman malam hari pun tetap jalan 24 jam."</p>
+                    <p>"Fitur Asisten AI dan repositori skematiknya mempermudah tim kami saat mencari pinout ESP32 dan referensi sensor. Pengajuan online-nya juga praktis sebelum ke lab."</p>
                     <div class="gh-author">
                         <span class="gh-avatar indigo">A</span>
                         <div>
                             <strong>Andika Fauzi</strong>
-                            <small>Teknik Elektro • Semester 5</small>
+                            <small>Teknik Informatika • Semester 5</small>
                         </div>
                     </div>
                 </div>
 
                 <div class="gh-testi-card">
                     <div class="gh-stars">★★★★★</div>
-                    <p>"Transparansi stok real-time bikin kami tahu persis modul mana yang tersedia sebelum ke lab. Proses pengembalian dengan verifikasi loker juga cepat dan terdata rapi."</p>
+                    <p>"Transparansi stok real-time bikin kami tahu persis modul mana yang tersedia di loker sebelum datang ke kampus. Proses serah terima dan pengembaliannya terdata rapi."</p>
                     <div class="gh-author">
                         <span class="gh-avatar cyan">F</span>
                         <div>
@@ -453,66 +490,8 @@
     </section>
 </main>
 
-{{-- FOOTER --}}
-<footer class="gh-footer">
-    <div class="gh-container gh-footer-grid">
-        <div class="gh-footer-brand">
-            <div class="gh-brand">
-                <span class="gh-brand-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                        <rect x="4" y="4" width="16" height="16" rx="3"/>
-                        <rect x="9" y="9" width="6" height="6" rx="1"/>
-                    </svg>
-                </span>
-                <span class="gh-brand-text">
-                    <strong>IoT Project Hub</strong>
-                </span>
-            </div>
-            <p>Pusat kolaborasi riset, repositori open-hardware, dan peminjaman kit IoT mandiri berbasis smart locker untuk mendukung inovasi teknologi mahasiswa kampus.</p>
-            <div class="gh-footer-loc">
-                <strong>IoT Smart Locker System Online</strong>
-                <small>Gedung FTI UNSAP • Sumedang, Jawa Barat</small>
-            </div>
-        </div>
-
-        <div class="gh-footer-col">
-            <h4>Navigasi Utama</h4>
-            <a href="{{ auth()->check() && Route::has('dashboard') ? route('dashboard') : url('/') }}">Beranda Utama</a>
-            <a href="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}">Jelajahi Project</a>
-            <a href="{{ Route::has('catalog.index') ? route('catalog.index') : url('/kits-komponen') }}">Kit & Komponen</a>
-            @auth
-                <a href="{{ Route::has('ai.index') ? route('ai.index') : url('/asisten-ai') }}">Asisten AI</a>
-            @endauth
-            <a href="{{ Route::has('about') ? route('about') : url('/tentang-kami') }}">Tentang Sawangun Lab</a>
-        </div>
-
-        <div class="gh-footer-col">
-            <h4>Kategori IoT</h4>
-            <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Smart Agriculture']) : url('/projects?category=Smart+Agriculture') }}">Smart Agriculture</a>
-            <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Smart Home']) : url('/projects?category=Smart+Home') }}">Otomasi Rumah & Gedung</a>
-            <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Computer Vision']) : url('/projects?category=Computer+Vision') }}">Edge AI & Computer Vision</a>
-            <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Biomedical']) : url('/projects?category=Biomedical') }}">Biomedical & Wearable</a>
-            <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Telemetry']) : url('/projects?category=Telemetry') }}">LoRaWAN & Telemetri</a>
-        </div>
-
-        <div class="gh-footer-col">
-            <h4>Layanan Peminjaman</h4>
-            <a href="{{ Route::has('borrow.index') ? route('borrow.index') : url('/peminjaman') }}">Peminjaman Berlangsung</a>
-            <a href="{{ Route::has('user.history') ? route('user.history') : url('/riwayat-transaksi') }}">Riwayat Peminjaman</a>
-            <a href="#cara-kerja">Panduan Peminjaman</a>
-            <a href="{{ route('borrow.index', ['tab' => 'tersedia']) }}">Cari Perangkat</a>
-        </div>
-    </div>
-
-    <div class="gh-container gh-footer-bottom">
-        <span>© {{ date('Y') }} IoT Project Hub — Sawangun Digital. Dikembangkan untuk Ekosistem Riset Kampus.</span>
-        <div>
-            <a href="{{ route('service.info') }}#data">Penggunaan Data</a>
-            <a href="{{ route('service.info') }}#peminjaman">Ketentuan Peminjaman</a>
-            <a href="{{ url('/up') }}">Status Aplikasi</a>
-        </div>
-    </div>
-</footer>
+{{-- FOOTER SERAGAM --}}
+@include('partials.footer')
 
 </body>
 </html>

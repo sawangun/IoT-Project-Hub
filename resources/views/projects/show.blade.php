@@ -1,11 +1,6 @@
 @extends('layouts.app')
 
-@section('title', ($project->title ?? $project->name ?? 'Detail Proyek') . ' - IoT Project Hub')
-
-@push('styles')
-    <link rel="stylesheet" href="{{ asset('css/guest.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/project-detail.css') }}">
-@endpush
+@section('title', ($project->title ?? $project->name ?? 'Detail Proyek') . ' — IoT Project Hub')
 
 @section('content')
 @php
@@ -22,14 +17,15 @@
     $projReviews = (int) ($project->reviews_count ?? 12);
     $projViews = (int) ($project->views_count ?? 148);
     $projLocker = $project->locker_name ?? $project->location ?? 'Lokasi tersedia pada tiket yang disetujui';
-    $projStock = $units->where('status', 'available')->count();
+    $projStock = isset($units) ? $units->where('status', 'available')->count() : (int) ($project->stock ?? 1);
     $isReady = $projStock > 0;
+    $isSaved = $isSaved ?? false;
 
     // Deskripsi & Latar Belakang dari database
     $projSummary = $project->summary ?? $project->description ?? 'Prototipe sistem Internet of Things berbasis mikrokontroler yang dirancang untuk pemantauan sensor secara real-time, otomasi aktuator, serta integrasi dashboard cloud yang mudah direplikasi oleh mahasiswa.';
     $projFullDescription = $project->full_description ?? $project->description ?? "Proyek ini memecahkan permasalahan pemantauan dan kendali perangkat secara manual melalui arsitektur Internet of Things (IoT) terpadu. Data dari modul sensor dibaca oleh mikrokontroler secara berkala, diproses dengan filter pembacaan untuk mengurangi noise, lalu dikirimkan ke server/cloud menggunakan protokol komunikasi ringan sehingga dapat dipantau dari jarak jauh.\n\nSeluruh paket hardware pada proyek ini telah dirakit, diuji kestabilan catu dayanya, dan dikemas dalam satu kotak kit di Smart Locker Lab agar mahasiswa dapat langsung meminjamnya untuk praktikum, penelitian, maupun pengembangan tugas akhir.";
 
-    // URL Gambar Utama & Galeri
+    // URL Gambar Utama
     $rawMainImg = trim((string) ($project->thumbnail_url ?? $project->image_url ?? ''));
     $mainImage = ($rawMainImg !== '' && !preg_match('/^https?:\/\//i', $rawMainImg))
         ? asset(ltrim($rawMainImg, '/'))
@@ -40,7 +36,9 @@
 
     // URL Aksi Aman
     $loginUrl = Route::has('login') ? route('login') : url('/login');
-    $borrowBaseUrl = route('borrow.create', ['project' => $projId, 'duration' => 7]);
+    $borrowBaseUrl = Route::has('borrow.create')
+        ? route('borrow.create', ['project' => $projId, 'duration' => 7])
+        : url('/peminjaman/ajukan?project=' . $projId . '&duration=7');
     $aiBaseUrl = Route::has('ai.index')
         ? route('ai.index', ['prompt' => 'Bantu jelaskan arsitektur dan cara kerja proyek: ' . $projTitle])
         : url('/asisten-ai?prompt=' . urlencode('Bantu jelaskan arsitektur dan cara kerja proyek: ' . $projTitle));
@@ -104,12 +102,8 @@
         ],
     ];
 
-    // =========================================================
-    // PEMBUAT / TIM PERAKIT PROYEK (DARI DATABASE PROYEK)
-    // =========================================================
+    // Pembuat / Tim Perakit Proyek
     $teamMembers = collect();
-
-    // 1. Cek jika ada relasi / array JSON team_members atau members dari database
     $rawMembers = $project->team_members ?? $project->members ?? $teamMembersFromDb ?? null;
     if (is_string($rawMembers) && trim($rawMembers) !== '') {
         $decoded = json_decode($rawMembers, true);
@@ -130,10 +124,8 @@
             ]);
         }
     } else {
-        // 2. Jika tidak ada tabel/JSON anggota, baca dari kolom pembuat proyek (author_name / creator / author)
         $authorRaw = trim((string) ($project->author_name ?? $project->creator ?? $project->author ?? ($project->user->name ?? '')));
         if ($authorRaw !== '') {
-            // Pisahkan jika di database ditulis beberapa nama dengan koma atau "&"
             $authorNames = preg_split('/\s*(?:,|&|\bdan\b)\s*/i', $authorRaw);
             foreach ($authorNames as $idx => $aName) {
                 $cleanName = trim($aName);
@@ -152,7 +144,6 @@
         }
     }
 
-    // 3. Fallback umum jika kolom pembuat proyek di database kosong
     if ($teamMembers->isEmpty()) {
         $teamMembers->push((object)[
             'name'       => 'Tim Riset Laboratorium IoT UNSAP',
@@ -163,84 +154,1384 @@
         ]);
     }
 
-    // Proyek Terkait dari database
     $relatedProjectsList = collect($relatedProjects ?? []);
 @endphp
 
-<div class="proj-detail-wrapper">
-    {{-- 1. HERO HEADER SECTION --}}
-    <section class="proj-detail-hero">
-        <div class="container">
-            {{-- Breadcrumb --}}
-            <nav class="detail-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ url('/') }}">Beranda</a>
-                <span>/</span>
-                <a href="{{ url('/projects') }}">Jelajahi Project</a>
-                <span>/</span>
-                <span class="current">{{ \Illuminate\Support\Str::limit($projTitle, 45) }}</span>
-            </nav>
+<style>
+    /* ================= MODERN & UNIFIED PROJECT DETAIL PAGE ================= */
+    .pdt-shell {
+        --pd-primary: #2563EB;
+        --pd-primary-dark: #1D4ED8;
+        --pd-accent: #0EA5E9;
+        --pd-ink: #0F172A;
+        --pd-muted: #64748B;
+        --pd-border: #E2E8F0;
+        --pd-bg: #F8FAFC;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        background:
+            radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.08), transparent 38%),
+            radial-gradient(circle at 88% 85%, rgba(14, 165, 233, 0.08), transparent 42%),
+            var(--pd-bg);
+        color: var(--pd-ink);
+        padding-top: 28px;
+        min-height: calc(100vh - 72px);
+    }
 
-            {{-- Top Badges --}}
-            <div class="detail-top-meta">
-                <span class="badge-cat-solid">{{ strtoupper($projCategory) }}</span>
-                <span class="badge-status-pill {{ $isReady ? 'ready' : 'busy' }}">
-                    <span class="pulse-dot"></span>
-                    {{ $isReady ? 'Tersedia di Smart Locker Lab' : 'Sedang Dipinjam' }}
-                </span>
-                <span class="badge-diff-pill">Tingkat: {{ $projDifficulty }}</span>
-            </div>
+    .pdt-wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
 
-            {{-- Title & Quick Actions Row --}}
-            <div class="detail-title-row">
-                <div class="detail-title-block">
-                    <h1>{{ $projTitle }}</h1>
-                    <div class="detail-sub-stats">
-                        <span><strong>{{ $projMcu }}</strong></span>
-                        <span>•</span>
-                        <span>Protokol: <strong>{{ $projProtocol }}</strong></span>
-                        <span>•</span>
-                        <span><span class="star-gold">★</span> <strong>{{ $projRating }}</strong> ({{ $projReviews }} ulasan)</span>
-                        <span>•</span>
-                        <span>{{ $projViews }}x dilihat</span>
+    /* Breadcrumb di luar banner (identik dengan Checkout) */
+    .pdt-breadcrumb {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--pd-muted);
+        margin-bottom: 18px;
+    }
+
+    .pdt-breadcrumb a {
+        color: var(--pd-muted);
+        text-decoration: none;
+        transition: color 0.18s ease;
+    }
+
+    .pdt-breadcrumb a:hover {
+        color: var(--pd-primary);
+    }
+
+    .pdt-breadcrumb .current {
+        color: var(--pd-primary);
+        font-weight: 700;
+    }
+
+    /* 1. HERO HEADER CARD ROUNDED (identik dengan .chk-hero) */
+    .pdt-hero-card {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(145deg, #091126 0%, #132554 58%, #1E3A8A 100%);
+        border-radius: 28px;
+        padding: 34px 38px;
+        color: #FFFFFF;
+        margin-bottom: 26px;
+        box-shadow: 0 22px 52px -18px rgba(15, 23, 42, 0.26);
+    }
+
+    .pdt-hero-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(147, 197, 253, 0.16) 1.2px, transparent 1.2px);
+        background-size: 22px 22px;
+        pointer-events: none;
+    }
+
+    .pdt-hero-card::after {
+        content: "";
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        right: -70px;
+        bottom: -90px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(14, 165, 233, 0.28), transparent 70%);
+        pointer-events: none;
+    }
+
+    .pdt-hero-inner {
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Top Badges */
+    .pdt-badges {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .pdt-badge-cat {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 13px;
+        border-radius: 999px;
+        background: rgba(56, 189, 248, 0.16);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        color: #7DD3FC;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+    }
+
+    .pdt-badge-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 13px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 700;
+    }
+
+    .pdt-badge-status.ready {
+        background: rgba(16, 185, 129, 0.18);
+        border: 1px solid rgba(52, 211, 153, 0.4);
+        color: #6EE7B7;
+    }
+
+    .pdt-badge-status.busy {
+        background: rgba(245, 158, 11, 0.18);
+        border: 1px solid rgba(251, 191, 36, 0.4);
+        color: #FCD34D;
+    }
+
+    .pdt-pulse {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+        animation: pdtPulse 2s infinite;
+    }
+
+    @keyframes pdtPulse {
+        0%, 100% { transform: scale(0.95); opacity: 0.9; }
+        50% { transform: scale(1.22); opacity: 1; }
+    }
+
+    .pdt-badge-diff {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #CBD5E1;
+        font-size: 11.5px;
+        font-weight: 700;
+    }
+
+    /* Title & Actions Row */
+    .pdt-title-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 20px;
+    }
+
+    .pdt-title-block {
+        max-width: 720px;
+    }
+
+    .pdt-title-block h1 {
+        font-size: clamp(1.65rem, 2.9vw, 2.25rem);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.18;
+        color: #FFFFFF;
+        margin: 0 0 10px;
+    }
+
+    .pdt-sub-stats {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        font-size: 13.5px;
+        color: #CBD5E1;
+    }
+
+    .pdt-sub-stats strong {
+        color: #FFFFFF;
+        font-weight: 700;
+    }
+
+    .pdt-star {
+        color: #FBBF24;
+    }
+
+    .pdt-header-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .pdt-btn-gh {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 41px;
+        padding: 0 16px;
+        border-radius: 12px;
+        background: #FFFFFF;
+        color: #0F172A;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.25);
+        transition: all 0.2s ease;
+    }
+
+    .pdt-btn-gh:hover {
+        background: #EFF6FF;
+        color: var(--pd-primary);
+        transform: translateY(-1px);
+    }
+
+    .pdt-btn-glass {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 41px;
+        padding: 0 15px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #F8FAFC;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .pdt-btn-glass:hover {
+        background: rgba(255, 255, 255, 0.16);
+        border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .pdt-btn-glass.saved {
+        background: rgba(244, 63, 94, 0.18);
+        border-color: rgba(251, 113, 133, 0.45);
+        color: #FDA4AF;
+    }
+
+    /* 2. MAIN 2-COLUMN BODY */
+    .pdt-main {
+        padding: 0 0 64px;
+    }
+
+    .pdt-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.62fr) 365px;
+        gap: 28px;
+        align-items: start;
+    }
+
+    .pdt-left-col {
+        display: grid;
+        gap: 22px;
+        min-width: 0;
+    }
+
+    /* Showcase Media Card */
+    .pdt-showcase {
+        background: #FFFFFF;
+        border: 1px solid var(--pd-border);
+        border-radius: 26px;
+        overflow: hidden;
+        box-shadow: 0 14px 36px -18px rgba(15, 23, 42, 0.1);
+    }
+
+    .pdt-stage {
+        position: relative;
+        min-height: 330px;
+        max-height: 430px;
+        background: linear-gradient(145deg, #091126 0%, #132554 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .pdt-stage img {
+        width: 100%;
+        height: 390px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .pdt-diagram-fallback {
+        width: 100%;
+        padding: 48px 28px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #FFFFFF;
+        background-image: radial-gradient(rgba(147, 197, 253, 0.16) 1.2px, transparent 1.2px);
+        background-size: 20px 20px;
+    }
+
+    .pdt-diag-badge {
+        padding: 5px 13px;
+        border-radius: 999px;
+        background: rgba(56, 189, 248, 0.16);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        color: #7DD3FC;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        margin-bottom: 24px;
+    }
+
+    .pdt-diag-flow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .pdt-diag-node {
+        padding: 16px 20px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        min-width: 165px;
+    }
+
+    .pdt-diag-node.active {
+        background: rgba(37, 99, 235, 0.28);
+        border-color: #60A5FA;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    }
+
+    .pdt-diag-title {
+        display: block;
+        font-size: 14px;
+        font-weight: 800;
+        color: #FFFFFF;
+        margin-bottom: 3px;
+    }
+
+    .pdt-diag-node small {
+        font-size: 11.5px;
+        color: #94A3B8;
+    }
+
+    .pdt-diag-arrow {
+        color: #38BDF8;
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+    .pdt-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-top: 1px solid var(--pd-border);
+        background: #FFFFFF;
+    }
+
+    .pdt-strip-item {
+        padding: 15px 18px;
+        border-right: 1px solid #F1F5F9;
+    }
+
+    .pdt-strip-item:last-child {
+        border-right: none;
+    }
+
+    .pdt-strip-lbl {
+        display: block;
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        color: var(--pd-muted);
+        margin-bottom: 4px;
+    }
+
+    .pdt-strip-item strong {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--pd-ink);
+    }
+
+    .pdt-strip-item a {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--pd-primary);
+        text-decoration: none;
+    }
+
+    .pdt-strip-item a:hover {
+        text-decoration: underline;
+    }
+
+    /* Section Anchor Navigation Pills */
+    .pdt-nav-pills {
+        position: sticky;
+        top: 76px;
+        z-index: 15;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 12px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--pd-border);
+        border-radius: 18px;
+        box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.08);
+    }
+
+    .pdt-pill {
+        padding: 8px 14px;
+        border-radius: 11px;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--pd-muted);
+        text-decoration: none;
+        transition: all 0.18s ease;
+    }
+
+    .pdt-pill:hover {
+        color: var(--pd-primary);
+        background: #EFF6FF;
+    }
+
+    .pdt-pill.active {
+        background: var(--pd-primary);
+        color: #FFFFFF;
+        box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.45);
+    }
+
+    /* Content Cards */
+    .pdt-card {
+        background: #FFFFFF;
+        border: 1px solid var(--pd-border);
+        border-radius: 26px;
+        padding: 30px 32px;
+        box-shadow: 0 10px 28px -16px rgba(15, 23, 42, 0.06);
+        scroll-margin-top: 140px;
+    }
+
+    .pdt-kicker {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--pd-primary);
+        margin-bottom: 6px;
+    }
+
+    .pdt-card h2 {
+        font-size: 1.4rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--pd-ink);
+        margin: 0 0 14px;
+    }
+
+    .pdt-lead {
+        font-size: 14px;
+        line-height: 1.65;
+        color: var(--pd-muted);
+        margin: 0 0 20px;
+    }
+
+    .pdt-card-head-flex {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .pdt-card-head-flex h2 {
+        margin-bottom: 0;
+    }
+
+    /* Prose */
+    .pdt-prose {
+        font-size: 14.5px;
+        line-height: 1.75;
+        color: #334155;
+        margin-bottom: 24px;
+    }
+
+    /* Metrics Grid */
+    .pdt-metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-bottom: 22px;
+    }
+
+    .pdt-metric-box {
+        background: #F8FAFC;
+        border: 1px solid var(--pd-border);
+        border-radius: 18px;
+        padding: 18px;
+    }
+
+    .pdt-metric-val {
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: var(--pd-primary);
+        margin-bottom: 4px;
+    }
+
+    .pdt-metric-title {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--pd-ink);
+        margin-bottom: 5px;
+    }
+
+    .pdt-metric-box p {
+        font-size: 12px;
+        line-height: 1.55;
+        color: var(--pd-muted);
+        margin: 0;
+    }
+
+    /* Callout */
+    .pdt-callout {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px 18px;
+        border-radius: 16px;
+        background: #ECFDF5;
+        border: 1px solid #A7F3D0;
+        color: #065F46;
+    }
+
+    .pdt-callout-ico {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: #10B981;
+        color: #FFFFFF;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+    }
+
+    .pdt-callout strong {
+        display: block;
+        font-size: 13.5px;
+        font-weight: 800;
+        margin-bottom: 3px;
+    }
+
+    .pdt-callout p {
+        font-size: 12.8px;
+        line-height: 1.55;
+        margin: 0;
+        color: #047857;
+    }
+
+    /* BOM Table */
+    .pdt-bom-badge {
+        padding: 6px 13px;
+        border-radius: 999px;
+        background: #EFF6FF;
+        border: 1px solid #BFDBFE;
+        color: var(--pd-primary);
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .pdt-table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--pd-border);
+        border-radius: 16px;
+    }
+
+    .pdt-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        text-align: left;
+    }
+
+    .pdt-table thead {
+        background: #F8FAFC;
+        border-bottom: 1px solid var(--pd-border);
+    }
+
+    .pdt-table th {
+        padding: 13px 16px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--pd-muted);
+    }
+
+    .pdt-table td {
+        padding: 14px 16px;
+        border-bottom: 1px solid #F1F5F9;
+        color: #334155;
+        vertical-align: middle;
+    }
+
+    .pdt-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .pdt-table strong {
+        color: var(--pd-ink);
+        font-weight: 700;
+    }
+
+    .pdt-table code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11.5px;
+        background: #F1F5F9;
+        border: 1px solid #E2E8F0;
+        padding: 3px 8px;
+        border-radius: 6px;
+        color: #0F172A;
+    }
+
+    .pdt-chip-ok {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #ECFDF5;
+        border: 1px solid #A7F3D0;
+        color: #059669;
+        font-size: 11.5px;
+        font-weight: 700;
+    }
+
+    /* Steps Timeline */
+    .pdt-steps {
+        display: grid;
+        gap: 16px;
+    }
+
+    .pdt-step-item {
+        display: grid;
+        grid-template-columns: 42px 1fr;
+        gap: 16px;
+        padding: 18px 20px;
+        border-radius: 18px;
+        background: #F8FAFC;
+        border: 1px solid var(--pd-border);
+    }
+
+    .pdt-step-num {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+        color: #FFFFFF;
+        font-size: 13.5px;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+    }
+
+    .pdt-step-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 6px;
+    }
+
+    .pdt-step-head h3 {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--pd-ink);
+        margin: 0;
+    }
+
+    .pdt-step-dur {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--pd-primary);
+        background: #EFF6FF;
+        border: 1px solid #BFDBFE;
+        padding: 3px 10px;
+        border-radius: 999px;
+    }
+
+    .pdt-step-item p {
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: #475569;
+        margin: 0;
+    }
+
+    /* GitHub Repo Box */
+    .pdt-btn-gh-dark {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 40px;
+        padding: 0 16px;
+        border-radius: 11px;
+        background: #0F172A;
+        color: #FFFFFF;
+        font-size: 12.5px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .pdt-btn-gh-dark:hover {
+        background: var(--pd-primary);
+    }
+
+    .pdt-repo-box {
+        border-radius: 18px;
+        overflow: hidden;
+        background: #0B1222;
+        border: 1px solid #1E293B;
+    }
+
+    .pdt-repo-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 16px;
+        background: #111B33;
+        border-bottom: 1px solid #1E293B;
+    }
+
+    .pdt-repo-dots {
+        display: inline-flex;
+        gap: 6px;
+    }
+
+    .pdt-repo-dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+    }
+
+    .pdt-repo-dots span:nth-child(1) { background: #EF4444; }
+    .pdt-repo-dots span:nth-child(2) { background: #F59E0B; }
+    .pdt-repo-dots span:nth-child(3) { background: #10B981; }
+
+    .pdt-repo-path {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        color: #94A3B8;
+        word-break: break-all;
+    }
+
+    .pdt-copy-clone {
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid #334155;
+        background: rgba(255, 255, 255, 0.06);
+        color: #E2E8F0;
+        font-family: inherit;
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.18s ease;
+    }
+
+    .pdt-copy-clone:hover {
+        background: var(--pd-primary);
+        border-color: var(--pd-primary);
+        color: #FFFFFF;
+    }
+
+    .pdt-code-pre {
+        margin: 0;
+        padding: 20px;
+        overflow-x: auto;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12.5px;
+        line-height: 1.65;
+        color: #E2E8F0;
+    }
+
+    /* Team Members Grid */
+    .pdt-team-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .pdt-member-card {
+        padding: 20px;
+        border-radius: 18px;
+        background: #F8FAFC;
+        border: 1px solid var(--pd-border);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .pdt-member-top {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-bottom: 12px;
+    }
+
+    .pdt-avatar {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
+        color: #FFFFFF;
+        font-size: 15px;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+    }
+
+    .pdt-member-top h4 {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--pd-ink);
+        margin: 0 0 3px;
+    }
+
+    .pdt-member-role {
+        display: inline-block;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--pd-primary);
+        background: #EFF6FF;
+        padding: 2px 9px;
+        border-radius: 6px;
+    }
+
+    .pdt-member-task {
+        font-size: 13px;
+        line-height: 1.55;
+        color: #475569;
+        margin: 0 0 14px;
+    }
+
+    .pdt-member-foot {
+        padding-top: 12px;
+        border-top: 1px solid #E2E8F0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--pd-muted);
+    }
+
+    .pdt-member-foot a {
+        color: var(--pd-primary);
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    /* 3. STICKY SIDEBAR BORROW CARD */
+    .pdt-sidebar {
+        position: sticky;
+        top: 84px;
+    }
+
+    .pdt-borrow-card {
+        background: #FFFFFF;
+        border: 1px solid var(--pd-border);
+        border-radius: 26px;
+        overflow: hidden;
+        box-shadow: 0 22px 50px -18px rgba(15, 23, 42, 0.14);
+    }
+
+    .pdt-borrow-banner {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(145deg, #091126 0%, #132554 58%, #1E3A8A 100%);
+        padding: 24px 24px 22px;
+        color: #FFFFFF;
+    }
+
+    .pdt-borrow-banner::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(147, 197, 253, 0.16) 1.2px, transparent 1.2px);
+        background-size: 18px 18px;
+        pointer-events: none;
+    }
+
+    .pdt-banner-top {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    .pdt-banner-eyebrow {
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.07em;
+        color: #7DD3FC;
+    }
+
+    .pdt-stock-pill {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.2);
+        border: 1px solid rgba(52, 211, 153, 0.4);
+        color: #6EE7B7;
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .pdt-stock-pill.empty {
+        background: rgba(245, 158, 11, 0.2);
+        border-color: rgba(251, 191, 36, 0.4);
+        color: #FCD34D;
+    }
+
+    .pdt-borrow-banner h3 {
+        position: relative;
+        z-index: 2;
+        font-size: 1.25rem;
+        font-weight: 800;
+        margin: 0 0 5px;
+        color: #FFFFFF;
+    }
+
+    .pdt-borrow-banner p {
+        position: relative;
+        z-index: 2;
+        font-size: 12.5px;
+        color: #CBD5E1;
+        margin: 0;
+    }
+
+    .pdt-borrow-body {
+        padding: 22px 24px 24px;
+    }
+
+    .pdt-field {
+        margin-bottom: 18px;
+    }
+
+    .pdt-field label {
+        display: block;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        color: var(--pd-muted);
+        margin-bottom: 8px;
+    }
+
+    .pdt-dur-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .pdt-dur-btn {
+        height: 40px;
+        border-radius: 11px;
+        border: 1.5px solid var(--pd-border);
+        background: #F8FAFC;
+        color: var(--pd-ink);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.18s ease;
+    }
+
+    .pdt-dur-btn:hover {
+        border-color: #93C5FD;
+        background: #EFF6FF;
+    }
+
+    .pdt-dur-btn.active {
+        border-color: var(--pd-primary);
+        background: #EFF6FF;
+        color: var(--pd-primary);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .pdt-locker-box {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        padding: 13px 14px;
+        border-radius: 14px;
+        background: #F8FAFC;
+        border: 1px solid var(--pd-border);
+    }
+
+    .pdt-locker-ico {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: #EFF6FF;
+        color: var(--pd-primary);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+    }
+
+    .pdt-locker-box strong {
+        display: block;
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--pd-ink);
+        margin-bottom: 2px;
+    }
+
+    .pdt-locker-box small {
+        display: block;
+        font-size: 11.5px;
+        color: var(--pd-muted);
+    }
+
+    .pdt-qr-notice {
+        padding: 14px 15px;
+        border-radius: 15px;
+        background: #EFF6FF;
+        border: 1px solid #BFDBFE;
+        margin-bottom: 20px;
+    }
+
+    .pdt-qr-notice-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #1E40AF;
+        font-size: 13px;
+        font-weight: 800;
+        margin-bottom: 4px;
+    }
+
+    .pdt-qr-notice p {
+        font-size: 12.2px;
+        line-height: 1.55;
+        color: #1E3A8A;
+        margin: 0;
+    }
+
+    .pdt-cta-stack {
+        display: grid;
+        gap: 10px;
+    }
+
+    .pdt-btn-primary {
+        width: 100%;
+        height: 47px;
+        border: none;
+        border-radius: 13px;
+        background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+        color: #FFFFFF;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.45);
+        transition: all 0.2s ease;
+    }
+
+    .pdt-btn-primary:hover {
+        background: linear-gradient(135deg, #1D4ED8 0%, #0EA5E9 100%);
+        transform: translateY(-2px);
+    }
+
+    .pdt-btn-disabled {
+        width: 100%;
+        height: 47px;
+        border: none;
+        border-radius: 13px;
+        background: #E2E8F0;
+        color: #64748B;
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: not-allowed;
+    }
+
+    .pdt-btn-secondary {
+        width: 100%;
+        height: 43px;
+        border-radius: 12px;
+        background: #FFFFFF;
+        border: 1px solid #CBD5E1;
+        color: var(--pd-ink);
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        transition: all 0.18s ease;
+    }
+
+    .pdt-btn-secondary:hover {
+        border-color: #93C5FD;
+        color: var(--pd-primary);
+        background: #EFF6FF;
+    }
+
+    .pdt-btn-ai {
+        width: 100%;
+        height: 42px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+        border: 1px solid #BAE6FD;
+        color: #0369A1;
+        font-size: 12.8px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: all 0.18s ease;
+    }
+
+    .pdt-btn-ai:hover {
+        border-color: #38BDF8;
+        background: #E0F2FE;
+    }
+
+    /* 4. RELATED PROJECTS */
+    .pdt-related {
+        padding: 44px 0 68px;
+        border-top: 1px solid var(--pd-border);
+        background: #FFFFFF;
+    }
+
+    .pdt-related-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .pdt-related-head h2 {
+        font-size: 1.55rem;
+        font-weight: 800;
+        margin: 4px 0 0;
+    }
+
+    .pdt-view-all {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--pd-primary);
+        text-decoration: none;
+    }
+
+    .pdt-view-all:hover {
+        text-decoration: underline;
+    }
+
+    .pdt-related-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .pdt-rel-card {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--pd-border);
+        border-radius: 20px;
+        overflow: hidden;
+        background: #FFFFFF;
+        text-decoration: none;
+        transition: all 0.22s ease;
+    }
+
+    .pdt-rel-card:hover {
+        transform: translateY(-4px);
+        border-color: #93C5FD;
+        box-shadow: 0 18px 36px -16px rgba(37, 99, 235, 0.18);
+    }
+
+    .pdt-rel-thumb {
+        position: relative;
+        height: 165px;
+        background: linear-gradient(135deg, #0F172A, #1E3A8A);
+    }
+
+    .pdt-rel-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .pdt-rel-cat {
+        position: absolute;
+        top: 11px;
+        left: 11px;
+        padding: 4px 10px;
+        border-radius: 7px;
+        background: rgba(9, 17, 38, 0.78);
+        color: #7DD3FC;
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+    }
+
+    .pdt-rel-body {
+        padding: 18px 20px;
+    }
+
+    .pdt-rel-body h4 {
+        font-size: 15.5px;
+        font-weight: 800;
+        color: var(--pd-ink);
+        margin: 0 0 6px;
+    }
+
+    .pdt-rel-body p {
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--pd-muted);
+        margin: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+        .pdt-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .pdt-sidebar {
+            position: static;
+        }
+    }
+
+    @media (max-width: 680px) {
+        .pdt-hero-card {
+            padding: 26px 22px;
+            border-radius: 22px;
+        }
+
+        .pdt-strip {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .pdt-strip-item:nth-child(2) {
+            border-right: none;
+        }
+
+        .pdt-strip-item:nth-child(1),
+        .pdt-strip-item:nth-child(2) {
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        .pdt-metrics,
+        .pdt-team-grid,
+        .pdt-related-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .pdt-card {
+            padding: 24px 20px;
+            border-radius: 22px;
+        }
+    }
+</style>
+
+<div class="pdt-shell">
+    {{-- 1. BREADCRUMB + HERO CARD ROUNDED --}}
+    <div class="pdt-wrap">
+        <nav class="pdt-breadcrumb" aria-label="Breadcrumb">
+            <a href="{{ url('/') }}">Beranda</a>
+            <span>/</span>
+            <a href="{{ url('/projects') }}">Jelajahi Project</a>
+            <span>/</span>
+            <span class="current">{{ \Illuminate\Support\Str::limit($projTitle, 45) }}</span>
+        </nav>
+
+        <header class="pdt-hero-card">
+            <div class="pdt-hero-inner">
+                <div class="pdt-badges">
+                    <span class="pdt-badge-cat">{{ strtoupper($projCategory) }}</span>
+                    <span class="pdt-badge-status {{ $isReady ? 'ready' : 'busy' }}">
+                        <span class="pdt-pulse"></span>
+                        <span>{{ $isReady ? 'Tersedia di Smart Locker Lab' : 'Sedang Dipinjam' }}</span>
+                    </span>
+                    <span class="pdt-badge-diff">Tingkat: {{ $projDifficulty }}</span>
+                </div>
+
+                <div class="pdt-title-row">
+                    <div class="pdt-title-block">
+                        <h1>{{ $projTitle }}</h1>
+                        <div class="pdt-sub-stats">
+                            <span><strong>{{ $projMcu }}</strong></span>
+                            <span>•</span>
+                            <span>Protokol: <strong>{{ $projProtocol }}</strong></span>
+                            <span>•</span>
+                            <span><span class="pdt-star">★</span> <strong>{{ $projRating }}</strong> ({{ $projReviews }} ulasan)</span>
+                            <span>•</span>
+                            <span>{{ $projViews }}x dilihat</span>
+                        </div>
+                    </div>
+
+                    <div class="pdt-header-actions">
+                        <a href="{{ $githubUrl }}" target="_blank" rel="noopener noreferrer" class="pdt-btn-gh">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                            </svg>
+                            <span>Source Code GitHub</span>
+                        </a>
+
+                        @auth
+                            <form action="{{ route('projects.like', $projId) }}" method="POST" style="margin:0;">
+                                @csrf
+                                <button type="submit" class="pdt-btn-glass {{ $isSaved ? 'saved' : '' }}">
+                                    {{ $isSaved ? '♥ Tersimpan' : '♡ Simpan' }}
+                                </button>
+                            </form>
+                        @else
+                            <a href="{{ $loginUrl }}" class="pdt-btn-glass">♡ Simpan</a>
+                        @endauth
+
+                        <button type="button" class="pdt-btn-glass" onclick="copyProjectLink(this)">
+                            Bagikan Link
+                        </button>
                     </div>
                 </div>
-
-                <div class="detail-header-actions">
-                    <a href="{{ $githubUrl }}" target="_blank" rel="noopener noreferrer" class="btn-outline-github">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-                        </svg>
-                        Source Code GitHub
-                    </a>
-
-                    @auth
-                        <form action="{{ route('projects.like', $projId) }}" method="POST" style="margin:0;">
-                            @csrf
-                            <button type="submit" class="btn-outline-action {{ $isSaved ? 'saved' : '' }}">
-                                {{ $isSaved ? '♥ Tersimpan' : '♡ Simpan' }}
-                            </button>
-                        </form>
-                    @else
-                        <a href="{{ $loginUrl }}" class="btn-outline-action">♡ Simpan</a>
-                    @endauth
-
-                    <button type="button" class="btn-outline-action" onclick="copyProjectLink(this)">
-                        Bagikan Link
-                    </button>
-                </div>
             </div>
-        </div>
-    </section>
+        </header>
+    </div>
 
     {{-- 2. MAIN 2-COLUMN CONTENT GRID --}}
-    <section class="proj-detail-main">
-        <div class="container">
-            <div class="detail-two-col-grid">
-                {{-- KOLOM KIRI: MEDIA, TABS, DESKRIPSI, BOM, LANGKAH, GITHUB, PEMBUAT PROYEK --}}
-                <div class="detail-left-column">
+    <section class="pdt-main">
+        <div class="pdt-wrap">
+            <div class="pdt-grid">
+                {{-- KOLOM KIRI --}}
+                <div class="pdt-left-col">
                     {{-- Showcase Frame --}}
-                    <div class="showcase-media-card">
-                        <div class="showcase-stage">
+                    <div class="pdt-showcase">
+                        <div class="pdt-stage">
                             @if($mainImage !== '')
                                 <img src="{{ $mainImage }}"
                                      alt="{{ $projTitle }}"
@@ -248,98 +1539,95 @@
                                      onerror="this.style.display='none'; document.getElementById('showcaseFallback').style.display='flex';">
                             @endif
 
-                            <div class="showcase-diagram-fallback" id="showcaseFallback" style="{{ $mainImage !== '' ? 'display: none;' : 'display: flex;' }}">
-                                <div class="diagram-badge">ARSITEKTUR PROTOTIPE IOT</div>
-                                <div class="diagram-flow">
-                                    <div class="diag-node">
-                                        <span class="diag-title">Sensor & Input</span>
+                            <div class="pdt-diagram-fallback" id="showcaseFallback" style="{{ $mainImage !== '' ? 'display: none;' : 'display: flex;' }}">
+                                <div class="pdt-diag-badge">ARSITEKTUR PROTOTIPE IOT</div>
+                                <div class="pdt-diag-flow">
+                                    <div class="pdt-diag-node">
+                                        <span class="pdt-diag-title">Sensor &amp; Input</span>
                                         <small>Akuisisi Data Real-Time</small>
                                     </div>
-                                    <div class="diag-arrow">⟶</div>
-                                    <div class="diag-node active">
-                                        <span class="diag-title">{{ $projMcu }}</span>
-                                        <small>Pemrosesan & Logika Kendali</small>
+                                    <div class="pdt-diag-arrow">⟶</div>
+                                    <div class="pdt-diag-node active">
+                                        <span class="pdt-diag-title">{{ $projMcu }}</span>
+                                        <small>Pemrosesan &amp; Logika Kendali</small>
                                     </div>
-                                    <div class="diag-arrow">⟶</div>
-                                    <div class="diag-node">
-                                        <span class="diag-title">{{ $projProtocol }}</span>
-                                        <small>Dashboard & Aktuator</small>
+                                    <div class="pdt-diag-arrow">⟶</div>
+                                    <div class="pdt-diag-node">
+                                        <span class="pdt-diag-title">{{ $projProtocol }}</span>
+                                        <small>Dashboard &amp; Aktuator</small>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        {{-- Strip Info Singkat di Bawah Preview --}}
-                        <div class="showcase-bottom-strip">
-                            <div class="strip-item">
-                                <span class="strip-lbl">BOARD UTAMA</span>
+                        <div class="pdt-strip">
+                            <div class="pdt-strip-item">
+                                <span class="pdt-strip-lbl">BOARD UTAMA</span>
                                 <strong>{{ $projMcu }}</strong>
                             </div>
-                            <div class="strip-item">
-                                <span class="strip-lbl">KOMUNIKASI</span>
+                            <div class="pdt-strip-item">
+                                <span class="pdt-strip-lbl">KOMUNIKASI</span>
                                 <strong>{{ $projProtocol }}</strong>
                             </div>
-                            <div class="strip-item">
-                                <span class="strip-lbl">LOKASI KIT</span>
+                            <div class="pdt-strip-item">
+                                <span class="pdt-strip-lbl">LOKASI KIT</span>
                                 <strong>{{ \Illuminate\Support\Str::limit($projLocker, 26) }}</strong>
                             </div>
-                            <div class="strip-item">
-                                <span class="strip-lbl">REPOSITORI</span>
-                                <a href="{{ $githubUrl }}" target="_blank" rel="noopener noreferrer">Buka GitHub</a>
+                            <div class="pdt-strip-item">
+                                <span class="pdt-strip-lbl">REPOSITORI</span>
+                                <a href="{{ $githubUrl }}" target="_blank" rel="noopener noreferrer">Buka GitHub ↗</a>
                             </div>
                         </div>
                     </div>
 
                     {{-- Navigation Anchor Pills --}}
-                    <div class="detail-section-nav">
-                        <a href="#deskripsi-proyek" class="sec-pill active">Deskripsi Proyek</a>
-                        <a href="#daftar-komponen" class="sec-pill">Komponen & Pinout</a>
-                        <a href="#langkah-pengerjaan" class="sec-pill">Langkah Pengerjaan</a>
-                        <a href="#kode-github" class="sec-pill">Codingan & GitHub</a>
-                        <a href="#tim-perakit" class="sec-pill">Pembuat Proyek ({{ $teamMembers->count() }})</a>
-                    </div>
+                    <nav class="pdt-nav-pills" aria-label="Navigasi Bagian Proyek">
+                        <a href="#deskripsi-proyek" class="pdt-pill active">Deskripsi Proyek</a>
+                        <a href="#daftar-komponen" class="pdt-pill">Komponen &amp; Pinout</a>
+                        <a href="#langkah-pengerjaan" class="pdt-pill">Langkah Pengerjaan</a>
+                        <a href="#kode-github" class="pdt-pill">Codingan &amp; GitHub</a>
+                        <a href="#tim-perakit" class="pdt-pill">Pembuat Proyek ({{ $teamMembers->count() }})</a>
+                    </nav>
 
-                    {{-- SECTION A: DESKRIPSI & SPESIFIKASI PERFORMA --}}
-                    <div class="detail-content-card" id="deskripsi-proyek">
-                        <span class="section-kicker">RINGKASAN & ARSITEKTUR SISTEM</span>
-                        <h2>Deskripsi Proyek & Cara Kerja</h2>
-                        <div class="prose-description">
+                    {{-- SECTION A: DESKRIPSI --}}
+                    <div class="pdt-card" id="deskripsi-proyek">
+                        <span class="pdt-kicker">RINGKASAN &amp; ARSITEKTUR SISTEM</span>
+                        <h2>Deskripsi Proyek &amp; Cara Kerja</h2>
+                        <div class="pdt-prose">
                             {!! nl2br(e($projFullDescription)) !!}
                         </div>
 
-                        {{-- 3 Metric Cards --}}
-                        <div class="metrics-three-grid">
+                        <div class="pdt-metrics">
                             @foreach($metrics as $m)
-                                <div class="metric-box-card">
-                                    <div class="metric-val">{{ $m['value'] }}</div>
-                                    <div class="metric-title">{{ $m['label'] }}</div>
+                                <div class="pdt-metric-box">
+                                    <div class="pdt-metric-val">{{ $m['value'] }}</div>
+                                    <div class="pdt-metric-title">{{ $m['label'] }}</div>
                                     <p>{{ $m['desc'] }}</p>
                                 </div>
                             @endforeach
                         </div>
 
-                        {{-- Highlight Callout --}}
-                        <div class="lab-verified-callout">
-                            <div class="callout-icon">✓</div>
+                        <div class="pdt-callout">
+                            <div class="pdt-callout-ico">✓</div>
                             <div>
-                                <strong>Teruji & Terdokumentasi di Laboratorium IoT</strong>
+                                <strong>Teruji &amp; Terdokumentasi di Laboratorium IoT</strong>
                                 <p>Seluruh jalur kabel, pembagi tegangan, dan library firmware telah diuji oleh tim perakit proyek sehingga aman untuk direplikasi maupun dipinjam langsung.</p>
                             </div>
                         </div>
                     </div>
 
-                    {{-- SECTION B: DAFTAR KOMPONEN & PINOUT (BOM) --}}
-                    <div class="detail-content-card" id="daftar-komponen">
-                        <div class="card-header-flex">
+                    {{-- SECTION B: BOM --}}
+                    <div class="pdt-card" id="daftar-komponen">
+                        <div class="pdt-card-head-flex">
                             <div>
-                                <span class="section-kicker">BILL OF MATERIALS (BOM)</span>
-                                <h2>Daftar Komponen & Konfigurasi Pin</h2>
+                                <span class="pdt-kicker">BILL OF MATERIALS (BOM)</span>
+                                <h2>Daftar Komponen &amp; Konfigurasi Pin</h2>
                             </div>
-                            <span class="total-bom-badge">{{ $bomItems->count() }} Modul Utama</span>
+                            <span class="pdt-bom-badge">{{ $bomItems->count() }} Modul Utama</span>
                         </div>
 
-                        <div class="bom-table-wrapper">
-                            <table class="bom-clean-table">
+                        <div class="pdt-table-wrap">
+                            <table class="pdt-table">
                                 <thead>
                                     <tr>
                                         <th>Komponen / Modul</th>
@@ -356,9 +1644,7 @@
                                             <td>{{ $comp->spec ?? $comp->description ?? 'Standar Lab IoT' }}</td>
                                             <td><code>{{ $comp->pin ?? 'GPIO / I2C' }}</code></td>
                                             <td>{{ $comp->qty ?? '1 Unit' }}</td>
-                                            <td>
-                                                <span class="status-chip-ok">{{ $comp->status ?? 'Tersedia' }}</span>
-                                            </td>
+                                            <td><span class="pdt-chip-ok">{{ $comp->status ?? 'Tersedia' }}</span></td>
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -366,21 +1652,21 @@
                         </div>
                     </div>
 
-                    {{-- SECTION C: LANGKAH-LANGKAH PENGERJAAN --}}
-                    <div class="detail-content-card" id="langkah-pengerjaan">
-                        <span class="section-kicker">PANDUAN PERAKITAN & IMPLEMENTASI</span>
+                    {{-- SECTION C: LANGKAH PENGERJAAN --}}
+                    <div class="pdt-card" id="langkah-pengerjaan">
+                        <span class="pdt-kicker">PANDUAN PERAKITAN &amp; IMPLEMENTASI</span>
                         <h2>Langkah-Langkah Pengerjaan Proyek</h2>
-                        <p class="section-lead">Ikuti tahapan berikut mulai dari perakitan perangkat keras hingga pengujian kode di board mikrokontroler.</p>
+                        <p class="pdt-lead">Ikuti tahapan berikut mulai dari perakitan perangkat keras hingga pengujian kode di board mikrokontroler.</p>
 
-                        <div class="steps-timeline-list">
+                        <div class="pdt-steps">
                             @foreach($buildSteps as $st)
-                                <div class="timeline-step-item">
-                                    <div class="step-badge-num">{{ $st['step'] ?? $loop->iteration }}</div>
-                                    <div class="step-item-content">
-                                        <div class="step-item-head">
+                                <div class="pdt-step-item">
+                                    <div class="pdt-step-num">{{ $st['step'] ?? str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</div>
+                                    <div>
+                                        <div class="pdt-step-head">
                                             <h3>{{ $st['title'] }}</h3>
                                             @if(!empty($st['duration']))
-                                                <span class="step-duration-tag">⏱ {{ $st['duration'] }}</span>
+                                                <span class="pdt-step-dur">⏱ {{ $st['duration'] }}</span>
                                             @endif
                                         </div>
                                         <p>{{ $st['desc'] }}</p>
@@ -390,36 +1676,36 @@
                         </div>
                     </div>
 
-                    {{-- SECTION D: CODINGAN & REPOSITORI GITHUB --}}
-                    <div class="detail-content-card" id="kode-github">
-                        <div class="card-header-flex">
+                    {{-- SECTION D: GITHUB --}}
+                    <div class="pdt-card" id="kode-github">
+                        <div class="pdt-card-head-flex">
                             <div>
-                                <span class="section-kicker">SOURCE CODE & FIRMWARE</span>
-                                <h2>Codingan & Repositori GitHub</h2>
+                                <span class="pdt-kicker">SOURCE CODE &amp; FIRMWARE</span>
+                                <h2>Codingan &amp; Repositori GitHub</h2>
                             </div>
-                            <a href="{{ $githubUrl }}" target="_blank" rel="noopener noreferrer" class="btn-github-solid">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <a href="{{ $githubUrl }}" target="_blank" rel="noopener noreferrer" class="pdt-btn-gh-dark">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
                                 </svg>
-                                Buka Repositori di GitHub
+                                <span>Buka Repositori di GitHub</span>
                             </a>
                         </div>
 
-                        <p class="section-lead">
+                        <p class="pdt-lead">
                             Seluruh kode program (firmware mikrokontroler, skema wiring, dan konfigurasi dashboard) tersimpan rapi di GitHub agar mudah di-clone dan dikembangkan lebih lanjut.
                         </p>
 
-                        <div class="github-repo-box">
-                            <div class="repo-box-top">
-                                <div class="repo-dots">
+                        <div class="pdt-repo-box">
+                            <div class="pdt-repo-top">
+                                <div class="pdt-repo-dots">
                                     <span></span><span></span><span></span>
                                 </div>
-                                <span class="repo-path">{{ str_replace(['https://', 'http://'], '', $githubUrl) }}</span>
-                                <button type="button" class="btn-copy-clone" onclick="copyCloneCommand(this, 'git clone {{ $githubUrl }}.git')">
+                                <span class="pdt-repo-path">{{ str_replace(['https://', 'http://'], '', $githubUrl) }}</span>
+                                <button type="button" class="pdt-copy-clone" onclick="copyCloneCommand(this, 'git clone {{ $githubUrl }}.git')">
                                     Salin git clone
                                 </button>
                             </div>
-                            <pre class="repo-code-preview"><code>// Struktur Repositori & Inisialisasi Utama ({{ $projMcu }})
+                            <pre class="pdt-code-pre"><code>// Struktur Repositori &amp; Inisialisasi Utama ({{ $projMcu }})
 #include &lt;WiFi.h&gt;
 
 const char* WIFI_SSID     = "LAB_IOT_UNSAP";
@@ -428,19 +1714,19 @@ const char* PROJECT_TOPIC = "unsap/iot/{{ \Illuminate\Support\Str::slug($projTit
 
 void setup() {
   Serial.begin(115200);
-  // Inisialisasi sensor, aktuator & koneksi jaringan ({{ $projProtocol }})
+  // Inisialisasi sensor, aktuator &amp; koneksi jaringan ({{ $projProtocol }})
   // Source code lengkap tersedia pada tautan GitHub di atas
 }</code></pre>
                         </div>
                     </div>
 
-                    {{-- SECTION E: PEMBUAT / TIM PERAKIT PROYEK (DARI DATABASE PROYEK) --}}
-                    <div class="detail-content-card" id="tim-perakit">
-                        <span class="section-kicker">PERAKIT & PENELITI PROYEK</span>
+                    {{-- SECTION E: PEMBUAT PROYEK --}}
+                    <div class="pdt-card" id="tim-perakit">
+                        <span class="pdt-kicker">PERAKIT &amp; PENELITI PROYEK</span>
                         <h2>Pembuat / Anggota Perakit Proyek</h2>
-                        <p class="section-lead">Prototipe proyek IoT ini dirancang, dirakit, dan diuji oleh:</p>
+                        <p class="pdt-lead">Prototipe proyek IoT ini dirancang, dirakit, dan diuji oleh:</p>
 
-                        <div class="team-members-grid" style="{{ $teamMembers->count() === 1 ? 'grid-template-columns: 1fr;' : '' }}">
+                        <div class="pdt-team-grid" style="{{ $teamMembers->count() === 1 ? 'grid-template-columns: 1fr;' : '' }}">
                             @foreach($teamMembers as $member)
                                 @php
                                     $mName = $member->name ?? 'Perakit Proyek';
@@ -450,19 +1736,21 @@ void setup() {
                                         ->map(fn ($w) => strtoupper(substr($w, 0, 1)))
                                         ->implode('');
                                 @endphp
-                                <div class="team-member-card">
-                                    <div class="member-card-top">
-                                        <div class="member-avatar">{{ $initials }}</div>
-                                        <div>
-                                            <h4>{{ $mName }}</h4>
-                                            <span class="member-role-badge">{{ $member->role ?? 'Perakit Proyek IoT' }}</span>
+                                <div class="pdt-member-card">
+                                    <div>
+                                        <div class="pdt-member-top">
+                                            <div class="pdt-avatar">{{ $initials }}</div>
+                                            <div>
+                                                <h4>{{ $mName }}</h4>
+                                                <span class="pdt-member-role">{{ $member->role ?? 'Perakit Proyek IoT' }}</span>
+                                            </div>
                                         </div>
+                                        <p class="pdt-member-task">{{ $member->task ?? 'Perakitan sistem hardware dan pengujian integrasi IoT.' }}</p>
                                     </div>
-                                    <p class="member-task">{{ $member->task ?? 'Perakitan sistem hardware dan pengujian integrasi IoT.' }}</p>
-                                    <div class="member-card-foot">
+                                    <div class="pdt-member-foot">
                                         <span>{{ $member->nim_or_div ?? 'Mahasiswa Periset UNSAP' }}</span>
                                         @if(!empty($member->github))
-                                            <a href="{{ $member->github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+                                            <a href="{{ $member->github }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                                         @endif
                                     </div>
                                 </div>
@@ -471,34 +1759,36 @@ void setup() {
                     </div>
                 </div>
 
-                {{-- KOLOM KANAN (STICKY SIDEBAR): KARTU PEMINJAMAN HARDWARE TANPA QR DINAMIS --}}
-                <aside class="detail-right-sidebar">
-                    <div class="sticky-borrow-card">
-                        <div class="borrow-card-banner">
-                            <div class="banner-top-row">
-                                <span class="banner-eyebrow">PAKET HARDWARE LAB</span>
-                                <span class="banner-stock-pill">{{ $isReady ? $projStock . ' Kit Ready' : 'Dipinjam' }}</span>
+                {{-- KOLOM KANAN (STICKY SIDEBAR) --}}
+                <aside class="pdt-sidebar">
+                    <div class="pdt-borrow-card">
+                        <div class="pdt-borrow-banner">
+                            <div class="pdt-banner-top">
+                                <span class="pdt-banner-eyebrow">PAKET HARDWARE LAB</span>
+                                <span class="pdt-stock-pill {{ $isReady ? '' : 'empty' }}">
+                                    {{ $isReady ? $projStock . ' Kit Ready' : 'Dipinjam' }}
+                                </span>
                             </div>
                             <h3>Pinjam Kit Hardware Proyek</h3>
                             <p>Tunjukkan tiket QR kepada admin saat mengambil perangkat.</p>
                         </div>
 
-                        <div class="borrow-card-body">
-                            {{-- Pilihan Durasi Pinjam --}}
-                            <div class="borrow-field">
+                        <div class="pdt-borrow-body">
+                            <div class="pdt-field">
                                 <label>DURASI PEMINJAMAN</label>
-                                <div class="duration-pills-grid" id="durationSelector">
-                                    <button type="button" class="dur-btn" data-days="3" onclick="selectDuration(this, 3)">3 Hari</button>
-                                    <button type="button" class="dur-btn active" data-days="7" onclick="selectDuration(this, 7)">7 Hari</button>
-                                    <button type="button" class="dur-btn" data-days="14" onclick="selectDuration(this, 14)">14 Hari</button>
+                                <div class="pdt-dur-grid" id="durationSelector">
+                                    <button type="button" class="pdt-dur-btn" data-days="3" onclick="selectDuration(this, 3)">3 Hari</button>
+                                    <button type="button" class="pdt-dur-btn active" data-days="7" onclick="selectDuration(this, 7)">7 Hari</button>
+                                    <button type="button" class="pdt-dur-btn" data-days="14" onclick="selectDuration(this, 14)">14 Hari</button>
                                 </div>
                             </div>
 
-                            {{-- Lokasi Loker --}}
-                            <div class="borrow-field">
+                            <div class="pdt-field">
                                 <label>LOKASI SMART LOCKER</label>
-                                <div class="locker-info-box">
-                                    <span class="locker-pin-icon">📍</span>
+                                <div class="pdt-locker-box">
+                                    <div class="pdt-locker-ico" aria-hidden="true">
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    </div>
                                     <div>
                                         <strong>{{ $projLocker }}</strong>
                                         <small>Periksa lokasi sebelum mengambil perangkat</small>
@@ -506,41 +1796,41 @@ void setup() {
                                 </div>
                             </div>
 
-                            {{-- Info Alur QR Statis Petugas --}}
-                            <div class="static-qr-notice-box">
-                                <div class="notice-head">
-                                    <span class="notice-icon">🪪</span>
-                                    <strong>Tiket pengambilan</strong>
+                            <div class="pdt-qr-notice">
+                                <div class="pdt-qr-notice-head">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
+                                    <span>Tiket Pengambilan</span>
                                 </div>
                                 <p>
                                     Setelah pengajuan disetujui, buka tiket QR dari halaman Peminjaman Saya. Admin akan memindainya saat serah terima.
                                 </p>
                             </div>
 
-                            {{-- Tombol Aksi Utama --}}
-                            <div class="borrow-cta-stack">
+                            <div class="pdt-cta-stack">
                                 @auth
                                     @if($isReady)
-                                        <a href="{{ $borrowBaseUrl }}" id="btnProceedBorrow" class="btn-borrow-primary">
-                                            Ajukan Peminjaman Kit
+                                        <a href="{{ $borrowBaseUrl }}" id="btnProceedBorrow" class="pdt-btn-primary">
+                                            <span>Ajukan Peminjaman Kit</span>
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                                         </a>
                                     @else
-                                        <button type="button" class="btn-borrow-disabled" disabled>
+                                        <button type="button" class="pdt-btn-disabled" disabled>
                                             Belum ada unit tersedia
                                         </button>
                                     @endif
                                 @else
-                                    <a href="{{ $loginUrl }}" class="btn-borrow-primary">
-                                        Masuk untuk Pinjam Kit
+                                    <a href="{{ $loginUrl }}" class="pdt-btn-primary">
+                                        <span>Masuk untuk Pinjam Kit</span>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                                     </a>
                                 @endauth
 
-                                <a href="{{ $githubUrl }}" target="_blank" rel="noopener noreferrer" class="btn-borrow-secondary">
-                                    Lihat Kode di GitHub
+                                <a href="{{ $githubUrl }}" target="_blank" rel="noopener noreferrer" class="pdt-btn-secondary">
+                                    <span>Lihat Kode di GitHub</span>
                                 </a>
 
-                                <a href="{{ $aiBaseUrl }}" class="btn-borrow-ai-link">
-                                    ✨ Tanya Asisten AI tentang Proyek Ini
+                                <a href="{{ $aiBaseUrl }}" class="pdt-btn-ai">
+                                    <span>✨ Tanya Asisten AI tentang Proyek Ini</span>
                                 </a>
                             </div>
                         </div>
@@ -552,17 +1842,17 @@ void setup() {
 
     {{-- 3. PROYEK TERKAIT LAINNYA --}}
     @if($relatedProjectsList->count() > 0)
-        <section class="related-projects-section">
-            <div class="container">
-                <div class="related-header-row">
+        <section class="pdt-related">
+            <div class="pdt-wrap">
+                <div class="pdt-related-head">
                     <div>
-                        <span class="section-kicker">EKSPLORASI REFERENSI LAIN</span>
+                        <span class="pdt-kicker">EKSPLORASI REFERENSI LAIN</span>
                         <h2>Proyek Terkait Lainnya</h2>
                     </div>
-                    <a href="{{ url('/projects') }}" class="view-all-link">Lihat Semua Proyek</a>
+                    <a href="{{ url('/projects') }}" class="pdt-view-all">Lihat Semua Proyek →</a>
                 </div>
 
-                <div class="related-three-grid">
+                <div class="pdt-related-grid">
                     @foreach($relatedProjectsList->take(3) as $rel)
                         @php
                             $relSlug = $rel->slug ?? $rel->id;
@@ -572,14 +1862,14 @@ void setup() {
                                 ? asset(ltrim($relRawImg, '/'))
                                 : $relRawImg;
                         @endphp
-                        <a href="{{ $relUrl }}" class="related-card">
-                            <div class="related-thumb">
+                        <a href="{{ $relUrl }}" class="pdt-rel-card">
+                            <div class="pdt-rel-thumb">
                                 @if($relImg !== '')
                                     <img src="{{ $relImg }}" alt="{{ $rel->title ?? $rel->name }}" onerror="this.style.display='none';">
                                 @endif
-                                <span class="rel-cat-tag">{{ strtoupper($rel->category ?? 'IOT PROJECT') }}</span>
+                                <span class="pdt-rel-cat">{{ strtoupper($rel->category ?? 'IOT PROJECT') }}</span>
                             </div>
-                            <div class="related-body">
+                            <div class="pdt-rel-body">
                                 <h4>{{ $rel->title ?? $rel->name }}</h4>
                                 <p>{{ \Illuminate\Support\Str::limit($rel->description ?? $rel->summary ?? '', 85) }}</p>
                             </div>
@@ -593,7 +1883,7 @@ void setup() {
 
 <script>
     function selectDuration(btn, days) {
-        document.querySelectorAll('#durationSelector .dur-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#durationSelector .pdt-dur-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const borrowLink = document.getElementById('btnProceedBorrow');
         if (borrowLink) {
@@ -619,9 +1909,9 @@ void setup() {
         });
     }
 
-    document.querySelectorAll('.detail-section-nav .sec-pill').forEach(pill => {
+    document.querySelectorAll('.pdt-nav-pills .pdt-pill').forEach(pill => {
         pill.addEventListener('click', function () {
-            document.querySelectorAll('.detail-section-nav .sec-pill').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.pdt-nav-pills .pdt-pill').forEach(p => p.classList.remove('active'));
             this.classList.add('active');
         });
     });
