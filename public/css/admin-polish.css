@@ -1,0 +1,37 @@
+/* Penyeragaman tampilan seluruh halaman admin (dimuat paling akhir). */
+:root{--navy:#14306f;--blue:#2157d9;--ink:#0f1b33;--muted:#56657f;--line:#dfe6f1;--page:#f4f7fc;--r:14px;--shadow:0 1px 2px rgba(15,27,51,.05),0 8px 24px rgba(15,27,51,.05)}
+body.admin-body{font-size:14px;line-height:1.55;background:var(--page)}
+.admin-body .admin-sidebar{background:var(--navy)}
+.admin-body .admin-nav a,.admin-body .sidebar-bottom a{height:auto;min-height:42px;font-size:13px;border-radius:10px;transition:background .15s}
+.admin-body .admin-nav a:hover,.admin-body .sidebar-bottom a:hover{background:rgba(255,255,255,.1)}
+.admin-body .admin-nav a.active,.admin-body .admin-nav a.is-active,.admin-body .admin-nav a[aria-current=page]{background:#fff;color:var(--navy);font-weight:700}
+.admin-body .sidebar-caption,.admin-body .admin-brand small,.admin-body .admin-label{font-size:11px;letter-spacing:.3px}
+.admin-body .admin-content h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
+.admin-body .admin-content h2{letter-spacing:-.01em}
+.admin-body .admin-content p,.admin-body .text-muted{color:var(--muted)}
+/* Kartu dan panel */
+.admin-body :is(.panel,.stat-card,.metric-grid article,.filterbar,.setting-tabs,.inv-panel,.br-form-card,.br-form-section,.pm-form-card){background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.admin-body :is(.metric-grid h2,.stat-card strong){font-variant-numeric:tabular-nums}
+/* Tombol */
+.admin-body .admin-content :is(.btn,.inv-btn,.workflow-button,.pm-primary,.actions button,.panel button,.filterbar button){min-height:40px;border-radius:10px;font-weight:700;cursor:pointer;transition:filter .15s}
+.admin-body .admin-content :is(.btn,.inv-btn,.workflow-button,.pm-primary,button):hover{filter:brightness(.95)}
+.admin-body .admin-content :is(button,a):disabled{opacity:.55;cursor:not-allowed}
+/* Formulir */
+.admin-body .admin-content :is(input:not([type=checkbox],[type=radio],[type=file],[type=hidden],[type=range]),select,textarea){font:inherit;min-height:42px;max-width:100%;padding:9px 12px;border:1px solid #cbd5e6;border-radius:10px;background:#fff;color:var(--ink)}
+.admin-body .admin-content textarea{min-height:104px}
+.admin-body .admin-content label{font-weight:600}
+.admin-body .admin-content :is(input,select,textarea):focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(33,87,217,.16);outline:none}
+.admin-body :is(a,button,[tabindex]):focus-visible{outline:3px solid #6d9bff;outline-offset:2px}
+/* Tabel */
+.admin-body :is(.table-wrap,.table-responsive,.inv-table-wrap,.table-panel){overflow-x:auto;border-radius:var(--r)}
+.admin-body .admin-content table{width:100%;border-collapse:collapse}
+.admin-body .admin-content th{background:#f0f4fb;color:#43526d;font-size:12px;font-weight:700;text-transform:none;letter-spacing:0;text-align:left;white-space:nowrap;padding:12px 14px}
+.admin-body .admin-content td{font-size:13px;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.admin-body .admin-content tbody tr:hover{background:#f7f9fe}
+.admin-body :is(.inv-chip,.inv-status,.badge){display:inline-flex;align-items:center;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.admin-body :is(.alert,.inv-alert,.br-alert,.workflow-alert){border-radius:12px;padding:13px 16px}
+.admin-body .inv-empty{text-align:center;padding:36px 20px;color:var(--muted)}
+/* Teks kecil di halaman sistem */
+.admin-body :is(.sys-kicker,.table-panel th,.table-panel td,.popular span,.filterbar span,.filterbar b){font-size:12px}
+@media(max-width:700px){.admin-body .admin-content h1{font-size:23px}.admin-body .admin-content :is(input,select,textarea){font-size:16px}}
+@media(prefers-reduced-motion:reduce){.admin-body *{transition:none!important}}

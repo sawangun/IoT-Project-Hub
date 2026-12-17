@@ -10,7 +10,7 @@
 <label>NIM / NIP<input name="identity" value="{{ old('identity') }}" maxlength="50"></label>
 <label>Email *<input type="email" name="email" value="{{ old('email') }}" required maxlength="160"></label>
 <label>Nomor HP<input name="phone" value="{{ old('phone') }}" maxlength="30"></label>
-<label>Role *<select name="role" required><option value="mahasiswa" @selected(old('role','mahasiswa')==='mahasiswa')>Mahasiswa</option><option value="umum" @selected(old('role')==='umum')>Umum</option></select></label>
+<label>Role *<select name="role" required><option value="mahasiswa" @selected(old('role','mahasiswa')==='mahasiswa')>Mahasiswa</option><option value="dosen" @selected(old('role')==='dosen')>Dosen</option><option value="umum" @selected(old('role')==='umum')>Umum</option></select></label>
 <label>Password awal *<input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
 </div>
 <p class="text-muted">Password dikirim langsung ke Supabase Auth dari server dan tidak disimpan di tabel profiles. Pastikan SUPABASE_SERVICE_ROLE_KEY hanya ada di .env server.</p>

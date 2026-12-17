@@ -1,22 +1,27 @@
 @extends('layouts.admin')
 @section('title','Scan QR Peminjaman | IoT Project Hub')
 @section('content')
-<section class="container py-4" style="max-width:680px">
+<section class="scan-page">
     <h1>Scan QR peminjaman</h1>
     <p>Pindai tiket peminjam saat menyerahkan perangkat. Setiap tiket hanya bisa digunakan sekali.</p>
-    @if(session('success'))<div role="status" class="alert alert-success">{{ session('success') }}</div>@endif
-    @if(session('error') || $errors->any())<div role="alert" class="alert alert-danger">{{ session('error') ?? $errors->first() }}</div>@endif
-    <div class="card p-3 mb-3">
-        <div id="camera" style="width:100%"></div>
-        <button type="button" class="btn btn-primary" id="start-camera">Aktifkan kamera</button>
-        <p id="camera-status" aria-live="polite"></p>
+    @if(session('success'))<div role="status" class="scan-msg">{{ session('success') }}</div>@endif
+    @if(session('error') || $errors->any())<div role="alert" class="scan-msg err">{{ session('error') ?? $errors->first() }}</div>@endif
+    <div class="scan-grid">
+        <div class="panel">
+            <h2>Pindai dengan kamera</h2>
+            <div id="camera"><div class="scan-frame">Kamera belum aktif</div></div>
+            <button type="button" class="scan-btn" id="start-camera">Aktifkan kamera</button>
+            <p id="camera-status" aria-live="polite"></p>
+        </div>
+        <form method="post" action="{{ route('admin.qr.scan') }}" id="pickup" class="panel">
+            @csrf
+            <h2>Masukkan token</h2>
+            <p>Pakai ini kalau kamera bermasalah atau memakai pemindai USB.</p>
+            <label for="pickup-token">Token tiket</label>
+            <input id="pickup-token" name="token" required maxlength="255" autocomplete="off">
+            <button class="scan-btn alt">Catat pengambilan</button>
+        </form>
     </div>
-    <form method="post" action="{{ route('admin.qr.scan') }}" id="pickup" class="card p-3">
-        @csrf
-        <label for="pickup-token">Token dari tiket atau pemindai USB</label>
-        <input id="pickup-token" class="form-control my-2" name="token" required maxlength="255" autocomplete="off">
-        <button class="btn btn-success">Catat pengambilan</button>
-    </form>
 </section>
 @endsection
 @push('scripts')

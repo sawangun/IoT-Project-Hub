@@ -10,10 +10,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/admin-dashboard.css') }}?v=1">
     @stack('styles')
+    <link rel="stylesheet" href="{{ asset('css/admin-responsive.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/admin-polish.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/admin-refresh.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/admin-nav.css') }}?v=1">
+    <script>
+        try { if (localStorage.getItem('adminSidebarCollapsed') === '1') document.documentElement.classList.add('sidebar-collapsed'); } catch (e) {}
+    </script>
 </head>
 <body class="admin-body">
     <div class="admin-shell">
         @include('partials.admin.sidebar')
+        <div class="admin-backdrop"></div>
         <div class="admin-main">
             <main class="admin-content">
                 @include('partials.admin.topbar')
@@ -24,6 +32,42 @@
     </div>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+            const sidebar = document.getElementById('adminSidebar');
+            const toggle = document.querySelector('.menu-toggle');
+            const backdrop = document.querySelector('.admin-backdrop');
+            const root = document.documentElement;
+            const mobile = window.matchMedia('(max-width: 900px)');
+
+            function sync() {
+                const open = mobile.matches ? sidebar.classList.contains('sidebar-open') : !root.classList.contains('sidebar-collapsed');
+                toggle?.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+            function setDrawer(open) {
+                sidebar.classList.toggle('sidebar-open', open);
+                backdrop.classList.toggle('is-visible', open);
+                document.body.classList.toggle('drawer-open', open);
+                sync();
+            }
+            toggle?.addEventListener('click', function () {
+                if (mobile.matches) {
+                    setDrawer(!sidebar.classList.contains('sidebar-open'));
+                    return;
+                }
+                const collapsed = root.classList.toggle('sidebar-collapsed');
+                try { localStorage.setItem('adminSidebarCollapsed', collapsed ? '1' : '0'); } catch (e) {}
+                sync();
+            });
+            backdrop.addEventListener('click', function () { setDrawer(false); });
+            sidebar.querySelector('.sidebar-close')?.addEventListener('click', function () { setDrawer(false); });
+            sidebar.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () { setDrawer(false); });
+            });
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') setDrawer(false);
+            });
+            mobile.addEventListener('change', function () { setDrawer(false); });
+            sync();
+
             document.addEventListener('keydown', function (event) {
                 const search = document.querySelector('.admin-global-search input');
                 if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && search?.offsetWidth) {

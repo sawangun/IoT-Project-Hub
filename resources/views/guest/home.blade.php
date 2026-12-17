@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/guest.css') }}">
     <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/user-responsive.css') }}?v=1">
 </head>
 <body>
 
@@ -35,8 +36,8 @@
                 </p>
 
                 <div class="gh-hero-cta">
-                    <a href="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}" class="gh-btn-primary gh-btn-lg">
-                        Mulai Eksplorasi Proyek
+                    <a href="{{ auth()->check() ? (Route::has('projects.index') ? route('projects.index') : url('/projects')) : route('register') }}" class="gh-btn-primary gh-btn-lg">
+                        {{ auth()->check() ? 'Mulai Eksplorasi Proyek' : 'Daftar Akun Gratis' }}
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                             <path d="M5 12h14M12 5l7 7-7 7"/>
                         </svg>
@@ -206,6 +207,77 @@
         </div>
     </section>
 
+    {{-- ASISTEN AI (INFO UNTUK PENGUNJUNG: TERSEDIA SETELAH LOGIN) --}}
+    <section id="asisten-ai" class="gh-section gh-ai-section">
+        <style>
+            .gh-ai-section { scroll-margin-top: 84px; background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 100%); }
+            .gh-ai-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 44px; align-items: center; }
+            .gh-ai-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #BFDBFE; color: #1D4ED8; font-size: 11px; font-weight: 800; letter-spacing: .06em; margin-bottom: 14px; }
+            .gh-ai-copy h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.2; letter-spacing: -0.02em; font-weight: 800; color: #0F172A; margin: 0 0 12px; }
+            .gh-ai-copy > p { font-size: 15px; line-height: 1.7; color: #475569; margin: 0 0 20px; }
+            .gh-ai-list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; }
+            .gh-ai-list li { display: flex; gap: 12px; align-items: flex-start; padding: 13px 15px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; }
+            .gh-ai-list .gh-ai-ico { width: 34px; height: 34px; border-radius: 10px; background: #EFF6FF; color: #2563EB; display: grid; place-items: center; flex-shrink: 0; }
+            .gh-ai-list strong { display: block; font-size: 14px; font-weight: 700; color: #0F172A; margin-bottom: 2px; }
+            .gh-ai-list span.gh-ai-desc { display: block; font-size: 13px; line-height: 1.55; color: #64748B; }
+            .gh-ai-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+            .gh-ai-note { font-size: 12px; line-height: 1.6; color: #64748B; margin: 0; }
+            .gh-ai-chat { background: #FFFFFF; border: 1px solid #DBEAFE; border-radius: 22px; box-shadow: 0 24px 50px -20px rgba(37, 99, 235, .28); overflow: hidden; }
+            .gh-ai-chat-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 18px; background: linear-gradient(135deg, #1E3A8A, #2563EB); color: #FFFFFF; font-size: 13px; font-weight: 700; }
+            .gh-ai-chat-bar small { font-size: 11px; font-weight: 600; opacity: .85; }
+            .gh-ai-chat-body { padding: 18px; display: grid; gap: 12px; background: #F8FAFC; }
+            .gh-ai-msg { max-width: 88%; padding: 11px 14px; border-radius: 14px; font-size: 13px; line-height: 1.6; }
+            .gh-ai-msg.user { justify-self: end; background: #2563EB; color: #FFFFFF; border-bottom-right-radius: 4px; }
+            .gh-ai-msg.bot { justify-self: start; background: #FFFFFF; color: #1E293B; border: 1px solid #E2E8F0; border-bottom-left-radius: 4px; }
+            .gh-ai-chat-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 18px; border-top: 1px solid #E2E8F0; font-size: 12px; color: #64748B; background: #FFFFFF; }
+            .gh-ai-lock { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #1D4ED8; }
+            @media (max-width: 900px) { .gh-ai-grid { grid-template-columns: 1fr; gap: 28px; } }
+        </style>
+        <div class="gh-container">
+            <div class="gh-ai-grid">
+                <div class="gh-ai-copy">
+                    <span class="gh-ai-badge">ASISTEN AI · TERSEDIA SETELAH MASUK</span>
+                    <h2>Ada Asisten AI yang Siap Membantu Rancang Prototipe Anda</h2>
+                    <p>Setelah masuk ke akun, Anda bisa mengobrol langsung dengan Asisten AI IoT Hub di dalam portal. Ia membaca katalog proyek, kit, dan stok komponen yang ada, sehingga sarannya sesuai dengan yang benar-benar tersedia di lab.</p>
+
+                    <ul class="gh-ai-list">
+                        <li>
+                            <span class="gh-ai-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+                            <div><strong>Rekomendasi rangkaian &amp; daftar komponen</strong><span class="gh-ai-desc">Ceritakan ide proyek Anda, lalu dapatkan saran sensor, board, dan wiring.</span></div>
+                        </li>
+                        <li>
+                            <span class="gh-ai-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg></span>
+                            <div><strong>Cek kit &amp; komponen yang tersedia</strong><span class="gh-ai-desc">Jawaban mengacu pada katalog terbaru, lengkap dengan harga dan stok.</span></div>
+                        </li>
+                        <li>
+                            <span class="gh-ai-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                            <div><strong>Riwayat obrolan tersimpan di akun</strong><span class="gh-ai-desc">Lanjutkan percakapan kapan saja dan sematkan obrolan yang penting.</span></div>
+                        </li>
+                    </ul>
+
+                    <div class="gh-ai-actions">
+                        <a href="{{ route('login') }}" class="gh-btn-primary gh-btn-lg">Masuk untuk Memakai Asisten AI</a>
+                        <a href="{{ route('register') }}" class="gh-btn-outline gh-btn-lg">Daftar Akun</a>
+                    </div>
+                    <p class="gh-ai-note">Jawaban AI berupa saran awal. Periksa kembali sebelum merangkai atau membeli komponen.</p>
+                </div>
+
+                <div class="gh-ai-chat" aria-label="Contoh tampilan Asisten AI">
+                    <div class="gh-ai-chat-bar"><span>Asisten AI IoT Hub</span><small>Contoh tampilan</small></div>
+                    <div class="gh-ai-chat-body">
+                        <div class="gh-ai-msg user">Saya mau buat monitoring suhu ruangan pakai ESP32. Butuh komponen apa saja?</div>
+                        <div class="gh-ai-msg bot">Untuk monitoring suhu dasar, Anda butuh ESP32 DevKit, sensor suhu DHT22, resistor pull-up 10 kΩ, dan breadboard. Mau saya cek kit yang tersedia di katalog?</div>
+                        <div class="gh-ai-msg user">Boleh, sekalian wiring-nya.</div>
+                    </div>
+                    <div class="gh-ai-chat-foot">
+                        <span class="gh-ai-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Masuk untuk mulai mengobrol</span>
+                        <span>Ilustrasi, bukan percakapan nyata</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     {{-- KATALOG PROYEK & MODUL UNGGULAN (AMBIL LANGSUNG DARI DATABASE PROJECTS) --}}
     <section class="gh-section gh-section-alt">
         <div class="gh-container">
@@ -214,12 +286,14 @@
                     <span class="gh-eyebrow">PROJECT REPOSITORY & <span class="gh-pill-inline">HARDWARE BUNDLES</span></span>
                     <h2>Katalog Proyek & Modul Unggulan</h2>
                 </div>
+                @auth
                 <a href="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}" class="gh-link-more">
                     Lihat Semua Proyek Penelitian
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M5 12h14M12 5l7 7-7 7"/>
                     </svg>
                 </a>
+                @endauth
             </div>
 
             @php
@@ -321,8 +395,8 @@
                                     </div>
                                 @endif
 
-                                <a href="{{ Route::has('projects.show') ? route('projects.show', $project->id) : (Route::has('projects.index') ? route('projects.index') : url('/projects')) }}" class="gh-btn-primary gh-btn-block">
-                                    Pinjam Kit Proyek
+                                <a href="{{ auth()->check() ? (Route::has('projects.show') ? route('projects.show', $project->id) : url('/projects')) : route('login') }}" class="gh-btn-primary gh-btn-block">
+                                    {{ auth()->check() ? 'Pinjam Kit Proyek' : 'Masuk untuk Lihat Detail' }}
                                 </a>
                             </div>
                         </article>
@@ -473,15 +547,15 @@
                         </a>
                     </div>
                 @else
-                    <span class="gh-cta-pill">AKSES GRATIS KHUSUS MAHASISWA</span>
+                    <span class="gh-cta-pill">AKSES GRATIS UNTUK CIVITAS UNSAP</span>
                     <h2>Punya Ide Riset IoT atau Butuh Hardware untuk Tugas Akhir?</h2>
-                    <p>Daftarkan akun mahasiswa Anda sekarang menggunakan email kampus dan nikmati akses langsung ke ekosistem lab maupun smart locker tanpa biaya tambahan.</p>
+                    <p>Mahasiswa dan dosen UNSAP cukup masuk dengan Google memakai email kampus untuk mengakses lab, smart locker, dan Asisten AI tanpa biaya tambahan. Masyarakat umum juga bisa mendaftar untuk melihat proyek dan membeli komponen.</p>
                     <div class="gh-cta-actions">
                         <a href="{{ Route::has('register') ? route('register') : url('/register') }}" class="gh-btn-white">
-                            Daftar Akun Mahasiswa Gratis
+                            Daftar Akun Gratis
                         </a>
-                        <a href="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}" class="gh-btn-glass">
-                            Eksplorasi Riset
+                        <a href="{{ Route::has('login') ? route('login') : url('/login') }}" class="gh-btn-glass">
+                            Sudah Punya Akun? Masuk
                         </a>
                     </div>
                 @endauth

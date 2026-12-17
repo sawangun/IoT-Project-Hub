@@ -1,0 +1,220 @@
+/* IoT Project Hub — responsive overrides for every user-facing page.
+   Loaded last from layouts/app.blade.php; no backend behavior is changed. */
+:root { --user-gutter: clamp(16px, 3.2vw, 36px); }
+html { max-width:100%; overflow-x:clip; scroll-padding-top:88px; }
+body { max-width:100%; overflow-x:clip; }
+main, main > *, section, article, form, header, footer { min-width:0; }
+img, video, svg, canvas { max-width:100%; }
+img { height:auto; }
+button, input, select, textarea { font:inherit; }
+button, a, input[type="submit"], input[type="button"] { -webkit-tap-highlight-color:transparent; }
+:where(.hm-shell,.projects-page-wrapper,.catalog-page-wrapper,.bp-wrapper,.la-wrapper,.chk-shell,.chk-wrap,.hp-wrapper,.up-wrapper,.auth-shell,.reg-shell,.ai-page,.gh-container) { width:100%; max-width:100%; min-width:0; }
+:where(.hm-shell,.projects-page-wrapper,.catalog-page-wrapper,.bp-wrapper,.la-wrapper,.chk-shell,.hp-wrapper,.up-wrapper,.auth-shell,.reg-shell,.ai-page) :where(input,select,textarea) { max-width:100%; min-width:0; }
+:where(.hm-shell,.projects-page-wrapper,.catalog-page-wrapper,.bp-wrapper,.la-wrapper,.chk-shell,.hp-wrapper,.up-wrapper) :where(table) { width:100%; }
+:where(.hm-shell,.projects-page-wrapper,.catalog-page-wrapper,.bp-wrapper,.la-wrapper,.chk-shell,.hp-wrapper,.up-wrapper) :where(.table-responsive,.table-wrap,.table-scroll,.overflow-x-auto) { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+:where(.hm-shell,.projects-page-wrapper,.catalog-page-wrapper,.bp-wrapper,.la-wrapper,.chk-shell,.hp-wrapper,.up-wrapper) :where(.table-responsive,.table-wrap,.table-scroll) table { min-width:620px; }
+:where(.hm-shell,.projects-page-wrapper,.catalog-page-wrapper,.bp-wrapper,.la-wrapper,.chk-shell,.hp-wrapper,.up-wrapper) :where(.card,.panel,.section-card) { min-width:0; }
+
+/* Landing / guest home */
+.hm-hero-grid,.hm-hero-actions,.hm-stats,.hm-tele-nodes,.hm-feat-grid,.hm-proj-grid,.hm-testi-grid,
+.gh-hero-grid,.gh-hero-cta,.gh-hero-stats,.gh-features-grid,.gh-projects-grid,.gh-steps-grid,.gh-testimonials-grid { min-width:0; }
+.hm-showcase-img,.hm-showcase-card img,.gh-iot-photo-card img { display:block; width:100%; height:auto; object-fit:cover; }
+
+/* Project discovery, project detail and catalog */
+.projects-page-wrapper .container,.catalog-page-wrapper .container { width:min(100% - 40px, 1200px); max-width:1200px; }
+.projects-filter-form,.catalog-search-form,.horizontal-filter-card,.filter-dropdowns-grid,.category-pills-wrapper { min-width:0; max-width:100%; }
+.projects-search-box,.catalog-search-box { min-width:0; }
+.projects-search-input,.catalog-search-input { min-width:0; width:100%; }
+.projects-cards-grid,.projects-grid,.catalog-cards-grid,.catalog-features-grid,.pdt-grid { min-width:0; }
+.catalog-item-card,.pdt-card,.project-card { min-width:0; overflow-wrap:anywhere; }
+.pdt-code-pre,.pdt-diagram-fallback,pre,code { max-width:100%; }
+.pdt-code-pre,pre { overflow:auto; white-space:pre; -webkit-overflow-scrolling:touch; }
+.pdt-hero-inner,.pdt-header-actions,.pdt-cta-stack,.pdt-borrow-body { min-width:0; }
+
+/* Borrowing / application */
+.bp-units-grid,.bp-stats-grid,.bp-guide-steps,.bp-loan-list,.la-grid,.la-unit-list,.la-profile-rows { min-width:0; }
+.bp-unit-card,.bp-loan-card,.la-card,.la-aside { min-width:0; overflow-wrap:anywhere; }
+.la-control,.la-submit-btn { max-width:100%; }
+
+/* Checkout, payment and cart */
+.chk-grid,.chk-form-grid,.chk-methods-grid,.chk-items-list,.chk-left-stack,.chk-sidebar { min-width:0; }
+.chk-item-row,.chk-method-card,.chk-card,.chk-summary-card,.chk-add-row,.chk-total-box { min-width:0; }
+.chk-item-title,.chk-item-spec,.chk-method-desc,.chk-sum-row { overflow-wrap:anywhere; }
+.chk-item-thumb { flex:0 0 auto; }
+
+/* User dashboard, history and profile */
+.hp-metrics-grid,.hp-toolbar,.hp-tabs,.hp-list,.hp-section-head,.hp-identity-bar,
+.up-cover-card,.up-stats-grid,.up-columns,.up-info-grid,.up-form-grid,.up-saved-row { min-width:0; }
+.hp-tabs { max-width:100%; overflow-x:auto; flex-wrap:nowrap; -webkit-overflow-scrolling:touch; }
+.hp-tab-btn { flex:0 0 auto; white-space:nowrap; }
+.up-cover-left,.up-cover-right,.up-main,.up-sidebar { min-width:0; }
+
+/* Authentication */
+.auth-wrapper,.reg-wrapper,.auth-card,.reg-card,.auth-form-panel,.reg-form-panel,.auth-showcase,.reg-showcase { min-width:0; }
+.auth-input-group,.reg-input-wrap,.auth-field,.reg-field { min-width:0; }
+.auth-input-group input,.reg-input-wrap input { width:100%; min-width:0; }
+
+/* Touch target and safe text wrapping */
+:where(.hm-shell,.projects-page-wrapper,.catalog-page-wrapper,.bp-wrapper,.la-wrapper,.chk-shell,.hp-wrapper,.up-wrapper,.auth-shell,.reg-shell) :where(button,a.btn,.btn-primary,.btn-secondary,.bp-btn,.la-submit-btn,.chk-pay-submit,.auth-submit-btn,.reg-submit-btn) { min-height:42px; }
+:where(.hm-shell,.projects-page-wrapper,.catalog-page-wrapper,.bp-wrapper,.la-wrapper,.chk-shell,.hp-wrapper,.up-wrapper) :where(h1,h2,h3,p,small,strong,span,label,a,button) { overflow-wrap:anywhere; }
+
+@media (min-width: 761px) and (max-width: 1024px) {
+  :root { --user-gutter:24px; }
+  .hm-wrap,.gh-container { width:calc(100% - 48px); }
+  .hm-hero-grid,.gh-hero-grid,.catalog-hero-grid { grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:24px; }
+  .hm-feat-grid,.hm-proj-grid,.hm-testi-grid,.gh-features-grid,.gh-projects-grid,.gh-steps-grid,.gh-testimonials-grid,
+  .catalog-cards-grid,.projects-cards-grid,.bp-units-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .chk-grid,.la-grid { grid-template-columns:minmax(0,1fr) minmax(260px,.72fr); gap:18px; }
+  .auth-card,.reg-card { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .projects-page-wrapper .container,.catalog-page-wrapper .container { width:calc(100% - 48px); }
+}
+@media (max-width: 760px) {
+  :root { --user-gutter:16px; }
+  .hm-wrap,.gh-container,.projects-page-wrapper .container,.catalog-page-wrapper .container { width:calc(100% - 32px); }
+  .hm-hero-grid,.gh-hero-grid,.catalog-hero-grid,.la-grid,.chk-grid,.auth-card,.reg-card,.up-cover-card,.up-columns { grid-template-columns:minmax(0,1fr)!important; }
+  .hm-hero-grid,.gh-hero-grid,.catalog-hero-grid { gap:24px; }
+  .hm-hero,.gh-hero,.catalog-hero { padding-block:34px; }
+  .hm-hero-actions,.gh-hero-cta,.bp-hero-actions,.up-form-actions { flex-wrap:wrap; }
+  .hm-hero-actions > *, .gh-hero-cta > *, .bp-hero-actions > * { flex:1 1 180px; }
+  .hm-stats,.gh-hero-stats,.hm-tele-nodes { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .hm-feat-grid,.hm-proj-grid,.hm-testi-grid,.gh-features-grid,.gh-projects-grid,.gh-steps-grid,.gh-testimonials-grid,
+  .projects-cards-grid,.projects-grid,.catalog-cards-grid,.catalog-features-grid,.bp-units-grid,.bp-stats-grid,.up-stats-grid,.hp-metrics-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  .filter-dropdowns-grid,.la-form-grid,.chk-form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .projects-page-wrapper,.catalog-page-wrapper,.bp-wrapper,.la-wrapper,.chk-shell,.hp-wrapper,.up-wrapper { padding-inline:0; }
+  .projects-hero,.catalog-hero { padding-inline:0; }
+  .projects-hero-title,.catalog-hero-title,.hm-hero h1,.gh-hero h1 { font-size:clamp(1.8rem,6vw,2.5rem); line-height:1.15; }
+  .projects-hero-subtitle,.catalog-hero-subtitle,.hm-hero-lead,.gh-hero-desc { font-size:clamp(.9rem,2.2vw,1rem); }
+  .catalog-item-card,.bp-unit-card,.bp-loan-card,.la-card,.chk-card,.chk-summary-card,.hp-section-panel,.up-panel { padding:16px; }
+  .auth-showcase,.reg-showcase { display:none; }
+  .auth-shell,.reg-shell { padding:24px 16px; }
+  .auth-wrapper,.reg-wrapper { width:100%; max-width:560px; }
+  .auth-card,.reg-card { display:block; }
+  .auth-form-panel,.reg-form-panel { width:100%; }
+  .ai-shell { grid-template-columns:minmax(0,1fr); }
+  .ai-sidebar { position:static; width:100%; max-height:none; }
+  .ai-main,.ai-messages { min-width:0; }
+}
+@media (max-width: 520px) {
+  .hm-wrap,.gh-container,.projects-page-wrapper .container,.catalog-page-wrapper .container { width:calc(100% - 24px); }
+  .hm-hero,.gh-hero,.catalog-hero { padding-block:26px; }
+  .hm-hero-grid,.gh-hero-grid { gap:20px; }
+  .hm-stats,.gh-hero-stats,.hm-tele-nodes,.hm-feat-grid,.hm-proj-grid,.hm-testi-grid,
+  .gh-features-grid,.gh-projects-grid,.gh-steps-grid,.gh-testimonials-grid,
+  .projects-cards-grid,.projects-grid,.catalog-cards-grid,.catalog-features-grid,.bp-units-grid,.bp-stats-grid,.up-stats-grid,.hp-metrics-grid,
+  .filter-dropdowns-grid,.la-form-grid,.chk-form-grid { grid-template-columns:minmax(0,1fr)!important; }
+  .hm-sec-title,.gh-section h2,.projects-hero-title,.catalog-hero-title { font-size:clamp(1.55rem,7vw,2rem); }
+  .hm-hero-actions > *, .gh-hero-cta > *, .bp-hero-actions > * { width:100%; flex-basis:100%; }
+  .projects-search-box,.catalog-search-box,.projects-filter-form,.catalog-search-form { display:flex; flex-wrap:wrap; gap:8px; }
+  .projects-search-input,.catalog-search-input { flex:1 1 100%; width:100%; }
+  .projects-search-submit,.catalog-search-submit { width:100%; }
+  .category-pills-wrapper,.bp-filter-pills,.catalog-pagination-bar,.page-numbers-list { max-width:100%; overflow-x:auto; flex-wrap:nowrap; -webkit-overflow-scrolling:touch; }
+  .cat-pill,.bp-pill-btn,.page-num-pill { flex:0 0 auto; }
+  .bp-hero-card,.la-hero-card,.chk-hero,.hp-hero-card,.up-cover-card { padding:18px; border-radius:18px; }
+  .bp-panel-head,.hp-section-head,.up-panel-head { align-items:flex-start; flex-direction:column; gap:10px; }
+  .bp-unit-toolbar,.hp-toolbar { align-items:stretch; flex-direction:column; }
+  .bp-unit-search,.hp-search-wrap { width:100%; }
+  .chk-item-row { align-items:flex-start; flex-wrap:wrap; }
+  .chk-item-right { width:100%; margin-left:0; justify-content:space-between; }
+  .chk-methods-grid { grid-template-columns:minmax(0,1fr)!important; }
+  .chk-item-thumb { width:64px; height:64px; }
+  .auth-shell,.reg-shell { padding:18px 12px; }
+  .auth-card,.reg-card { border-radius:18px; }
+  .auth-form-panel,.reg-form-panel { padding:22px 18px; }
+  .up-cover-left { align-items:flex-start; }
+  .up-form-actions > * { flex:1 1 100%; width:100%; }
+  .gh-footer-grid,.hm-footer-grid { grid-template-columns:minmax(0,1fr)!important; }
+}
+@media (max-width: 360px) {
+  .hm-wrap,.gh-container,.projects-page-wrapper .container,.catalog-page-wrapper .container { width:calc(100% - 20px); }
+  .hm-hero h1,.gh-hero h1 { font-size:1.65rem; }
+  .auth-form-panel,.reg-form-panel { padding:18px 14px; }
+  .catalog-item-card,.bp-unit-card,.bp-loan-card,.la-card,.chk-card,.hp-section-panel,.up-panel { padding:12px; }
+}
+
+/* ==========================================================
+   PATCH RESPONSIVE DETAIL: BOM + AI ASSISTANT
+   ========================================================== */
+@media (max-width: 760px) {
+  /* BOM: ubah tabel menjadi daftar kartu agar isi kolom tidak terjepit */
+  .pdt-table-wrap {
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent;
+  }
+  .pdt-table,
+  .pdt-table tbody {
+    display: block;
+    width: 100%;
+  }
+  .pdt-table thead {
+    display: none !important;
+  }
+  .pdt-table tbody tr {
+    display: block;
+    width: 100%;
+    margin: 0 0 12px;
+    padding: 7px 12px;
+    border: 1px solid #e5eaf1;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .045);
+  }
+  .pdt-table tbody td {
+    display: grid;
+    grid-template-columns: minmax(96px, 34%) minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 0;
+    border: 0;
+    border-bottom: 1px solid #eef1f5;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .pdt-table tbody td:last-child { border-bottom: 0; }
+  .pdt-table tbody td::before {
+    display: block;
+    color: #718096;
+    font-size: 10px;
+    line-height: 1.45;
+    font-weight: 800;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+    overflow-wrap: normal;
+  }
+  .pdt-table tbody td:nth-child(1)::before { content: 'Komponen / Modul'; }
+  .pdt-table tbody td:nth-child(2)::before { content: 'Spesifikasi Teknis'; }
+  .pdt-table tbody td:nth-child(3)::before { content: 'Koneksi Pin'; }
+  .pdt-table tbody td:nth-child(4)::before { content: 'Jumlah'; }
+  .pdt-table tbody td:nth-child(5)::before { content: 'Status'; }
+  .pdt-table tbody td strong { min-width: 0; font-size: 13px; line-height: 1.45; }
+  .pdt-table tbody td code {
+    justify-self: start;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+  }
+  .pdt-table .pdt-chip-ok {
+    justify-self: start;
+    max-width: 100%;
+    white-space: normal;
+    padding: 5px 10px;
+    line-height: 1.35;
+  }
+  .pdt-card-head-flex { align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+  .pdt-card-head-flex h2 { min-width: 0; font-size: clamp(18px, 5vw, 22px); line-height: 1.25; }
+}
+
+@media (max-width: 420px) {
+  .pdt-table tbody tr { padding: 6px 10px; }
+  .pdt-table tbody td {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 8px;
+    font-size: 12.5px;
+  }
+  .pdt-table tbody td::before { font-size: 9px; }
+}

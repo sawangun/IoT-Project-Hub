@@ -6,33 +6,33 @@
 <section class="welcome-row">
     <div>
         <p class="eyebrow">OVERVIEW</p>
-        <h1>Selamat pagi, {{ $adminName }} 👋</h1>
+        <h1>Selamat pagi, {{ $adminName }}</h1>
         <p class="welcome-subtitle">Pantau dan kelola aktivitas IoT Project Hub hari ini.</p>
     </div>
-    <div class="date-chip">◷ {{ now()->translatedFormat('l, d F Y') }}</div>
+    <div class="date-chip">{{ now()->translatedFormat('l, d F Y') }}</div>
 </section>
 
 <section class="stats-grid" aria-label="Statistik dashboard">
     <article class="stat-card">
-        <div class="stat-head"><span>Total Projects</span><i class="stat-icon blue">◇</i></div>
+        <div class="stat-head"><span>Total Projects</span><i class="stat-icon blue"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></i></div>
         <strong>{{ $totalProjects }}</strong>
         <small class="stat-note positive">Data proyek pada katalog</small>
     </article>
 
     <article class="stat-card">
-        <div class="stat-head"><span>Active Borrowings</span><i class="stat-icon violet">⇄</i></div>
+        <div class="stat-head"><span>Active Borrowings</span><i class="stat-icon violet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></i></div>
         <strong>{{ $activeBorrowings }}</strong>
         <small class="stat-note">Peminjaman sedang berlangsung</small>
     </article>
 
     <article class="stat-card">
-        <div class="stat-head"><span>Pending Requests</span><i class="stat-icon orange">◷</i></div>
+        <div class="stat-head"><span>Pending Requests</span><i class="stat-icon orange"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v4H9zM9 6H5v15h14V6h-4M8 14l3 3 5-5"/></svg></i></div>
         <strong>{{ $pendingBorrowings }}</strong>
         <small class="stat-note warning">Perlu ditinjau admin</small>
     </article>
 
     <article class="stat-card">
-        <div class="stat-head"><span>Available Lockers</span><i class="stat-icon green">▣</i></div>
+        <div class="stat-head"><span>Available Lockers</span><i class="stat-icon green"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V8a4 4 0 018 0v3"/></svg></i></div>
         <strong>{{ $lockerStats['available'] }}<small> / {{ $lockerStats['total'] }}</small></strong>
         <small class="stat-note positive">{{ $lockerStats['occupied'] }} kompartemen terisi</small>
     </article>
@@ -44,7 +44,7 @@
             <h2>Alur Peminjaman & Smart Locker IoT</h2>
             <p>Proses peminjaman perangkat dari pengajuan hingga pengambilan</p>
         </div>
-        <span class="info-chip">ⓘ Alur sistem</span>
+        <span class="info-chip">Alur sistem</span>
     </div>
 
     <div class="process-steps">

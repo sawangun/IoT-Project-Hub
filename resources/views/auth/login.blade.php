@@ -810,16 +810,9 @@
                 <h2>Selamat datang kembali</h2>
                 <p class="auth-subtitle">Masuk ke akun IoT Project Hub untuk melanjutkan aktivitas riset Anda.</p>
 
-                <div class="auth-sso-box">
-                    <div class="auth-sso-logo">U</div>
-                    <div>
-                        <strong>Masuk cepat via SSO Universitas</strong>
-                        <small>Gunakan akun kampus UNSAP untuk akses praktis.</small>
-                    </div>
-                    <span class="auth-sso-tag">SEGERA</span>
-                </div>
 
-                <div class="auth-divider"><span>ATAU MASUK DENGAN EMAIL</span></div>
+
+
 
                 @if (session('status'))
                     <div class="auth-alert-success" role="status">{{ session('status') }}</div>
@@ -842,7 +835,7 @@
                             <span class="auth-input-ico" aria-hidden="true">
                                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                             </span>
-                            <input id="email" name="email" type="email" autocomplete="username" placeholder="nama@mahasiswa.unsap.ac.id" value="{{ old('email') }}" required>
+                            <input id="email" name="email" type="email" autocomplete="username" placeholder="nama@student.unsap.ac.id" value="{{ old('email') }}" required>
                         </div>
                     </div>
 
@@ -863,7 +856,7 @@
                     </div>
 
                     <label class="auth-remember">
-                        <input type="checkbox" name="remember" value="1">
+                        <input type="checkbox" name="remember" id="remember" value="1" @checked(old('remember'))>
                         <span>Ingat saya di perangkat ini</span>
                     </label>
 
@@ -876,6 +869,25 @@
                 <p class="auth-register-line">
                     Belum memiliki akun? <a href="{{ route('register') }}">Daftar akun baru</a>
                 </p>
+
+                <div class="auth-divider"><span>ATAU MASUK DENGAN</span></div>
+
+                <div style="display:grid;gap:10px;margin-bottom:18px">
+                <a class="auth-sso-box auth-social" href="{{ route('google.redirect') }}" style="text-decoration:none;color:inherit">
+                    @if (file_exists(public_path('logo/google.png')))<img src="{{ asset('logo/google.png') }}" alt="Logo Google" width="38" height="38" style="flex:none;object-fit:contain">@else <div class="auth-sso-logo">G</div> @endif
+                    <div>
+                        <strong>Masuk dengan Google</strong>
+                        <small>Mahasiswa UNSAP gunakan email kampus.</small>
+                    </div>
+                </a>
+                <a class="auth-sso-box auth-social" href="{{ route('github.redirect') }}" style="text-decoration:none;color:inherit">
+                    @if (file_exists(public_path('logo/github.png')))<img src="{{ asset('logo/github.png') }}" alt="Logo GitHub" width="38" height="38" style="flex:none;object-fit:contain">@else <div class="auth-sso-logo">GH</div> @endif
+                    <div>
+                        <strong>Masyarakat umum: masuk dengan GitHub</strong>
+                        <small>Untuk melihat proyek dan membeli komponen.</small>
+                    </div>
+                </a>
+                </div>
 
                 <div class="auth-security-note">
                     <div class="auth-security-ico" aria-hidden="true">
@@ -894,6 +906,13 @@
 </section>
 
 <script>
+document.querySelectorAll('.auth-social').forEach(function (link) {
+    link.addEventListener('click', function () {
+        const url = new URL(this.href);
+        url.searchParams.set('remember', document.getElementById('remember').checked ? '1' : '0');
+        this.href = url;
+    });
+});
 document.addEventListener('DOMContentLoaded', function () {
     const passInput = document.getElementById('password');
     const toggleBtn = document.getElementById('toggleLoginPassword');

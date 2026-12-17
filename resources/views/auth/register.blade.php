@@ -354,19 +354,23 @@
         margin: 0 0 20px;
     }
 
-    /* SSO Box */
-    .reg-sso-box {
-        display: flex;
-        align-items: center;
-        gap: 13px;
-        padding: 13px 16px;
-        border-radius: 16px;
-        background: #F8FAFC;
-        border: 1px solid var(--rg-border);
+    /* Kotak Civitas Kampus */
+    .reg-campus-box {
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #EFF6FF 0%, #F0F9FF 100%);
+        border: 1px solid #BFDBFE;
         margin-bottom: 18px;
     }
 
-    .reg-sso-logo {
+    .reg-campus-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        margin-bottom: 14px;
+    }
+
+    .reg-campus-ico {
         width: 38px;
         height: 38px;
         border-radius: 11px;
@@ -379,29 +383,46 @@
         flex-shrink: 0;
     }
 
-    .reg-sso-box strong {
+    .reg-campus-head strong {
         display: block;
-        font-size: 13px;
-        font-weight: 700;
-        color: var(--rg-ink);
-    }
-
-    .reg-sso-box small {
-        display: block;
-        font-size: 11.5px;
-        color: var(--rg-muted);
-    }
-
-    .reg-sso-tag {
-        margin-left: auto;
-        padding: 4px 10px;
-        border-radius: 999px;
-        background: #EFF6FF;
-        border: 1px solid #BFDBFE;
-        color: var(--rg-primary);
-        font-size: 10.5px;
+        font-size: 13.5px;
         font-weight: 800;
-        white-space: nowrap;
+        color: var(--rg-ink);
+        margin-bottom: 3px;
+    }
+
+    .reg-campus-head small {
+        display: block;
+        font-size: 12px;
+        line-height: 1.55;
+        color: #475569;
+    }
+
+    .reg-campus-head small b {
+        color: var(--rg-primary-dark);
+        font-weight: 700;
+    }
+
+    .reg-campus-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 46px;
+        border-radius: 13px;
+        background: #FFFFFF;
+        border: 1.5px solid #93C5FD;
+        color: var(--rg-primary-dark);
+        font-size: 13.5px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .reg-campus-btn:hover {
+        background: var(--rg-primary);
+        border-color: var(--rg-primary);
+        color: #FFFFFF;
     }
 
     /* Divider */
@@ -551,64 +572,6 @@
         margin-top: 5px;
     }
 
-    /* Role Checkboxes */
-    .reg-role-box {
-        border: 1px solid var(--rg-border);
-        border-radius: 16px;
-        padding: 14px 16px;
-        margin: 0 0 16px;
-        background: #F8FAFC;
-    }
-
-    .reg-role-box legend {
-        font-size: 12.5px;
-        font-weight: 700;
-        color: var(--rg-ink);
-        padding: 0 6px;
-    }
-
-    .reg-role-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        margin-top: 6px;
-    }
-
-    .reg-role-chip {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 12px;
-        border-radius: 12px;
-        background: #FFFFFF;
-        border: 1.5px solid #E2E8F0;
-        font-size: 12px;
-        font-weight: 600;
-        color: #334155;
-        cursor: pointer;
-        transition: all 0.18s ease;
-    }
-
-    .reg-role-chip:hover {
-        border-color: #93C5FD;
-        background: #EFF6FF;
-    }
-
-    .reg-role-chip input {
-        width: 15px;
-        height: 15px;
-        accent-color: var(--rg-primary);
-        flex-shrink: 0;
-        cursor: pointer;
-    }
-
-    .reg-role-chip:has(input:checked) {
-        border-color: var(--rg-primary);
-        background: #EFF6FF;
-        color: var(--rg-primary);
-        font-weight: 700;
-    }
-
     /* Terms */
     .reg-terms {
         display: flex;
@@ -725,10 +688,6 @@
         .reg-card {
             grid-template-columns: 1fr;
         }
-
-        .reg-role-grid {
-            grid-template-columns: 1fr;
-        }
     }
 
     @media (max-width: 640px) {
@@ -832,20 +791,25 @@
 
             {{-- RIGHT PANEL: REGISTRATION FORM --}}
             <div class="reg-form-panel">
-                <span class="reg-eyebrow"><i></i> LANGKAH 1 DARI 2 · REGISTRASI PROFIL</span>
-                <h1>Buat Akun Peneliti &amp; Mahasiswa</h1>
-                <p class="reg-subtitle">Daftarkan identitas akademik Anda untuk mendapatkan akses peminjaman Smart Locker, unduh source code open-hardware, dan terbitkan proyek IoT.</p>
+                <span class="reg-eyebrow"><i></i> PENDAFTARAN PENGGUNA UMUM</span>
+                <h1>Buat Akun Pengguna Umum</h1>
+                <p class="reg-subtitle">Akun umum bisa melihat proyek, memakai Asisten AI, dan membeli komponen. Peminjaman Smart Locker khusus civitas UNSAP.</p>
 
-                <div class="reg-sso-box">
-                    <div class="reg-sso-logo">U</div>
-                    <div>
-                        <strong>Daftar Cepat via SSO Universitas</strong>
-                        <small>Otomatis memvalidasi status mahasiswa aktif dengan akun SSO Kampus.</small>
+                <div class="reg-campus-box">
+                    <div class="reg-campus-head">
+                        <div class="reg-campus-ico">U</div>
+                        <div>
+                            <strong>Mahasiswa &amp; dosen UNSAP?</strong>
+                            <small>Tidak perlu mengisi formulir. Masuk dengan Google memakai email kampus: <b>@student.unsap.ac.id</b> (mahasiswa) atau <b>@unsap.ac.id</b> (dosen).</small>
+                        </div>
                     </div>
-                    <span class="reg-sso-tag">SEGERA</span>
+                    <a href="{{ route('sso.redirect') }}" class="reg-campus-btn">
+                        <img src="{{ asset('logo/google.png') }}" alt="" width="20" height="20" style="object-fit:contain">
+                        <span>Masuk dengan Google Kampus</span>
+                    </a>
                 </div>
 
-                <div class="reg-divider"><span>ATAU LENGKAPI FORMULIR PENDAFTARAN MANUAL</span></div>
+                <div class="reg-divider"><span>ATAU DAFTAR SEBAGAI PENGGUNA UMUM</span></div>
 
                 <form method="POST" action="{{ route('register.store') }}" class="signup-form">
                     @csrf
@@ -853,7 +817,7 @@
                     <div class="reg-grid">
                         {{-- Nama Lengkap --}}
                         <div class="reg-field">
-                            <label for="name">Nama Lengkap Sesuai KTM <b>*</b></label>
+                            <label for="name">Nama Lengkap <b>*</b></label>
                             <div class="reg-input-wrap">
                                 <span class="reg-input-ico" aria-hidden="true">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -863,57 +827,16 @@
                             @error('name')<small class="reg-error">{{ $message }}</small>@enderror
                         </div>
 
-                        {{-- NIM --}}
-                        <div class="reg-field">
-                            <label for="student_id">NIM / Nomor Induk Mahasiswa</label>
-                            <div class="reg-input-wrap">
-                                <span class="reg-input-ico" aria-hidden="true">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
-                                </span>
-                                <input id="student_id" name="student_id" type="text" value="{{ old('student_id') }}" placeholder="2110502041">
-                            </div>
-                            @error('student_id')<small class="reg-error">{{ $message }}</small>@enderror
-                        </div>
-
                         {{-- Email --}}
                         <div class="reg-field">
-                            <label for="email">Email Akademik Kampus <b>*</b></label>
+                            <label for="email">Email <b>*</b></label>
                             <div class="reg-input-wrap">
                                 <span class="reg-input-ico" aria-hidden="true">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                                 </span>
-                                <input id="email" name="email" type="email" value="{{ old('email') }}" placeholder="nama@mahasiswa.unsap.ac.id" required autocomplete="email">
+                                <input id="email" name="email" type="email" value="{{ old('email') }}" placeholder="nama@email.com" required autocomplete="email">
                             </div>
                             @error('email')<small class="reg-error">{{ $message }}</small>@enderror
-                        </div>
-
-                        {{-- Program Studi --}}
-                        <div class="reg-field">
-                            <label for="department">Departemen / Program Studi <b>*</b></label>
-                            <div class="reg-input-wrap">
-                                <span class="reg-input-ico" aria-hidden="true">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                                </span>
-                                <select id="department" name="department" required>
-                                    <option value="">Pilih Program Studi Anda</option>
-                                    <option value="Teknik Informatika" @selected(old('department') === 'Teknik Informatika')>Teknik Informatika</option>
-                                    <option value="Sistem Informasi" @selected(old('department') === 'Sistem Informasi')>Sistem Informasi</option>
-                                    <option value="Lainnya" @selected(old('department') === 'Lainnya')>Lainnya</option>
-                                </select>
-                            </div>
-                            @error('department')<small class="reg-error">{{ $message }}</small>@enderror
-                        </div>
-
-                        {{-- Angkatan --}}
-                        <div class="reg-field">
-                            <label for="year">Angkatan / Tahun Masuk <b>*</b></label>
-                            <div class="reg-input-wrap">
-                                <span class="reg-input-ico" aria-hidden="true">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                                </span>
-                                <input id="year" name="year" type="number" min="1990" max="{{ date('Y') + 1 }}" value="{{ old('year') }}" placeholder="{{ date('Y') }}" required>
-                            </div>
-                            @error('year')<small class="reg-error">{{ $message }}</small>@enderror
                         </div>
 
                         {{-- WhatsApp --}}
@@ -927,21 +850,6 @@
                             </div>
                             <small class="reg-hint">Digunakan untuk notifikasi peminjaman &amp; verifikasi loker.</small>
                             @error('phone')<small class="reg-error">{{ $message }}</small>@enderror
-                        </div>
-
-                        {{-- Jenis Akun --}}
-                        <div class="reg-field">
-                            <label for="account_type">Jenis Akun <b>*</b></label>
-                            <div class="reg-input-wrap">
-                                <span class="reg-input-ico" aria-hidden="true">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
-                                </span>
-                                <select id="account_type" name="account_type" required>
-                                    <option value="mahasiswa" @selected(old('account_type', 'mahasiswa') === 'mahasiswa')>Mahasiswa</option>
-                                    <option value="umum" @selected(old('account_type') === 'umum')>Umum</option>
-                                </select>
-                            </div>
-                            @error('account_type')<small class="reg-error">{{ $message }}</small>@enderror
                         </div>
 
                         {{-- Kata Sandi --}}
@@ -976,25 +884,6 @@
                         </div>
                     </div>
 
-                    {{-- Peran Utama & Minat --}}
-                    <fieldset class="reg-role-box">
-                        <legend>Peran Utama &amp; Minat Ekosistem IoT (Pilih yang relevan)</legend>
-                        <div class="reg-role-grid">
-                            <label class="reg-role-chip">
-                                <input type="checkbox" name="interests[]" value="Peminjam Hardware Praktikum" @checked(in_array('Peminjam Hardware Praktikum', old('interests', [])))>
-                                <span>Peminjam Hardware Praktikum</span>
-                            </label>
-                            <label class="reg-role-chip">
-                                <input type="checkbox" name="interests[]" value="Pengembang Riset Skripsi" @checked(in_array('Pengembang Riset Skripsi', old('interests', [])))>
-                                <span>Pengembang Riset Skripsi</span>
-                            </label>
-                            <label class="reg-role-chip">
-                                <input type="checkbox" name="interests[]" value="Dosen / Pembimbing Lab" @checked(in_array('Dosen / Pembimbing Lab', old('interests', [])))>
-                                <span>Dosen / Pembimbing Lab</span>
-                            </label>
-                        </div>
-                    </fieldset>
-
                     {{-- Persetujuan --}}
                     <label class="reg-terms">
                         <input type="checkbox" name="terms" value="1" required>
@@ -1007,6 +896,16 @@
                         <span>Daftar &amp; Masuk Sekarang</span>
                     </button>
                 </form>
+
+                <p class="reg-login-line" style="margin-bottom:10px">Atau daftar cepat dengan akun pribadi</p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                    <a href="{{ route('google.redirect') }}" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;border:1px solid #dbe3ef;border-radius:12px;text-decoration:none;color:inherit;font-weight:700">
+                        <img src="{{ asset('logo/google.png') }}" alt="" width="20" height="20" style="object-fit:contain">Google (email pribadi)
+                    </a>
+                    <a href="{{ route('github.redirect') }}" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;border:1px solid #dbe3ef;border-radius:12px;text-decoration:none;color:inherit;font-weight:700">
+                        <img src="{{ asset('logo/github.png') }}" alt="" width="20" height="20" style="object-fit:contain">GitHub
+                    </a>
+                </div>
 
                 <p class="reg-login-line">
                     Sudah memiliki akun terdaftar? <a href="{{ route('login') }}">Masuk ke Akun Anda</a>

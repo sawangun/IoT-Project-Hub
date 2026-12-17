@@ -31,9 +31,15 @@ Route::get('/', function () {
 })->name('home');
 
 Route::view('/informasi-layanan', 'guest.service-info')->name('service.info');
+// Tentang Kami dapat dibuka siapa saja, sebelum maupun sesudah login.
+Route::view('/tentang-kami', 'pages.about')->name('about');
 
 // Autentikasi: guest = belum login, pengguna = akun biasa, admin = pengelola.
 Route::middleware("guest")->group(function () {
+    Route::get("/auth/sso", [\App\Http\Controllers\AuthController::class, "redirectToSso"])->name("sso.redirect");
+    Route::get("/auth/google", [\App\Http\Controllers\AuthController::class, "redirectToSso"])->defaults("provider", "google-umum")->name("google.redirect");
+    Route::get("/auth/github", [\App\Http\Controllers\AuthController::class, "redirectToSso"])->defaults("provider", "github")->name("github.redirect");
+    Route::get("/auth/sso/callback", [\App\Http\Controllers\AuthController::class, "handleSsoCallback"])->name("sso.callback");
     Route::get("/login", [\App\Http\Controllers\AuthController::class, "showLogin"])->name("login");
     Route::post("/login", [\App\Http\Controllers\AuthController::class, "login"])->name("login.store");
     Route::get("/register", [\App\Http\Controllers\AuthController::class, "showRegister"])->name("register");
@@ -44,6 +50,10 @@ Route::middleware('guest')->group(function () {
     Route::post('/forgot-password', [\App\Http\Controllers\AuthController::class, 'sendPasswordResetLink'])
         ->middleware('throttle:5,1')->name('password.email');
     Route::get('/reset-password', [\App\Http\Controllers\AuthController::class, 'showResetPassword'])->name('password.reset');
+});
+Route::middleware('auth')->group(function () {
+    Route::get('/lengkapi-profil', [\App\Http\Controllers\AuthController::class, 'showCompleteProfile'])->name('user.complete');
+    Route::post('/lengkapi-profil', [\App\Http\Controllers\AuthController::class, 'completeProfile'])->name('user.complete.store');
 });
 Route::post("/logout", [\App\Http\Controllers\AuthController::class, "logout"])->middleware("auth")->name("logout");
 
@@ -148,13 +158,13 @@ Route::middleware(['auth', 'role:pengguna'])->group(function () {
     Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
     Route::get('/projects/{project}', [ProjectController::class, 'show'])->whereNumber('project')->name('projects.show');
     Route::get('/kits-komponen', [UserPortalController::class, 'catalog'])->name('catalog.index');
-    Route::get('/peminjaman', [UserPortalController::class, 'borrowings'])->name('borrow.index');
-    Route::get('/peminjaman/ajukan/{project}', [UserPortalController::class, 'createBorrowing'])->whereNumber('project')->name('borrow.create');
-    Route::post('/peminjaman/ajukan/{project}', [UserPortalController::class, 'submitBorrowing'])->whereNumber('project')->name('borrow.submit');
-    Route::get('/peminjaman/{borrowing}/pengembalian', [UserPortalController::class, 'returnForm'])->whereNumber('borrowing')->name('borrow.return.form');
-    Route::get('/peminjaman/{borrowing}/tiket', [UserPortalController::class, 'borrowingTicket'])->whereNumber('borrowing')->name('borrow.ticket');
-    Route::post('/peminjaman', [UserPortalController::class, 'storeBorrowing'])->name('borrow.store');
-    Route::post('/peminjaman/{borrowing}/kembalikan', [UserPortalController::class, 'returnBorrowing'])->whereNumber('borrowing')->name('borrow.return');
+    Route::get('/peminjaman', [UserPortalController::class, 'borrowings'])->middleware('role:mahasiswa,dosen,admin')->name('borrow.index');
+    Route::get('/peminjaman/ajukan/{project}', [UserPortalController::class, 'createBorrowing'])->whereNumber('project')->middleware('role:mahasiswa,dosen,admin')->name('borrow.create');
+    Route::post('/peminjaman/ajukan/{project}', [UserPortalController::class, 'submitBorrowing'])->whereNumber('project')->middleware('role:mahasiswa,dosen,admin')->name('borrow.submit');
+    Route::get('/peminjaman/{borrowing}/pengembalian', [UserPortalController::class, 'returnForm'])->whereNumber('borrowing')->middleware('role:mahasiswa,dosen,admin')->name('borrow.return.form');
+    Route::get('/peminjaman/{borrowing}/tiket', [UserPortalController::class, 'borrowingTicket'])->whereNumber('borrowing')->middleware('role:mahasiswa,dosen,admin')->name('borrow.ticket');
+    Route::post('/peminjaman', [UserPortalController::class, 'storeBorrowing'])->middleware('role:mahasiswa,dosen,admin')->name('borrow.store');
+    Route::post('/peminjaman/{borrowing}/kembalikan', [UserPortalController::class, 'returnBorrowing'])->whereNumber('borrowing')->middleware('role:mahasiswa,dosen,admin')->name('borrow.return');
 
     // Halaman tambahan untuk role pengguna (tanpa role/vendor).
     Route::get('/riwayat-transaksi', [UserPortalController::class, 'history'])->name('user.history');
@@ -164,7 +174,6 @@ Route::middleware(['auth', 'role:pengguna'])->group(function () {
     Route::post('/checkout/{order}/pembayaran/cek', [UserPortalController::class, 'checkPayment'])->whereNumber('order')->middleware('throttle:12,1')->name('checkout.payment.check');
     Route::get('/checkout/{order}/simulasi-pembayaran', [UserPortalController::class, 'paymentSimulation'])->whereNumber('order')->name('checkout.simulation');
     Route::post('/checkout/{order}/simulasi-pembayaran/berhasil', [UserPortalController::class, 'simulatePaymentSuccess'])->whereNumber('order')->name('checkout.simulation.success');
-    Route::get('/tentang-kami', [UserPortalController::class, 'about'])->name('about');
 
 
 });

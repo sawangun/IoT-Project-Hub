@@ -28,13 +28,14 @@
         /* 1. HERO HEADER SECTION */
         .catalog-hero {
             position: relative;
-            overflow: hidden;
+            overflow: visible;
             padding: 36px 0 44px;
             background:
                 radial-gradient(circle at 86% 12%, rgba(37, 99, 235, 0.13), transparent 44%),
                 radial-gradient(circle at 10% 70%, rgba(14, 165, 233, 0.09), transparent 40%),
                 linear-gradient(180deg, #F1F6FF 0%, #F8FAFC 100%);
             border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+            z-index: 15;
         }
 
         .catalog-hero::before {
@@ -392,6 +393,8 @@
 
         /* SORT & HORIZONTAL FILTER CARD */
         .sort-and-summary-row {
+            position: relative;
+            z-index: 30;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
@@ -409,19 +412,6 @@
             color: var(--ct-muted);
         }
 
-        .sort-dropdown-inline {
-            background: #FFFFFF;
-            border: 1px solid var(--ct-border);
-            border-radius: 12px;
-            padding: 8px 14px;
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--ct-ink);
-            cursor: pointer;
-            outline: none;
-        }
-
         .results-counter-text {
             font-size: 13px;
             color: var(--ct-muted);
@@ -433,7 +423,9 @@
         }
 
         .horizontal-filter-card {
-            background: rgba(255, 255, 255, 0.94);
+            position: relative;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(12px);
             border: 1px solid var(--ct-border);
             border-radius: 24px;
@@ -504,28 +496,145 @@
             margin-bottom: 6px;
         }
 
-        .filter-select-box {
+        /* ================= MODERN CUSTOM DROPDOWN STYLING ================= */
+        .iot-select-wrapper {
+            position: relative;
+            display: inline-block;
             width: 100%;
+        }
+
+        .iot-select-wrapper.is-inline {
+            width: auto;
+            min-width: 245px;
+        }
+
+        .iot-select-trigger {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 15px;
             background: #F8FAFC;
-            border: 1px solid var(--ct-border);
-            border-radius: 13px;
-            padding: 10px 12px;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 14px;
             font-family: inherit;
             font-size: 13px;
             font-weight: 600;
-            color: var(--ct-ink);
+            color: #0F172A;
             cursor: pointer;
-            outline: none;
+            text-align: left;
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .filter-select-box:focus,
-        .filter-select-box:hover {
+        .iot-select-wrapper.is-inline .iot-select-trigger {
+            background: #FFFFFF;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .iot-select-trigger:hover {
             background: #FFFFFF;
             border-color: #93C5FD;
+            box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.16);
+        }
+
+        .iot-select-wrapper.open .iot-select-trigger {
+            background: #FFFFFF;
+            border-color: #2563EB;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .iot-select-label {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .iot-select-chevron {
+            width: 15px;
+            height: 15px;
+            color: #64748B;
+            flex-shrink: 0;
+            transition: transform 0.22s ease, color 0.22s ease;
+        }
+
+        .iot-select-wrapper.open .iot-select-chevron {
+            transform: rotate(180deg);
+            color: #2563EB;
+        }
+
+        .iot-select-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            min-width: 100%;
+            width: max-content;
+            max-width: 280px;
+            max-height: 260px;
+            overflow-y: auto;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 18px;
+            padding: 6px;
+            box-shadow: 0 20px 38px -10px rgba(15, 23, 42, 0.16), 0 4px 12px -4px rgba(37, 99, 235, 0.08);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px) scale(0.98);
+            transform-origin: top left;
+            transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .iot-select-wrapper.open .iot-select-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .iot-select-option {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 12px;
+            border: none;
+            background: transparent;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            color: #334155;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .iot-select-option:hover {
+            background: #F1F5F9;
+            color: #2563EB;
+        }
+
+        .iot-select-option.selected {
+            background: #EFF6FF;
+            color: #1D4ED8;
+            font-weight: 700;
+        }
+
+        .iot-select-check {
+            width: 15px;
+            height: 15px;
+            color: #2563EB;
+            flex-shrink: 0;
         }
 
         /* 2. FEATURED BUNDLE KIT BANNER */
         .catalog-main-content {
+            position: relative;
+            z-index: 1;
             padding: 36px 0 64px;
         }
 
@@ -1248,6 +1357,31 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* RESPONSIVE POLISH: Katalog Kit & Komponen */
+        @media (min-width: 641px) and (max-width: 1024px) {
+            .catalog-page-wrapper .container { padding-inline: 22px; }
+            .catalog-hero-grid { gap: 20px; }
+            .catalog-features-grid, .catalog-cards-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        }
+        @media (max-width: 640px) {
+            .catalog-page-wrapper .container { width: 100%; padding-inline: 14px; }
+            .catalog-hero { padding: 24px 0 26px; }
+            .catalog-hero-title { font-size: clamp(1.65rem,7vw,2.15rem); line-height: 1.13; }
+            .catalog-hero-subtitle { font-size: 13px; line-height: 1.65; }
+            .locker-status-card { width: 100%; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 10px; padding: 14px; border-radius: 16px; }
+            .locker-status-info { min-width: 0; }
+            .locker-status-info strong { overflow-wrap: anywhere; }
+            .btn-status-action { grid-column: 1/-1; width: 100%; min-height: 43px; display: flex; align-items: center; justify-content: center; }
+            .catalog-search-box { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px; padding: 11px; border-radius: 16px; }
+            .catalog-search-input { width: 100%; min-width: 0; min-height: 42px; font-size: 13px; }
+            .catalog-search-submit { grid-column: 1/-1; width: 100%; min-height: 46px; border-radius: 12px; }
+            .category-pills-wrapper { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding: 2px 1px 9px; scrollbar-width: thin; }
+            .category-pills-wrapper .cat-pill { flex: 0 0 auto; white-space: nowrap; }
+            .catalog-features-grid, .catalog-cards-grid, .steps-three-grid { grid-template-columns: minmax(0,1fr); gap: 13px; }
+            .catalog-cards-grid > *, .catalog-features-grid > * { min-width: 0; }
+            .catalog-page-wrapper button, .catalog-page-wrapper a { -webkit-tap-highlight-color: transparent; }
+        }
     </style>
 @endpush
 
@@ -1267,14 +1401,12 @@
     $activePriceRange = request('price_range', '');
     $activeSort = request('sort', 'popular');
 
-    // URL aman agar tidak error RouteNotFoundException
     $lockersUrl = Route::has('lockers.index') ? route('lockers.index') : url('/lockers');
     $checkoutBaseUrl = Route::has('user.checkout') ? route('user.checkout') : url('/checkout');
     $aiBaseUrl = Route::has('ai.index') ? route('ai.index') : url('/asisten-ai');
     $borrowUrl = Route::has('borrow.index') ? route('borrow.index') : url('/peminjaman');
     $loginUrl = Route::has('login') ? route('login') : url('/login');
 
-    // Ambil kategori unik dari database
     $categoriesFromDb = $componentsCollection
         ->pluck('category')
         ->merge($kitsCollection->pluck('category'))
@@ -1282,7 +1414,6 @@
         ->unique()
         ->values();
 
-    // Gabungkan data Kits & Components dari database
     $allItems = collect();
     foreach ($kitsCollection as $k) {
         $rawKImg = trim((string) ($k->image_url ?? $k->thumbnail_url ?? ''));
@@ -1330,7 +1461,6 @@
 
     $featuredKit = $allItems->firstWhere('item_type', 'kit');
 
-    // Filter Data
     $filteredItems = $allItems->filter(function ($item) use ($activeTab, $activeCategory, $searchQuery, $activeLocker, $activeStock, $activePriceRange) {
         if ($activeTab === 'kit' && $item->item_type !== 'kit') return false;
         if ($activeTab === 'component' && $item->item_type !== 'component') return false;
@@ -1362,7 +1492,6 @@
         return true;
     });
 
-    // Terapkan Sorting
     switch ($activeSort) {
         case 'price_asc':
             $filteredItems = $filteredItems->sortBy('price')->values();
@@ -1384,7 +1513,6 @@
     $totalCatalogCount = $allItems->count();
     $filteredCount = $filteredItems->count();
 
-    // Paginasi manual 9 item per halaman (grid 3x3)
     $perPage = 9;
     $currentPage = max(1, (int) request('page', 1));
     $paginatedItems = new \Illuminate\Pagination\LengthAwarePaginator(
@@ -1564,7 +1692,7 @@
                     <div class="sort-and-summary-row">
                         <div class="sort-control-inline">
                             <label for="sortSelect">Urutkan:</label>
-                            <select name="sort" id="sortSelect" class="sort-dropdown-inline" onchange="document.getElementById('catalogFilterForm').submit()">
+                            <select name="sort" id="sortSelect" class="sort-dropdown-inline" data-inline-select="true" onchange="document.getElementById('catalogFilterForm').submit()">
                                 <option value="popular" {{ $activeSort === 'popular' ? 'selected' : '' }}>Terpopuler &amp; Sering Dipakai</option>
                                 <option value="newest" {{ $activeSort === 'newest' ? 'selected' : '' }}>Terbaru Ditambahkan</option>
                                 <option value="price_asc" {{ $activeSort === 'price_asc' ? 'selected' : '' }}>Harga Terendah</option>
@@ -1917,4 +2045,97 @@
         </div>
     </section>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const selects = document.querySelectorAll('.catalog-page-wrapper select');
+
+    selects.forEach((select) => {
+        if (select.dataset.enhanced === 'true') return;
+        select.dataset.enhanced = 'true';
+        select.style.display = 'none';
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'iot-select-wrapper' + (select.dataset.inlineSelect === 'true' ? ' is-inline' : '');
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'iot-select-trigger';
+
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'iot-select-label';
+        labelSpan.textContent = select.options[select.selectedIndex]?.text || '';
+
+        const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        chevron.setAttribute('viewBox', '0 0 24 24');
+        chevron.setAttribute('fill', 'none');
+        chevron.setAttribute('stroke', 'currentColor');
+        chevron.setAttribute('stroke-width', '2.2');
+        chevron.classList.add('iot-select-chevron');
+        chevron.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />';
+
+        trigger.appendChild(labelSpan);
+        trigger.appendChild(chevron);
+
+        const menu = document.createElement('div');
+        menu.className = 'iot-select-menu';
+
+        const buildOptions = () => {
+            menu.innerHTML = '';
+            Array.from(select.options).forEach((opt, idx) => {
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'iot-select-option' + (idx === select.selectedIndex ? ' selected' : '');
+
+                const text = document.createElement('span');
+                text.textContent = opt.text;
+                item.appendChild(text);
+
+                if (idx === select.selectedIndex) {
+                    const check = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                    check.setAttribute('viewBox', '0 0 24 24');
+                    check.setAttribute('fill', 'none');
+                    check.setAttribute('stroke', 'currentColor');
+                    check.setAttribute('stroke-width', '2.5');
+                    check.classList.add('iot-select-check');
+                    check.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />';
+                    item.appendChild(check);
+                }
+
+                item.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    select.selectedIndex = idx;
+                    labelSpan.textContent = opt.text;
+                    wrapper.classList.remove('open');
+                    buildOptions();
+                    select.dispatchEvent(new Event('change', { bubbles: true }));
+                });
+
+                menu.appendChild(item);
+            });
+        };
+
+        buildOptions();
+
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.querySelectorAll('.iot-select-wrapper.open').forEach((other) => {
+                if (other !== wrapper) other.classList.remove('open');
+            });
+            wrapper.classList.toggle('open');
+        });
+
+        select.parentNode.insertBefore(wrapper, select);
+        wrapper.appendChild(select);
+        wrapper.appendChild(trigger);
+        wrapper.appendChild(menu);
+    });
+
+    document.addEventListener('click', () => {
+        document.querySelectorAll('.iot-select-wrapper.open').forEach((openWrapper) => {
+            openWrapper.classList.remove('open');
+        });
+    });
+});
+</script>
 @endsection

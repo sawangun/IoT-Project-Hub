@@ -28,13 +28,14 @@
         /* 1. HERO & FILTER SECTION */
         .projects-hero {
             position: relative;
-            overflow: hidden;
+            overflow: visible;
             padding: 36px 0 42px;
             background:
                 radial-gradient(circle at 86% 12%, rgba(37, 99, 235, 0.13), transparent 44%),
                 radial-gradient(circle at 10% 70%, rgba(14, 165, 233, 0.09), transparent 40%),
                 linear-gradient(180deg, #F1F6FF 0%, #F8FAFC 100%);
             border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            z-index: 15;
         }
 
         .projects-hero::before {
@@ -278,6 +279,8 @@
 
         /* SORT & SUMMARY ROW */
         .sort-and-summary-row {
+            position: relative;
+            z-index: 30;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
@@ -295,24 +298,6 @@
             color: var(--pj-muted);
         }
 
-        .sort-dropdown-inline {
-            background: #FFFFFF;
-            border: 1px solid var(--pj-border);
-            border-radius: 12px;
-            padding: 8px 14px;
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--pj-ink);
-            cursor: pointer;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        .sort-dropdown-inline:focus {
-            border-color: var(--pj-primary);
-        }
-
         .results-counter-text {
             font-size: 13px;
             color: var(--pj-muted);
@@ -325,7 +310,9 @@
 
         /* HORIZONTAL FILTER CARD */
         .horizontal-filter-card {
-            background: rgba(255, 255, 255, 0.94);
+            position: relative;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(12px);
             border: 1px solid var(--pj-border);
             border-radius: 24px;
@@ -402,29 +389,145 @@
             margin-bottom: 6px;
         }
 
-        .filter-select-box {
+        /* ================= MODERN CUSTOM DROPDOWN STYLING ================= */
+        .iot-select-wrapper {
+            position: relative;
+            display: inline-block;
             width: 100%;
+        }
+
+        .iot-select-wrapper.is-inline {
+            width: auto;
+            min-width: 245px;
+        }
+
+        .iot-select-trigger {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 15px;
             background: #F8FAFC;
-            border: 1px solid var(--pj-border);
-            border-radius: 13px;
-            padding: 10px 12px;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 14px;
             font-family: inherit;
             font-size: 13px;
             font-weight: 600;
-            color: var(--pj-ink);
+            color: #0F172A;
             cursor: pointer;
-            outline: none;
-            transition: all 0.2s ease;
+            text-align: left;
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .filter-select-box:focus,
-        .filter-select-box:hover {
+        .iot-select-wrapper.is-inline .iot-select-trigger {
+            background: #FFFFFF;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .iot-select-trigger:hover {
             background: #FFFFFF;
             border-color: #93C5FD;
+            box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.16);
+        }
+
+        .iot-select-wrapper.open .iot-select-trigger {
+            background: #FFFFFF;
+            border-color: #2563EB;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .iot-select-label {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .iot-select-chevron {
+            width: 15px;
+            height: 15px;
+            color: #64748B;
+            flex-shrink: 0;
+            transition: transform 0.22s ease, color 0.22s ease;
+        }
+
+        .iot-select-wrapper.open .iot-select-chevron {
+            transform: rotate(180deg);
+            color: #2563EB;
+        }
+
+        .iot-select-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            min-width: 100%;
+            width: max-content;
+            max-width: 280px;
+            max-height: 260px;
+            overflow-y: auto;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 18px;
+            padding: 6px;
+            box-shadow: 0 20px 38px -10px rgba(15, 23, 42, 0.16), 0 4px 12px -4px rgba(37, 99, 235, 0.08);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px) scale(0.98);
+            transform-origin: top left;
+            transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .iot-select-wrapper.open .iot-select-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .iot-select-option {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 12px;
+            border: none;
+            background: transparent;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            color: #334155;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .iot-select-option:hover {
+            background: #F1F5F9;
+            color: #2563EB;
+        }
+
+        .iot-select-option.selected {
+            background: #EFF6FF;
+            color: #1D4ED8;
+            font-weight: 700;
+        }
+
+        .iot-select-check {
+            width: 15px;
+            height: 15px;
+            color: #2563EB;
+            flex-shrink: 0;
         }
 
         /* 2. PROJECTS CARDS GRID (3x3 ORGANIC CARDS) */
         .projects-main-content {
+            position: relative;
+            z-index: 1;
             padding: 38px 0 84px;
         }
 
@@ -803,7 +906,6 @@
 @php
     use Illuminate\Support\Facades\Route;
 
-    // Normalisasi data dari Controller agar aman & sesuai database Supabase
     $rawProjects = $allDbProjects ?? $projects ?? collect();
     if ($rawProjects instanceof \Illuminate\Pagination\AbstractPaginator) {
         $projectsCollection = collect($rawProjects->items());
@@ -825,18 +927,15 @@
     $activeLockerLocation = request('locker', '');
     $activeSort = request('sort', 'popular');
 
-    // URL aman agar tidak terkena RouteNotFoundException
     $loginUrl = Route::has('login') ? route('login') : url('/login');
     $borrowBaseUrl = Route::has('borrow.index') ? route('borrow.index') : url('/peminjaman');
     $aiBaseUrl = Route::has('ai.index') ? route('ai.index') : url('/asisten-ai');
 
-    // Ambil opsi filter unik dari isi database proyek
     $categoriesFromDb = $projectsCollection->pluck('category')->filter()->unique()->values();
     $mcusFromDb = $projectsCollection->pluck('microcontroller')->filter()->unique()->values();
     $protocolsFromDb = $projectsCollection->pluck('protocol')->filter()->unique()->values();
     $difficultiesFromDb = $projectsCollection->pluck('difficulty')->filter()->unique()->values();
 
-    // Filter Data Proyek
     $filteredProjects = $projectsCollection->filter(function ($project) use (
         $activeCategory,
         $searchQuery,
@@ -897,7 +996,6 @@
         return true;
     });
 
-    // Terapkan Sorting
     switch ($activeSort) {
         case 'newest':
             $filteredProjects = $filteredProjects->sortByDesc('id')->values();
@@ -920,7 +1018,6 @@
     $totalProjectsCount = $projectsCollection->count();
     $filteredCount = $filteredProjects->count();
 
-    // Paginasi 9 item per halaman (Grid 3x3)
     $perPage = 9;
     $currentPage = max(1, (int) request('page', 1));
     $paginatedProjects = new \Illuminate\Pagination\LengthAwarePaginator(
@@ -1009,7 +1106,7 @@
                 <div class="sort-and-summary-row">
                     <div class="sort-control-inline">
                         <label for="sortSelect">Urutkan:</label>
-                        <select name="sort" id="sortSelect" class="sort-dropdown-inline" onchange="document.getElementById('projectsFilterForm').submit()">
+                        <select name="sort" id="sortSelect" class="sort-dropdown-inline" data-inline-select="true" onchange="document.getElementById('projectsFilterForm').submit()">
                             <option value="popular" {{ $activeSort === 'popular' ? 'selected' : '' }}>Terpopuler &amp; Sering Dipinjam</option>
                             <option value="newest" {{ $activeSort === 'newest' ? 'selected' : '' }}>Terbaru Ditambahkan</option>
                             <option value="rating" {{ $activeSort === 'rating' ? 'selected' : '' }}>Rating Tertinggi</option>
@@ -1294,4 +1391,97 @@
         </div>
     </section>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const selects = document.querySelectorAll('.projects-page-wrapper select');
+
+    selects.forEach((select) => {
+        if (select.dataset.enhanced === 'true') return;
+        select.dataset.enhanced = 'true';
+        select.style.display = 'none';
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'iot-select-wrapper' + (select.dataset.inlineSelect === 'true' ? ' is-inline' : '');
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'iot-select-trigger';
+
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'iot-select-label';
+        labelSpan.textContent = select.options[select.selectedIndex]?.text || '';
+
+        const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        chevron.setAttribute('viewBox', '0 0 24 24');
+        chevron.setAttribute('fill', 'none');
+        chevron.setAttribute('stroke', 'currentColor');
+        chevron.setAttribute('stroke-width', '2.2');
+        chevron.classList.add('iot-select-chevron');
+        chevron.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />';
+
+        trigger.appendChild(labelSpan);
+        trigger.appendChild(chevron);
+
+        const menu = document.createElement('div');
+        menu.className = 'iot-select-menu';
+
+        const buildOptions = () => {
+            menu.innerHTML = '';
+            Array.from(select.options).forEach((opt, idx) => {
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'iot-select-option' + (idx === select.selectedIndex ? ' selected' : '');
+
+                const text = document.createElement('span');
+                text.textContent = opt.text;
+                item.appendChild(text);
+
+                if (idx === select.selectedIndex) {
+                    const check = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                    check.setAttribute('viewBox', '0 0 24 24');
+                    check.setAttribute('fill', 'none');
+                    check.setAttribute('stroke', 'currentColor');
+                    check.setAttribute('stroke-width', '2.5');
+                    check.classList.add('iot-select-check');
+                    check.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />';
+                    item.appendChild(check);
+                }
+
+                item.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    select.selectedIndex = idx;
+                    labelSpan.textContent = opt.text;
+                    wrapper.classList.remove('open');
+                    buildOptions();
+                    select.dispatchEvent(new Event('change', { bubbles: true }));
+                });
+
+                menu.appendChild(item);
+            });
+        };
+
+        buildOptions();
+
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.querySelectorAll('.iot-select-wrapper.open').forEach((other) => {
+                if (other !== wrapper) other.classList.remove('open');
+            });
+            wrapper.classList.toggle('open');
+        });
+
+        select.parentNode.insertBefore(wrapper, select);
+        wrapper.appendChild(select);
+        wrapper.appendChild(trigger);
+        wrapper.appendChild(menu);
+    });
+
+    document.addEventListener('click', () => {
+        document.querySelectorAll('.iot-select-wrapper.open').forEach((openWrapper) => {
+            openWrapper.classList.remove('open');
+        });
+    });
+});
+</script>
 @endsection

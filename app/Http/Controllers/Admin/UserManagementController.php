@@ -40,6 +40,7 @@ class UserManagementController extends Controller
             'researchProjects'=>DB::table('projects')->whereIn('status',['pending','published'])->count(),
             'overdueBorrowings'=>DB::table('borrowings')->where('status','overdue')->count(),
             'studentUsers'=>DB::table('profiles')->where('role','mahasiswa')->count(),
+            'lecturerUsers'=>DB::table('profiles')->where('role','dosen')->count(),
             'generalUsers'=>DB::table('profiles')->where('role','umum')->count(),
             'adminUsers'=>DB::table('profiles')->where('role','admin')->count(),
         ]);
@@ -54,7 +55,7 @@ class UserManagementController extends Controller
             'identity'=>['nullable','string','max:50'],
             'email'=>['required','email','max:160'],
             'phone'=>['nullable','string','max:30'],
-            'role'=>['required','in:mahasiswa,umum'],
+            'role'=>['required','in:mahasiswa,dosen,umum'],
             'password'=>['required','string','min:8','max:72'],
         ]);
         $url=rtrim((string)config('services.supabase.url'),'/');

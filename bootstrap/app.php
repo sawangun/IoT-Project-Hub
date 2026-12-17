@@ -15,6 +15,11 @@ return Application::configure(basePath: dirname(__DIR__))
         if (env('RENDER') === true || env('RENDER') === 'true') {
             $middleware->trustProxies(at: '*', headers: Request::HEADER_X_FORWARDED_PROTO);
         }
+        $middleware->web(append: [\App\Http\Middleware\KeepSupabaseSession::class]);
+        $middleware->prependToPriorityList(
+            before: \Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests::class,
+            prepend: \App\Http\Middleware\KeepSupabaseSession::class,
+        );
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
         ]);

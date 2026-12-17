@@ -1013,6 +1013,28 @@
             height: 290px;
         }
     }
+
+    /* RESPONSIVE POLISH: alamat resmi laboratorium & smart locker */
+    @media (min-width: 561px) and (max-width: 960px) {
+        .ab-location-header { align-items: flex-start; flex-direction: column; padding: 22px; }
+        .ab-address-left { max-width: 100%; }
+        .ab-address-actions { width: 100%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+        .ab-address-actions > * { justify-content: center; min-height: 44px; }
+    }
+    @media (max-width: 560px) {
+        .ab-location-card { border-radius: 19px; margin-inline: 0; }
+        .ab-location-header { display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding: 17px 14px; }
+        .ab-address-left { display: flex; align-items: flex-start; gap: 11px; width: 100%; min-width: 0; }
+        .ab-address-pin { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; }
+        .ab-address-text { min-width: 0; overflow-wrap: anywhere; }
+        .ab-address-text small { font-size: 9px; line-height: 1.45; letter-spacing: .045em; }
+        .ab-address-text strong { font-size: 14px; line-height: 1.45; }
+        .ab-address-text p { font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+        .ab-address-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; width: 100%; }
+        .ab-address-actions > * { display: inline-flex; justify-content: center; align-items: center; gap: 6px; min-width: 0; min-height: 44px; padding: 9px 8px; border-radius: 11px; font-size: 11px; text-align: center; white-space: normal; }
+        .ab-map-embed-wrap { height: 260px; min-height: 260px; }
+        .ab-map-embed-wrap iframe { width: 100%; height: 100%; }
+    }
 </style>
 
 <div class="ab-page">
@@ -1032,13 +1054,18 @@
                     <p>IoT Project Hub adalah ekosistem terbuka di kampus yang mengintegrasikan repositori open-hardware, katalog komponen teruji, dan akses smart locker untuk mempercepat siklus prototipe mahasiswa tanpa hambatan birokrasi.</p>
 
                     <div class="ab-hero-actions">
-                        <a class="ab-btn ab-btn-primary" href="{{ route('projects.index') }}">
-                            <span>Jelajahi Ekosistem</span>
+                        <a class="ab-btn ab-btn-primary" href="{{ auth()->check() ? route('projects.index') : route('register') }}">
+                            <span>{{ auth()->check() ? 'Jelajahi Ekosistem' : 'Daftar & Mulai Gratis' }}</span>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                         </a>
                         <a class="ab-btn ab-btn-outline" href="#lokasi-kampus">Peta &amp; Alamat Kampus</a>
                         <a class="ab-btn ab-btn-outline" href="#team">Tim Pengembang</a>
                     </div>
+                    @guest
+                        <p style="margin:16px 0 0;font-size:13px;line-height:1.6;opacity:.85;">
+                            ✨ Setelah masuk, Anda juga bisa memakai <strong>Asisten AI</strong> untuk merancang rangkaian dan mengecek komponen. <a href="{{ route('login') }}" style="font-weight:700;text-decoration:underline;color:inherit;">Masuk sekarang</a>
+                        </p>
+                    @endguest
                 </div>
 
                 <div class="ab-status-card">
@@ -1293,75 +1320,37 @@
                     </article>
                 </div>
 
-                {{-- 4 Tim Pengembang --}}
+                {{-- Tim Pengembang. Isi 'github' dengan username GitHub masing-masing (tanpa @); tombol baru muncul kalau terisi. --}}
+                @php
+                    $devTeam = [
+                        ['name' => 'Della Friska Ardiana',            'role' => 'Tim Pengembang Platform', 'github' => ''],
+                        ['name' => 'Maria Olivia Bale Huar Noning',   'role' => 'Tim Pengembang Platform', 'github' => ''],
+                        ['name' => 'Moch. Raditya Wiryateja',         'role' => 'Tim Pengembang Platform', 'github' => ''],
+                        ['name' => 'Putri Maharani',                  'role' => 'Tim Pengembang Platform', 'github' => ''],
+                    ];
+                @endphp
                 <div class="ab-devs-grid">
-                    {{-- Pengembang 1 --}}
-                    <article class="ab-dev-card">
-                        <div>
-                            <div class="ab-dev-avatar">RP</div>
-                            <span class="ab-dev-role">Lead Full-Stack Developer</span>
-                            <h3>Rafi Pratama</h3>
-                            <div class="ab-dev-academic">
-                                <span>S1 Teknik Informatika</span>
-                                <small>Universitas Sebelas April (UNSAP)</small>
+                    @foreach ($devTeam as $dev)
+                        @php
+                            $initials = collect(preg_split('/\s+/', trim($dev['name'])))->take(2)->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('');
+                        @endphp
+                        <article class="ab-dev-card">
+                            <div>
+                                <div class="ab-dev-avatar">{{ $initials }}</div>
+                                <span class="ab-dev-role">{{ $dev['role'] }}</span>
+                                <h3>{{ $dev['name'] }}</h3>
+                                <div class="ab-dev-academic">
+                                    <small>Universitas Sebelas April (UNSAP)</small>
+                                </div>
                             </div>
-                        </div>
-                        <a class="ab-github-btn" href="https://github.com/rafipratama" target="_blank" rel="noopener noreferrer">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                            <span>@rafipratama</span>
-                        </a>
-                    </article>
-
-                    {{-- Pengembang 2 --}}
-                    <article class="ab-dev-card">
-                        <div>
-                            <div class="ab-dev-avatar">KA</div>
-                            <span class="ab-dev-role">IoT &amp; Firmware Engineer</span>
-                            <h3>Kovin Adrian</h3>
-                            <div class="ab-dev-academic">
-                                <span>S1 Teknik Informatika</span>
-                                <small>Universitas Sebelas April (UNSAP)</small>
-                            </div>
-                        </div>
-                        <a class="ab-github-btn" href="https://github.com/kovinadrian" target="_blank" rel="noopener noreferrer">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                            <span>@kovinadrian</span>
-                        </a>
-                    </article>
-
-                    {{-- Pengembang 3 --}}
-                    <article class="ab-dev-card">
-                        <div>
-                            <div class="ab-dev-avatar">NA</div>
-                            <span class="ab-dev-role">UI/UX &amp; Frontend Developer</span>
-                            <h3>Nabila Anindya</h3>
-                            <div class="ab-dev-academic">
-                                <span>S1 Sistem Informasi</span>
-                                <small>Universitas Sebelas April (UNSAP)</small>
-                            </div>
-                        </div>
-                        <a class="ab-github-btn" href="https://github.com/nabilaanindya" target="_blank" rel="noopener noreferrer">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                            <span>@nabilaanindya</span>
-                        </a>
-                    </article>
-
-                    {{-- Pengembang 4 --}}
-                    <article class="ab-dev-card">
-                        <div>
-                            <div class="ab-dev-avatar">DM</div>
-                            <span class="ab-dev-role">Backend &amp; Smart Locker QA</span>
-                            <h3>Dimas Maulana</h3>
-                            <div class="ab-dev-academic">
-                                <span>S1 Teknik Informatika</span>
-                                <small>Universitas Sebelas April (UNSAP)</small>
-                            </div>
-                        </div>
-                        <a class="ab-github-btn" href="https://github.com/dimasmaulana" target="_blank" rel="noopener noreferrer">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                            <span>@dimasmaulana</span>
-                        </a>
-                    </article>
+                            @if (! empty($dev['github']))
+                                <a class="ab-github-btn" href="https://github.com/{{ $dev['github'] }}" target="_blank" rel="noopener noreferrer">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                                    <span>&#64;{{ $dev['github'] }}</span>
+                                </a>
+                            @endif
+                        </article>
+                    @endforeach
                 </div>
             </section>
 
@@ -1378,8 +1367,8 @@
                 </div>
 
                 <div class="ab-cta-action">
-                    <a class="ab-btn ab-btn-white" href="{{ route('projects.index') }}">
-                        <span>Jelajahi Proyek</span>
+                    <a class="ab-btn ab-btn-white" href="{{ auth()->check() ? route('projects.index') : route('register') }}">
+                        <span>{{ auth()->check() ? 'Jelajahi Proyek' : 'Daftar Akun Gratis' }}</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </a>
                 </div>

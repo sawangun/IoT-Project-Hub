@@ -689,3 +689,31 @@
         margin-left: 0;
     }
 }
+/* RESPONSIVE POLISH: Jelajahi Project */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .horizontal-filter-card { padding: 22px; border-radius: 20px; }
+  .filter-dropdowns-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .projects-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter-card-header { align-items: center; }
+}
+@media (max-width: 640px) {
+  .horizontal-filter-card { padding: 18px 15px; border-radius: 20px; margin-inline: 0; }
+  .filter-card-header { display: flex; flex-direction: column; align-items: stretch; gap: 13px; margin-bottom: 17px; }
+  .filter-card-title { width: 100%; display: flex; flex-wrap: wrap; gap: 9px; font-size: 1rem; }
+  .reset-filter-link { margin-left: auto; padding: 8px 12px; border-radius: 999px; background: #eff6ff; white-space: nowrap; }
+  .btn-apply-filter-pill { display: flex; width: 100%; min-height: 48px; justify-content: center; align-items: center; padding: 12px 16px; border-radius: 14px; background: linear-gradient(135deg,#2563eb,#1d4ed8) !important; color: #fff !important; font-size: 14px; font-weight: 800; opacity: 1 !important; box-shadow: 0 8px 18px rgba(37,99,235,.22); }
+  .filter-dropdowns-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 15px; }
+  .filter-field-group { min-width: 0; gap: 7px; }
+  .filter-field-group label { font-size: 11px; line-height: 1.4; letter-spacing: .045em; }
+  .filter-select-box { width: 100%; min-height: 52px; padding: 0 14px; border-radius: 14px; font-size: 14px; }
+  .sort-and-summary-row { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+  .sort-control-inline { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 9px; }
+  .sort-dropdown-inline { width: 100%; min-width: 0; min-height: 46px; }
+  .results-counter-text { margin: 0; font-size: 13px; line-height: 1.5; }
+  .category-pills-wrapper { display: flex; flex-wrap: nowrap; overflow-x: auto; padding: 2px 1px 8px; margin-right: -2px; scrollbar-width: thin; }
+  .cat-pill { flex: 0 0 auto; white-space: nowrap; }
+  .projects-search-box { gap: 8px; border-radius: 16px; }
+  .projects-search-input { min-height: 42px; }
+  .projects-search-submit { min-height: 46px; border-radius: 12px; }
+  .projects-cards-grid { grid-template-columns: minmax(0,1fr); gap: 15px; }
+}

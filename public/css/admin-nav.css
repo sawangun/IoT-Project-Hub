@@ -1,0 +1,34 @@
+/* Hamburger dan sidebar admin untuk semua ukuran layar. Muat paling akhir. */
+.admin-body .admin-topbar .menu-toggle{display:grid;place-items:center;flex:none;width:44px;height:44px;min-width:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);cursor:pointer}
+.admin-body .menu-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.admin-body .admin-topbar{justify-content:flex-start}
+.admin-body .sidebar-close{display:none}
+.admin-backdrop{display:none}
+
+/* Laptop/desktop: hamburger menyembunyikan atau menampilkan sidebar */
+@media (min-width:901px){
+  .admin-body .admin-sidebar{transition:transform .25s,visibility .25s}
+  .admin-body .admin-main{transition:margin-left .25s}
+  .sidebar-collapsed .admin-body .admin-sidebar{transform:translateX(-100%);visibility:hidden}
+  .sidebar-collapsed .admin-body .admin-main{margin-left:0}
+}
+
+/* HP dan tablet: sidebar jadi laci yang menimpa halaman */
+@media (max-width:900px){
+  .admin-body .admin-sidebar{position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;width:min(280px,85vw);height:100vh;height:100dvh;max-height:none;padding:18px 14px;gap:0;overflow-y:auto;overscroll-behavior:contain;z-index:100;transform:translateX(-100%);visibility:hidden;transition:transform .25s,visibility .25s}
+  .admin-body .admin-sidebar.sidebar-open{transform:translateX(0);visibility:visible;box-shadow:0 0 40px rgba(7,20,60,.35)}
+  .admin-body .admin-main{margin:0;width:100%}
+  .admin-body .admin-brand{padding:0 48px 18px 4px}
+  .admin-body .sidebar-caption{display:block}
+  .admin-body .admin-nav{display:grid;gap:2px;overflow:visible;padding:0;margin:0 0 16px}
+  .admin-body .admin-nav a{min-height:44px;font-size:13px;padding:0 12px}
+  .admin-body .sidebar-bottom{display:grid;flex-shrink:0}
+  .admin-body .sidebar-bottom a{min-height:44px}
+  .admin-body .sidebar-close{display:grid;place-items:center;position:absolute;top:14px;right:10px;width:40px;height:40px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+  .admin-backdrop{display:block;position:fixed;inset:0;z-index:90;background:rgba(10,20,45,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+  .admin-backdrop.is-visible{opacity:1;pointer-events:auto}
+  .admin-body.drawer-open{overflow:hidden}
+  .admin-body .mobile-brand{display:flex;min-width:0}
+  .admin-body .mobile-brand strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:360px){.admin-body .mobile-brand{display:none}}

@@ -1,11 +1,13 @@
 <header class="admin-topbar admin-topbar-unified">
+    <button class="menu-toggle" type="button" aria-controls="adminSidebar" aria-expanded="false" aria-label="Buka atau tutup menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
     <div class="mobile-brand">
-        <button class="menu-toggle" type="button" onclick="document.getElementById('adminSidebar')?.classList.toggle('sidebar-open')" aria-label="Buka menu">☰</button>
         <strong>Sawangun Admin</strong>
     </div>
 
     <form class="topbar-search admin-global-search" role="search" method="GET" action="{{ route('admin.borrowings.index') }}">
-        <span aria-hidden="true">⌕</span>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4"/></svg>
         <input type="search" name="q" aria-label="Cari peminjaman berdasarkan proyek, peminjam, atau kode" placeholder="Cari proyek, peminjam, atau kode pinjaman" autocomplete="off">
         <kbd>Ctrl K</kbd>
     </form>
@@ -19,7 +21,7 @@
             <button class="admin-profile-trigger" type="button" aria-haspopup="true" aria-expanded="false">
                 <span class="user-avatar admin-avatar">AD</span>
                 <span class="user-meta admin-profile-copy"><strong>{{ auth()->user()->name ?? 'Admin' }}</strong><small>Administrator</small></span>
-                <span class="admin-profile-chevron">⌄</span>
+                <span class="admin-profile-chevron"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
             </button>
             <div class="admin-profile-dropdown" role="menu">
                 <div class="admin-profile-dropdown-head">

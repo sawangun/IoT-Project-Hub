@@ -38,6 +38,7 @@
                     Asisten AI
                 </a>
 
+                @if(auth()->user()?->role !== 'umum')
                 <div class="gh-dropdown" id="globalPeminjamanDropdown">
                     <button type="button"
                             class="gh-dropdown-trigger {{ request()->routeIs('borrow.*', 'user.history') ? 'active' : '' }}"
@@ -97,12 +98,19 @@
                         </a>
                     </div>
                 </div>
+                @endif
 
                 <a href="{{ Route::has('about') ? route('about') : url('/tentang-kami') }}"
                    class="{{ request()->routeIs('about') ? 'active' : '' }}">
                     Tentang Kami
                 </a>
-            </nav>
+            
+                <form action="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}" method="GET" class="gh-search-box gh-mobile-search" role="search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="search" id="navSearchInputMobile" name="q" placeholder="Cari proyek, kit, atau komponen..." value="{{ request('q') }}" aria-label="Cari proyek, kit, atau komponen">
+                    <button type="submit" aria-label="Cari">Cari</button>
+                </form>
+</nav>
 
             <div class="gh-nav-actions">
                 <form action="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}" method="GET" class="gh-search-box">
@@ -168,20 +176,10 @@
             {{-- NAVBAR SAAT GUEST --}}
             <nav class="gh-nav-links" id="ghNavMenu">
                 <a href="{{ url('/') }}" class="{{ request()->is('/') ? 'active' : '' }}">Beranda</a>
-                <a href="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}" class="{{ request()->routeIs('projects.*') ? 'active' : '' }}">Jelajahi Project</a>
-                <a href="{{ Route::has('catalog.index') ? route('catalog.index') : url('/kits-komponen') }}" class="{{ request()->routeIs('catalog.*') ? 'active' : '' }}">Kit & Komponen</a>
-                <a href="{{ url('/#cara-kerja') }}">Peminjaman Mandiri</a>
                 <a href="{{ Route::has('about') ? route('about') : url('/tentang-kami') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">Tentang Kami</a>
-            </nav>
+</nav>
 
             <div class="gh-nav-actions">
-                <form action="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}" method="GET" class="gh-search-box">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-                    </svg>
-                    <input type="text" id="navSearchInput" name="q" placeholder="Cari..." value="{{ request('q') }}">
-                    <kbd>Ctrl K</kbd>
-                </form>
                 <a href="{{ Route::has('login') ? route('login') : url('/login') }}" class="gh-btn-ghost">Masuk</a>
                 <a href="{{ Route::has('register') ? route('register') : url('/register') }}" class="gh-btn-primary">Daftar Akun</a>
             </div>
@@ -241,8 +239,19 @@
     document.addEventListener('keydown', function (e) {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
             e.preventDefault();
-            const searchInput = document.getElementById('navSearchInput');
-            if (searchInput) searchInput.focus();
+            const desktopSearch = document.getElementById('navSearchInput');
+            const mobileSearch = document.getElementById('navSearchInputMobile');
+            const isVisible = (el) => el && el.getClientRects().length > 0;
+            const searchInput = isVisible(desktopSearch) ? desktopSearch : mobileSearch;
+            if (searchInput) {
+                const header = document.querySelector('.gh-navbar');
+                if (header && window.matchMedia('(max-width: 1024px)').matches) {
+                    header.classList.add('gh-nav-open');
+                    const toggle = document.getElementById('ghNavToggle');
+                    if (toggle) toggle.setAttribute('aria-expanded', 'true');
+                }
+                searchInput.focus();
+            }
         }
     });
 </script>

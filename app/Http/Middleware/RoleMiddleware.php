@@ -18,20 +18,26 @@ class RoleMiddleware
         }
 
         $role = (string) $user->role;
+
+        if ($user->needsProfile()) {
+            return redirect()->route('user.complete');
+        }
         // Admin boleh membuka halaman area pengguna juga. Sebaliknya, role pengguna
         // tidak memperoleh akses ke halaman admin karena grup admin tetap role:admin.
         $allowed = in_array($role, $roles, true)
-            || (in_array('pengguna', $roles, true) && in_array($role, ['mahasiswa', 'umum'], true))
+            || (in_array('pengguna', $roles, true) && in_array($role, ['mahasiswa', 'dosen', 'umum'], true))
             || ($role === 'admin' && in_array('pengguna', $roles, true));
 
         if (! $allowed) {
+            abort_if($role === 'umum' && in_array('mahasiswa', $roles, true), 403, 'Peminjaman khusus civitas UNSAP. Anda tetap bisa membeli komponen dan melihat proyek.');
+
             // Send authenticated users to the area appropriate for their role
             // instead of showing an authorization error or exposing another role's pages.
             if ($role === 'admin' && Route::has('admin.dashboard')) {
                 return redirect()->route('admin.dashboard');
             }
 
-            if (in_array($role, ['mahasiswa', 'umum', 'pengguna'], true) && Route::has('dashboard')) {
+            if (in_array($role, ['mahasiswa', 'dosen', 'umum', 'pengguna'], true) && Route::has('dashboard')) {
                 return redirect()->route('dashboard');
             }
 

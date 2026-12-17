@@ -1111,6 +1111,7 @@
                         <small>Email dikelola melalui autentikasi akun.</small>
                     </label>
 
+                    @if($user->role !== 'umum')
                     <label class="up-field">
                         <span class="up-field-label">NIM / Identitas</span>
                         <div class="up-input-wrap">
@@ -1121,6 +1122,7 @@
                         </div>
                         @error('nim')<small class="field-error">{{ $message }}</small>@enderror
                     </label>
+                    @endif
 
                     <label class="up-field">
                         <span class="up-field-label">Nomor telepon</span>

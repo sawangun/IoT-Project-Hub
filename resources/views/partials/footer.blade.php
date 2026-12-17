@@ -177,7 +177,7 @@
                     <strong>IoT Project Hub</strong>
                 </span>
             </a>
-            <p>Pusat kolaborasi riset, repositori open-hardware, dan peminjaman kit IoT mandiri berbasis smart locker untuk mendukung inovasi teknologi mahasiswa kampus.</p>
+            <p>Pusat kolaborasi riset, repositori open-hardware, dan peminjaman kit IoT berbasis smart locker untuk mendukung inovasi teknologi mahasiswa dan dosen kampus.</p>
             <div class="gh-footer-loc">
                 <span class="gh-loc-dot" aria-hidden="true"></span>
                 <div>
@@ -190,38 +190,55 @@
         <div class="gh-footer-col">
             <h4>Navigasi Utama</h4>
             <a href="{{ auth()->check() && Route::has('dashboard') ? route('dashboard') : url('/') }}">Beranda Utama</a>
-            <a href="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}">Jelajahi Project</a>
-            <a href="{{ Route::has('catalog.index') ? route('catalog.index') : url('/kits-komponen') }}">Kit &amp; Komponen</a>
             @auth
+                <a href="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}">Jelajahi Project</a>
+                <a href="{{ Route::has('catalog.index') ? route('catalog.index') : url('/kits-komponen') }}">Kit &amp; Komponen</a>
                 <a href="{{ Route::has('ai.index') ? route('ai.index') : url('/asisten-ai') }}">Asisten AI</a>
+            @else
+                <a href="{{ url('/#asisten-ai') }}">Asisten AI</a>
             @endauth
             <a href="{{ Route::has('about') ? route('about') : url('/tentang-kami') }}">Tentang Kami</a>
         </div>
 
-        <div class="gh-footer-col">
-            <h4>Kategori IoT</h4>
-            <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Smart Agriculture']) : url('/projects?category=Smart+Agriculture') }}">Smart Agriculture</a>
-            <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Smart Home']) : url('/projects?category=Smart+Home') }}">Otomasi Rumah &amp; Gedung</a>
-            <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Computer Vision']) : url('/projects?category=Computer+Vision') }}">Edge AI &amp; Computer Vision</a>
-            <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Biomedical']) : url('/projects?category=Biomedical') }}">Biomedical &amp; Wearable</a>
-            <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Telemetry']) : url('/projects?category=Telemetry') }}">LoRaWAN &amp; Telemetri</a>
-        </div>
-
-        <div class="gh-footer-col">
-            <h4>Layanan Peminjaman</h4>
-            <a href="{{ Route::has('borrow.index') ? route('borrow.index') : url('/peminjaman') }}">Peminjaman Berlangsung</a>
-            <a href="{{ Route::has('user.history') ? route('user.history') : url('/riwayat-transaksi') }}">Riwayat Peminjaman</a>
-            <a href="{{ url('/#cara-kerja') }}">Panduan Peminjaman</a>
-            <a href="{{ route('borrow.index', ['tab' => 'tersedia']) }}">Cari Perangkat</a>
-        </div>
+        @auth
+            <div class="gh-footer-col">
+                <h4>Kategori IoT</h4>
+                <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Smart Agriculture']) : url('/projects?category=Smart+Agriculture') }}">Smart Agriculture</a>
+                <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Smart Home']) : url('/projects?category=Smart+Home') }}">Otomasi Rumah &amp; Gedung</a>
+                <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Computer Vision']) : url('/projects?category=Computer+Vision') }}">Edge AI &amp; Computer Vision</a>
+                <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Biomedical']) : url('/projects?category=Biomedical') }}">Biomedical &amp; Wearable</a>
+                <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Telemetry']) : url('/projects?category=Telemetry') }}">LoRaWAN &amp; Telemetri</a>
+            </div>
+            <div class="gh-footer-col">
+                <h4>Layanan Peminjaman</h4>
+                <a href="{{ Route::has('borrow.index') ? route('borrow.index') : url('/peminjaman') }}">Peminjaman Berlangsung</a>
+                <a href="{{ Route::has('user.history') ? route('user.history') : url('/riwayat-transaksi') }}">Riwayat Peminjaman</a>
+                <a href="{{ url('/#cara-kerja') }}">Panduan Peminjaman</a>
+                <a href="{{ route('borrow.index', ['tab' => 'tersedia']) }}">Cari Perangkat</a>
+            </div>
+        @else
+            <div class="gh-footer-col">
+                <h4>Akun</h4>
+                <a href="{{ Route::has('login') ? route('login') : url('/login') }}">Masuk</a>
+                <a href="{{ Route::has('register') ? route('register') : url('/register') }}">Daftar Akun</a>
+                <a href="{{ Route::has('password.request') ? route('password.request') : url('/forgot-password') }}">Lupa Kata Sandi</a>
+            </div>
+            <div class="gh-footer-col">
+                <h4>Informasi Layanan</h4>
+                <a href="{{ url('/#cara-kerja') }}">Alur Peminjaman</a>
+                <a href="{{ route('service.info') }}#peminjaman">Ketentuan Peminjaman</a>
+                <a href="{{ route('service.info') }}#data">Kebijakan Privasi</a>
+            </div>
+        @endauth
     </div>
-
     <div class="gh-container gh-footer-bottom">
         <span>© {{ date('Y') }} IoT Project Hub — Sawangun Digital. Dikembangkan untuk Ekosistem Riset Kampus.</span>
         <div class="gh-footer-bottom-links">
             <a href="{{ route('service.info') }}#data">Penggunaan Data</a>
             <a href="{{ route('service.info') }}#peminjaman">Ketentuan Peminjaman</a>
-            <a href="{{ url('/up') }}">Status Aplikasi</a>
+            @auth
+                <a href="{{ url('/up') }}">Status Aplikasi</a>
+            @endauth
         </div>
     </div>
 </footer>

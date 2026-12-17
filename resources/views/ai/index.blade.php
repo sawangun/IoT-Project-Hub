@@ -3,7 +3,7 @@
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/guest.css') }}">
-<link rel="stylesheet" href="{{ asset('css/ai-chat.css') }}?v=2">
+<link rel="stylesheet" href="{{ asset('css/ai-chat.css') }}?v=3">
 <style>
     /* ================= ORGANIC & MODERN AI WORKSPACE OVERRIDE ================= */
     .portal-page.ai-page {
@@ -411,6 +411,14 @@
         margin: 8px 0 0;
     }
 
+    /* PATCH: posisi welcome AI tidak lagi tenggelam di tengah ruang kosong */
+    .ai-shell,
+    .ai-main,
+    .ai-messages { min-width: 0; }
+    .ai-main { min-height: 0; }
+    .ai-messages { justify-content: flex-start; }
+    .ai-empty { margin: 12px auto 18px; }
+
     /* RESPONSIVE */
     @media (max-width: 900px) {
         .ai-shell {
@@ -422,6 +430,117 @@
         .ai-suggestions {
             grid-template-columns: 1fr;
         }
+    }
+    @media (max-width: 640px) {
+        .portal-page.ai-page { padding: 10px 0 18px; min-height: 0; }
+        .portal-page.ai-page .portal-container { width: 100%; padding: 0 10px; }
+        .ai-shell {
+            display: flex;
+            flex-direction: column;
+            height: calc(100dvh - 94px);
+            min-height: 500px;
+            max-height: none;
+            border-radius: 18px;
+        }
+        .ai-main { flex: 1 1 auto; min-height: 0; }
+        .ai-main-head { flex: 0 0 auto; padding: 11px 12px; gap: 8px; }
+        .ai-main-head h1 { font-size: 14px; }
+        .ai-main-head p#aiConvTitle { font-size: 11px; max-width: 180px; }
+        .ai-messages {
+            flex: 1 1 auto;
+            min-height: 0;
+            padding: 14px 12px;
+            justify-content: flex-start;
+            gap: 13px;
+        }
+        .ai-empty { margin: 10px auto 16px; padding: 0; }
+        .ai-empty h2 { font-size: clamp(19px, 5.5vw, 24px); line-height: 1.25; }
+        .ai-empty > p { font-size: 12.5px; margin-bottom: 16px; }
+        .ai-composer-wrap { flex: 0 0 auto; padding-bottom: 4px; }
+        .ai-composer { margin: 0 10px; padding: 7px 8px 7px 12px; gap: 7px; }
+        .ai-composer textarea { font-size: 12px; }
+        .ai-disclaimer { margin: 6px 10px 9px; font-size: 9.5px; }
+        .ai-status { padding: 7px 9px; }
+        .ai-bot-avatar { width: 34px; height: 34px; border-radius: 10px; }
+    }
+
+    /* SIDEBAR UNIVERSAL: desktop, laptop, tablet, dan HP memakai pola drawer.
+       Riwayat tersembunyi secara default dan dibuka melalui tombol menu. */
+    .portal-page.ai-page .ai-shell {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        position: relative;
+        min-width: 0;
+        overflow: hidden;
+        isolation: isolate;
+    }
+    .portal-page.ai-page .ai-sidebar {
+        position: absolute !important;
+        inset: 0 auto 0 0 !important;
+        width: min(320px, 84vw) !important;
+        height: 100% !important;
+        max-height: 100%;
+        min-width: 0;
+        display: flex !important;
+        flex-direction: column;
+        transform: translateX(-105%) !important;
+        transition: transform .24s ease, box-shadow .24s ease;
+        z-index: 30 !important;
+        background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+        border-right: 1px solid var(--ai-border);
+        border-bottom: 0;
+        box-shadow: 14px 0 34px rgba(15, 23, 42, .18);
+    }
+    .portal-page.ai-page .ai-shell.sidebar-open .ai-sidebar {
+        transform: translateX(0) !important;
+    }
+    .portal-page.ai-page .ai-main { min-width: 0; min-height: 0; width: 100%; grid-column: 1; }
+    .portal-page.ai-page .ai-sidebar-toggle {
+        display: grid !important;
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+    }
+    .portal-page.ai-page .ai-backdrop { display: none; }
+    .portal-page.ai-page .ai-shell.sidebar-open .ai-backdrop {
+        display: block !important;
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        background: rgba(15, 23, 42, .42);
+        cursor: pointer;
+    }
+    .portal-page.ai-page .ai-conv-actions { opacity: 1; }
+    .portal-page.ai-page .ai-main-head { flex: 0 0 auto; }
+
+    @media (max-width: 900px) {
+        .portal-page.ai-page .ai-shell {
+            height: calc(100dvh - 128px) !important;
+            min-height: 520px !important;
+            max-height: none !important;
+        }
+        .portal-page.ai-page .ai-suggestions { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+        .portal-page.ai-page { padding: 10px 0 14px; min-height: 0; }
+        .portal-page.ai-page .portal-container { width: 100%; padding: 0 8px; }
+        .portal-page.ai-page .ai-shell {
+            height: calc(100dvh - 108px) !important;
+            min-height: 460px !important;
+            border-radius: 18px;
+        }
+        .portal-page.ai-page .ai-sidebar { width: min(300px, 88vw) !important; padding: 14px 12px; }
+        .portal-page.ai-page .ai-main { height: 100%; }
+        .portal-page.ai-page .ai-main-head { padding: 10px 11px; gap: 8px; }
+        .portal-page.ai-page .ai-messages { min-height: 0; overflow-y: auto; padding: 14px 12px; }
+        .portal-page.ai-page .ai-composer-wrap { padding: 0 8px 8px; }
+        .portal-page.ai-page .ai-composer { margin: 0; }
+        .portal-page.ai-page .ai-status { padding: 7px 9px; }
+        .portal-page.ai-page .ai-status span { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .portal-page.ai-page .ai-sidebar { transition: none !important; }
     }
 </style>
 @endpush

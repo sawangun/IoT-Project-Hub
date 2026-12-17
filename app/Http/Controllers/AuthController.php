@@ -2,11 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Middleware\KeepSupabaseSession;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 use Throwable;
@@ -103,15 +107,132 @@ class AuthController extends Controller
         ]);
 
         $request->session()->forget('supabase_auth_error');
-        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (! Auth::attempt($credentials)) {
             return back()
                 ->withErrors(['email' => session('supabase_auth_error', 'Email atau kata sandi tidak sesuai.')])
                 ->onlyInput('email');
         }
 
         $request->session()->regenerate();
+        $this->remember($request->boolean('remember'), $request->session()->get('supabase_refresh_token'));
 
         return redirect()->intended(Auth::user()->role === 'admin' ? route('admin.dashboard') : route('dashboard'));
+    }
+
+    private function remember(bool $wanted, ?string $refreshToken): void
+    {
+        $name = KeepSupabaseSession::COOKIE;
+        Cookie::queue($wanted && $refreshToken
+            ? Cookie::make($name, $refreshToken, KeepSupabaseSession::MINUTES)
+            : Cookie::forget($name));
+    }
+
+    /** Mulai login Google (Supabase OAuth + PKCE). */
+    public function redirectToSso(Request $request, string $provider = 'google'): RedirectResponse
+    {
+        // 'google-umum' = Google tanpa batasan domain (masyarakat umum).
+        $mode = $provider;
+        $provider = $mode === 'google-umum' ? 'google' : $mode;
+
+        try {
+            $settings = Http::withHeaders($this->supabaseHeaders())->timeout(10)
+                ->get($this->supabaseUrl('/auth/v1/settings'));
+            if ($settings->successful() && ! $settings->json('external.' . $provider)) {
+                return redirect()->route('login')->withErrors([
+                    'email' => 'Login ' . ucfirst($provider) . ' belum diaktifkan di dashboard Supabase.',
+                ]);
+            }
+        } catch (Throwable $exception) {
+            report($exception);
+        }
+
+        $verifier = Str::random(64);
+        $request->session()->put(['sso_verifier' => $verifier, 'sso_remember' => $request->boolean('remember'), 'sso_provider' => $mode]);
+
+        $query = [
+            'provider' => $provider,
+            'redirect_to' => route('sso.callback'),
+            'code_challenge' => rtrim(strtr(base64_encode(hash('sha256', $verifier, true)), '+/', '-_'), '='),
+            'code_challenge_method' => 's256',
+        ];
+        if ($provider === 'google') {
+            $query['prompt'] = 'select_account';
+        }
+        if ($mode === 'google') {
+            $query['hd'] = '*';
+        }
+
+        return redirect()->away($this->supabaseUrl('/auth/v1/authorize?') . http_build_query($query));
+    }
+
+    public function handleSsoCallback(Request $request): RedirectResponse
+    {
+        $fail = fn (string $message) => redirect()->route('login')->withErrors(['email' => $message]);
+        $verifier = $request->session()->pull('sso_verifier');
+        $remember = (bool) $request->session()->pull('sso_remember');
+        $code = $request->query('code');
+        $provider = $request->session()->pull('sso_provider', 'google');
+
+        if (! $verifier || ! is_string($code)) {
+            return $fail('Login dibatalkan atau gagal. Silakan coba lagi.');
+        }
+
+        try {
+            $response = Http::withHeaders($this->supabaseHeaders())->timeout(20)
+                ->post($this->supabaseUrl('/auth/v1/token?grant_type=pkce'), ['auth_code' => $code, 'code_verifier' => $verifier]);
+            if (! $response->successful()) {
+                return $fail('Login gagal. Silakan coba lagi.');
+            }
+
+            $auth = $response->json();
+            if ($provider === 'google' && ! User::isCampusEmail($auth['user']['email'] ?? null)) {
+                Http::withHeaders($this->supabaseHeaders($auth['access_token']))->timeout(10)
+                    ->post($this->supabaseUrl('/auth/v1/logout?scope=local'));
+
+                return $fail('Gunakan akun kampus @student.unsap.ac.id (mahasiswa) atau @unsap.ac.id (dosen).');
+            }
+
+            $redirect = $this->finishLogin($request, $auth);
+            if (! $redirect) {
+                return $fail('Akun terverifikasi, tetapi profil tidak ditemukan. Hubungi admin.');
+            }
+            $this->remember($remember, $auth['refresh_token'] ?? null);
+
+            $user = Auth::user();
+            // NIM diambil dari alamat email bila berupa angka.
+            $local = Str::before((string) $user->email, '@');
+            if ($user->role === 'mahasiswa' && ! $user->nim && preg_match('/^\d{8,15}$/', $local)) {
+                Http::withHeaders($this->supabaseHeaders($auth['access_token']))->timeout(10)
+                    ->patch($this->supabaseUrl('/rest/v1/profiles?id=eq.' . $user->id), ['nim' => $local]);
+                $user->nim = $local;
+            }
+            if ($user->needsProfile()) {
+                return redirect()->route('user.complete');
+            }
+
+            return $redirect;
+        } catch (Throwable $exception) {
+            report($exception);
+            return $fail('Layanan autentikasi sedang tidak tersedia.');
+        }
+    }
+
+    public function showCompleteProfile(): View
+    {
+        return view('auth.complete-profile', ['user' => Auth::user()]);
+    }
+
+    public function completeProfile(Request $request): RedirectResponse
+    {
+        $user = Auth::user();
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'nim' => [$user->role === 'mahasiswa' ? 'required' : 'nullable', 'string', 'max:50'],
+            'phone' => ['required', 'string', 'max:30'],
+        ]);
+        DB::table('profiles')->where('id', $user->id)->update($data + ['updated_at' => now()]);
+
+        return redirect()->intended(route('dashboard'));
     }
 
     public function showRegister(): View
@@ -123,16 +244,18 @@ class AuthController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'student_id' => ['nullable', 'string', 'max:50'],
             'email' => ['required', 'email', 'max:255'],
-            'department' => ['required', 'in:Teknik Informatika,Sistem Informasi,Lainnya'],
-            'year' => ['nullable', 'integer', 'min:1990', 'max:' . (date('Y') + 1)],
-            'phone' => ['nullable', 'string', 'max:30'],
-            'account_type' => ['required', 'in:mahasiswa,umum'],
+            'phone' => ['required', 'string', 'max:30'],
             'password' => ['required', 'confirmed', Password::min(8)],
-            'interests' => ['nullable', 'array'],
             'terms' => ['accepted'],
         ]);
+
+        if (User::isCampusEmail($data['email'])) {
+            return back()->withErrors(['email' => 'Akun kampus masuk lewat tombol Masuk dengan Google di halaman login.'])
+                ->withInput($request->except(['password', 'password_confirmation']));
+        }
+        $data['account_type'] = 'umum';
+        $data['student_id'] = null;
 
         if (! config('services.supabase.url') || ! config('services.supabase.key')) {
             return back()->withErrors(['email' => 'SUPABASE_URL dan SUPABASE_ANON_KEY belum diisi di file .env.'])->withInput($request->except(['password', 'password_confirmation']));
@@ -263,13 +386,14 @@ class AuthController extends Controller
             try {
                 Http::withHeaders($this->supabaseHeaders($token))
                     ->timeout(10)
-                    ->post($this->supabaseUrl('/auth/v1/logout'));
+                    ->post($this->supabaseUrl('/auth/v1/logout?scope=local'));
             } catch (Throwable) {
                 // Always clear the local session even if the remote logout fails.
             }
         }
 
         Auth::logout();
+        $this->remember(false, null);
         $request->session()->forget(['supabase_access_token', 'supabase_refresh_token', 'supabase_user_id', 'supabase_auth_error']);
         $request->session()->invalidate();
         $request->session()->regenerateToken();
