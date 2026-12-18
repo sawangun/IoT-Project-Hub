@@ -205,46 +205,41 @@
         <div class="gh-footer-col">
             <h4>Navigasi Utama</h4>
             <a href="{{ auth()->check() && Route::has('dashboard') ? route('dashboard') : url('/') }}">Beranda Utama</a>
-            @auth
-                <a href="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}">Proyek</a>
-                <a href="{{ Route::has('catalog.index') ? route('catalog.index') : url('/kits-komponen') }}">Kit &amp; Komponen</a>
-                <a href="{{ Route::has('ai.index') ? route('ai.index') : url('/asisten-ai') }}">Asisten AI</a>
-            @else
-                <a href="{{ url('/#asisten-ai') }}">Asisten AI</a>
-            @endauth
+            <a href="{{ route('projects.index') }}">Jelajahi Project</a>
+            <a href="{{ route('catalog.index') }}">Kit &amp; Komponen</a>
+            <a href="{{ auth()->check() ? route('ai.index') : url('/#asisten-ai') }}">Asisten AI</a>
             <a href="{{ Route::has('about') ? route('about') : url('/tentang-kami') }}">Tentang Kami</a>
         </div>
 
-        @auth
-            <div class="gh-footer-col">
-                @if(auth()->user()->role === 'mahasiswa')
-                    <h4>Peminjaman</h4>
-                    <a href="{{ route('borrow.index') }}">Peminjaman Berlangsung</a>
-                    <a href="{{ route('user.history') }}">Riwayat Peminjaman</a>
-                    <a href="{{ url('/#cara-kerja') }}">Panduan Peminjaman</a>
-                    <a href="{{ route('service.info') }}#peminjaman">Ketentuan Peminjaman</a>
-                @else
-                    <h4>Informasi Layanan</h4>
-                    <a href="{{ route('service.info') }}#peminjaman">Ketentuan Peminjaman</a>
-                @endif
-                <a href="{{ route('service.info') }}#data">Penggunaan Data</a>
-            </div>
-        @else
-            <div class="gh-footer-col">
-                <h4>Akun</h4>
-                <a href="{{ Route::has('login') ? route('login') : url('/login') }}">Masuk</a>
-                <a href="{{ Route::has('register') ? route('register') : url('/register') }}">Daftar Akun</a>
-                <a href="{{ Route::has('password.request') ? route('password.request') : url('/forgot-password') }}">Lupa Kata Sandi</a>
-            </div>
-            <div class="gh-footer-col">
-                <h4>Informasi Layanan</h4>
-                <a href="{{ url('/#cara-kerja') }}">Alur Peminjaman</a>
-                <a href="{{ route('service.info') }}#peminjaman">Ketentuan Peminjaman</a>
-                <a href="{{ route('service.info') }}#data">Penggunaan Data</a>
-            </div>
-        @endauth
+        <div class="gh-footer-col">
+            <h4>Kategori IoT</h4>
+            @forelse (collect($projects ?? [])->pluck('category')->filter()->unique()->take(5) as $topic)
+                <a href="{{ route('projects.index', ['category' => $topic]) }}">{{ $topic }}</a>
+            @empty
+                <a href="{{ route('projects.index') }}">Semua kategori proyek</a>
+            @endforelse
+        </div>
+        <div class="gh-footer-col">
+            <h4>Layanan Peminjaman</h4>
+            @if(auth()->user()?->role === 'mahasiswa')
+                <a href="{{ route('borrow.index') }}">Peminjaman Berlangsung</a>
+            @endif
+            @auth
+                <a href="{{ route('user.history') }}">Riwayat Peminjaman</a>
+            @else
+                <a href="{{ route('login') }}">Masuk</a>
+                <a href="{{ route('register') }}">Daftar Akun</a>
+                <a href="{{ route('password.request') }}">Lupa Kata Sandi</a>
+            @endauth
+            <a href="{{ url('/#cara-kerja') }}">Panduan Peminjaman</a>
+            <a href="{{ route('catalog.index') }}">Cari Perangkat</a>
+        </div>
     </div>
     <div class="gh-container gh-footer-bottom">
         <span>© {{ date('Y') }} IoT Project Hub — Sawangun Digital. Dikembangkan untuk Ekosistem Riset Kampus.</span>
+        <nav class="gh-footer-bottom-links" aria-label="Informasi layanan">
+            <a href="{{ route('service.info') }}#data">Penggunaan Data</a>
+            <a href="{{ route('service.info') }}#peminjaman">Ketentuan Peminjaman</a>
+        </nav>
     </div>
 </footer>
