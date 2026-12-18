@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Proyek Disukai | IoT Project Hub')
+@section('title', 'Proyek Disimpan | IoT Project Hub')
 
 @section('content')
 <style>
@@ -570,14 +570,14 @@
         <span>/</span>
         <a href="{{ route('user.profile') }}">Profil</a>
         <span>/</span>
-        <b>Proyek Disukai</b>
+        <b>Proyek Disimpan</b>
     </div>
 
     {{-- HERO BANNER --}}
     <section class="sp-hero-card">
         <div class="sp-hero-copy">
             <span class="sp-kicker">♥ REPOSITORI PROYEK FAVORIT</span>
-            <h1>Proyek Disukai</h1>
+            <h1>Proyek Disimpan</h1>
             <p>Daftar modul dan prototipe IoT yang kamu simpan sebagai referensi riset, praktikum, maupun pengajuan peminjaman kit.</p>
         </div>
 
@@ -596,10 +596,9 @@
     <section class="sp-panel">
         <div class="sp-panel-head">
             <div>
-                <h2>Proyek yang disukai</h2>
+                <h2>Proyek yang kamu simpan</h2>
                 <p>Koleksi proyek IoT pilihan yang tersimpan di akunmu.</p>
             </div>
-            <span class="sp-count-badge">♥ {{ $projects->total() }} proyek tersimpan</span>
         </div>
 
         @if($projects->isEmpty())
@@ -607,13 +606,19 @@
                 <div class="sp-empty-icon">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                 </div>
-                <h3>Belum ada proyek disukai</h3>
-                <p>Jelajahi katalog proyek IoT dan tekan ikon hati (♡) pada kartu proyek untuk menyimpannya di halaman ini.</p>
+                <h3>Belum ada proyek yang disimpan</h3>
+                <p>Jelajahi katalog proyek IoT dan tekan ikon hati pada kartu proyek untuk menyimpannya di halaman ini.</p>
                 <a class="sp-btn sp-btn-primary" href="{{ route('projects.index') }}">
                     Jelajahi Proyek IoT
                 </a>
             </div>
         @else
+            <div class="sp-empty" id="spEmptyAfter" hidden>
+                <h3>Belum ada proyek yang disimpan</h3>
+                <p>Semua simpananmu sudah dihapus. Cari proyek baru dan simpan lagi kapan saja.</p>
+                <a class="sp-btn sp-btn-primary" href="{{ route('projects.index') }}">Jelajahi Proyek IoT</a>
+            </div>
+
             {{-- FILTER & PENCARIAN --}}
             <div class="sp-toolbar">
                 <div class="sp-filter-pills">
@@ -625,7 +630,7 @@
 
                 <label class="sp-search-box">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <input type="text" id="spSearchInput" placeholder="Cari proyek disukai...">
+                    <input type="text" id="spSearchInput" placeholder="Cari proyek simpananmu...">
                 </label>
             </div>
 
@@ -636,17 +641,17 @@
                         $diffSlug = strtolower(trim($project->difficulty ?? 'pemula'));
                         $isLiked = in_array($project->id, $savedIds ?? []);
                     @endphp
-                    <article class="sp-card"
+                    <article class="sp-card" data-saved-card data-project-id="{{ $project->id }}"
                              data-level="{{ $diffSlug }}"
                              data-search="{{ strtolower($project->title . ' ' . ($project->description ?? '') . ' ' . $diffSlug) }}">
 
-                        <form method="POST" action="{{ route('projects.like', $project->id) }}" class="sp-like-form">
+                        <form method="POST" action="{{ route('projects.like', $project->id) }}" class="sp-like-form" data-save-form data-project-id="{{ $project->id }}">
                             @csrf
-                            <button type="submit"
-                                    class="sp-like-btn {{ $isLiked ? 'is-liked' : '' }}"
-                                    aria-label="{{ $isLiked ? 'Hapus dari proyek disukai' : 'Sukai proyek' }}"
-                                    title="{{ $isLiked ? 'Hapus dari proyek disukai' : 'Sukai proyek' }}">
-                                <span aria-hidden="true">{{ $isLiked ? '♥' : '♡' }}</span>
+                            <button type="submit" data-save-btn
+                                    class="sp-like-btn {{ $isLiked ? 'is-liked is-saved' : '' }}"
+                                    aria-label="Hapus dari simpanan" aria-pressed="true"
+                                    title="Hapus dari simpanan">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                             </button>
                         </form>
 
@@ -665,6 +670,11 @@
                             <span class="sp-status-chip">● Dipublikasikan</span>
                             <h3>{{ $project->title }}</h3>
                             <p>{{ \Illuminate\Support\Str::limit($project->description ?: 'Belum ada deskripsi untuk proyek ini.', 120) }}</p>
+
+                            <div class="hs-stat-row" style="margin-bottom:12px">
+                                @include('partials.stat-chip', ['type' => 'save', 'value' => $project->saves_count ?? 0, 'id' => $project->id])
+                                @include('partials.stat-chip', ['type' => 'view', 'value' => $project->views_count ?? 0])
+                            </div>
 
                             <div class="sp-card-footer">
                                 <a class="sp-detail-link" href="{{ route('projects.show', $project->id) }}">

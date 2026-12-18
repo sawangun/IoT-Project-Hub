@@ -222,9 +222,8 @@
 
     <div class="iot-pcard-body">
         <div class="iot-pcard-meta">
-            <span class="iot-pcard-star">★</span>
-            <b>{{ number_format($project['rating'], 1) }}</b>
-            <span>({{ $project['reviews'] }} Peminjam)</span>
+            @include('partials.stat-chip', ['type' => 'view', 'value' => $project['views'] ?? 0])
+            @include('partials.stat-chip', ['type' => 'save', 'value' => $project['saves'] ?? 0])
         </div>
 
         <h3 class="iot-pcard-title">

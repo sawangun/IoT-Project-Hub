@@ -65,6 +65,7 @@ class ApprovalController extends Controller
             $unit = DB::table('hardware_units')->where('id', $loan->unit_id)->lockForUpdate()->first();
             abort_unless($unit && $unit->status === 'available', 422, 'Unit sudah tidak tersedia. Pengajuan ini tidak dapat disetujui.');
             $locker = Schema::hasTable('lockers') ? DB::table('lockers')->where('status', 'available')->orderBy('code')->lockForUpdate()->first() : null;
+            abort_unless($locker, 422, 'Belum ada loker kosong.');
             $token = Str::random(64);
             $expires = now()->addHours(24);
             DB::table('borrowings')->where('id', $borrowing)->update([
@@ -101,22 +102,12 @@ class ApprovalController extends Controller
     public function scanPickup(\Illuminate\Http\Request $request): RedirectResponse
     {
         $token = $request->validate(['token' => ['required', 'string', 'max:255']])['token'];
-        $receipt = DB::transaction(function () use ($token) {
-            $id = DB::table('qr_tokens')->where('token', $token)->value('borrowing_id');
-            $loan = $id ? DB::table('borrowings')->where('id', $id)->lockForUpdate()->first() : null;
-            $qr = $loan ? DB::table('qr_tokens')->where('token', $token)->lockForUpdate()->first() : null;
-            if (!$qr || $qr->status !== 'active' || $loan->status !== 'approved'
-                || \Illuminate\Support\Carbon::parse($qr->expires_at)->isPast()) {
-                return null;
-            }
-            DB::table('qr_tokens')->where('id', $qr->id)->update(['status' => 'used']);
-            DB::table('borrowings')->where('id', $id)->update([
-                'status' => 'active', 'picked_up_at' => now(), 'updated_at' => now(),
-            ]);
-            return DB::table('borrowings as b')->join('profiles as p', 'p.id', '=', 'b.user_id')
+        $id = \App\Support\LockerAccess::borrowingFromCode($token);
+        $receipt = $id && \App\Support\LockerAccess::open($id)
+            ? DB::table('borrowings as b')->join('profiles as p', 'p.id', '=', 'b.user_id')
                 ->join('hardware_units as h', 'h.id', '=', 'b.unit_id')
-                ->where('b.id', $id)->select('b.id', 'p.name', 'h.serial_code')->first();
-        });
+                ->where('b.id', $id)->select('b.id', 'p.name', 'h.serial_code')->first()
+            : null;
         return redirect()->route('admin.qr.show')->with($receipt
             ? ['success' => "Pengambilan #{$receipt->id} tercatat untuk {$receipt->name}, unit {$receipt->serial_code}."]
             : ['error' => 'Tiket tidak berlaku. Periksa apakah QR sudah dipakai, kedaluwarsa, atau peminjaman belum disetujui.']);

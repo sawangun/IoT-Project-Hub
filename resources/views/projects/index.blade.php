@@ -1000,10 +1000,11 @@
         case 'newest':
             $filteredProjects = $filteredProjects->sortByDesc('id')->values();
             break;
-        case 'rating':
-            $filteredProjects = $filteredProjects->sortByDesc(function ($p) {
-                return (float) ($p->rating ?? 5.0);
-            })->values();
+        case 'saved':
+            $filteredProjects = $filteredProjects->sortByDesc(fn ($p) => (int) ($p->saves_count ?? 0))->values();
+            break;
+        case 'viewed':
+            $filteredProjects = $filteredProjects->sortByDesc(fn ($p) => (int) ($p->views_count ?? 0))->values();
             break;
         case 'title_asc':
             $filteredProjects = $filteredProjects->sortBy(function ($p) {
@@ -1109,7 +1110,8 @@
                         <select name="sort" id="sortSelect" class="sort-dropdown-inline" data-inline-select="true" onchange="document.getElementById('projectsFilterForm').submit()">
                             <option value="popular" {{ $activeSort === 'popular' ? 'selected' : '' }}>Terpopuler &amp; Sering Dipinjam</option>
                             <option value="newest" {{ $activeSort === 'newest' ? 'selected' : '' }}>Terbaru Ditambahkan</option>
-                            <option value="rating" {{ $activeSort === 'rating' ? 'selected' : '' }}>Rating Tertinggi</option>
+                            <option value="saved" {{ $activeSort === 'saved' ? 'selected' : '' }}>Paling Banyak Disimpan</option>
+                            <option value="viewed" {{ $activeSort === 'viewed' ? 'selected' : '' }}>Paling Banyak Dilihat</option>
                             <option value="title_asc" {{ $activeSort === 'title_asc' ? 'selected' : '' }}>Nama Proyek (A–Z)</option>
                         </select>
                     </div>
@@ -1242,8 +1244,8 @@
                             $projDesc = $project->description ?? $project->summary ?? 'Prototipe sistem Internet of Things terintegrasi sensor dan mikrokontroler.';
                             $projCategory = strtoupper((string) ($project->category ?? 'IOT SYSTEM'));
                             $projAuthor = $project->author_name ?? $project->creator ?? 'Mahasiswa Periset UNSAP';
-                            $projRating = number_format((float) ($project->rating ?? 5.0), 1);
-                            $projReviews = (int) ($project->reviews_count ?? 0);
+                            $projSaves = (int) ($project->saves_count ?? 0);
+                            $projViews = (int) ($project->views_count ?? 0);
                             $projMcu = $project->microcontroller ?? $project->board ?? 'ESP32';
                             $projProto = $project->protocol ?? $project->network_protocol ?? 'MQTT';
                             $rawImg = trim((string) ($project->thumbnail_url ?? $project->image_url ?? ''));
@@ -1315,21 +1317,22 @@
                             </div>
 
                             <div class="project-card-footer">
-                                <div class="project-rating-box">
-                                    <span class="star-icon">★</span>
-                                    <strong>{{ $projRating }}</strong>
-                                    <span class="rating-count">({{ $projReviews }})</span>
+                                <div class="hs-stat-row">
+                                    @include('partials.stat-chip', ['type' => 'save', 'value' => $projSaves, 'id' => $projId])
+                                    @include('partials.stat-chip', ['type' => 'view', 'value' => $projViews])
                                 </div>
 
                                 <div class="project-actions-group">
                                     @auth
                                         <form action="{{ route('projects.like', $projId) }}"
                                               method="POST"
-                                              class="inline-save-form">
+                                              class="inline-save-form"
+                                              data-save-form data-project-id="{{ $projId }}">
                                             @csrf
                                             <button type="submit"
-                                                    class="btn-save-heart {{ $isSaved ? 'saved' : '' }}"
-                                                    title="{{ $isSaved ? 'Hapus dari Proyek Disukai' : 'Simpan Proyek' }}">
+                                                    data-save-btn aria-pressed="{{ $isSaved ? 'true' : 'false' }}"
+                                                    class="btn-save-heart {{ $isSaved ? 'saved is-saved' : '' }}"
+                                                    title="{{ $isSaved ? 'Hapus dari simpanan' : 'Simpan proyek' }}">
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="{{ $isSaved ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="2">
                                                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                                                 </svg>

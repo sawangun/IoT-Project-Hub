@@ -1493,8 +1493,9 @@ function load(path) {
 }
 const canvas = document.getElementById('pickup-qr');
 const QRCode = load('index');
+function draw(text) {
 const code = new QRCode(-1, load('QRErrorCorrectLevel').M);
-code.addData(canvas.dataset.token);
+code.addData(text);
 code.make();
 const modulesWide = code.getModuleCount();
 const scale = 6;
@@ -1508,4 +1509,13 @@ for (let y = 0; y < modulesWide; y++) {
         if (code.isDark(y, x)) ctx.fillRect((x + 4)*scale, (y + 4)*scale, scale, scale);
     }
 }
+}
+draw(canvas.dataset.token);
+setInterval(async () => {
+    try {
+        const r = await fetch(canvas.dataset.url, {headers: {Accept: 'application/json'}});
+        if (r.status === 404) return location.reload(); // sudah dibuka / kedaluwarsa
+        if (r.ok) draw((await r.json()).code);
+    } catch {}
+}, 5000);
 })();

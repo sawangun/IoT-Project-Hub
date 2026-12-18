@@ -1430,8 +1430,7 @@
             'description' => $k->description ?? 'Paket komponen IoT siap rakit lengkap untuk prototipe dan tugas akhir mahasiswa.',
             'price' => (float) ($k->price ?? $k->price_daily ?? 0),
             'stock' => (int) ($k->stock ?? $k->available_stock ?? 0),
-            'rating' => $k->rating ?? '4.9',
-            'reviews_count' => $k->reviews_count ?? 18,
+            'purchases' => (int) ($k->purchase_count ?? 0),
             'image_url' => $resolvedKImg,
             'locker_name' => $k->locker_name ?? ($lockersCollection->first()->name ?? 'Smart Locker Lab IoT'),
         ]);
@@ -1452,8 +1451,7 @@
             'description' => $c->description ?? 'Modul komponen elektronik teruji untuk integrasi mikrokontroler IoT.',
             'price' => (float) ($c->price ?? 0),
             'stock' => (int) ($c->stock ?? 0),
-            'rating' => $c->rating ?? '4.8',
-            'reviews_count' => $c->reviews_count ?? 24,
+            'purchases' => (int) ($c->purchase_count ?? 0),
             'image_url' => $resolvedCImg,
             'locker_name' => $c->locker_name ?? ($lockersCollection->first()->name ?? 'Smart Locker Lab IoT'),
         ]);
@@ -1493,6 +1491,10 @@
     });
 
     switch ($activeSort) {
+        case 'popular':
+            // Paling sering dibeli lebih dulu; yang seri diurutkan per nama.
+            $filteredItems = $filteredItems->sortBy([['purchases', 'desc'], ['name', 'asc']])->values();
+            break;
         case 'price_asc':
             $filteredItems = $filteredItems->sortBy('price')->values();
             break;
@@ -1693,7 +1695,7 @@
                         <div class="sort-control-inline">
                             <label for="sortSelect">Urutkan:</label>
                             <select name="sort" id="sortSelect" class="sort-dropdown-inline" data-inline-select="true" onchange="document.getElementById('catalogFilterForm').submit()">
-                                <option value="popular" {{ $activeSort === 'popular' ? 'selected' : '' }}>Terpopuler &amp; Sering Dipakai</option>
+                                <option value="popular" {{ $activeSort === 'popular' ? 'selected' : '' }}>Paling Sering Dibeli</option>
                                 <option value="newest" {{ $activeSort === 'newest' ? 'selected' : '' }}>Terbaru Ditambahkan</option>
                                 <option value="price_asc" {{ $activeSort === 'price_asc' ? 'selected' : '' }}>Harga Terendah</option>
                                 <option value="price_desc" {{ $activeSort === 'price_desc' ? 'selected' : '' }}>Harga Tertinggi</option>
@@ -1890,12 +1892,19 @@
                                 <h3 class="item-title" title="{{ $item->name }}">{{ $item->name }}</h3>
                                 <p class="item-desc">{{ \Illuminate\Support\Str::limit($item->description, 90) }}</p>
 
-                                {{-- Baris Rating & Stok --}}
+                                {{-- Baris jumlah pembelian & stok --}}
                                 <div class="item-rating-stock-row">
-                                    <span class="item-rating">
-                                        <span class="star-icon">★</span> {{ $item->rating }}
-                                        <span class="review-count">({{ $item->reviews_count }} ulasan)</span>
-                                    </span>
+                                    @if($item->purchases > 0)
+                                        <span class="hs-stat hs-stat--buy" title="{{ number_format($item->purchases, 0, ',', '.') }} kali dibeli">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                                            <b>{{ number_format($item->purchases, 0, ',', '.') }}</b><span>kali dibeli</span>
+                                        </span>
+                                    @else
+                                        <span class="hs-stat hs-stat--buy hs-stat--new">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                                            <span>Belum pernah dibeli</span>
+                                        </span>
+                                    @endif
                                     <span class="item-stock-dot">
                                         • Stok: <strong>{{ $item->stock }} {{ $item->item_type === 'kit' ? 'paket' : 'unit' }}</strong>
                                     </span>

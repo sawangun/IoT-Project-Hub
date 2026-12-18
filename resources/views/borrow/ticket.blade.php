@@ -725,17 +725,14 @@
                             <span class="lst-corner br"></span>
 
                             <div class="lst-qr-canvas-box">
-                                <canvas id="pickup-qr" data-token="{{ $loan->token }}" aria-label="QR pengambilan perangkat" role="img"></canvas>
+                                <canvas id="pickup-qr" data-token="{{ \App\Support\LockerAccess::code($loan->id, $loan->token) }}" data-url="{{ route('borrow.code', $loan->id) }}" aria-label="QR pengambilan perangkat" role="img"></canvas>
                             </div>
                         </div>
-                        <script defer src="{{ asset('js/pickup-ticket.js') }}"></script>
+                        <script defer src="{{ asset('js/pickup-ticket.js') }}?v=2"></script>
 
-                        <p class="lst-pass-hint">Tunjukkan QR ini kepada admin saat mengambil perangkat.</p>
+                        <p class="lst-pass-hint">Tunjukkan QR ini ke admin. Kodenya berganti otomatis, jadi screenshot tidak berlaku.</p>
 
-                        <details class="lst-token-details">
-                            <summary>Lihat token pengambilan</summary>
-                            <code>{{ $loan->token }}</code>
-                        </details>
+                        
                     </div>
 
                     <div class="lst-perforation" aria-hidden="true">

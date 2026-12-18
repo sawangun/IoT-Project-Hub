@@ -23,6 +23,7 @@
         <link rel="stylesheet" href="{{ asset('css/user-portal.css') }}?v=4">
     @endif
     <link rel="stylesheet" href="{{ asset('css/unified.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/stats.css') }}?v=1">
     @stack('styles')
     <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
     <link rel="stylesheet" href="{{ asset('css/user-responsive.css') }}?v=1">
@@ -52,6 +53,10 @@
           }));
       });
     </script> -->
+
+    @auth
+        <script src="{{ asset('js/project-save.js') }}?v=1" defer></script>
+    @endauth
 
     {{-- Interaksi navbar (menu, dropdown, klik di luar, Escape, dan Ctrl/Cmd+K)
          ditangani satu kali di partials/navbar.blade.php. --}}

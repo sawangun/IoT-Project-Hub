@@ -13,9 +13,10 @@
     $projDifficulty = $project->difficulty ?? $project->level ?? 'Menengah';
     $projMcu = $project->microcontroller ?? $project->board ?? 'ESP32 DevKit V1';
     $projProtocol = $project->protocol ?? $project->network_protocol ?? 'MQTT / HTTP REST';
-    $projRating = number_format((float) ($project->rating ?? 5.0), 1);
-    $projReviews = (int) ($project->reviews_count ?? 12);
-    $projViews = (int) ($project->views_count ?? 148);
+    $projViews = (int) ($project->views_count ?? 0);
+    $projSaves = (int) ($likeCount ?? 0);
+    // Batang popularitas: dilihat dibanding proyek yang paling banyak dilihat.
+    $viewPct = ($maxViews ?? 0) > 0 ? max(4, min(100, (int) round($projViews / $maxViews * 100))) : 0;
     $projLocker = $project->locker_name ?? $project->location ?? 'Lokasi tersedia pada tiket yang disetujui';
     $projStock = isset($units) ? $units->where('status', 'available')->count() : (int) ($project->stock ?? 1);
     $isReady = $projStock > 0;
@@ -355,9 +356,14 @@
         font-weight: 700;
     }
 
-    .pdt-star {
-        color: #FBBF24;
-    }
+    .pdt-statstrip { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; }
+    .pdt-stat { display: flex; align-items: center; gap: 6px; color: #94A3B8; }
+    .pdt-stat-ico { display: grid; place-items: center; }
+    .pdt-stat-ico svg { width: 15px; height: 15px; }
+    .pdt-stat-txt { display: flex; align-items: baseline; gap: 5px; }
+    .pdt-stat-txt strong { font-size: 14px; font-weight: 700; color: #E2E8F0; font-variant-numeric: tabular-nums; }
+    .pdt-stat-txt small { font-size: 13px; color: #94A3B8; font-weight: 500; }
+    .pdt-meter { display: none; }
 
     .pdt-header-actions {
         display: flex;
@@ -1488,10 +1494,20 @@
                             <span><strong>{{ $projMcu }}</strong></span>
                             <span>•</span>
                             <span>Protokol: <strong>{{ $projProtocol }}</strong></span>
-                            <span>•</span>
-                            <span><span class="pdt-star">★</span> <strong>{{ $projRating }}</strong> ({{ $projReviews }} ulasan)</span>
-                            <span>•</span>
-                            <span>{{ $projViews }}x dilihat</span>
+                        </div>
+
+                        <div class="pdt-statstrip">
+                            <div class="pdt-stat pdt-stat--save">
+                                <span class="pdt-stat-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+                                <span class="pdt-stat-txt"><strong data-save-count="{{ $projId }}">{{ number_format($projSaves, 0, ',', '.') }}</strong><small>Disimpan</small></span>
+                            </div>
+                            <div class="pdt-stat pdt-stat--view">
+                                <span class="pdt-stat-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+                                <span class="pdt-stat-txt">
+                                    <strong>{{ number_format($projViews, 0, ',', '.') }}</strong><small>Dilihat</small>
+                                    <span class="pdt-meter" title="Popularitas dibanding proyek lain"><i style="width: {{ $viewPct }}%"></i></span>
+                                </span>
+                            </div>
                         </div>
                     </div>
 
@@ -1504,10 +1520,11 @@
                         </a>
 
                         @auth
-                            <form action="{{ route('projects.like', $projId) }}" method="POST" style="margin:0;">
+                            <form action="{{ route('projects.like', $projId) }}" method="POST" style="margin:0;" data-save-form data-project-id="{{ $projId }}">
                                 @csrf
-                                <button type="submit" class="pdt-btn-glass {{ $isSaved ? 'saved' : '' }}">
-                                    {{ $isSaved ? '♥ Tersimpan' : '♡ Simpan' }}
+                                <button type="submit" data-save-btn aria-pressed="{{ $isSaved ? 'true' : 'false' }}" class="pdt-btn-glass {{ $isSaved ? 'saved is-saved' : '' }}">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                                    <span data-save-label>{{ $isSaved ? 'Tersimpan' : 'Simpan' }}</span>
                                 </button>
                             </form>
                         @else

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\Meldapay;
+use App\Support\HubStats;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
@@ -28,8 +29,25 @@ class UserPortalController extends Controller
             : 0;
 
         $publishedProjects = Schema::hasTable('projects')
-            ? DB::table('projects')->where('status', 'published')->orderByDesc('created_at')->limit(4)->get()
+            ? HubStats::withProjectStats(DB::table('projects')->where('status', 'published')->select('projects.*'))
+                ->orderByDesc('created_at')->limit(4)->get()
             : collect();
+        // Proyek terpopuler: paling banyak disimpan, lalu paling banyak dilihat.
+        $popularProjects = Schema::hasTable('projects')
+            ? HubStats::withProjectStats(DB::table('projects')->where('status', 'published')->select('projects.*'))
+                ->orderByDesc('saves_count')->orderByDesc('views_count')->orderByDesc('created_at')->limit(3)->get()
+            : collect();
+        // Proyek yang disimpan pengguna ini (terbaru dulu) beserta totalnya.
+        $savedProjects = collect();
+        $savedCount = HubStats::savedCountFor(auth()->id());
+        if ($savedCount > 0) {
+            $savedQuery = DB::table('projects as p')
+                ->join('saved_projects as sp', 'sp.project_id', '=', 'p.id')
+                ->where('sp.user_id', auth()->id())->where('p.status', 'published')
+                ->select('p.*', 'sp.saved_at');
+            $savedProjects = HubStats::withProjectStats($savedQuery, 'p')->orderByDesc('sp.saved_at')->limit(3)->get();
+        }
+        $topItems = $this->topPurchasedItems(4);
         $availableUnits = Schema::hasTable('hardware_units') ? DB::table('hardware_units')->where('status', 'available')->count() : 0;
         $availableLockers = Schema::hasTable('lockers') ? DB::table('lockers')->where('status', 'available')->count() : 0;
         $profileId = $this->profileId();
@@ -64,6 +82,10 @@ class UserPortalController extends Controller
             'activeBorrowingCount' => $activeBorrowingCount,
             'myBorrowings' => $myBorrowings,
             'unreadNotifications' => $unreadNotifications,
+            'popularProjects' => $popularProjects,
+            'savedProjects' => $savedProjects,
+            'savedCount' => $savedCount,
+            'topItems' => $topItems,
             'profileReady' => (bool) $profileId,
         ]);
     }
@@ -85,7 +107,34 @@ class UserPortalController extends Controller
             $components = DB::table('components')->orderBy('name')->get();
         }
 
+        // Berapa kali tiap kit/komponen dibeli (pesanan yang sudah dibayar).
+        $kitBuys = HubStats::purchaseCounts('kit_id');
+        $componentBuys = HubStats::purchaseCounts('component_id');
+        $kits = $kits->map(function ($k) use ($kitBuys) { $k->purchase_count = $kitBuys[$k->id] ?? 0; return $k; });
+        $components = $components->map(function ($c) use ($componentBuys) { $c->purchase_count = $componentBuys[$c->id] ?? 0; return $c; });
+
         return view('catalog.index', compact('kits', 'components', 'q', 'type'));
+    }
+
+    /** Kit & komponen yang paling sering dibeli, untuk beranda. */
+    private function topPurchasedItems(int $limit): \Illuminate\Support\Collection
+    {
+        $rows = collect();
+        if (Schema::hasTable('kits')) {
+            $buys = HubStats::purchaseCounts('kit_id');
+            if ($buys) {
+                DB::table('kits')->whereIn('id', array_keys($buys))->get(['id', 'name', 'price'])
+                    ->each(fn ($k) => $rows->push((object) ['type' => 'Kit', 'name' => $k->name, 'price' => (float) $k->price, 'buys' => $buys[$k->id]]));
+            }
+        }
+        if (Schema::hasTable('components')) {
+            $buys = HubStats::purchaseCounts('component_id');
+            if ($buys) {
+                DB::table('components')->whereIn('id', array_keys($buys))->get(['id', 'name', 'price'])
+                    ->each(fn ($c) => $rows->push((object) ['type' => 'Komponen', 'name' => $c->name, 'price' => (float) $c->price, 'buys' => $buys[$c->id]]));
+            }
+        }
+        return $rows->sortByDesc('buys')->take($limit)->values();
     }
 
     public function borrowings(): View

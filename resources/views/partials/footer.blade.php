@@ -90,6 +90,17 @@
         color: #64748B;
     }
 
+    .gh-footer-brand .gh-brand-text small {
+        display: block;
+        font-size: 10px;
+        font-weight: 700;
+        color: #64748B;
+    }
+
+    .gh-footer-grid.is-auth {
+        grid-template-columns: 1.6fr 1fr 1fr;
+    }
+
     /* Link Columns */
     .gh-footer-col h4 {
         font-size: 13px;
@@ -145,14 +156,16 @@
 
     /* Responsive */
     @media (max-width: 960px) {
-        .gh-footer-grid {
+        .gh-footer-grid,
+        .gh-footer-grid.is-auth {
             grid-template-columns: repeat(2, 1fr);
             gap: 28px;
         }
     }
 
     @media (max-width: 560px) {
-        .gh-footer-grid {
+        .gh-footer-grid,
+        .gh-footer-grid.is-auth {
             grid-template-columns: 1fr;
         }
 
@@ -164,17 +177,19 @@
 </style>
 
 <footer class="gh-footer">
-    <div class="gh-container gh-footer-grid">
+    <div class="gh-container gh-footer-grid {{ auth()->check() ? 'is-auth' : '' }}">
         <div class="gh-footer-brand">
             <a href="{{ auth()->check() && Route::has('dashboard') ? route('dashboard') : url('/') }}" class="gh-brand">
                 <span class="gh-brand-icon">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                         <rect x="4" y="4" width="16" height="16" rx="3"/>
                         <rect x="9" y="9" width="6" height="6" rx="1"/>
+                        <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
                     </svg>
                 </span>
                 <span class="gh-brand-text">
-                    <strong>IoT Project Hub</strong>
+                    <strong>IoT Hub</strong>
+                    <small>KAMPUS UNSAP</small>
                 </span>
             </a>
             <p>Pusat kolaborasi riset, repositori open-hardware, dan peminjaman kit IoT berbasis smart locker untuk mendukung inovasi teknologi mahasiswa dan dosen kampus.</p>
@@ -191,7 +206,7 @@
             <h4>Navigasi Utama</h4>
             <a href="{{ auth()->check() && Route::has('dashboard') ? route('dashboard') : url('/') }}">Beranda Utama</a>
             @auth
-                <a href="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}">Jelajahi Project</a>
+                <a href="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}">Proyek</a>
                 <a href="{{ Route::has('catalog.index') ? route('catalog.index') : url('/kits-komponen') }}">Kit &amp; Komponen</a>
                 <a href="{{ Route::has('ai.index') ? route('ai.index') : url('/asisten-ai') }}">Asisten AI</a>
             @else
@@ -202,19 +217,17 @@
 
         @auth
             <div class="gh-footer-col">
-                <h4>Kategori IoT</h4>
-                <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Smart Agriculture']) : url('/projects?category=Smart+Agriculture') }}">Smart Agriculture</a>
-                <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Smart Home']) : url('/projects?category=Smart+Home') }}">Otomasi Rumah &amp; Gedung</a>
-                <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Computer Vision']) : url('/projects?category=Computer+Vision') }}">Edge AI &amp; Computer Vision</a>
-                <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Biomedical']) : url('/projects?category=Biomedical') }}">Biomedical &amp; Wearable</a>
-                <a href="{{ Route::has('projects.index') ? route('projects.index', ['category' => 'Telemetry']) : url('/projects?category=Telemetry') }}">LoRaWAN &amp; Telemetri</a>
-            </div>
-            <div class="gh-footer-col">
-                <h4>Layanan Peminjaman</h4>
-                <a href="{{ Route::has('borrow.index') ? route('borrow.index') : url('/peminjaman') }}">Peminjaman Berlangsung</a>
-                <a href="{{ Route::has('user.history') ? route('user.history') : url('/riwayat-transaksi') }}">Riwayat Peminjaman</a>
-                <a href="{{ url('/#cara-kerja') }}">Panduan Peminjaman</a>
-                <a href="{{ route('borrow.index', ['tab' => 'tersedia']) }}">Cari Perangkat</a>
+                @if(auth()->user()->role === 'mahasiswa')
+                    <h4>Peminjaman</h4>
+                    <a href="{{ route('borrow.index') }}">Peminjaman Berlangsung</a>
+                    <a href="{{ route('user.history') }}">Riwayat Peminjaman</a>
+                    <a href="{{ url('/#cara-kerja') }}">Panduan Peminjaman</a>
+                    <a href="{{ route('service.info') }}#peminjaman">Ketentuan Peminjaman</a>
+                @else
+                    <h4>Informasi Layanan</h4>
+                    <a href="{{ route('service.info') }}#peminjaman">Ketentuan Peminjaman</a>
+                @endif
+                <a href="{{ route('service.info') }}#data">Penggunaan Data</a>
             </div>
         @else
             <div class="gh-footer-col">
@@ -227,18 +240,11 @@
                 <h4>Informasi Layanan</h4>
                 <a href="{{ url('/#cara-kerja') }}">Alur Peminjaman</a>
                 <a href="{{ route('service.info') }}#peminjaman">Ketentuan Peminjaman</a>
-                <a href="{{ route('service.info') }}#data">Kebijakan Privasi</a>
+                <a href="{{ route('service.info') }}#data">Penggunaan Data</a>
             </div>
         @endauth
     </div>
     <div class="gh-container gh-footer-bottom">
         <span>© {{ date('Y') }} IoT Project Hub — Sawangun Digital. Dikembangkan untuk Ekosistem Riset Kampus.</span>
-        <div class="gh-footer-bottom-links">
-            <a href="{{ route('service.info') }}#data">Penggunaan Data</a>
-            <a href="{{ route('service.info') }}#peminjaman">Ketentuan Peminjaman</a>
-            @auth
-                <a href="{{ url('/up') }}">Status Aplikasi</a>
-            @endauth
-        </div>
     </div>
 </footer>

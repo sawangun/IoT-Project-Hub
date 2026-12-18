@@ -25,7 +25,7 @@
 
                 <a href="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}"
                    class="{{ request()->routeIs('projects.index', 'projects.show') ? 'active' : '' }}">
-                    Jelajahi Project
+                    Proyek
                 </a>
 
                 <a href="{{ Route::has('catalog.index') ? route('catalog.index') : url('/kits-komponen') }}"
@@ -33,12 +33,8 @@
                     Kit & Komponen
                 </a>
 
-                <a href="{{ Route::has('ai.index') ? route('ai.index') : url('/asisten-ai') }}"
-                   class="{{ request()->routeIs('ai.*') ? 'active' : '' }}">
-                    Asisten AI
-                </a>
 
-                @if(auth()->user()?->role !== 'umum')
+                @if(auth()->user()?->role === 'mahasiswa')
                 <div class="gh-dropdown" id="globalPeminjamanDropdown">
                     <button type="button"
                             class="gh-dropdown-trigger {{ request()->routeIs('borrow.*', 'user.history') ? 'active' : '' }}"
@@ -84,26 +80,15 @@
                                 <small>Alur scan QR & aturan loker</small>
                             </span>
                         </a>
-
-                        <a href="{{ Route::has('catalog.index') ? route('catalog.index') : url('/kits-komponen') }}" class="gh-dropdown-item">
-                            <span class="gh-dd-icon">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
-                                </svg>
-                            </span>
-                            <span class="gh-dd-text">
-                                <strong>Cari Perangkat</strong>
-                                <small>Cek stok sensor & mikrokontroler</small>
-                            </span>
-                        </a>
                     </div>
                 </div>
                 @endif
 
-                <a href="{{ Route::has('about') ? route('about') : url('/tentang-kami') }}"
-                   class="{{ request()->routeIs('about') ? 'active' : '' }}">
-                    Tentang Kami
+                <a href="{{ Route::has('ai.index') ? route('ai.index') : url('/asisten-ai') }}"
+                   class="{{ request()->routeIs('ai.*') ? 'active' : '' }}">
+                    Asisten AI
                 </a>
+
             
                 <form action="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}" method="GET" class="gh-search-box gh-mobile-search" role="search">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -123,11 +108,13 @@
 
                 {{-- IKON LOVE (PROYEK DISUKAI -> DATABASE SAVED PROJECTS) --}}
                 <a href="{{ Route::has('projects.saved') ? route('projects.saved') : url('/proyek-tersimpan') }}"
-                   class="gh-icon-btn {{ request()->routeIs('projects.saved') ? 'active' : '' }}"
-                   title="Proyek Disukai">
+                   class="gh-icon-btn nav-saved-link {{ request()->routeIs('projects.saved') ? 'active' : '' }}"
+                   title="Proyek Disimpan">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="{{ request()->routeIs('projects.saved') ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="2">
                         <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
                     </svg>
+                    {{-- Total proyek tersimpan; diperbarui otomatis oleh public/js/project-save.js --}}
+                    <span class="nav-saved-badge" data-saved-total {{ ($navSavedCount ?? 0) > 0 ? '' : 'hidden' }}>{{ $navSavedCount ?? 0 }}</span>
                 </a>
 
                 {{-- DROPDOWN PROFIL PENGGUNA (DARI DATABASE USERS) --}}
@@ -152,10 +139,6 @@
 
                         <a href="{{ Route::has('user.profile') ? route('user.profile') : url('/profil-saya') }}" class="gh-pm-link">
                             Profil Saya
-                        </a>
-
-                        <a href="{{ Route::has('projects.saved') ? route('projects.saved') : url('/proyek-tersimpan') }}" class="gh-pm-link">
-                            Proyek Disukai
                         </a>
 
                         <div class="gh-pm-divider"></div>

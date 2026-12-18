@@ -13,6 +13,9 @@ use App\Http\Controllers\Admin\SystemController;
 use App\Http\Controllers\Admin\PurchaseOrderController;
 use App\Http\Controllers\AiChatController;
 
+// Endpoint untuk perangkat loker (dilindungi X-Device-Key)
+Route::get('/perangkat/loker/{code}', [\App\Http\Controllers\SmartLockerController::class, 'device'])->middleware('throttle:120,1');
+
 // Halaman utama
 // Route::get('/', function () {
 //     return view('guest.home', [
@@ -22,7 +25,7 @@ use App\Http\Controllers\AiChatController;
 
 Route::get('/', function () {
     $projects = \Illuminate\Support\Facades\Schema::hasTable('projects')
-        ? \Illuminate\Support\Facades\DB::table('projects')->where('status', 'published')->orderByDesc('created_at')->limit(6)->get()
+        ? \App\Support\HubStats::withProjectStats(\Illuminate\Support\Facades\DB::table('projects')->where('status', 'published')->select('projects.*'))->orderByDesc('created_at')->limit(6)->get()
         : collect();
     return view('guest.home', [
         'projects' => $projects,
@@ -113,6 +116,11 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         Route::get('/admin/qr-codes/{token?}', 'qrDetail')->name('admin.qr.show');
     });
 
+    Route::controller(\App\Http\Controllers\SmartLockerController::class)->group(function () {
+        Route::post('/admin/lockers/remote/{borrowing}', 'remote')->whereNumber('borrowing')->name('admin.lockers.remote');
+        Route::post('/admin/lockers/{locker}/door', 'door')->whereNumber('locker')->name('admin.lockers.door');
+    });
+
     // Laporan, audit trail, dan pengaturan sistem.
     Route::controller(SystemController::class)->group(function () {
         Route::get('/admin/reports', 'reports')->name('admin.reports');
@@ -158,13 +166,15 @@ Route::middleware(['auth', 'role:pengguna'])->group(function () {
     Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
     Route::get('/projects/{project}', [ProjectController::class, 'show'])->whereNumber('project')->name('projects.show');
     Route::get('/kits-komponen', [UserPortalController::class, 'catalog'])->name('catalog.index');
-    Route::get('/peminjaman', [UserPortalController::class, 'borrowings'])->middleware('role:mahasiswa,dosen,admin')->name('borrow.index');
-    Route::get('/peminjaman/ajukan/{project}', [UserPortalController::class, 'createBorrowing'])->whereNumber('project')->middleware('role:mahasiswa,dosen,admin')->name('borrow.create');
-    Route::post('/peminjaman/ajukan/{project}', [UserPortalController::class, 'submitBorrowing'])->whereNumber('project')->middleware('role:mahasiswa,dosen,admin')->name('borrow.submit');
-    Route::get('/peminjaman/{borrowing}/pengembalian', [UserPortalController::class, 'returnForm'])->whereNumber('borrowing')->middleware('role:mahasiswa,dosen,admin')->name('borrow.return.form');
-    Route::get('/peminjaman/{borrowing}/tiket', [UserPortalController::class, 'borrowingTicket'])->whereNumber('borrowing')->middleware('role:mahasiswa,dosen,admin')->name('borrow.ticket');
-    Route::post('/peminjaman', [UserPortalController::class, 'storeBorrowing'])->middleware('role:mahasiswa,dosen,admin')->name('borrow.store');
-    Route::post('/peminjaman/{borrowing}/kembalikan', [UserPortalController::class, 'returnBorrowing'])->whereNumber('borrowing')->middleware('role:mahasiswa,dosen,admin')->name('borrow.return');
+    Route::get('/peminjaman', [UserPortalController::class, 'borrowings'])->middleware('role:mahasiswa')->name('borrow.index');
+    Route::get('/peminjaman/ajukan/{project}', [UserPortalController::class, 'createBorrowing'])->whereNumber('project')->middleware('role:mahasiswa')->name('borrow.create');
+    Route::post('/peminjaman/ajukan/{project}', [UserPortalController::class, 'submitBorrowing'])->whereNumber('project')->middleware('role:mahasiswa')->name('borrow.submit');
+    Route::get('/peminjaman/{borrowing}/pengembalian', [UserPortalController::class, 'returnForm'])->whereNumber('borrowing')->middleware('role:mahasiswa')->name('borrow.return.form');
+    Route::get('/peminjaman/{borrowing}/tiket', [UserPortalController::class, 'borrowingTicket'])->whereNumber('borrowing')->middleware('role:mahasiswa')->name('borrow.ticket');
+    Route::post('/peminjaman', [UserPortalController::class, 'storeBorrowing'])->middleware('role:mahasiswa')->name('borrow.store');
+    Route::post('/peminjaman/{borrowing}/kembalikan', [UserPortalController::class, 'returnBorrowing'])->whereNumber('borrowing')->middleware('role:mahasiswa')->name('borrow.return');
+
+    Route::get('/peminjaman/{borrowing}/kode', [\App\Http\Controllers\SmartLockerController::class, 'code'])->whereNumber('borrowing')->middleware('role:mahasiswa')->name('borrow.code');
 
     // Halaman tambahan untuk role pengguna (tanpa role/vendor).
     Route::get('/riwayat-transaksi', [UserPortalController::class, 'history'])->name('user.history');

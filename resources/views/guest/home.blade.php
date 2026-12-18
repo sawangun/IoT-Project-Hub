@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/guest.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/stats.css') }}">
     <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
     <link rel="stylesheet" href="{{ asset('css/user-responsive.css') }}?v=1">
 </head>
@@ -381,9 +382,6 @@
                             </div>
 
                             <div class="gh-proj-body">
-                                <div class="gh-proj-meta">
-                                    ★ {{ $project->rating ?? '5.0' }} <span>({{ $project->reviews ?? $project->borrow_count ?? '0' }} peminjaman)</span>
-                                </div>
                                 <h3>{{ $projTitle }}</h3>
                                 <p>{{ \Illuminate\Support\Str::limit($projDesc, 95) }}</p>
 
@@ -542,9 +540,11 @@
                         <a href="{{ Route::has('ai.index') ? route('ai.index') : url('/asisten-ai') }}" class="gh-btn-white">
                             Tanya Asisten AI Sekarang
                         </a>
+                        @if(auth()->user()->role === 'mahasiswa')
                         <a href="{{ Route::has('borrow.index') ? route('borrow.index') : url('/peminjaman') }}" class="gh-btn-glass">
                             Ajukan Peminjaman
                         </a>
+                        @endif
                     </div>
                 @else
                     <span class="gh-cta-pill">AKSES GRATIS UNTUK CIVITAS UNSAP</span>

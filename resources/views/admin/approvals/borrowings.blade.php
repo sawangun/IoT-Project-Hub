@@ -43,7 +43,7 @@
                     @foreach($requests as $request)
                         <tr>
                             <td><strong class="workflow-request-id">#BRW-{{ str_pad($request->id, 6, '0', STR_PAD_LEFT) }}</strong><small>{{ \Illuminate\Support\Carbon::parse($request->created_at)->format('d M Y, H:i') }}</small></td>
-                            <td><strong>{{ $request->borrower_name }}</strong><small>{{ $request->nim }} · {{ $request->email }}</small></td>
+                            <td><strong>{{ $request->borrower_name }}</strong><small>{{ $request->nim }} · {{ $request->email }}</small><small>Alasan: {{ $request->purpose ?? "-" }}</small></td>
                             <td><strong>{{ $request->project_title }}</strong><small>{{ $request->serial_code ?: 'Unit belum ditentukan' }}</small></td>
                             <td>{{ \Illuminate\Support\Carbon::parse($request->due_date)->format('d M Y') }}</td>
                             <td><span class="workflow-status {{ strtolower($request->status) }}">{{ ucfirst($request->status) }}</span></td>
