@@ -464,52 +464,54 @@
         .ai-bot-avatar { width: 34px; height: 34px; border-radius: 10px; }
     }
 
-    /* SIDEBAR UNIVERSAL: desktop, laptop, tablet, dan HP memakai pola drawer.
-       Riwayat tersembunyi secara default dan dibuka melalui tombol menu. */
-    .portal-page.ai-page .ai-shell {
-        display: grid !important;
-        grid-template-columns: minmax(0, 1fr) !important;
-        position: relative;
-        min-width: 0;
-        overflow: hidden;
-        isolation: isolate;
-    }
-    .portal-page.ai-page .ai-sidebar {
-        position: absolute !important;
-        inset: 0 auto 0 0 !important;
-        width: min(320px, 84vw) !important;
-        height: 100% !important;
-        max-height: 100%;
-        min-width: 0;
-        display: flex !important;
-        flex-direction: column;
-        transform: translateX(-105%) !important;
-        transition: transform .24s ease, box-shadow .24s ease;
-        z-index: 30 !important;
-        background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
-        border-right: 1px solid var(--ai-border);
-        border-bottom: 0;
-        box-shadow: 14px 0 34px rgba(15, 23, 42, .18);
-    }
-    .portal-page.ai-page .ai-shell.sidebar-open .ai-sidebar {
-        transform: translateX(0) !important;
-    }
-    .portal-page.ai-page .ai-main { min-width: 0; min-height: 0; width: 100%; grid-column: 1; }
-    .portal-page.ai-page .ai-sidebar-toggle {
-        display: grid !important;
-        flex: 0 0 40px;
-        width: 40px;
-        height: 40px;
-        place-items: center;
-    }
-    .portal-page.ai-page .ai-backdrop { display: none; }
-    .portal-page.ai-page .ai-shell.sidebar-open .ai-backdrop {
-        display: block !important;
-        position: absolute;
-        inset: 0;
-        z-index: 20;
-        background: rgba(15, 23, 42, .42);
-        cursor: pointer;
+    /* Riwayat selalu terlihat di desktop dan menjadi panel geser di layar kecil. */
+    .ai-backdrop, .ai-sidebar-toggle { display:none }
+    @media (max-width:900px) {
+        .portal-page.ai-page .ai-shell {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) !important;
+            position: relative;
+            min-width: 0;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        .portal-page.ai-page .ai-sidebar {
+            position: absolute !important;
+            inset: 0 auto 0 0 !important;
+            width: min(320px, 84vw) !important;
+            height: 100% !important;
+            max-height: 100%;
+            min-width: 0;
+            display: flex !important;
+            flex-direction: column;
+            transform: translateX(-105%) !important;
+            transition: transform .24s ease, box-shadow .24s ease;
+            z-index: 30 !important;
+            background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+            border-right: 1px solid var(--ai-border);
+            border-bottom: 0;
+            box-shadow: 14px 0 34px rgba(15, 23, 42, .18);
+        }
+        .portal-page.ai-page .ai-shell.sidebar-open .ai-sidebar {
+            transform: translateX(0) !important;
+        }
+        .portal-page.ai-page .ai-main { min-width: 0; min-height: 0; width: 100%; grid-column: 1; }
+        .portal-page.ai-page .ai-sidebar-toggle {
+            display: grid !important;
+            flex: 0 0 40px;
+            width: 40px;
+            height: 40px;
+            place-items: center;
+        }
+        .portal-page.ai-page .ai-backdrop { display: none; }
+        .portal-page.ai-page .ai-shell.sidebar-open .ai-backdrop {
+            display: block !important;
+            position: absolute;
+            inset: 0;
+            z-index: 20;
+            background: rgba(15, 23, 42, .42);
+            cursor: pointer;
+        }
     }
     .portal-page.ai-page .ai-conv-actions { opacity: 1; }
     .portal-page.ai-page .ai-main-head { flex: 0 0 auto; }
