@@ -1,5 +1,17 @@
 <?php
 
+// On Render, avoid carrying a local development origin into OAuth and recovery links.
+$publicUrl = rtrim(trim((string) env('APP_URL', 'http://localhost')), '/');
+$renderUrl = rtrim(trim((string) env('RENDER_EXTERNAL_URL', '')), '/');
+if ($renderUrl !== '' && (! $publicUrl || in_array(strtolower((string) parse_url($publicUrl, PHP_URL_HOST)), [
+    '', 'localhost', '127.0.0.1', '0.0.0.0', '[::1]',
+], true))) {
+    $publicUrl = $renderUrl;
+}
+if ($renderUrl !== '') {
+    $publicUrl = preg_replace('~^http://~i', 'https://', $publicUrl);
+}
+
 return [
 
     /*
@@ -52,7 +64,8 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'http://localhost'),
+    'url' => $publicUrl,
+    'render_url' => $renderUrl,
 
     /*
     |--------------------------------------------------------------------------

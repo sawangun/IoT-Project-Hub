@@ -2,10 +2,13 @@
 @section('title','Scan QR Peminjaman | IoT Project Hub')
 @section('content')
 <section class="scan-page">
-    <h1>Scan QR peminjaman</h1>
+    <h1>Smart Locker Pass · Pindai Tiket QR</h1>
     <p>Pindai tiket peminjam saat menyerahkan perangkat. Setiap tiket hanya bisa digunakan sekali.</p>
     @if(session('success'))<div role="status" class="scan-msg">{{ session('success') }}</div>@endif
     @if(session('error') || $errors->any())<div role="alert" class="scan-msg err">{{ session('error') ?? $errors->first() }}</div>@endif
+    <div class="sw-band"><h2>Verifikasi pengambilan</h2>
+        <ol><li>Periksa identitas peminjam.</li><li>Cocokkan unit dan nomor loker.</li><li>Pindai QR atau masukkan token satu kali.</li></ol>
+    </div>
     <div class="scan-grid">
         <div class="panel">
             <h2>Pindai dengan kamera</h2>

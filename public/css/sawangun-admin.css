@@ -49,3 +49,115 @@
     .admin-body .sw-greeting small { display:block; font-size:11px; line-height:15px; color:#64748b }
     .admin-body .sw-greeting p { font-size:12px; line-height:18px; color:#475569; margin:0 }
 }
+
+/* Sawangun — kanvas admin 1280, sidebar 288, konten 928. */
+.admin-body {
+    --sw-line:#e3e8f4;
+    --sw-ink:#0a1a3f;
+    --sw-muted:#566583;
+    --sw-accent:#1d4ed8;
+    --sw-shade:0 4px 14px -8px #0a1a3f1c;
+    background:#f7f9ff;
+}
+.admin-body .admin-content :is(.panel,.stat-card,.inv-panel,.pm-form-card,.br-form-card,.br-table-section,.br-workflow,.workflow-table-card,.pm-filter-panel,.sw-note) {
+    background-color:#fff;
+    border:1px solid var(--sw-line);
+    box-shadow:var(--sw-shade);
+    border-radius:16px;
+    min-width:0;
+}
+.admin-body .admin-content :is(.panel,.sw-note,.inv-panel,.stat-card,.pm-project-card,.br-form-section) :is(h2,h3,p,strong,small,td) { overflow-wrap:anywhere }
+.admin-body .admin-content :is(.pm-heading,.inv-heading,.br-heading,.u-head,.sys-title,.workflow-heading,.ap-title,.create-title,.detail-title) {
+    display:flex; justify-content:space-between; align-items:center; gap:18px; margin-bottom:24px;
+}
+.admin-body .admin-content :is(.pm-heading,.inv-heading,.br-heading,.u-head,.sys-title,.workflow-heading,.ap-title,.create-title,.detail-title) h1 {
+    font-size:clamp(23px,2.2vw,30px); line-height:1.19; letter-spacing:-.035em; color:var(--sw-ink);
+    margin:5px 0 8px; overflow-wrap:anywhere;
+}
+.admin-body .admin-content :is(.br-eyebrow,.inv-eyebrow,.pm-eyebrow,.workflow-eyebrow,.u-kicker,.sys-kicker) {
+    display:block; font-size:11px; line-height:1.5; font-weight:700; color:#42628e; letter-spacing:.045em;
+}
+.admin-body .admin-content :is(.inv-stats,.br-metrics,.workflow-stats,.u-stats,.pm-metrics,.metric-grid,.sw-numbers,.help-stats,.profile-mini)>article {
+    background:#fff; border:1px solid var(--sw-line); border-radius:14px; padding:20px; min-width:0;
+    box-shadow:var(--sw-shade); overflow-wrap:anywhere;
+}
+.admin-body .admin-content :is(.inv-stats,.br-metrics,.workflow-stats,.u-stats,.pm-metrics,.metric-grid,.sw-numbers)>article>:is(strong,h2) {
+    display:block; font-size:30px; color:var(--sw-ink); margin:10px 0 6px; font-variant-numeric:tabular-nums;
+}
+.admin-body .admin-content :is(.pm-hero,.policy,.sw-band,.sw-kit-cover) {
+    background:radial-gradient(ellipse at 98% 110%,#0891b2a6,transparent 56%),linear-gradient(115deg,#091633,#183777 78%,#155e75);
+    color:white; border-radius:16px;
+}
+.admin-body .admin-content :is(.sw-band,.policy,.pm-hero) :is(h2,p) { color:white }
+.admin-body .sw-band { display:flex; align-items:center; gap:24px; margin:0 0 24px; padding:28px }
+.admin-body .sw-band h2 { flex:1; font-size:21px; line-height:1.35 }
+.sw-band ol { flex:2; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:0; gap:12px; margin:0; counter-reset:step }
+.sw-band li { padding:14px; background:#ffffff14; border:1px solid #ffffff26; border-radius:12px; list-style:none; font-size:12px }
+.sw-band li::before { display:block; counter-increment:step; content:counter(step,decimal-leading-zero); color:#a5f3fc; font-weight:800; margin-bottom:10px }
+.admin-body :is(.sw-split,.sw-audit,.sw-numbers,.sw-kits) { display:grid; gap:20px; margin-bottom:24px; min-width:0 }
+.admin-body :is(.sw-split,.sw-audit)>:is(.panel,.sw-note) { padding:24px; margin:0; min-width:0 }
+.admin-body .sw-note h3 { margin:18px 0 4px; font-size:14px }
+.admin-body :is(.sw-split,.sw-audit) h2 { margin:0 0 12px }
+.admin-body .sw-line { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; padding:12px 0; border-top:1px solid var(--sw-line); overflow-wrap:anywhere }
+.sw-line small { display:block; color:var(--sw-muted) }
+.admin-body .sw-pickup .sw-note { background:linear-gradient(135deg,#0a1a3f,#1d4ed8); color:white }
+.admin-body .sw-pickup .sw-note :is(h2,p) { color:white }
+.admin-body .sw-action { display:inline-block; border-radius:9px; margin-top:20px; padding:11px 16px; color:#123481; background:white; font-weight:700 }
+.sw-kits article { display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid var(--sw-line); border-radius:14px; background:#fff }
+.admin-body .admin-content .sw-kit-cover { display:grid; align-content:space-between; gap:18px; padding:18px; min-height:132px; border-radius:0; overflow-wrap:anywhere }
+.sw-kit-cover strong { font-size:18px; color:white }
+.sw-kit-copy { display:flex; flex-direction:column; flex:1; gap:12px; padding:16px; font-size:13px }
+.sw-kit-copy h3,.sw-kit-copy p { margin:0 }
+.sw-kit-copy summary { color:var(--sw-accent); font-weight:700; cursor:pointer }
+.sw-kit-copy .sw-line { margin-top:auto; padding-bottom:0 }
+.sw-event { position:relative; padding:16px 18px; border:1px solid var(--sw-line); border-left:4px solid #2563eb; border-radius:12px; margin-top:14px; background:#f8faff }
+.sw-event time { font-size:12px; color:var(--sw-muted) }
+.sw-event h3 { margin:6px 0; font-size:15px }
+.sw-event p { margin:0 }
+.sw-audit { align-items:start }
+.sw-bar { display:grid; grid-template-columns:1fr auto; gap:6px; margin-top:16px; font-size:13px }
+.sw-bar meter { grid-column:1/-1; height:14px; width:100% }
+.sw-bar meter::-webkit-meter-optimum-value { background:#2563eb }
+.sw-ring { border-radius:50%; width:144px; aspect-ratio:1; margin:24px auto; display:grid; place-items:center; background:conic-gradient(#2563eb var(--share),#e9effc 0) }
+.sw-ring b { width:76%; height:76%; display:grid; place-items:center; background:white; border-radius:50%; font-size:20px }
+.admin-body :is(.table-responsive,.table-wrap,.inv-table-wrap,.br-table-wrap,.workflow-table-wrap,.setting-tabs,.tabs) { overflow-x:auto; max-width:100% }
+.admin-body .admin-content :is(.panel,.inv-panel,.workflow-table-card,.br-table-section) table { width:100%; border-collapse:collapse }
+.admin-body .admin-content table th { background:#f3f6fc; font-weight:700; font-size:11px; letter-spacing:.025em; color:#526488; text-align:left; padding:13px 12px }
+.admin-body .admin-content table td { font-size:13px; padding:15px 12px; border-bottom:1px solid #edf0f8 }
+.admin-body .admin-content :is(.fields,.inv-form-grid,.pm-form-row,.br-field-row) :is(label,input,select,textarea) { min-width:0; max-width:100% }
+.admin-body .admin-content :is(.help-hero,.profile-hero,.setting-tabs,.guide-grid,.download-grid,.profile-mini) { margin-bottom:24px }
+.admin-body .admin-content :is(.guide-grid,.download-grid,.ticket-grid,.security-grid,.help-main,.detail-grid,.settings-grid,.profile-mini) { gap:20px }
+.admin-body .admin-content :is(.guide-grid,.download-grid,.ticket-grid,.help-main,.settings-grid,.detail-grid,.inv-form-layout,.pm-create-form,.br-create-layout)>* { min-width:0 }
+@media(min-width:1150px) {
+    .admin-body .admin-content :is(.stats-grid,.pm-metrics,.metric-grid,.inv-stats,.br-metrics,.workflow-stats,.sw-numbers,.u-stats,.help-stats) {
+        display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-bottom:24px;
+    }
+    .admin-body .admin-content .stats-grid { gap:24px }
+    .admin-body .admin-content .stat-card { min-height:168px; padding:22px }
+    .admin-body .admin-content :is(.overview-grid,.bottom-grid,.sw-split,.pm-create-form,.br-create-layout,.ticket-grid,.help-main,.scan-grid) {
+        grid-template-columns:minmax(0,531fr) minmax(0,373fr); gap:24px; margin-bottom:24px;
+    }
+    .admin-body .admin-content .sw-audit { grid-template-columns:minmax(0,2fr) minmax(240px,1fr); gap:24px }
+    .admin-body .admin-content .pm-project-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px }
+    .admin-body .admin-content .sw-kits { grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px }
+    .admin-body .admin-content .inv-form-layout { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); align-items:start; gap:22px }
+    .admin-body .inv-form-layout>.inv-panel:nth-of-type(2) .inv-form-grid { grid-template-columns:1fr }
+    .admin-body .admin-content .locker-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px }
+    .admin-body .admin-content .locker-slot { min-width:0; padding:11px 4px; overflow-wrap:anywhere }
+    .admin-body .admin-content .locker-slot small { font-size:10px }
+    .admin-body .admin-content .process-panel { margin-bottom:24px; padding:24px }
+}
+@media(min-width:641px) and (max-width:1149px) {
+    .admin-body :is(.sw-kits,.sw-numbers,.workflow-stats) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:1149px) {
+    .admin-body .sw-band { display:block }
+    .admin-body .sw-band ol { margin-top:16px }
+}
+@media(max-width:700px) {
+    .admin-body .admin-content :is(.pm-heading,.inv-heading,.br-heading,.u-head,.sys-title,.workflow-heading,.ap-title,.create-title,.detail-title) { flex-direction:column; align-items:flex-start }
+    .admin-body .sw-band ol,.admin-body .sw-split .fields,.admin-body .inv-form-layout .inv-form-grid { grid-template-columns:minmax(0,1fr) }
+    .admin-body .sw-band,.admin-body :is(.sw-split,.sw-audit)>:is(.panel,.sw-note) { padding:16px }
+    .sw-band li::before { display:inline; margin-right:8px }
+    .admin-body .admin-content :is(.table-responsive,.table-wrap,.workflow-table-wrap) table { min-width:620px }
+}

@@ -8,7 +8,7 @@
 @section('content')
 <div class="pm-page pm-form-page">
     <a class="pm-back-link" href="{{ route('admin.projects.index') }}">Kembali ke daftar proyek</a>
-    <section class="pm-heading pm-form-heading"><div><p class="pm-eyebrow">{{ $mode === 'edit' ? 'PERBARUI INFORMASI' : 'RUANG KERJA ADMIN' }}</p><h1>{{ $mode === 'edit' ? 'Edit detail proyek' : 'Registrasi & Publikasi Proyek IoT Lab' }}</h1><p>Isi informasi seperlunya. Detail ini akan membantu anggota lab memahami proyek sebelum menghubungi tim pengelola.</p></div><span class="pm-step-chip">{{ $mode === 'edit' ? 'EDIT PROYEK' : 'FORM PROYEK BARU' }}</span></section>
+    <section class="pm-heading pm-form-heading"><div><p class="pm-eyebrow">{{ $mode === 'edit' ? 'PERBARUI INFORMASI' : 'RUANG KERJA ADMIN' }}</p><h1>{{ $mode === 'edit' ? 'Edit Proyek IoT' : 'Registrasi & Publikasi Proyek IoT Lab' }}</h1><p>Isi informasi seperlunya. Detail ini akan membantu anggota lab memahami proyek sebelum menghubungi tim pengelola.</p></div><span class="pm-step-chip">{{ $mode === 'edit' ? 'EDIT PROYEK' : 'FORM PROYEK BARU' }}</span></section>
     @if($errors->any())<div class="pm-alert error">Ada beberapa bagian yang perlu dicek lagi:<ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
 
     <form method="POST" enctype="multipart/form-data" action="{{ $mode === 'edit' ? route('admin.projects.update', $project['id']) : route('admin.projects.store') }}" class="pm-create-form">

@@ -91,7 +91,7 @@
     <article class="panel locker-panel" id="locker">
         <div class="section-heading">
             <div><h2>Smart Locker Status</h2><p>Status kompartemen loker</p></div>
-            <a href="#locker" class="small-link">Manage</a>
+            <a href="{{ route('admin.inventory.lockers') }}" class="small-link">Manage</a>
         </div>
 
         <div class="locker-legend">
@@ -109,14 +109,14 @@
                 </div>
             @endforeach
         </div>
-        <p class="locker-foot"><span class="online-dot"></span> Status perangkat loker ditampilkan sebagai data contoh</p>
+        <p class="locker-foot"><span class="online-dot"></span> Menampilkan {{ count($lockers) }} dari {{ $lockerStats['total'] }} loker</p>
     </article>
 </section>
 
 <section class="panel requests-panel" id="borrowings">
     <div class="section-heading requests-heading">
         <div><h2>Recent Borrowing Requests</h2><p>Kelola permintaan peminjaman perangkat dari pengguna</p></div>
-        <a href="#borrowings" class="outline-button">Lihat Semua</a>
+        <a href="{{ route('admin.borrowings.index') }}" class="outline-button">Lihat Semua</a>
     </div>
 
     <div class="table-wrap">
@@ -149,11 +149,28 @@
     </div>
 </section>
 
+<section class="sw-split sw-pickup">
+    <div class="panel">
+        <h2>QR Code Management</h2>
+        <p>Tinjau permintaan peminjaman sebelum memindai tiket pengambilan.</p>
+        @forelse(collect($recentBorrowings)->take(4) as $entry)
+            <div class="sw-line"><span>{{ $entry['project_title'] }}<small>{{ $entry['user_name'] }}</small></span>
+                <span class="status-pill {{ $entry['status'] }}">{{ ucfirst(str_replace('_', ' ', $entry['status'])) }}</span></div>
+        @empty
+            <p>Belum ada pengajuan.</p>
+        @endforelse
+        <a class="small-link" href="{{ route('admin.approvals.borrowings') }}">Tinjau persetujuan peminjaman</a>
+    </div>
+    <aside class="sw-note"><h2>Smart Locker Pass</h2>
+        <p>Cocokkan identitas peminjam dan unit yang akan diserahkan dengan tiket peminjaman.</p>
+        <a class="sw-action" href="{{ route('admin.qr.show') }}">Buka pemindai QR</a>
+    </aside>
+</section>
 <section class="bottom-grid">
     <article class="panel kits-panel" id="kits">
         <div class="section-heading">
             <div><h2>Kits & Components</h2><p>Ringkasan katalog kit IoT</p></div>
-            <a href="#kits" class="small-link">+ Tambah Kit</a>
+            <a href="{{ route('admin.inventory.kit-create') }}" class="small-link">+ Tambah Kit</a>
         </div>
 
         @foreach ($kits as $kit)
@@ -167,13 +184,13 @@
                 <span class="kit-stock {{ $kit['stock'] <= 4 ? 'low' : '' }}">{{ $kit['status'] }}</span>
             </div>
         @endforeach
-        <p class="sample-note">* Data kit masih contoh dan belum terhubung ke database katalog.</p>
+        <p class="sample-note">Menampilkan hingga lima kit dengan stok terbanyak.</p>
     </article>
 
     <article class="panel activity-panel" id="activity">
         <div class="section-heading">
             <div><h2>Activity Log</h2><p>Aktivitas terbaru sistem</p></div>
-            <span class="live-chip">● Sample view</span>
+            <span class="live-chip">Contoh aktivitas</span>
         </div>
 
         <div class="activity-list">

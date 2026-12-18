@@ -9,7 +9,7 @@
     <section class="workflow-heading">
         <div>
             <span class="workflow-eyebrow">MANAJEMEN &amp; VERIFIKASI</span>
-            <h1>Persetujuan Peminjaman Hardware</h1>
+            <h1>Persetujuan Peminjaman Hardware &amp; Otorisasi Smart Locker</h1>
             <p>Periksa permohonan pengguna, lalu setujui untuk menerbitkan tiket QR atau tolak permohonan.</p>
         </div>
         <a class="workflow-button approve-button" href="{{ route('admin.qr.show') }}">Scan QR pengambilan</a>
@@ -23,11 +23,16 @@
     @endif
 
     <section class="workflow-stats" aria-label="Ringkasan persetujuan">
+        <article><small>TOTAL PENGAJUAN</small><strong>{{ $requests->count() }}</strong><p>Dalam daftar ini</p></article>
         <article class="pending-stat"><span class="workflow-stat-icon">◷</span><small>MENUNGGU PERSETUJUAN</small><strong>{{ $requests->where('status', 'pending')->count() }}</strong><p>Permohonan perlu diperiksa</p></article>
         <article class="approved-stat"><span class="workflow-stat-icon">✓</span><small>DISETUJUI</small><strong>{{ $requests->where('status', 'approved')->count() }}</strong><p>Tiket QR dapat diterbitkan</p></article>
         <article class="rejected-stat"><span class="workflow-stat-icon">×</span><small>DITOLAK</small><strong>{{ $requests->where('status', 'rejected')->count() }}</strong><p>Permohonan tidak disetujui</p></article>
     </section>
 
+    <section class="sw-band">
+        <h2>Pengambilan hardware di Smart Locker</h2>
+        <ol><li>Periksa peminjam, unit, dan jadwal.</li><li>Setujui pengajuan yang memenuhi syarat.</li><li>Pindai tiket saat menyerahkan perangkat.</li></ol>
+    </section>
     <section class="workflow-table-card">
         <div class="workflow-card-heading">
             <div><h2>Daftar Pengajuan Peminjaman</h2><p>Periksa identitas peminjam, proyek, dan tanggal pengembalian sebelum mengambil tindakan.</p></div>

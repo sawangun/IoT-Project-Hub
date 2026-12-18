@@ -146,12 +146,26 @@ class AuthController extends Controller
             report($exception);
         }
 
+        $callback = route('sso.callback');
+        if (config('app.render_url') || app()->environment('production')) {
+            $origin = rtrim((string) config('app.url'), '/');
+            // The PKCE verifier must stay in the session of the same public origin.
+            if (! filter_var($origin, FILTER_VALIDATE_URL)
+                || parse_url($origin, PHP_URL_SCHEME) !== 'https'
+                || strtolower($origin) !== 'https://' . strtolower($request->getHttpHost())) {
+                return redirect()->route('login')->withErrors([
+                    'email' => 'Alamat login belum sesuai. Periksa APP_URL dan domain HTTPS aplikasi.',
+                ]);
+            }
+            $callback = $origin . route('sso.callback', [], false);
+        }
+
         $verifier = Str::random(64);
         $request->session()->put(['sso_verifier' => $verifier, 'sso_remember' => $request->boolean('remember'), 'sso_provider' => $mode]);
 
         $query = [
             'provider' => $provider,
-            'redirect_to' => route('sso.callback'),
+            'redirect_to' => $callback,
             'code_challenge' => rtrim(strtr(base64_encode(hash('sha256', $verifier, true)), '+/', '-_'), '='),
             'code_challenge_method' => 's256',
         ];

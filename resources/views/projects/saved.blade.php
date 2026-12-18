@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Proyek Disimpan | IoT Project Hub')
+@section('title', 'Proyek Disukai | IoT Project Hub')
 
 @section('content')
 <style>
@@ -570,14 +570,14 @@
         <span>/</span>
         <a href="{{ route('user.profile') }}">Profil</a>
         <span>/</span>
-        <b>Proyek Disimpan</b>
+        <b>Proyek Disukai</b>
     </div>
 
     {{-- HERO BANNER --}}
     <section class="sp-hero-card">
         <div class="sp-hero-copy">
             <span class="sp-kicker">♥ REPOSITORI PROYEK FAVORIT</span>
-            <h1>Proyek Disimpan</h1>
+            <h1>Proyek Disukai</h1>
             <p>Daftar modul dan prototipe IoT yang kamu simpan sebagai referensi riset, praktikum, maupun pengajuan peminjaman kit.</p>
         </div>
 
@@ -596,7 +596,7 @@
     <section class="sp-panel">
         <div class="sp-panel-head">
             <div>
-                <h2>Proyek yang kamu simpan</h2>
+                <h2>Proyek yang disukai</h2>
                 <p>Koleksi proyek IoT pilihan yang tersimpan di akunmu.</p>
             </div>
         </div>

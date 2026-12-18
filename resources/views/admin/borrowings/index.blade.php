@@ -8,7 +8,7 @@
     <div class="br-breadcrumb"><span>Admin Panel</span><b>/</b><strong>Borrowings</strong></div>
     @if(session('success'))<div class="br-alert">✓ {{ session('success') }}</div>@endif
     <section class="br-heading">
-        <div><p class="br-eyebrow">OPERASIONAL LAB / ADMIN</p><h1>Manajemen Peminjaman</h1><p>Pantau pengajuan peminjaman hardware, cek jadwal pengembalian, dan bantu setiap kit kembali ke tempatnya.</p></div>
+        <div><p class="br-eyebrow">OPERASIONAL LAB / ADMIN</p><h1>Manajemen Peminjaman Hardware &amp; Smart Locker</h1><p>Pantau pengajuan peminjaman hardware, cek jadwal pengembalian, dan bantu setiap kit kembali ke tempatnya.</p></div>
         <div class="br-heading-actions"><a class="br-secondary" href="#borrowing-list">↓ Lihat daftar</a><a class="br-primary" href="{{ route('admin.borrowings.create') }}">＋ Formulir Pinjam Baru</a></div>
     </section>
     <section class="br-overview">
