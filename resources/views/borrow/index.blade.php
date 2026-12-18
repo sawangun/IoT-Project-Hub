@@ -967,6 +967,7 @@
                                         Lihat Tiket & Kode Loker
                                     </a>
                                 @elseif(in_array($loan->status, ['active', 'overdue']))
+                                    <a class="bp-link" href="{{ route('borrow.ticket', $loan->id) }}">Detail &amp; perpanjang</a>
                                     <a class="bp-btn bp-btn-emerald" href="{{ route('borrow.return.form', $loan->id) }}">
                                         Form Pengembalian
                                     </a>

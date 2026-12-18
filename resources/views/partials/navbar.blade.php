@@ -117,6 +117,17 @@
                     <span class="nav-saved-badge" data-saved-total {{ ($navSavedCount ?? 0) > 0 ? '' : 'hidden' }}>{{ $navSavedCount ?? 0 }}</span>
                 </a>
 
+                @if(auth()->user()->role !== 'admin')
+                    @php
+                        $navProfile = \App\Support\Waitlist::profileId();
+                        $navUnread = $navProfile ? \Illuminate\Support\Facades\DB::table('notifications')->where('user_id', $navProfile)->where('is_read', false)->count() : 0;
+                    @endphp
+                    <a href="{{ route('notifications.index') }}" class="gh-icon-btn nav-saved-link {{ request()->routeIs('notifications.*') ? 'active' : '' }}" title="Notifikasi" aria-label="Notifikasi, {{ $navUnread }} belum dibaca">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+                        @if($navUnread > 0)<span class="nav-saved-badge">{{ $navUnread }}</span>@endif
+                    </a>
+                @endif
+
                 {{-- DROPDOWN PROFIL PENGGUNA (DARI DATABASE USERS) --}}
                 @php
                     $userName = auth()->user()->name ?? 'Pengguna';

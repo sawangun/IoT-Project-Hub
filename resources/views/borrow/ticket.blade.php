@@ -657,6 +657,10 @@
                             <span>{{ $isOverdue ? 'MELEWATI BATAS PENGEMBALIAN — SEGERA KEMBALIKAN KE LOKER' : 'SEDANG DIPINJAM' }}</span>
                         </div>
 
+                        @if(\App\Support\Waitlist::ready())
+                            @include('partials.extension-form')
+                        @endif
+
                         <div style="margin-top: 20px;">
                             <a class="lst-btn-primary" href="{{ route('borrow.return.form', $loan->id) }}">
                                 <span>Buka Form Pengembalian</span>

@@ -68,15 +68,17 @@ class InventoryManagementController extends Controller
             'condition' => ['required', 'in:baik,perlu_perbaikan,rusak'],
             'status' => ['required', 'in:available,borrowed,maintenance'],
         ]);
-        DB::table('hardware_units')->insert($data);
+        \App\Support\Waitlist::announce((int) DB::table('hardware_units')->insertGetId($data));
         return redirect()->route('admin.inventory.hardware-units')->with('success', 'Unit hardware berhasil ditambahkan ke Supabase.');
     }
 
     public function updateHardwareUnit(Request $request, int $unit): RedirectResponse
     {
         $data = $request->validate(['status' => ['required', 'in:available,borrowed,maintenance'], 'condition' => ['required', 'in:baik,perlu_perbaikan,rusak']]);
+        $before = DB::table('hardware_units')->where('id', $unit)->value('status');
         $updated = DB::table('hardware_units')->where('id', $unit)->update($data);
         abort_if(!$updated, 404);
+        if ($before !== 'available') \App\Support\Waitlist::announce($unit);
         return back()->with('success', 'Status dan kondisi unit berhasil diperbarui.');
     }
 

@@ -89,6 +89,14 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         Route::patch('/{borrowing}/status', 'updateStatus')->whereNumber('borrowing')->name('status');
     });
 
+    // Antrean proyek dan perpanjangan peminjaman.
+    Route::controller(\App\Http\Controllers\Admin\WaitlistApprovalController::class)->group(function () {
+        Route::get('/admin/antrean', 'index')->name('admin.waitlist.index');
+        Route::post('/admin/antrean/{entry}/pilih', 'select')->whereNumber('entry')->name('admin.waitlist.select');
+        Route::post('/admin/perpanjangan/{extension}/setujui', 'approveExtension')->whereNumber('extension')->name('admin.waitlist.extensions.approve');
+        Route::post('/admin/perpanjangan/{extension}/tolak', 'rejectExtension')->whereNumber('extension')->name('admin.waitlist.extensions.reject');
+    });
+
     // Smart locker, kit, dan komponen: tersimpan di database Supabase.
     Route::controller(InventoryManagementController::class)->group(function () {
         Route::get('/admin/hardware-units', 'hardwareUnitsIndex')->name('admin.inventory.hardware-units');
@@ -175,6 +183,16 @@ Route::middleware(['auth', 'role:pengguna'])->group(function () {
     Route::post('/peminjaman/{borrowing}/kembalikan', [UserPortalController::class, 'returnBorrowing'])->whereNumber('borrowing')->middleware('role:mahasiswa')->name('borrow.return');
 
     Route::get('/peminjaman/{borrowing}/kode', [\App\Http\Controllers\SmartLockerController::class, 'code'])->whereNumber('borrowing')->middleware('role:mahasiswa')->name('borrow.code');
+
+    // Notifikasi, antrean, dan perpanjangan.
+    Route::controller(\App\Http\Controllers\WaitlistController::class)->group(function () {
+        Route::get('/notifikasi', 'notifications')->name('notifications.index');
+        Route::delete('/notifikasi', 'clearNotifications')->name('notifications.clear');
+        Route::delete('/notifikasi/{notification}', 'deleteNotification')->whereNumber('notification')->name('notifications.delete');
+        Route::post('/projects/{project}/antrean', 'join')->whereNumber('project')->middleware('role:mahasiswa')->name('waitlist.join');
+        Route::delete('/projects/{project}/antrean', 'cancel')->whereNumber('project')->middleware('role:mahasiswa')->name('waitlist.cancel');
+        Route::post('/peminjaman/{borrowing}/perpanjang', 'extend')->whereNumber('borrowing')->middleware('role:mahasiswa')->name('borrow.extend');
+    });
 
     // Halaman tambahan untuk role pengguna (tanpa role/vendor).
     Route::get('/riwayat-transaksi', [UserPortalController::class, 'history'])->name('user.history');

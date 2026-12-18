@@ -1834,6 +1834,9 @@ void setup() {
                                         <button type="button" class="pdt-btn-disabled" disabled>
                                             Belum ada unit tersedia
                                         </button>
+                                        @if(auth()->user()->role === 'mahasiswa' && $units->isNotEmpty() && \App\Support\Waitlist::ready() && ! \App\Support\Waitlist::hasAvailableUnit((int) $project->id))
+                                            @include('partials.waitlist-form', ['projectId' => (int) $project->id])
+                                        @endif
                                     @endif
                                 @else
                                     <a href="{{ $loginUrl }}" class="pdt-btn-primary">

@@ -363,6 +363,8 @@ class UserPortalController extends Controller
             throw $e;
         }
 
+        \App\Support\Waitlist::announce((int) $loan->unit_id);
+
         return redirect()->route('borrow.index')->with('success', 'Bukti pengembalian berhasil dikirim. Waktu pengembalian sudah tercatat di sistem.');
     }
 

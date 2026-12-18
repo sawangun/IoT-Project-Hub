@@ -73,73 +73,19 @@
                 <div class="db-glance-item"><b>{{ $kitCount }}</b><span>kit paket tersedia untuk dibeli</span></div>
             @endif
             @if($unreadNotifications > 0)
-                <div class="db-glance-item is-warn"><b>{{ $unreadNotifications }}</b><span>notifikasi belum dibaca</span></div>
+                <a class="db-glance-item is-warn" href="{{ route('notifications.index') }}"><b>{{ $unreadNotifications }}</b><span>notifikasi belum dibaca</span></a>
             @endif
-        </div>
-    </section>
-
-    {{-- STATISTIK --}}
-    <section class="db-stats" aria-label="Ringkasan">
-        <a class="db-stat" href="{{ route('projects.index') }}">
-            <span class="db-stat-ico blue">{!! $svg('chip', 22) !!}</span>
-            <span><strong>{{ number_format($projectCount, 0, ',', '.') }}</strong><small>Proyek tersedia</small></span>
-        </a>
-        <a class="db-stat" href="{{ route('projects.saved') }}">
-            <span class="db-stat-ico rose">{!! $svg('heart', 22) !!}</span>
-            <span><strong data-saved-total>{{ number_format($savedCount, 0, ',', '.') }}</strong><small>Proyek kamu simpan</small></span>
-        </a>
-        @if($bisaPinjam)
-            <a class="db-stat" href="{{ route('borrow.index') }}">
-                <span class="db-stat-ico green">{!! $svg('box', 22) !!}</span>
-                <span><strong>{{ $activeBorrowingCount }}</strong><small>Peminjaman aktif</small></span>
-            </a>
-        @else
-            <a class="db-stat" href="{{ route('catalog.index') }}">
-                <span class="db-stat-ico green">{!! $svg('box', 22) !!}</span>
-                <span><strong>{{ number_format($kitCount + $componentCount, 0, ',', '.') }}</strong><small>Kit &amp; komponen</small></span>
-            </a>
-        @endif
-        <div class="db-stat">
-            <span class="db-stat-ico amber">{!! $svg('bell', 22) !!}</span>
-            <span><strong>{{ $unreadNotifications }}</strong><small>Notifikasi baru</small></span>
-        </div>
-    </section>
-
-    {{-- AKSI CEPAT --}}
-    <section class="db-section">
-        <div class="db-head"><div><h2>Mau ngapain hari ini?</h2></div></div>
-        <div class="db-actions">
-            <a class="db-action" href="{{ route('projects.index') }}">
-                <span class="db-action-ico">{!! $svg('chip') !!}</span>
-                <strong>Jelajahi proyek</strong><span>Temukan ide dan panduan rakit.</span>
-            </a>
-            <a class="db-action" href="{{ route('catalog.index') }}">
-                <span class="db-action-ico">{!! $svg('box') !!}</span>
-                <strong>Kit &amp; komponen</strong><span>Beli paket atau komponen satuan.</span>
-            </a>
-            <a class="db-action" href="{{ route('projects.saved') }}">
-                <span class="db-action-ico">{!! $svg('heart') !!}</span>
-                <strong>Proyek disimpan</strong><span>Koleksi proyek incaranmu.</span>
-            </a>
-            <a class="db-action" href="{{ route('ai.index') }}">
-                <span class="db-action-ico">{!! $svg('chat') !!}</span>
-                <strong>Asisten AI</strong><span>Tanya rekomendasi proyek &amp; kit.</span>
-            </a>
-            <a class="db-action" href="{{ route('user.history') }}">
-                <span class="db-action-ico">{!! $svg('clock') !!}</span>
-                <strong>Riwayat</strong><span>Pinjaman dan transaksi lama.</span>
-            </a>
         </div>
     </section>
 
     {{-- PEMINJAMAN + SIMPANAN --}}
     <section class="db-section db-cols">
-        <div>
+        <div class="db-panel">
             <div class="db-head">
                 <div><h2>{{ $bisaPinjam ? 'Peminjaman terakhir' : 'Proyek terbaru' }}</h2></div>
                 <a class="db-more" href="{{ $bisaPinjam ? route('user.history') : route('projects.index') }}">{{ $bisaPinjam ? 'Lihat riwayat' : 'Semua proyek' }} &rarr;</a>
             </div>
-            <div class="db-panel">
+            <div class="db-list">
                 @if($bisaPinjam)
                     @forelse($myBorrowings as $loan)
                         @php
@@ -147,11 +93,11 @@
                                 || ($loan->status === 'active' && $loan->due_date && \Illuminate\Support\Carbon::parse($loan->due_date)->lt(today()));
                             [$lbl, $cls] = $telat ? ['Terlambat', 'is-late'] : ($labelStatus[$loan->status] ?? [$loan->status, '']);
                         @endphp
-                        <a class="db-row" href="{{ route('borrow.index') }}">
+                        <a class="db-row" href="{{ route('borrow.ticket', $loan->id) }}">
                             <span class="db-row-ico">{!! $svg('box') !!}</span>
                             <span class="db-row-body">
                                 <strong>{{ $loan->project_title ?? $loan->serial_code ?? 'Kit IoT' }}</strong>
-                                <small>Batas kembali {{ $loan->due_date ? \Illuminate\Support\Carbon::parse($loan->due_date)->locale('id')->translatedFormat('j F Y') : 'belum ditentukan' }}{{ $loan->locker_code ? ' · Loker ' . $loan->locker_code : '' }}</small>
+                                <small>{{ $loan->status === 'returned' ? 'Tenggat' : 'Batas kembali' }} {{ $loan->due_date ? \Illuminate\Support\Carbon::parse($loan->due_date)->locale('id')->translatedFormat('j F Y') : 'belum ditentukan' }}{{ $loan->locker_code ? ' · Loker ' . $loan->locker_code : '' }}</small>
                             </span>
                             <span class="db-pill {{ $cls }}">{{ $lbl }}</span>
                         </a>
@@ -180,12 +126,12 @@
             </div>
         </div>
 
-        <div>
+        <div class="db-panel">
             <div class="db-head">
                 <div><h2>Simpananmu</h2><p><span data-saved-total-text>{{ $savedCount }} proyek tersimpan</span></p></div>
-                <a class="db-more" href="{{ route('projects.saved') }}">Buka &rarr;</a>
+                <a class="db-more" href="{{ route('projects.saved') }}">Lihat semua &rarr;</a>
             </div>
-            <div class="db-panel">
+            <div class="db-list">
                 @forelse($savedProjects as $project)
                     @php $thumb = $img($project->image_url ?? $project->thumbnail_url ?? ''); @endphp
                     <a class="db-row" href="{{ route('projects.show', $project->id) }}">
