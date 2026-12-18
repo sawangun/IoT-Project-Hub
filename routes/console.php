@@ -24,4 +24,11 @@ Artisan::command('meldapay:sync', function () {
     return $failures ? 1 : 0;
 })->purpose('Periksa status invoice QRIS yang masih tertunda');
 
+Artisan::command('peminjaman:rapikan', function () {
+    $expired = \App\Support\LoanMaintenance::expireTickets();
+    $late = \App\Support\LoanMaintenance::markOverdue();
+    $this->info("Tiket kedaluwarsa dibatalkan: {$expired}. Ditandai terlambat: {$late}.");
+})->purpose('Batalkan tiket QR yang kedaluwarsa dan tandai peminjaman yang terlambat');
+
 \Illuminate\Support\Facades\Schedule::command('meldapay:sync')->everyMinute()->withoutOverlapping(60);
+\Illuminate\Support\Facades\Schedule::command('peminjaman:rapikan')->everyTenMinutes()->withoutOverlapping(30);

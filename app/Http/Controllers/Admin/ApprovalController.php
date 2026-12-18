@@ -78,9 +78,7 @@ class ApprovalController extends Controller
                 'expires_at' => $expires, 'status' => 'active', 'created_at' => now(),
             ]);
             if ($locker && Schema::hasTable('lockers')) DB::table('lockers')->where('id', $locker->id)->update(['status' => 'occupied']);
-            if (Schema::hasTable('notifications')) {
-                DB::table('notifications')->insert(['user_id' => $loan->user_id, 'type' => 'borrowing_status', 'message' => 'Pengajuan peminjaman #' . $borrowing . ' disetujui. Tiket QR sudah tersedia.', 'is_read' => false, 'created_at' => now()]);
-            }
+            \App\Support\LoanNotice::ensure($loan->user_id, $borrowing, 'approved');
         });
         return back()->with('success', 'Pengajuan disetujui. Token QR telah diterbitkan dan dapat dilihat oleh peminjam.');
     }
@@ -90,7 +88,7 @@ class ApprovalController extends Controller
         $loan = DB::table('borrowings')->where('id', $borrowing)->where('status', 'pending')->first();
         abort_if(!$loan, 404, 'Pengajuan tidak ditemukan atau sudah diproses.');
         DB::table('borrowings')->where('id', $borrowing)->update(['status' => 'rejected', 'updated_at' => now()]);
-        if (Schema::hasTable('notifications')) DB::table('notifications')->insert(['user_id' => $loan->user_id, 'type' => 'borrowing_status', 'message' => 'Pengajuan peminjaman #' . $borrowing . ' belum disetujui admin.', 'is_read' => false, 'created_at' => now()]);
+        \App\Support\LoanNotice::ensure($loan->user_id, $borrowing, 'rejected');
         return back()->with('success', 'Pengajuan peminjaman ditolak.');
     }
 

@@ -92,6 +92,8 @@ class WaitlistApprovalController extends Controller
                 $update = ['due_date' => $date->toDateString(), 'updated_at' => now()];
                 if ($loan->status === 'overdue' && $date->gte(today())) $update['status'] = 'active';
                 DB::table('borrowings')->where('id', $loan->id)->update($update);
+                // Overdue -> active karena perpanjangan bukan "perangkat diambil"; buang pesan trigger yang menyesatkan.
+                if (isset($update['status'])) \App\Support\LoanNotice::suppress($loan->user_id, (int) $loan->id, 'active');
             }
             Waitlist::notify($loan->user_id, $approve
                 ? "Perpanjangan peminjaman #{$loan->id} disetujui. Tenggat baru: {$date->format('d M Y')}."

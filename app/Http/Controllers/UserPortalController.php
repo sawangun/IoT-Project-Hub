@@ -280,7 +280,7 @@ class UserPortalController extends Controller
             ->leftJoin('lockers as l', 'l.id', '=', 'b.locker_id')
             ->where('b.id', $borrowing)
             ->where('b.user_id', $profileId)
-            ->select('b.*', 'hu.serial_code', 'hu.condition as unit_condition', 'p.title as project_title', 'l.code as locker_code')
+            ->select('b.*', 'hu.serial_code', 'hu.condition as unit_condition', 'p.title as project_title', 'l.code as locker_code', 'l.door_status')
             ->first();
 
         abort_unless($loan, 404);
@@ -355,6 +355,8 @@ class UserPortalController extends Controller
                 if ($lockedLoan->locker_id) {
                     DB::table('lockers')->where('id', $lockedLoan->locker_id)->update([
                         'status' => $unitStatus === 'available' ? 'available' : 'maintenance',
+                        'door_status' => 'closed', // pintu otomatis terkunci begitu pengembalian tercatat
+                        'updated_at' => $now,
                     ]);
                 }
             });

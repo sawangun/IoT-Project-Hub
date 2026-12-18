@@ -708,6 +708,20 @@
             <div class="ret-alert" role="alert">{{ $errors->first() }}</div>
         @endif
 
+        @if($loan->locker_id)
+            @php $doorOpen = ($loan->door_status ?? 'closed') === 'open'; @endphp
+            <section class="ret-card ret-door" aria-labelledby="ret-door-title" style="margin-bottom:20px">
+                <strong id="ret-door-title" style="display:block;font-size:15px">Langkah 1 · Minta petugas membuka loker {{ $loan->locker_code }}</strong>
+                <p style="margin:4px 0 0;font-size:13.5px;line-height:1.55;color:#64748B">
+                    @if($doorOpen)
+                        Petugas sudah membuka pintu loker. Letakkan perangkat di dalam, ambil foto, lalu kirim bukti pengembalian. Pintu dikunci otomatis setelah pengembalian tercatat.
+                    @else
+                        Pintu loker dibuka oleh petugas laboratorium. Temui petugas, lalu letakkan perangkat di dalam kompartemen setelah pintu terbuka.
+                    @endif
+                </p>
+            </section>
+        @endif
+
         <form id="returnForm" method="POST" action="{{ route('borrow.return', $loan->id) }}" enctype="multipart/form-data">
             @csrf
 

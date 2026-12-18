@@ -89,6 +89,7 @@ class BorrowingManagementController extends Controller
         if ($data['status']==='active' && !$loan->picked_up_at) $update['picked_up_at']=now();
         if ($data['status']==='returned') $update['returned_at']=now();
         DB::table('borrowings')->where('id',$borrowing)->update($update);
+        if (in_array($data['status'], ['returned','cancelled','rejected'], true)) \App\Support\LockerAccess::closeDoor($loan->locker_id);
         if (in_array($loan->status, ['approved','active','overdue'], true) && in_array($data['status'], ['returned','cancelled','rejected'], true)) {
             \App\Support\Waitlist::announce((int) $loan->unit_id);
         }

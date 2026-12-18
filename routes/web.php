@@ -15,6 +15,7 @@ use App\Http\Controllers\AiChatController;
 
 // Endpoint untuk perangkat loker (dilindungi X-Device-Key)
 Route::get('/perangkat/loker/{code}', [\App\Http\Controllers\SmartLockerController::class, 'device'])->middleware('throttle:120,1');
+Route::post('/perangkat/loker/{code}/status', [\App\Http\Controllers\SmartLockerController::class, 'deviceStatus'])->middleware('throttle:120,1');
 
 // Halaman utama
 // Route::get('/', function () {

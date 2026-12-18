@@ -1323,10 +1323,10 @@
                 {{-- Tim Pengembang. Isi 'github' dengan username GitHub masing-masing (tanpa @); tombol baru muncul kalau terisi. --}}
                 @php
                     $devTeam = [
-                        ['name' => 'Della Friska Ardiana',            'role' => 'Tim Pengembang Platform', 'github' => ''],
-                        ['name' => 'Maria Olivia Bale Huar Noning',   'role' => 'Tim Pengembang Platform', 'github' => ''],
-                        ['name' => 'Moch. Raditya Wiryateja',         'role' => 'Tim Pengembang Platform', 'github' => ''],
-                        ['name' => 'Putri Maharani',                  'role' => 'Tim Pengembang Platform', 'github' => ''],
+                        ['name' => 'Della Friska Ardiana',            'role' => 'Tim Pengembang Platform', 'dlafan' => ''],
+                        ['name' => 'Maria Olivia Bale Huar Noning',   'role' => 'Tim Pengembang Platform', 'oliviahuarnoning-hue' => ''],
+                        ['name' => 'Moch. Raditya Wiryateja',         'role' => 'Tim Pengembang Platform', 'radityawiryateja' => ''],
+                        ['name' => 'Putri Maharani',                  'role' => 'Tim Pengembang Platform', 'puutt' => ''],
                     ];
                 @endphp
                 <div class="ab-devs-grid">

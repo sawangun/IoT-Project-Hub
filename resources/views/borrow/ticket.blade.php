@@ -796,6 +796,24 @@
             </div>
 
         {{-- 6. STATUS: REJECTED / LAINNYA --}}
+        @elseif($loan->status === 'cancelled')
+            <section class="lst-status-card">
+                <div class="lst-status-header">
+                    <div class="lst-status-ico slate" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="lst-kicker red">PEMINJAMAN DIBATALKAN</span>
+                        <h1>Tiket tidak lagi berlaku</h1>
+                        <p>Peminjaman ini dibatalkan, biasanya karena perangkat tidak diambil sebelum tiket QR kedaluwarsa. Kamu bisa mengajukan peminjaman lagi kapan saja selama unitnya tersedia.</p>
+                        <p style="margin-top:10px"><a href="{{ route('projects.index') }}" style="font-weight:700;color:#2563EB">Jelajahi proyek</a></p>
+                    </div>
+                </div>
+            </section>
         @else
             <section class="lst-status-card">
                 <div class="lst-status-header">
