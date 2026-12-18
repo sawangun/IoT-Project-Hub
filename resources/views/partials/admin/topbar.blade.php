@@ -6,6 +6,13 @@
         <strong>Sawangun Admin</strong>
     </div>
 
+    @if(request()->routeIs('admin.dashboard'))
+        <div class="sw-greeting">
+            <h1>Selamat {{ now()->hour < 11 ? 'pagi' : (now()->hour < 15 ? 'siang' : (now()->hour < 18 ? 'sore' : 'malam')) }}, {{ $adminName ?? auth()->user()->name }} 👋</h1>
+            <p>Pantau dan kelola aktivitas IoT Project Hub.</p>
+            <small>{{ now()->translatedFormat('l, d F Y') }}</small>
+        </div>
+    @endif
     <form class="topbar-search admin-global-search" role="search" method="GET" action="{{ route('admin.borrowings.index') }}">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4"/></svg>
         <input type="search" name="q" aria-label="Cari peminjaman berdasarkan proyek, peminjam, atau kode" placeholder="Cari proyek, peminjam, atau kode pinjaman" autocomplete="off">
