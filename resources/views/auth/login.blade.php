@@ -826,6 +826,30 @@
                     </div>
                 @endif
 
+                <a class="auth-sso-box auth-social" href="{{ route('sso.redirect') }}">
+                    <span class="auth-sso-logo">U</span>
+                    <div><strong>Masuk cepat via SSO Universitas</strong>
+                        <small>Gunakan akun kampus UNSAP untuk akses praktis.</small>
+                    </div>
+                </a>
+                <div class="sw-providers">
+                <a class="auth-sso-box auth-social" href="{{ route('google.redirect') }}" style="text-decoration:none;color:inherit">
+                    @if (file_exists(public_path('logo/google.png')))<img src="{{ asset('logo/google.png') }}" alt="Logo Google" width="38" height="38" style="flex:none;object-fit:contain">@else <div class="auth-sso-logo">G</div> @endif
+                    <div>
+                        <strong>Masuk dengan Google</strong>
+                        <small>Mahasiswa UNSAP gunakan email kampus.</small>
+                    </div>
+                </a>
+                <a class="auth-sso-box auth-social" href="{{ route('github.redirect') }}" style="text-decoration:none;color:inherit">
+                    @if (file_exists(public_path('logo/github.png')))<img src="{{ asset('logo/github.png') }}" alt="Logo GitHub" width="38" height="38" style="flex:none;object-fit:contain">@else <div class="auth-sso-logo">GH</div> @endif
+                    <div>
+                        <strong>Masyarakat umum: masuk dengan GitHub</strong>
+                        <small>Untuk melihat proyek dan membeli komponen.</small>
+                    </div>
+                </a>
+                </div>
+
+                <div class="auth-divider"><span>ATAU MASUK DENGAN EMAIL</span></div>
                 <form method="POST" action="{{ route('login.store') }}">
                     @csrf
 
@@ -869,25 +893,6 @@
                 <p class="auth-register-line">
                     Belum memiliki akun? <a href="{{ route('register') }}">Daftar akun baru</a>
                 </p>
-
-                <div class="auth-divider"><span>ATAU MASUK DENGAN</span></div>
-
-                <div style="display:grid;gap:10px;margin-bottom:18px">
-                <a class="auth-sso-box auth-social" href="{{ route('google.redirect') }}" style="text-decoration:none;color:inherit">
-                    @if (file_exists(public_path('logo/google.png')))<img src="{{ asset('logo/google.png') }}" alt="Logo Google" width="38" height="38" style="flex:none;object-fit:contain">@else <div class="auth-sso-logo">G</div> @endif
-                    <div>
-                        <strong>Masuk dengan Google</strong>
-                        <small>Mahasiswa UNSAP gunakan email kampus.</small>
-                    </div>
-                </a>
-                <a class="auth-sso-box auth-social" href="{{ route('github.redirect') }}" style="text-decoration:none;color:inherit">
-                    @if (file_exists(public_path('logo/github.png')))<img src="{{ asset('logo/github.png') }}" alt="Logo GitHub" width="38" height="38" style="flex:none;object-fit:contain">@else <div class="auth-sso-logo">GH</div> @endif
-                    <div>
-                        <strong>Masyarakat umum: masuk dengan GitHub</strong>
-                        <small>Untuk melihat proyek dan membeli komponen.</small>
-                    </div>
-                </a>
-                </div>
 
                 <div class="auth-security-note">
                     <div class="auth-security-ico" aria-hidden="true">
