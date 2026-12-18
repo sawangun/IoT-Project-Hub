@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="{{ asset('css/stats.css') }}">
     <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
     <link rel="stylesheet" href="{{ asset('css/user-responsive.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/sawangun.css') }}?v=1">
 </head>
 <body>
 
