@@ -3,7 +3,7 @@
 @section('title', 'Dashboard Admin | Sawangun IoT Hub')
 
 @section('content')
-<section class="welcome-row">
+<section class="welcome-row sw-mobile-welcome">
     <div>
         <p class="eyebrow">OVERVIEW</p>
         <h1>Selamat pagi, {{ $adminName }}</h1>
