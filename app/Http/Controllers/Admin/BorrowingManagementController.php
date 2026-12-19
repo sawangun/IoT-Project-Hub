@@ -50,7 +50,7 @@ class BorrowingManagementController extends Controller
     {
         return view('admin.borrowings.form',[
             'borrowing'=>null,'mode'=>'create',
-            'users'=>DB::table('profiles')->select('id','name','nim','email')->orderBy('name')->get(),
+            'users'=>\App\Models\User::orderBy('name')->get()->reject(fn($u) => $u->role === 'umum'),
             'units'=>DB::table('hardware_units as hu')->join('projects as p','p.id','=','hu.project_id')
                 ->where('hu.status','available')->select('hu.id','hu.serial_code','p.title')->orderBy('p.title')->get(),
             'lockers'=>DB::table('lockers')->where('status','available')->orderBy('code')->get(),
@@ -67,6 +67,7 @@ class BorrowingManagementController extends Controller
             'duration'=>['required','integer','in:3,7,14,30'],
             'notes'=>['nullable','string','max:500'],
         ]);
+        abort_if(\App\Models\User::findOrFail($data['user_id'])->role === 'umum',403);
         $unit = DB::table('hardware_units')->where('id',$data['unit_id'])->first();
         abort_unless($unit && $unit->status === 'available',422,'Unit tidak tersedia.');
         $start = \Carbon\Carbon::parse($data['start']);
@@ -81,18 +82,21 @@ class BorrowingManagementController extends Controller
 
     public function updateStatus(Request $request, int $borrowing): RedirectResponse
     {
-        $data = $request->validate(['status'=>['required','in:approved,active,overdue,returned,rejected,cancelled']]);
-        $loan = DB::table('borrowings')->where('id',$borrowing)->first();
-        abort_if(!$loan,404);
-        $update = ['status'=>$data['status'],'updated_at'=>now()];
-        if ($data['status']==='approved') $update['approved_by']=auth()->id();
-        if ($data['status']==='active' && !$loan->picked_up_at) $update['picked_up_at']=now();
-        if ($data['status']==='returned') $update['returned_at']=now();
-        DB::table('borrowings')->where('id',$borrowing)->update($update);
-        if (in_array($data['status'], ['returned','cancelled','rejected'], true)) \App\Support\LockerAccess::closeDoor($loan->locker_id);
-        if (in_array($loan->status, ['approved','active','overdue'], true) && in_array($data['status'], ['returned','cancelled','rejected'], true)) {
-            \App\Support\Waitlist::announce((int) $loan->unit_id);
-        }
-        return redirect()->route('admin.borrowings.index')->with('success','Status peminjaman berhasil diperbarui di Supabase.');
+        $data = $request->validate(['status'=>'required|in:returned','condition'=>'required|in:baik,perlu_perbaikan,rusak']);
+        $unitId = DB::transaction(function () use ($borrowing,$data) {
+            $loan = DB::table('borrowings')->where('id',$borrowing)->lockForUpdate()->first();
+            abort_unless($loan && in_array($loan->status,['active','overdue'],true) && $loan->return_photo_path,422);
+            $status = $data['condition'] === 'baik' ? 'available' : 'maintenance';
+            DB::table('borrowings')->where('id',$borrowing)->update([
+                'status'=>'returned','returned_at'=>$loan->return_photo_taken_at ?: now(),'updated_at'=>now(),
+            ]);
+            DB::table('hardware_units')->where('id',$loan->unit_id)->update(['status'=>$status,'condition'=>$data['condition']]);
+            if ($loan->locker_id) {
+                DB::table('lockers')->where('id',$loan->locker_id)->update(['status'=>$status,'door_status'=>'closed','updated_at'=>now()]);
+            }
+            return $loan->unit_id;
+        });
+        if ($data['condition'] === 'baik') \App\Support\Waitlist::announce((int)$unitId);
+        return back()->with('success','Pengembalian dikonfirmasi.');
     }
 }

@@ -68,6 +68,7 @@ Route::get('/admin', fn () => redirect()->route('admin.dashboard'))
 
 // Area admin hanya dapat diakses akun dengan role admin.
 Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin/dokumen/{borrowing}/{kind}', [ApprovalController::class,'document'])->whereNumber('borrowing')->whereIn('kind',['identity_file','letter'])->name('admin.document');
     Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
     Route::get('/admin/purchase-orders', [PurchaseOrderController::class, 'index'])->name('admin.purchase-orders.index');
     Route::patch('/admin/purchase-orders/{order}/status', [PurchaseOrderController::class, 'updateStatus'])->whereNumber('order')->name('admin.purchase-orders.status');
@@ -161,12 +162,20 @@ Route::prefix('/asisten-ai')->name('ai.')->controller(AiChatController::class)->
     Route::get('/percakapan', 'conversations')->name('conversations');
     Route::get('/percakapan/{conversation}', 'messages')->whereUuid('conversation')->name('messages');
     Route::post('/kirim', 'send')->middleware('throttle:20,1')->name('send');
+    Route::patch('/percakapan/{conversation}/judul', 'rename')->whereUuid('conversation')->middleware('auth')->name('rename');
     Route::patch('/percakapan/{conversation}/pin', 'pin')->whereUuid('conversation')->name('pin');
     Route::delete('/percakapan/{conversation}', 'destroy')->whereUuid('conversation')->name('destroy');
 });
 
 // Area pengguna hanya dapat diakses akun dengan role pengguna.
 Route::middleware(['auth', 'role:pengguna'])->group(function () {
+    Route::view('/panduan', 'user.guide')->name('guide');
+    Route::middleware('role:mahasiswa,dosen,admin')->group(function () {
+        Route::post('/peminjaman/{borrowing}/dokumen',[UserPortalController::class,'documents'])->whereNumber('borrowing')->name('borrow.documents');
+        Route::get('/pengajuan-proyek',[UserPortalController::class,'proposals'])->name('proposals');
+        Route::post('/pengajuan-proyek',[UserPortalController::class,'propose'])->name('proposals.store');
+        Route::post('/pengajuan-proyek/{project}/verifikasi',[UserPortalController::class,'verifyProject'])->middleware('role:dosen')->whereNumber('project')->name('proposals.verify');
+    });
     Route::get('/dashboard', [UserPortalController::class, 'dashboard'])->name('dashboard');
     Route::get('/profil-saya', [UserPortalController::class, 'profile'])->name('user.profile');
     Route::put('/profil-saya', [UserPortalController::class, 'updateProfile'])->name('user.profile.update');
@@ -175,34 +184,31 @@ Route::middleware(['auth', 'role:pengguna'])->group(function () {
     Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
     Route::get('/projects/{project}', [ProjectController::class, 'show'])->whereNumber('project')->name('projects.show');
     Route::get('/kits-komponen', [UserPortalController::class, 'catalog'])->name('catalog.index');
-    Route::get('/peminjaman', [UserPortalController::class, 'borrowings'])->middleware('role:mahasiswa')->name('borrow.index');
-    Route::get('/peminjaman/ajukan/{project}', [UserPortalController::class, 'createBorrowing'])->whereNumber('project')->middleware('role:mahasiswa')->name('borrow.create');
-    Route::post('/peminjaman/ajukan/{project}', [UserPortalController::class, 'submitBorrowing'])->whereNumber('project')->middleware('role:mahasiswa')->name('borrow.submit');
-    Route::get('/peminjaman/{borrowing}/pengembalian', [UserPortalController::class, 'returnForm'])->whereNumber('borrowing')->middleware('role:mahasiswa')->name('borrow.return.form');
-    Route::get('/peminjaman/{borrowing}/tiket', [UserPortalController::class, 'borrowingTicket'])->whereNumber('borrowing')->middleware('role:mahasiswa')->name('borrow.ticket');
-    Route::post('/peminjaman', [UserPortalController::class, 'storeBorrowing'])->middleware('role:mahasiswa')->name('borrow.store');
-    Route::post('/peminjaman/{borrowing}/kembalikan', [UserPortalController::class, 'returnBorrowing'])->whereNumber('borrowing')->middleware('role:mahasiswa')->name('borrow.return');
+    Route::get('/peminjaman', [UserPortalController::class, 'borrowings'])->middleware('role:mahasiswa,dosen,admin')->name('borrow.index');
+    Route::get('/peminjaman/ajukan/{project}', [UserPortalController::class, 'createBorrowing'])->whereNumber('project')->middleware('role:mahasiswa,dosen,admin')->name('borrow.create');
+    Route::post('/peminjaman/ajukan/{project}', [UserPortalController::class, 'submitBorrowing'])->whereNumber('project')->middleware('role:mahasiswa,dosen,admin')->name('borrow.submit');
+    Route::get('/peminjaman/{borrowing}/pengembalian', [UserPortalController::class, 'returnForm'])->whereNumber('borrowing')->middleware('role:mahasiswa,dosen,admin')->name('borrow.return.form');
+    Route::get('/peminjaman/{borrowing}/tiket', [UserPortalController::class, 'borrowingTicket'])->whereNumber('borrowing')->middleware('role:mahasiswa,dosen,admin')->name('borrow.ticket');
+    Route::post('/peminjaman/{borrowing}/kembalikan', [UserPortalController::class, 'returnBorrowing'])->whereNumber('borrowing')->middleware('role:mahasiswa,dosen,admin')->name('borrow.return');
 
-    Route::get('/peminjaman/{borrowing}/kode', [\App\Http\Controllers\SmartLockerController::class, 'code'])->whereNumber('borrowing')->middleware('role:mahasiswa')->name('borrow.code');
+    Route::get('/peminjaman/{borrowing}/kode', [\App\Http\Controllers\SmartLockerController::class, 'code'])->whereNumber('borrowing')->middleware('role:mahasiswa,dosen,admin')->name('borrow.code');
 
     // Notifikasi, antrean, dan perpanjangan.
     Route::controller(\App\Http\Controllers\WaitlistController::class)->group(function () {
         Route::get('/notifikasi', 'notifications')->name('notifications.index');
         Route::delete('/notifikasi', 'clearNotifications')->name('notifications.clear');
         Route::delete('/notifikasi/{notification}', 'deleteNotification')->whereNumber('notification')->name('notifications.delete');
-        Route::post('/projects/{project}/antrean', 'join')->whereNumber('project')->middleware('role:mahasiswa')->name('waitlist.join');
-        Route::delete('/projects/{project}/antrean', 'cancel')->whereNumber('project')->middleware('role:mahasiswa')->name('waitlist.cancel');
-        Route::post('/peminjaman/{borrowing}/perpanjang', 'extend')->whereNumber('borrowing')->middleware('role:mahasiswa')->name('borrow.extend');
+        Route::post('/projects/{project}/antrean', 'join')->whereNumber('project')->middleware('role:mahasiswa,dosen,admin')->name('waitlist.join');
+        Route::delete('/projects/{project}/antrean', 'cancel')->whereNumber('project')->middleware('role:mahasiswa,dosen,admin')->name('waitlist.cancel');
+        Route::post('/peminjaman/{borrowing}/perpanjang', 'extend')->whereNumber('borrowing')->middleware('role:mahasiswa,dosen,admin')->name('borrow.extend');
     });
 
     // Halaman tambahan untuk role pengguna (tanpa role/vendor).
     Route::get('/riwayat-transaksi', [UserPortalController::class, 'history'])->name('user.history');
     Route::get('/checkout', [UserPortalController::class, 'checkout'])->name('checkout.index');
     Route::post('/checkout', [UserPortalController::class, 'storePurchase'])->name('checkout.store');
-    Route::get('/checkout/{order}/pembayaran', [UserPortalController::class, 'paymentSimulation'])->whereNumber('order')->name('checkout.payment');
+    Route::get('/checkout/{order}/pembayaran', [UserPortalController::class, 'payment'])->whereNumber('order')->name('checkout.payment');
     Route::post('/checkout/{order}/pembayaran/cek', [UserPortalController::class, 'checkPayment'])->whereNumber('order')->middleware('throttle:12,1')->name('checkout.payment.check');
-    Route::get('/checkout/{order}/simulasi-pembayaran', [UserPortalController::class, 'paymentSimulation'])->whereNumber('order')->name('checkout.simulation');
-    Route::post('/checkout/{order}/simulasi-pembayaran/berhasil', [UserPortalController::class, 'simulatePaymentSuccess'])->whereNumber('order')->name('checkout.simulation.success');
 
 
 });

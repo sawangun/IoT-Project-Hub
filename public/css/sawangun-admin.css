@@ -161,3 +161,16 @@
     .sw-band li::before { display:inline; margin-right:8px }
     .admin-body .admin-content :is(.table-responsive,.table-wrap,.workflow-table-wrap) table { min-width:620px }
 }
+
+.admin-body .admin-main,.admin-body .admin-content,.admin-body .locker-card {min-width:0}
+.admin-content :is(.br-table-wrap,.table-responsive,.workflow-table-wrap,.inv-table-wrap){max-width:100%;overflow-x:auto}
+.admin-content :is(.br-actions,.workflow-actions form,.locker-card form){flex-wrap:wrap;gap:8px}
+.admin-content .locker-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:16px}
+.admin-content .locker-card{height:auto;overflow-wrap:anywhere}
+.admin-content .locker-card form{margin:4px 0}
+.admin-content .br-table details{white-space:normal;min-width:190px;max-width:320px;overflow-wrap:anywhere}
+.admin-content .br-table summary{cursor:pointer;color:#1655c5}
+.admin-content .br-table details small{display:block}
+.admin-content .scan-page #pickup[hidden]{display:none}
+.admin-content .hub-page{margin:18px 0;padding:0}
+@media(max-width:640px){.admin-content :is(.br-heading,.inv-heading,.inv-panel-head,.workflow-heading){flex-wrap:wrap;gap:12px}.admin-content :is(.inv-filters,.br-filters){display:grid;grid-template-columns:minmax(0,1fr)}}

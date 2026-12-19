@@ -1825,7 +1825,10 @@ void setup() {
 
                             <div class="pdt-cta-stack">
                                 @auth
-                                    @if($isReady)
+                                    @if(auth()->user()->role === 'umum')
+                                        <p>Peminjaman saat ini khusus mahasiswa dan dosen UNSAP.</p>
+                                        <a class="pdt-btn-primary" href="{{ route('catalog.index') }}">Lihat kit dan komponen</a>
+                                    @elseif($isReady)
                                         <a href="{{ $borrowBaseUrl }}" id="btnProceedBorrow" class="pdt-btn-primary">
                                             <span>Ajukan Peminjaman Kit</span>
                                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1834,7 +1837,7 @@ void setup() {
                                         <button type="button" class="pdt-btn-disabled" disabled>
                                             Belum ada unit tersedia
                                         </button>
-                                        @if(auth()->user()->role === 'mahasiswa' && $units->isNotEmpty() && \App\Support\Waitlist::ready() && ! \App\Support\Waitlist::hasAvailableUnit((int) $project->id))
+                                        @if(in_array(auth()->user()->role, ['mahasiswa','dosen','admin'], true) && $units->isNotEmpty() && \App\Support\Waitlist::ready() && ! \App\Support\Waitlist::hasAvailableUnit((int) $project->id))
                                             @include('partials.waitlist-form', ['projectId' => (int) $project->id])
                                         @endif
                                     @endif

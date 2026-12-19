@@ -1391,12 +1391,10 @@
 
     $kitsCollection = collect($kits ?? []);
     $componentsCollection = collect($components ?? []);
-    $lockersCollection = collect($lockers ?? []);
 
     $activeTab = request('type', 'all');
     $activeCategory = request('category', '');
     $searchQuery = request('q', '');
-    $activeLocker = request('locker', '');
     $activeStock = request('stock', '');
     $activePriceRange = request('price_range', '');
     $activeSort = request('sort', 'popular');
@@ -1432,7 +1430,6 @@
             'stock' => (int) ($k->stock ?? $k->available_stock ?? 0),
             'purchases' => (int) ($k->purchase_count ?? 0),
             'image_url' => $resolvedKImg,
-            'locker_name' => $k->locker_name ?? ($lockersCollection->first()->name ?? 'Smart Locker Lab IoT'),
         ]);
     }
 
@@ -1453,13 +1450,12 @@
             'stock' => (int) ($c->stock ?? 0),
             'purchases' => (int) ($c->purchase_count ?? 0),
             'image_url' => $resolvedCImg,
-            'locker_name' => $c->locker_name ?? ($lockersCollection->first()->name ?? 'Smart Locker Lab IoT'),
         ]);
     }
 
-    $featuredKit = $allItems->firstWhere('item_type', 'kit');
+    $featuredKit = $allItems->first(fn($i) => $i->item_type === 'kit' && $i->stock > 0 && $i->price > 0);
 
-    $filteredItems = $allItems->filter(function ($item) use ($activeTab, $activeCategory, $searchQuery, $activeLocker, $activeStock, $activePriceRange) {
+    $filteredItems = $allItems->filter(function ($item) use ($activeTab, $activeCategory, $searchQuery, $activeStock, $activePriceRange) {
         if ($activeTab === 'kit' && $item->item_type !== 'kit') return false;
         if ($activeTab === 'component' && $item->item_type !== 'component') return false;
         if ($activeCategory !== '' && strtolower($item->category) !== strtolower($activeCategory)) return false;
@@ -1476,9 +1472,6 @@
             }
         }
 
-        if ($activeLocker !== '' && strpos(strtolower($item->locker_name), strtolower($activeLocker)) === false) {
-            return false;
-        }
 
         if ($activeStock === 'ready' && $item->stock <= 0) return false;
         if ($activeStock === 'low' && ($item->stock <= 0 || $item->stock > 5)) return false;
@@ -1541,19 +1534,19 @@
                     <div class="catalog-badges-row">
                         <span class="hero-pill-badge">
                             <span class="dot-green"></span>
-                            Tersedia di Smart Locker Lab
+                            Pengiriman langsung oleh CNC
                         </span>
                         <span class="hero-pill-badge blue">
-                            Ambil Langsung di Kampus (QR Code)
+                            Gratis ongkir
                         </span>
                     </div>
 
                     <h1 class="catalog-hero-title">
-                        Katalog Kit &amp; Komponen <span class="text-gradient">IoT</span> Mahasiswa
+                        Katalog Kit &amp; Komponen <span class="text-gradient">IoT</span>
                     </h1>
                     <p class="catalog-hero-subtitle">
                         Dapatkan modul mikrokontroler, sensor presisi, aktuator, hingga paket kit proyek siap rakit.
-                        Semua komponen teruji lab dan dapat langsung diambil di loker pintar kampus atau dipesan untuk risetmu.
+                        Pilih kit atau komponen untuk proyekmu. CNC mengirim langsung ke alamat penerima.
                     </p>
                 </div>
 
@@ -1566,11 +1559,11 @@
                             </svg>
                         </div>
                         <div class="locker-status-info">
-                            <span class="status-label">Status Loker Kampus</span>
-                            <strong>{{ $lockersCollection->count() > 0 ? $lockersCollection->count() . ' Unit Smart Locker Aktif' : 'Lab IoT Terpadu Aktif' }}</strong>
+                            Pembayaran
+                            <strong>QRIS Meldapay</strong>
                         </div>
-                        <a href="{{ $lockersUrl }}" class="btn-status-action">
-                            Cek Loker
+                        <a href="{{ route('user.history') }}" class="btn-status-action">
+                            Riwayat pesanan
                         </a>
                     </div>
                 </div>
@@ -1655,8 +1648,8 @@
                             </svg>
                         </div>
                         <div>
-                            <h4>Ambil Kilat Smart Locker</h4>
-                            <p>Scan tiket QR di loker lab dan ambil komponen tanpa antre.</p>
+                            Pengiriman langsung
+                            Pesanan dikirim CNC setelah pembayaran dikonfirmasi.
                         </div>
                     </div>
 
@@ -1668,8 +1661,8 @@
                             </svg>
                         </div>
                         <div>
-                            <h4>Harga Spesial Mahasiswa</h4>
-                            <p>Tarif terjangkau untuk praktikum, PKM, dan tugas akhir.</p>
+                            Gratis ongkir
+                            Berlaku untuk kit dan komponen.
                         </div>
                     </div>
 
@@ -1757,7 +1750,7 @@
                                 <label for="filterStock">STATUS KETERSEDIAAN</label>
                                 <select name="stock" id="filterStock" class="filter-select-box">
                                     <option value="" {{ $activeStock === '' ? 'selected' : '' }}>Semua Status Stok</option>
-                                    <option value="ready" {{ $activeStock === 'ready' ? 'selected' : '' }}>Tersedia di Loker (Ready)</option>
+                                    <option value="ready" {{ $activeStock === 'ready' ? 'selected' : '' }}>Tersedia di CNC</option>
                                     <option value="low" {{ $activeStock === 'low' ? 'selected' : '' }}>Stok Terbatas (≤ 5 Unit)</option>
                                 </select>
                             </div>
@@ -1772,22 +1765,6 @@
                                 </select>
                             </div>
 
-                            <div class="filter-field-group">
-                                <label for="filterLocker">LOKASI LOCKER LAB</label>
-                                <select name="locker" id="filterLocker" class="filter-select-box">
-                                    <option value="">Semua Lokasi Loker</option>
-                                    @forelse($lockersCollection as $locker)
-                                        @php $lName = $locker->name ?? $locker->location ?? 'Smart Locker Lab'; @endphp
-                                        <option value="{{ $lName }}" {{ $activeLocker === $lName ? 'selected' : '' }}>
-                                            {{ $lName }}
-                                        </option>
-                                    @empty
-                                        <option value="Lab IoT Terpadu" {{ $activeLocker === 'Lab IoT Terpadu' ? 'selected' : '' }}>
-                                            Lab IoT Terpadu (Loker Utama)
-                                        </option>
-                                    @endforelse
-                                </select>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -1802,7 +1779,7 @@
                 <div class="featured-kit-banner">
                     <div class="featured-kit-left">
                         <div class="featured-kit-tags">
-                            <span class="tag-highlight">PAKET HEMAT MAHASISWA</span>
+                            <span class="tag-highlight">PAKET KIT</span>
                             <span class="tag-code">{{ $featuredKit->sku }}</span>
                         </div>
                         <h2>{{ $featuredKit->name }}</h2>
@@ -1810,7 +1787,7 @@
                         <div class="featured-kit-meta">
                             <span>📦 Stok tersedia: <strong>{{ $featuredKit->stock }} paket</strong></span>
                             <span>•</span>
-                            <span>📍 {{ $featuredKit->locker_name }}</span>
+                            <span>Dikirim oleh CNC</span>
                         </div>
                     </div>
 
@@ -1849,7 +1826,7 @@
                         <article class="catalog-item-card">
                             <div class="item-card-media">
                                 <div class="item-card-badges">
-                                    @if($item->stock > 0)
+                                    @if($item->stock > 0 && $item->price > 0)
                                         <span class="badge-stock ready">● Tersedia</span>
                                     @else
                                         <span class="badge-stock empty">Habis</span>
@@ -1886,7 +1863,7 @@
                             <div class="item-card-body">
                                 <div class="item-meta-top">
                                     <span class="item-sku">{{ $item->sku }}</span>
-                                    <span class="item-locker-tag">{{ \Illuminate\Support\Str::limit($item->locker_name, 22) }}</span>
+                                    <span class="item-locker-tag">CNC</span>
                                 </div>
 
                                 <h3 class="item-title" title="{{ $item->name }}">{{ $item->name }}</h3>
@@ -1914,12 +1891,12 @@
                             <div class="item-card-footer">
                                 {{-- Kotak Harga Abu-abu Muda di dalam Kartu --}}
                                 <div class="item-price-box-grey">
-                                    <span class="price-lbl">Harga Mahasiswa</span>
+                                    <span class="price-lbl">Harga</span>
                                     <span class="price-amt">
                                         @if($item->price > 0)
                                             Rp {{ number_format($item->price, 0, ',', '.') }}
                                         @else
-                                            Pinjam Lab
+                                            Harga belum tersedia
                                         @endif
                                     </span>
                                 </div>
@@ -1927,9 +1904,9 @@
                                 {{-- Tombol Utama + Ikon Keranjang --}}
                                 <div class="item-action-row">
                                     @auth
-                                        @if($item->stock > 0)
+                                        @if($item->stock > 0 && $item->price > 0)
                                             <a href="{{ $itemCheckoutUrl }}" class="btn-item-buy">
-                                                + Beli / Ambil Sekarang
+                                                + Beli Sekarang
                                             </a>
                                             <a href="{{ $itemAiUrl }}"
                                                class="btn-item-cart-icon"
@@ -1945,7 +1922,7 @@
                                         @endif
                                     @else
                                         <a href="{{ $loginUrl }}" class="btn-item-buy">
-                                            + Beli / Ambil Sekarang
+                                            + Beli Sekarang
                                         </a>
                                         <a href="{{ $loginUrl }}" class="btn-item-cart-icon" title="Masuk untuk checkout">
                                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1997,35 +1974,34 @@
         </div>
     </section>
 
-    {{-- 4. CARA AMBIL KOMPONEN DI SMART LOCKER LAB --}}
     <section class="locker-steps-section">
         <div class="container">
             <div class="section-center-header">
-                <span class="section-eyebrow">ALUR PENGAMBILAN MANDIRI</span>
-                <h2>Cara Ambil Komponen di Smart Locker Lab</h2>
-                <p>Tidak perlu menunggu jam operasional lab selesai. Ambil komponen kapan saja dalam hitungan menit.</p>
+                <span class="section-eyebrow">PEMBELIAN</span>
+                <h2>Cara memesan kit dan komponen</h2>
+                <p>Gunakan akun terverifikasi dan nomor penerima yang aktif.</p>
             </div>
 
             <div class="steps-three-grid">
                 <div class="step-guide-card">
                     <div class="step-num">01</div>
-                    <h3>1. Pilih &amp; Bayar via QRIS Kampus</h3>
-                    <p>Pilih komponen atau bundle kit yang dibutuhkan dari katalog, lalu selesaikan pengajuan pinjam atau pembayaran QRIS.</p>
-                    <span class="step-foot-note">✓ Terintegrasi akun mahasiswa</span>
+                    <h3>Pilih barang</h3>
+                    <p>Periksa jumlah barang, isi data pemesan, lalu pilih alamat penerima.</p>
+
                 </div>
 
                 <div class="step-guide-card">
                     <div class="step-num">02</div>
-                    <h3>2. Terima Token Kode &amp; Nomor Loker</h3>
-                    <p>Sistem otomatis menghasilkan Tiket QR dan nomor kompartemen Smart Locker tempat komponenmu tersimpan.</p>
-                    <span class="step-foot-note">✓ Tiket tersimpan di Riwayat User</span>
+                    <h3>Bayar dengan QRIS</h3>
+                    <p>Periksa nominal invoice Meldapay dan bayar sebelum waktu kedaluwarsa.</p>
+
                 </div>
 
                 <div class="step-guide-card">
                     <div class="step-num">03</div>
-                    <h3>3. Scan di Scanner Smart Locker Lab</h3>
-                    <p>Kunjungi lemari Smart Locker Lab IoT, arahkan tiket QR ke pemindai atau masukkan PIN untuk membuka pintu loker.</p>
-                    <span class="step-foot-note">✓ Pintu loker terbuka otomatis</span>
+                    <h3>Terima paket</h3>
+                    <p>Admin meneruskan pesanan lunas ke CNC. Pantau status melalui Riwayat transaksi.</p>
+
                 </div>
             </div>
 
@@ -2041,8 +2017,8 @@
                         <a href="{{ $aiBaseUrl . '?prompt=' . urlencode('Rekomendasikan komponen IoT untuk proyek saya') }}" class="btn-req-primary">
                             + Ajukan Request Komponen
                         </a>
-                        <a href="{{ $borrowUrl }}" class="btn-req-secondary">
-                            Tanya Asisten Lab
+                        <a href="{{ $aiBaseUrl }}" class="btn-req-secondary">
+                            Buka Asisten AI
                         </a>
                     @else
                         <a href="{{ $loginUrl }}" class="btn-req-primary">
