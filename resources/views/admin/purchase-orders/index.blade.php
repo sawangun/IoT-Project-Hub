@@ -11,12 +11,25 @@
  <div class="br-table-section"><div class="br-table-wrap"><table class="br-table"><thead><tr><th>No. Pesanan</th><th>Pemesan</th><th>Item</th><th>Jumlah</th><th>Total</th><th>Metode</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
  @forelse($orders as $order)
  <tr><td>#{{ str_pad($order->id, 6, '0', STR_PAD_LEFT) }}<br><small class="text-muted">{{ \Illuminate\Support\Carbon::parse($order->created_at)->format('d/m/Y H:i') }}</small></td><td>{{ $order->customer_name }}<br><small>{{ $order->customer_email }}</small></td><td>{{ $order->item_name }}<br>@php($pickup = json_decode($order->pickup_details ?? 'null', true))
- @if($pickup)
+ @if(isset($order->delivery))
+ <details><summary>Pengiriman CNC</summary>
+ <small>Pemesan {{ $order->delivery['name'] }} · {{ $order->delivery['type'] }}</small>
+ <small>{{ $order->delivery['address']['recipient'] }} · {{ $order->delivery['address']['phone'] }}</small>
+ <small>{{ $order->destination }}</small><small>{{ $order->delivery['notes'] }}</small>
+ </details>
+ @elseif($pickup)
  <small>{{ $pickup['method'] === 'smart_locker' ? 'Preferensi loker '.$pickup['locker'] : 'Meja pelayanan lab' }}</small>
  <small>{{ $pickup['name'] }} · {{ $pickup['phone'] }}</small>
  @if($pickup['notes'])<small>{{ $pickup['notes'] }}</small>@endif
  @endif</td><td>{{ $order->quantity }}</td><td>Rp{{ number_format((float)$order->total, 0, ',', '.') }}</td><td>{{ strtoupper(str_replace('_', ' ', $order->payment_method)) }}<br><small class="text-muted">{{ $order->meldapay_status === 'paid' ? 'Lunas via Meldapay' : ($order->status === 'paid' ? 'Lunas (simulasi)' : 'Transaksi Supabase') }}</small></td><td><span class="br-state">{{ ucfirst(str_replace('_', ' ', $order->status)) }}</span></td><td>
- @if(in_array($order->status, ['paid','processing','ready_pickup'], true))
+ @if(isset($order->delivery))
+ @if($order->meldapay_status === 'paid' && in_array($order->status,['paid','processing'],true))
+ @isset($order->cnc)<a target="_blank" rel="noopener noreferrer" href="{{ $order->cnc }}">Buka WhatsApp CNC</a>
+ @else<small>Nomor CNC belum dikonfigurasi.</small>@endisset
+ <form method="post" action="{{ route('admin.purchase-orders.status',$order->id) }}">@csrf @method('PATCH')
+ <button class="br-filter-button" name="status" value="{{ $order->status === 'paid' ? 'processing' : 'completed' }}">{{ $order->status === 'paid' ? 'Tandai diteruskan' : 'Konfirmasi diterima' }}</button></form>
+ @else — @endif
+ @elseif(in_array($order->status, ['paid','processing','ready_pickup'], true))
  <form method="POST" action="{{ route('admin.purchase-orders.status', $order->id) }}" class="br-actions">@csrf @method('PATCH')<select name="status" class="form-select form-select-sm"><option value="processing" @selected($order->status==='processing')>Diproses</option><option value="ready_pickup">Siap diambil</option><option value="completed">Selesai</option><option value="cancelled">Dibatalkan</option></select><button class="br-filter-button" type="submit">Simpan</button></form>
  @else <span class="text-muted small">—</span> @endif
  </td></tr>

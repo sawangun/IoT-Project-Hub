@@ -748,7 +748,7 @@
                             <span class="hp-status-pill hp-status-{{ $purchase->status }}">
                                 ● {{ $purchase->status === 'paid' ? ($purchase->meldapay_status === 'paid' ? 'Lunas' : 'Lunas (Simulasi)') : ucfirst(str_replace('_',' ',$purchase->status)) }}
                             </span>
-                            @if($purchase->status === 'pending' || ($purchase->payment_method === 'qris' && $purchase->meldapay_status === 'paid'))
+                            @if($purchase->payment_method === 'qris' && ($purchase->status === 'pending' || $purchase->meldapay_status === 'paid'))
                                 <a class="hp-action-link" href="{{ route('checkout.payment', $purchase->id) }}">Lihat pembayaran &rarr;</a>
                             @endif
                         </div>

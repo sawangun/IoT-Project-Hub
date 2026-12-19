@@ -7,22 +7,18 @@
     @if(session('success'))<div role="status" class="scan-msg">{{ session('success') }}</div>@endif
     @if(session('error') || $errors->any())<div role="alert" class="scan-msg err">{{ session('error') ?? $errors->first() }}</div>@endif
     <div class="sw-band"><h2>Verifikasi pengambilan</h2>
-        <ol><li>Periksa identitas peminjam.</li><li>Cocokkan unit dan nomor loker.</li><li>Pindai QR atau masukkan token satu kali.</li></ol>
+        <ol><li>Periksa identitas peminjam.</li><li>Cocokkan unit dan nomor loker.</li><li>Pindai QR pada tiket.</li></ol>
     </div>
-    <div class="scan-grid">
+    <div class="scan-grid" style="grid-template-columns:minmax(0,1fr)">
         <div class="panel">
             <h2>Pindai dengan kamera</h2>
             <div id="camera"><div class="scan-frame">Kamera belum aktif</div></div>
             <button type="button" class="scan-btn" id="start-camera">Aktifkan kamera</button>
             <p id="camera-status" aria-live="polite"></p>
         </div>
-        <form method="post" action="{{ route('admin.qr.scan') }}" id="pickup" class="panel">
+        <form method="post" action="{{ route('admin.qr.scan') }}" id="pickup" hidden>
             @csrf
-            <h2>Masukkan token</h2>
-            <p>Pakai ini kalau kamera bermasalah atau memakai pemindai USB.</p>
-            <label for="pickup-token">Token tiket</label>
-            <input id="pickup-token" name="token" required maxlength="255" autocomplete="off">
-            <button class="scan-btn alt">Catat pengambilan</button>
+            <input type="hidden" id="pickup-token" name="token">
         </form>
     </div>
 </section>

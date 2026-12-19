@@ -46,6 +46,7 @@ class WaitlistApprovalController extends Controller
         DB::transaction(function () use ($entry) {
             $row = DB::table('waitlists')->where('id', $entry)->lockForUpdate()->first();
             abort_unless($row && $row->status === 'waiting' && $row->mode === 'queue', 404, 'Antrean sudah diproses.');
+            abort_if(\App\Models\User::findOrFail($row->user_id)->role === 'umum',403);
             $unit = DB::table('hardware_units')->where('project_id', $row->project_id)
                 ->where('status', 'available')->orderBy('serial_code')->lockForUpdate()->first();
             abort_unless($unit, 422, 'Belum ada unit yang tersedia.');
@@ -57,12 +58,10 @@ class WaitlistApprovalController extends Controller
                 'created_at' => now(), 'updated_at' => now(),
             ];
             $borrowingId = DB::table('borrowings')->insertGetId($values);
-            // Pakai alur persetujuan yang sama; bila gagal (mis. loker penuh), semuanya batal.
-            app(ApprovalController::class)->approveBorrowing($borrowingId);
             DB::table('waitlists')->where('id', $entry)->update(['status' => 'selected', 'borrowing_id' => $borrowingId, 'updated_at' => now()]);
         });
 
-        return back()->with('success', 'Peminjam dipilih. Peminjaman disetujui dan tiket QR diterbitkan.');
+        return back()->with('success', 'Peminjam dipilih. Peminjam harus mengunggah dokumen melalui detail pengajuan sebelum persetujuan.');
     }
 
     public function approveExtension(int $extension): RedirectResponse
@@ -82,7 +81,7 @@ class WaitlistApprovalController extends Controller
             $ext = DB::table('borrowing_extensions')->where('id', $id)->lockForUpdate()->first();
             abort_unless($ext && $ext->status === 'pending', 404, 'Permintaan sudah diproses.');
             $loan = DB::table('borrowings')->where('id', $ext->borrowing_id)->lockForUpdate()->first();
-            abort_unless($loan && in_array($loan->status, ['active', 'overdue'], true), 422, 'Peminjaman sudah tidak aktif.');
+            abort_unless($loan && !$loan->return_photo_path && in_array($loan->status, ['active', 'overdue'], true), 422, 'Peminjaman sudah tidak aktif.');
             DB::table('borrowing_extensions')->where('id', $id)->update([
                 'status' => $approve ? 'approved' : 'rejected',
                 'reviewed_by' => Waitlist::profileId(), 'reviewed_at' => now(),

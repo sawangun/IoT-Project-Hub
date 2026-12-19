@@ -38,7 +38,7 @@
                    class="{{ request()->routeIs('ai.*') ? 'active' : '' }}">
                     Asisten AI
                 </a>
-                @if(auth()->user()?->role === 'mahasiswa')
+                @if(in_array(auth()->user()?->role, ['mahasiswa','dosen','admin'], true))
                 <div class="gh-dropdown" id="globalPeminjamanDropdown">
                     <button type="button"
                             class="gh-dropdown-trigger {{ request()->routeIs('borrow.*', 'user.history') ? 'active' : '' }}"
@@ -153,6 +153,12 @@
 
                         <div class="gh-pm-divider"></div>
 
+                        @if(auth()->user()->role !== 'umum')
+                            <a class="gh-pm-link" href="{{ route('proposals') }}">Pengajuan proyek</a>
+                        @else
+                            <a class="gh-pm-link" href="{{ route('user.history') }}">Riwayat transaksi</a>
+                        @endif
+                        <a class="gh-pm-link" href="{{ route('guide') }}">Panduan pengguna</a>
                         <form action="{{ Route::has('logout') ? route('logout') : url('/logout') }}" method="POST">
                             @csrf
                             <button type="submit" class="gh-pm-logout">

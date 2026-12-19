@@ -207,7 +207,7 @@ class UserPortalController extends Controller
         ]);
         $unit = DB::table('hardware_units')->where('id', $data['unit_id'])->where('project_id', $project)->where('status', 'available')->first();
         abort_unless($unit, 422, 'Unit yang dipilih sudah tidak tersedia. Silakan muat ulang halaman.');
-        $borrowingId = DB::transaction(function () use ($profileId, $data, $unit) {
+        $borrowingId = DB::transaction(function () use ($request, $profileId, $data, $unit) {
             $values = [
                 'user_id' => $profileId, 'unit_id' => $unit->id, 'status' => 'pending',
                 'start_date' => now()->toDateString(), 'due_date' => $data['due_date'],
@@ -215,7 +215,9 @@ class UserPortalController extends Controller
             ];
             if (Schema::hasColumn('borrowings', 'purpose')) $values['purpose'] = $data['purpose'];
             if (Schema::hasColumn('borrowings', 'activity_type')) $values['activity_type'] = $data['activity_type'];
-            return DB::table('borrowings')->insertGetId($values);
+            $id = DB::table('borrowings')->insertGetId($values);
+            \App\Support\LoanFiles::save($request, $id);
+            return $id;
         });
         return redirect()->route('borrow.ticket', $borrowingId)->with('submitted', true);
     }
@@ -232,43 +234,22 @@ class UserPortalController extends Controller
             ->where('b.id', $borrowing)->where('b.user_id', $profileId)
             ->select('b.*', 'hu.serial_code', 'p.title as project_title', 'l.code as locker_code', 'q.token', 'q.expires_at as qr_expires_at', 'q.status as qr_status')->first();
         abort_if(!$loan, 404);
-        return view('borrow.ticket', compact('loan'));
+        $hasDocuments = $loan->status === 'pending' && DB::table('hub_private.loan_files')->where('borrowing_id', $borrowing)->exists();
+        return view('borrow.ticket', compact('loan','hasDocuments'));
     }
 
-    public function storeBorrowing(Request $request): RedirectResponse
+    public function documents(Request $request, int $borrowing): RedirectResponse
     {
-        $profileId = $this->profileId();
-        abort_unless($profileId, 403, 'Silakan masuk dengan akun yang terhubung ke profil kampus terlebih dahulu.');
-        abort_unless(Schema::hasTable('hardware_units') && Schema::hasTable('borrowings'), 503, 'Fitur peminjaman belum tersedia.');
-
-        $data = $request->validate([
-            'unit_id' => ['required', 'integer', 'exists:hardware_units,id'],
-            'due_date' => ['required', 'date', 'after_or_equal:today', 'before_or_equal:'.now()->addDays(30)->toDateString()],
-        ]);
-        $unit = DB::table('hardware_units as hu')->join('projects as p', 'p.id', '=', 'hu.project_id')
-            ->where('hu.id', $data['unit_id'])->where('hu.status', 'available')->where('p.status', 'published')
-            ->select('hu.id')->first();
-        abort_unless($unit, 422, 'Unit tidak tersedia untuk dipinjam.');
-
-        DB::transaction(function () use ($profileId, $data) {
-            DB::table('borrowings')->insert([
-                'user_id' => $profileId,
-                'unit_id' => $data['unit_id'],
-                'status' => 'pending',
-                'start_date' => now()->toDateString(),
-                'due_date' => $data['due_date'],
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
+        DB::transaction(function () use ($request, $borrowing) {
+            $loan = DB::table('borrowings')->where('id',$borrowing)->where('user_id',$this->profileId())
+                ->where('status','pending')->lockForUpdate()->first();
+            abort_unless($loan,404);
+            abort_if(DB::table('hub_private.loan_files')->where('borrowing_id',$borrowing)->exists(),409);
+            \App\Support\LoanFiles::save($request,$borrowing);
         });
-
-        return redirect()->route('borrow.index')->with('success', 'Pengajuan peminjaman berhasil dikirim dan menunggu persetujuan admin.');
+        return back()->with('success','Dokumen diterima.');
     }
 
-
-    /**
-     * Form inspeksi pengembalian perangkat.
-     */
     public function returnForm(int $borrowing): View
     {
         $profileId = $this->profileId();
@@ -330,14 +311,12 @@ class UserPortalController extends Controller
         try {
             DB::transaction(function () use ($borrowing, $data, $path) {
                 $lockedLoan = DB::table('borrowings')->where('id', $borrowing)->lockForUpdate()->first();
-                if (! $lockedLoan || ! in_array($lockedLoan->status, ['active', 'overdue'], true)) {
+                if (! $lockedLoan || $lockedLoan->return_photo_path || ! in_array($lockedLoan->status, ['active', 'overdue'], true)) {
                     throw new \RuntimeException('Status peminjaman sudah berubah. Muat ulang halaman.');
                 }
 
                 $now = now();
                 DB::table('borrowings')->where('id', $borrowing)->update([
-                    'status' => 'returned',
-                    'returned_at' => $now,
                     'return_photo_path' => $path,
                     'return_photo_taken_at' => $now,
                     'return_condition' => $data['return_condition'],
@@ -346,28 +325,14 @@ class UserPortalController extends Controller
                     'updated_at' => $now,
                 ]);
 
-                $unitStatus = $data['return_condition'] === 'baik' ? 'available' : 'maintenance';
-                DB::table('hardware_units')->where('id', $lockedLoan->unit_id)->update([
-                    'status' => $unitStatus,
-                    'condition' => $data['return_condition'],
-                ]);
-
-                if ($lockedLoan->locker_id) {
-                    DB::table('lockers')->where('id', $lockedLoan->locker_id)->update([
-                        'status' => $unitStatus === 'available' ? 'available' : 'maintenance',
-                        'door_status' => 'closed', // pintu otomatis terkunci begitu pengembalian tercatat
-                        'updated_at' => $now,
-                    ]);
-                }
+                \App\Support\LockerAccess::closeDoor($lockedLoan->locker_id);
             });
         } catch (\Throwable $e) {
             Storage::disk('public')->delete($path);
             throw $e;
         }
 
-        \App\Support\Waitlist::announce((int) $loan->unit_id);
-
-        return redirect()->route('borrow.index')->with('success', 'Bukti pengembalian berhasil dikirim. Waktu pengembalian sudah tercatat di sistem.');
+        return redirect()->route('borrow.index')->with('success', 'Bukti diterima. Menunggu pemeriksaan admin.');
     }
 
     /**
@@ -411,20 +376,22 @@ class UserPortalController extends Controller
     /** Halaman checkout menggunakan item yang dipilih dari katalog. */
     public function checkout(Request $request): View
     {
-        $type = (string) $request->query('type', 'component');
-        $id = (int) $request->query('id', 0);
-        $quantity = max(1, min(20, (int) $request->query('qty', 1)));
-        $item = null;
-
-        if ($id > 0 && $type === 'kit' && Schema::hasTable('kits')) {
-            $item = DB::table('kits as k')->join('projects as p', 'p.id', '=', 'k.project_id')
-                ->where('k.id', $id)->where('p.status', 'published')
-                ->select('k.id', 'k.name', 'k.price', 'k.stock')->first();
-        } elseif ($id > 0 && $type === 'component' && Schema::hasTable('components')) {
-            $item = DB::table('components')->where('id', $id)->select('id', 'name', 'price', 'stock')->first();
-        }
-
-        return view('user.checkout', compact('item', 'type', 'id', 'quantity'));
+        $owner = $this->profileId();
+        abort_unless($owner,403);
+        $addresses = DB::table('hub_private.addresses')->where('owner_id',$owner)
+            ->orderByDesc('is_primary')->orderByDesc('id')->get()->map(function ($row) {
+                return ['id'=>$row->id,'primary'=>$row->is_primary] + decrypt($row->payload);
+            });
+        $catalog = DB::table('kits as k')->join('projects as p','p.id','=','k.project_id')
+            ->where('p.status','published')->where('k.price','>',0)->where('k.stock','>',0)
+            ->select('k.id','k.name','k.price','k.stock',DB::raw("'kit' as type"))->get()
+            ->concat(DB::table('components')->where('price','>',0)->where('stock','>',0)
+                ->select('id','name','price','stock',DB::raw("'component' as type"))->get())
+            ->keyBy(fn($i) => $i->type.'-'.$i->id);
+        $type = $request->has('kit_id') || $request->query('type') === 'kit' ? 'kit' : 'component';
+        $id = $request->integer($type.'_id') ?: $request->integer('id');
+        $initial = old('items', [['type'=>$type,'id'=>$id,'qty'=>max(1,$request->integer('qty',1))]]);
+        return view('user.checkout',compact('addresses','catalog','initial'));
     }
 
     public function storePurchase(Request $request): RedirectResponse
@@ -443,17 +410,27 @@ class UserPortalController extends Controller
         }
         $data = $request->validate([
             'items' => 'required|array|min:1|max:100',
+            'items.*' => 'array:id,type,qty',
             'items.*.id' => 'required|integer|min:1',
             'items.*.type' => 'required|in:kit,component',
             'items.*.qty' => 'required|integer|min:1|max:9999',
-            'payment_method' => 'required|in:qris,cod',
-            'checkout_key' => 'nullable|uuid',
-            'pickup_method' => 'nullable|in:smart_locker,lab_desk',
-            'locker_id' => 'exclude_unless:pickup_method,smart_locker|required|integer',
-            'customer_name' => 'nullable|string|max:120',
-            'whatsapp' => 'nullable|string|max:32',
+            'payment_method' => 'required|in:qris',
+            'checkout_key' => 'required|uuid',
+            'customer_name' => 'required|string|max:120',
+            'customer_type' => 'required|in:Mahasiswa,Dosen,Umum,Peneliti,Admin',
+            'address_id' => ['required','string','max:18','regex:/^(new|[1-9][0-9]*)$/D'],
+            'address' => 'exclude_unless:address_id,new|required|array:label,recipient,phone,postal,street,district,city,province',
+            'address.label' => 'exclude_unless:address_id,new|required|string|max:50',
+            'address.recipient' => 'exclude_unless:address_id,new|required|string|max:120',
+            'address.phone' => 'exclude_unless:address_id,new|required|regex:/^\+?[0-9]{8,15}$/D',
+            'address.postal' => 'exclude_unless:address_id,new|required|string|digits:5',
+            'address.street' => 'exclude_unless:address_id,new|required|string|min:8|max:400',
+            'address.district' => 'exclude_unless:address_id,new|required|string|max:100',
+            'address.city' => 'exclude_unless:address_id,new|required|string|max:100',
+            'address.province' => 'exclude_unless:address_id,new|required|string|max:100',
+            'primary' => 'sometimes|boolean',
             'notes' => 'nullable|string|max:200',
-            'voucher_code' => 'nullable|in:IOTLAB10,MAHASISWA',
+            'consent' => 'accepted',
         ]);
 
         $orderId = DB::transaction(function () use ($data, $profileId) {
@@ -463,19 +440,21 @@ class UserPortalController extends Controller
             if ($existing) {
                 return $existing;
             }
-            $pickup = null;
-            if (!empty($data['pickup_method'])) {
-                $pickup = ['method' => $data['pickup_method'], 'name' => $data['customer_name'] ?? null,
-                    'phone' => $data['whatsapp'] ?? null, 'notes' => $data['notes'] ?? null];
-                if ($pickup['method'] === 'smart_locker') {
-                    $locker = DB::table('lockers')->where('id', $data['locker_id'])
-                        ->where('status', 'available')->value('code');
-                    if (!$locker) {
-                        throw ValidationException::withMessages(['locker_id' => 'Loker sudah tidak tersedia. Pilih loker lain atau meja lab.']);
-                    }
-                    $pickup['locker'] = $locker;
-                }
+            $book = DB::table('hub_private.addresses')->where('owner_id',$profileId);
+            $primary = !empty($data['primary']) || !(clone $book)->exists();
+            if ($primary) (clone $book)->update(['is_primary'=>false]);
+            if ($data['address_id'] === 'new') {
+                $address = $data['address'];
+                $book->insert(['owner_id'=>$profileId,'payload'=>encrypt($address),'is_primary'=>$primary]);
+            } else {
+                $selected = $book->where('id',$data['address_id'])->first();
+                abort_unless($selected,404);
+                $address = decrypt($selected->payload);
+                if ($primary) $book->update(['is_primary'=>true]);
             }
+            $pickup = ['method'=>'delivery','shipping'=>0,'details'=>encrypt([
+                'address'=>$address,'name'=>$data['customer_name'],'type'=>$data['customer_type'],'notes'=>$data['notes'] ?? '',
+            ])];
             $id = DB::table('orders')->insertGetId([
                 'user_id' => $profileId, 'checkout_key' => $key, 'total' => 0,
                 'pickup_details' => $pickup ? json_encode($pickup, JSON_THROW_ON_ERROR) : null,
@@ -487,7 +466,8 @@ class UserPortalController extends Controller
                 $kit = $line['type'] === 'kit';
                 $table = $kit ? 'kits' : 'components';
                 $item = DB::table($table)->where('id', $line['id'])->lockForUpdate()->first();
-                if (!$item || $item->stock < $line['qty']) {
+                if (!$item || $item->price <= 0 || $item->stock < $line['qty']
+                    || ($kit && !DB::table('projects')->where('id',$item->project_id)->where('status','published')->exists())) {
                     throw ValidationException::withMessages(['items' => 'Stok berubah. Silakan periksa keranjang kembali.']);
                 }
                 DB::table($table)->where('id', $item->id)->decrement('stock', $line['qty']);
@@ -498,8 +478,7 @@ class UserPortalController extends Controller
                 ]);
                 $total += round((float) $item->price * 100) * $line['qty'];
             }
-            $discount = !empty($data['voucher_code']) ? 10000 : 0;
-            $amount = max(0, $total / 100 - $discount);
+            $amount = $total / 100;
             DB::table('orders')->where('id', $id)->update(['total' => $amount]);
             if ($data['payment_method'] === 'qris') {
                 $this->issueInvoice($id, $amount);
@@ -540,7 +519,7 @@ class UserPortalController extends Controller
     }
 
     /** Menampilkan ringkasan pembayaran dari orders dan order_items Supabase. */
-    public function paymentSimulation(int $order): View
+    public function payment(int $order): View
     {
         $profileId = $this->profileId();
         abort_unless($profileId && Schema::hasTable('orders'),403);
@@ -556,10 +535,7 @@ class UserPortalController extends Controller
                 DB::raw('coalesce(sum(oi.qty),0)::int as quantity'))
             ->groupBy('o.id')->first();
         abort_unless($purchase,404);
-        if ($purchase->payment_method !== 'qris') {
-            return view('user.payment-simulation', compact('purchase'));
-        }
-
+        abort_unless($purchase->payment_method === 'qris',410,'Pembayaran COD sudah dihentikan.');
         $confirmationUrl = null;
         $phone = preg_replace('/[\s()+-]/', '', (string) config('services.admin_whatsapp'));
         if ($purchase->meldapay_status === 'paid' && preg_match('/^[1-9][0-9]{7,14}$/D', $phone)) {
@@ -578,21 +554,47 @@ class UserPortalController extends Controller
         return view('user.qris', compact('purchase', 'confirmationUrl'));
     }
 
-    /** Menandai pesanan sebagai lunas dalam mode demo; tidak memproses uang sungguhan. */
-    public function simulatePaymentSuccess(Request $request, int $order): RedirectResponse
+    public function proposals(): View
     {
-        $profileId = $this->profileId();
-        abort_unless($profileId && Schema::hasTable('orders'),403);
-        $purchase = DB::table('orders')->where('id',$order)->where('user_id',$profileId)->first();
-        abort_unless($purchase,404);
-        abort_unless($purchase->payment_method === 'cod', 403);
-        abort_unless($purchase->status === 'pending',422,'Pesanan ini tidak dapat dibayar karena statusnya bukan menunggu pembayaran.');
-        DB::table('orders')->where('id',$order)->where('user_id',$profileId)->update([
-            'status'=>'paid','updated_at'=>now(),
-        ]);
+        $me = $this->profileId();
+        abort_unless($me,403);
+        $mine = DB::table('projects')->where('creator_id',$me)->latest()->get();
+        $pending = auth()->user()->role === 'dosen'
+            ? DB::table('projects')->where('status','pending')->where('creator_id','<>',$me)
+                ->whereNull('reviewed_by')->latest()->get() : collect();
+        return view('user.proposals',compact('mine','pending'));
+    }
 
-        return redirect()->route('user.history')->with('success',
-            'Pembayaran simulasi berhasil! Pesanan ditandai lunas. Tidak ada uang sungguhan yang diproses.');
+    public function propose(Request $request): RedirectResponse
+    {
+        $me = $this->profileId();
+        abort_unless($me,403);
+        $data = $request->validate([
+            'title'=>'required|string|max:120','description'=>'required|string|max:700',
+            'category'=>'required|string|max:60','difficulty'=>'required|in:pemula,menengah,mahir',
+            'hardware'=>'nullable|string|max:240','repo_url'=>'nullable|url:https|max:500',
+            'image'=>'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        ]);
+        unset($data['image']);
+        if ($request->hasFile('image')) {
+            $data['image_url'] = $request->file('image')->store('projects','public');
+        }
+        DB::table('projects')->insert($data + [
+            'creator_id'=>$me,'maker_name'=>auth()->user()->name,'status'=>'pending',
+            'created_at'=>now(),'updated_at'=>now(),
+        ]);
+        return back()->with('success','Pengajuan dikirim untuk ditinjau.');
+    }
+
+    public function verifyProject(int $project): RedirectResponse
+    {
+        $me = $this->profileId();
+        abort_unless($me && auth()->user()->is_verified,403);
+        $updated = DB::table('projects')->where('id',$project)->where('status','pending')
+            ->where('creator_id','<>',$me)->whereNull('reviewed_by')
+            ->update(['reviewed_by'=>$me,'updated_at'=>now()]);
+        abort_unless($updated,409);
+        return back()->with('success','Proyek diverifikasi. Publikasi tetap dilakukan admin.');
     }
 
     public function about(): View
@@ -623,17 +625,17 @@ class UserPortalController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'nim' => ['nullable', 'string', 'max:50'],
-            'phone' => ['nullable', 'string', 'max:30'],
+            'nim' => [auth()->user()->role === 'mahasiswa' ? 'required' : 'nullable', 'string', 'max:50'],
+            'phone' => ['required', 'string', 'max:30'],
         ]);
         $profileId = $this->profileId();
         abort_unless($profileId && Schema::hasTable('profiles'), 403, 'Profil akun belum terhubung.');
         DB::table('profiles')->where('id', $profileId)->update([
-            'name' => $data['name'], 'nim' => $data['nim'] ?? null,
+            'name' => $data['name'], 'nim' => $data['nim'] ?? auth()->user()->nim,
             'phone' => $data['phone'] ?? null, 'updated_at' => now(),
         ]);
         auth()->user()->name = $data['name'];
-        auth()->user()->nim = $data['nim'] ?? null;
+        auth()->user()->nim = $data['nim'] ?? auth()->user()->nim;
         auth()->user()->phone = $data['phone'] ?? null;
         return redirect()->route('user.profile')->with('success', 'Profil berhasil diperbarui.');
     }

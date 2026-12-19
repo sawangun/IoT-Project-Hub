@@ -641,7 +641,7 @@
     @endif
 
     {{-- FORM UTAMA --}}
-    <form method="POST" action="{{ route('borrow.submit', $projectData->id) }}" class="la-grid">
+    <form enctype="multipart/form-data" method="POST" action="{{ route('borrow.submit', $projectData->id) }}" class="la-grid">
         @csrf
 
         {{-- KOLOM KIRI: 3 LANGKAH ISIAN --}}
@@ -784,6 +784,7 @@
                 </ol>
             </section>
 
+            @include('partials.identity')
             <label class="la-agree-box">
                 <input type="checkbox" name="agree" value="1" @checked(old('agree')) required>
                 <span>Saya menyetujui ketentuan peminjaman dan bersedia menjaga keutuhan komponen serta mengembalikan perangkat tepat waktu.</span>

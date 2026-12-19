@@ -54,9 +54,13 @@
                             <td><span class="workflow-status {{ strtolower($request->status) }}">{{ ucfirst($request->status) }}</span></td>
                             <td class="workflow-actions">
                                 @if($request->status === 'pending')
+                                    @if($request->submitted)
+                                        <a href="{{ route('admin.document',[$request->id,'identity_file']) }}" target="_blank" rel="noopener">Periksa identitas</a>
+                                        @if($request->has_letter)<a href="{{ route('admin.document',[$request->id,'letter']) }}" target="_blank" rel="noopener">Surat pengantar</a>@endif
                                     <form method="POST" action="{{ route('admin.approvals.borrowings.approve', $request->id) }}">@csrf<button class="workflow-button approve-button" type="submit" onclick="return confirm('Setujui pengajuan ini dan terbitkan QR?')">✓ Setujui &amp; Terbitkan QR</button></form>
+                                    @else<small>Menunggu dokumen di halaman tiket</small>@endif
                                     <form method="POST" action="{{ route('admin.approvals.borrowings.reject', $request->id) }}">@csrf<button class="workflow-button reject-button" type="submit" onclick="return confirm('Tolak pengajuan ini?')">Tolak</button></form>
-                                @elseif($request->qr_token)
+                                @elseif($request->status === 'approved')
                                     <span class="workflow-issued">✓ QR diterbitkan</span>
                                 @else
                                     <span class="workflow-muted">Tidak ada tindakan</span>

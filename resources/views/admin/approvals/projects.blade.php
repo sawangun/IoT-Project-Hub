@@ -16,7 +16,9 @@
 <h2>Proposal menunggu review</h2>
 <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Proyek</th><th>Pengaju</th><th>Level</th><th>Dibuat</th><th>Status</th><th>Tindakan</th></tr></thead><tbody>
 @forelse($projects as $project)
-<tr><td><strong>{{ $project->title }}</strong><br><small>{{ $project->description }}</small></td><td>{{ $project->creator_name ?? 'Pengguna dihapus' }}<br><small>{{ $project->creator_email }}</small></td><td>{{ ucfirst($project->difficulty) }}</td><td>{{ \Carbon\Carbon::parse($project->created_at)->format('d M Y') }}</td><td>{{ ucfirst($project->status) }}</td><td>
+<tr><td><strong>{{ $project->title }}</strong><br><small>{{ $project->description }}</small>
+@if($project->status === 'pending' && $project->reviewed_by)<small>Sudah diverifikasi · menunggu keputusan admin</small>@endif
+@if($project->repo_url && str_starts_with($project->repo_url,'https://'))<a rel="noopener noreferrer" target="_blank" href="{{ $project->repo_url }}">Repositori</a>@endif</td><td>{{ $project->creator_name ?? 'Pengguna dihapus' }}<br><small>{{ $project->creator_email }}</small></td><td>{{ ucfirst($project->difficulty) }}</td><td>{{ \Carbon\Carbon::parse($project->created_at)->format('d M Y') }}</td><td>{{ ucfirst($project->status) }}</td><td>
 @if($project->status==='pending')
 <form method="POST" action="{{ route('admin.approvals.projects.approve',$project->id) }}" style="display:inline">@csrf<button class="approve" type="submit">Setujui</button></form>
 <form method="POST" action="{{ route('admin.approvals.projects.reject',$project->id) }}" style="display:inline">@csrf<button class="reject" type="submit">Tolak</button></form>

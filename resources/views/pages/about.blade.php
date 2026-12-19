@@ -1323,10 +1323,10 @@
                 {{-- Tim Pengembang. Isi 'github' dengan username GitHub masing-masing (tanpa @); tombol baru muncul kalau terisi. --}}
                 @php
                     $devTeam = [
-                        ['name' => 'Della Friska Ardiana',            'role' => 'Tim Pengembang Platform', 'dlafan' => ''],
-                        ['name' => 'Maria Olivia Bale Huar Noning',   'role' => 'Tim Pengembang Platform', 'oliviahuarnoning-hue' => ''],
-                        ['name' => 'Moch. Raditya Wiryateja',         'role' => 'Tim Pengembang Platform', 'radityawiryateja' => ''],
-                        ['name' => 'Putri Maharani',                  'role' => 'Tim Pengembang Platform', 'puutt' => ''],
+                        ['name' => 'Della Friska Ardiana',            'role' => 'Tim Pengembang Platform', 'github' => 'dlafan'],
+                        ['name' => 'Maria Olivia Bale Huar Noning',   'role' => 'Tim Pengembang Platform', 'github' => 'oliviahuarnoning-hue'],
+                        ['name' => 'Moch. Raditya Wiryateja',         'role' => 'Tim Pengembang Platform', 'github' => 'radityawiryateja'],
+                        ['name' => 'Putri Maharani',                  'role' => 'Tim Pengembang Platform', 'github' => 'puutt'],
                     ];
                 @endphp
                 <div class="ab-devs-grid">
@@ -1336,7 +1336,10 @@
                         @endphp
                         <article class="ab-dev-card">
                             <div>
-                                <div class="ab-dev-avatar">{{ $initials }}</div>
+                                <div class="ab-dev-avatar" style="overflow:hidden">
+                                    <img src="https://github.com/{{ $dev['github'] }}.png?size=192" width="96" height="96" style="width:100%;height:100%;object-fit:cover" alt="{{ $dev['name'] }}" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                                    <span hidden>{{ $initials }}</span>
+                                </div>
                                 <span class="ab-dev-role">{{ $dev['role'] }}</span>
                                 <h3>{{ $dev['name'] }}</h3>
                                 <div class="ab-dev-academic">

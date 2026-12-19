@@ -47,8 +47,8 @@ class ApprovalController extends Controller
                 ->join('profiles as u', 'u.id', '=', 'b.user_id')
                 ->join('hardware_units as hu', 'hu.id', '=', 'b.unit_id')
                 ->join('projects as p', 'p.id', '=', 'hu.project_id')
-                ->leftJoin('qr_tokens as q', 'q.borrowing_id', '=', 'b.id')
-                ->select('b.*', 'u.name as borrower_name', 'u.nim', 'u.email', 'hu.serial_code', 'p.title as project_title', 'q.token as qr_token')
+                ->leftJoin('hub_private.loan_files as f','f.borrowing_id','=','b.id')
+                ->select('b.*', 'u.name as borrower_name', 'u.nim', 'u.email', 'hu.serial_code', 'p.title as project_title', 'f.borrowing_id as submitted', DB::raw('case when f.letter is null then 0 else 1 end as has_letter'))
                 ->orderByRaw("case when b.status = 'pending' then 0 else 1 end")
                 ->orderByDesc('b.created_at')->get();
         }
@@ -62,9 +62,12 @@ class ApprovalController extends Controller
         DB::transaction(function () use ($borrowing, $adminId) {
             $loan = DB::table('borrowings')->where('id', $borrowing)->lockForUpdate()->first();
             abort_unless($loan && $loan->status === 'pending', 404, 'Pengajuan tidak ditemukan atau sudah diproses.');
+            $owner = \App\Models\User::findOrFail($loan->user_id);
+            abort_if($owner->role === 'umum',403);
+            abort_unless(DB::table('hub_private.loan_files')->where('borrowing_id',$borrowing)->delete(),422,'Dokumen belum lengkap.');
             $unit = DB::table('hardware_units')->where('id', $loan->unit_id)->lockForUpdate()->first();
             abort_unless($unit && $unit->status === 'available', 422, 'Unit sudah tidak tersedia. Pengajuan ini tidak dapat disetujui.');
-            $locker = Schema::hasTable('lockers') ? DB::table('lockers')->where('status', 'available')->orderBy('code')->lockForUpdate()->first() : null;
+            $locker = Schema::hasTable('lockers') ? DB::table('lockers')->where('status', 'available')->when($loan->locker_id, fn($q,$id) => $q->where('id',$id))->orderBy('code')->lockForUpdate()->first() : null;
             abort_unless($locker, 422, 'Belum ada loker kosong.');
             $token = Str::random(64);
             $expires = now()->addHours(24);
@@ -80,16 +83,31 @@ class ApprovalController extends Controller
             if ($locker && Schema::hasTable('lockers')) DB::table('lockers')->where('id', $locker->id)->update(['status' => 'occupied']);
             \App\Support\LoanNotice::ensure($loan->user_id, $borrowing, 'approved');
         });
-        return back()->with('success', 'Pengajuan disetujui. Token QR telah diterbitkan dan dapat dilihat oleh peminjam.');
+        return back()->with('success', 'Pengajuan disetujui. Tiket QR telah diterbitkan dan dapat dilihat oleh peminjam.');
     }
 
     public function rejectBorrowing(int $borrowing): RedirectResponse
     {
-        $loan = DB::table('borrowings')->where('id', $borrowing)->where('status', 'pending')->first();
-        abort_if(!$loan, 404, 'Pengajuan tidak ditemukan atau sudah diproses.');
-        DB::table('borrowings')->where('id', $borrowing)->update(['status' => 'rejected', 'updated_at' => now()]);
-        \App\Support\LoanNotice::ensure($loan->user_id, $borrowing, 'rejected');
-        return back()->with('success', 'Pengajuan peminjaman ditolak.');
+        DB::transaction(function () use ($borrowing) {
+            $loan = DB::table('borrowings')->where('id',$borrowing)->where('status','pending')->lockForUpdate()->first();
+            abort_unless($loan,404);
+            DB::table('borrowings')->where('id',$borrowing)->update(['status'=>'rejected','updated_at'=>now()]);
+            DB::table('hub_private.loan_files')->where('borrowing_id',$borrowing)->delete();
+            \App\Support\LoanNotice::ensure($loan->user_id,$borrowing,'rejected');
+        });
+        return back()->with('success','Pengajuan ditolak.');
+    }
+
+    public function document(int $borrowing, string $kind)
+    {
+        abort_unless(in_array($kind,['identity_file','letter'],true),404);
+        $file = DB::table('hub_private.loan_files')->where('borrowing_id',$borrowing)->value($kind);
+        abort_unless($file,404);
+        $bytes = decrypt($file);
+        $mime = (new \finfo(FILEINFO_MIME_TYPE))->buffer($bytes);
+        abort_unless(in_array($mime,['image/jpeg','image/png','application/pdf'],true),415);
+        return response($bytes,200,['Content-Type'=>$mime,'Cache-Control'=>'private, no-store',
+            'X-Content-Type-Options'=>'nosniff','Content-Security-Policy'=>"default-src 'none'; sandbox"]);
     }
 
     public function qrDetail(): View
