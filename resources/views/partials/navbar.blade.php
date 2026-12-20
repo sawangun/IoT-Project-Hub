@@ -25,7 +25,7 @@
 
                 <a href="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}"
                    class="{{ request()->routeIs('projects.index', 'projects.show') ? 'active' : '' }}">
-                    Jelajahi Project
+                    Proyek
                 </a>
 
                 <a href="{{ Route::has('catalog.index') ? route('catalog.index') : url('/kits-komponen') }}"
@@ -34,10 +34,7 @@
                 </a>
 
 
-                <a href="{{ Route::has('ai.index') ? route('ai.index') : url('/asisten-ai') }}"
-                   class="{{ request()->routeIs('ai.*') ? 'active' : '' }}">
-                    Asisten AI
-                </a>
+
                 @if(in_array(auth()->user()?->role, ['mahasiswa','dosen','admin'], true))
                 <div class="gh-dropdown" id="globalPeminjamanDropdown">
                     <button type="button"
@@ -88,6 +85,10 @@
                 </div>
                 @endif
 
+                <a href="{{ Route::has('ai.index') ? route('ai.index') : url('/asisten-ai') }}"
+                   class="{{ request()->routeIs('ai.*') ? 'active' : '' }}">
+                    Asisten AI
+                </a>
                 <a href="{{ Route::has('about') ? route('about') : url('/tentang-kami') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">Tentang Kami</a>
                 <form action="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}" method="GET" class="gh-search-box gh-mobile-search" role="search">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
