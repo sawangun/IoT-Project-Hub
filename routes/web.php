@@ -211,6 +211,7 @@ Route::middleware(['auth', 'role:pengguna'])->group(function () {
     // Halaman tambahan untuk role pengguna (tanpa role/vendor).
     Route::get('/riwayat-transaksi', [UserPortalController::class, 'history'])->name('user.history');
     Route::get('/checkout', [UserPortalController::class, 'checkout'])->name('checkout.index');
+    Route::post('/checkout/alamat', [UserPortalController::class, 'storeShippingAddress'])->middleware('throttle:20,1')->name('checkout.address.store');
     Route::post('/checkout', [UserPortalController::class, 'storePurchase'])->name('checkout.store');
     Route::get('/checkout/{order}/pembayaran', [UserPortalController::class, 'payment'])->whereNumber('order')->name('checkout.payment');
     Route::post('/checkout/{order}/pembayaran/cek', [UserPortalController::class, 'checkPayment'])->whereNumber('order')->middleware('throttle:12,1')->name('checkout.payment.check');
