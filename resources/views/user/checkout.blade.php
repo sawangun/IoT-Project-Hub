@@ -25,7 +25,7 @@
     <h1>Checkout &amp; Konfirmasi Pesanan</h1>
     @include('partials.hub-feedback')
 
-    <form method="post" action="{{ route('checkout.store') }}" class="hub-layout checkout-flow-layout" id="order">
+    <form method="post" action="{{ route('checkout.store') }}" class="hub-layout checkout-flow-layout" id="order" data-address-save-url="{{ route('checkout.address.store') }}">
         @csrf
         <input type="hidden" name="checkout_key" value="{{ old('checkout_key',(string) \Illuminate\Support\Str::uuid()) }}">
         <input type="hidden" name="payment_method" value="qris">
@@ -200,13 +200,7 @@
                 </div>
             </div>
 
-            <div class="checkout-new-address-preview" id="newAddressPreview" hidden>
-                <div>
-                    <strong id="newAddressPreviewTitle">Alamat baru</strong>
-                    <p id="newAddressPreviewText"></p>
-                </div>
-                <button type="button" id="editAddress">Edit Alamat</button>
-            </div>
+            <div class="checkout-address-feedback" id="addressSaveFeedback" role="alert" hidden></div>
         </section>
 
         <section class="hub-card checkout-notes-card" aria-labelledby="shippingNotesHeading">
@@ -272,8 +266,9 @@
     const addressPanel = byId('addressFormPanel');
     const addressFields = byId('addressFields');
     const newAddressPreview = byId('newAddressPreview');
-    const savedAddressButtons = Array.from(document.querySelectorAll('[data-address-select]'));
-    const initialAddressId = {{ Illuminate\Support\Js::from((string) $selectedAddressId) }};
+    let lastSelectedAddressId = {{ Illuminate\Support\Js::from((string) $selectedAddressId) }} === 'new'
+        ? ''
+        : {{ Illuminate\Support\Js::from((string) $selectedAddressId) }};
     const lines = byId('lines');
 
     function setAddressRequirements(enabled) {
@@ -285,11 +280,62 @@
     }
 
     function updateSavedAddressSelection(selectedId) {
-        savedAddressButtons.forEach(button => {
+        document.querySelectorAll('[data-address-select]').forEach(button => {
             const selected = String(button.dataset.addressSelect) === String(selectedId);
             button.classList.toggle('is-selected', selected);
             button.setAttribute('aria-pressed', selected ? 'true' : 'false');
         });
+    }
+
+    function appendSavedAddress(address) {
+        let list = document.querySelector('.checkout-saved-addresses');
+        if (!list) {
+            list = document.createElement('div');
+            list.className = 'checkout-saved-addresses';
+            list.setAttribute('aria-label', 'Daftar alamat tersimpan');
+            byId('newAddress').before(list);
+        }
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'checkout-saved-address';
+        button.dataset.addressSelect = String(address.id);
+        button.setAttribute('aria-pressed', 'false');
+
+        const radio = document.createElement('span');
+        radio.className = 'checkout-address-radio';
+        radio.setAttribute('aria-hidden', 'true');
+
+        const copy = document.createElement('span');
+        copy.className = 'checkout-saved-address-copy';
+
+        const title = document.createElement('span');
+        title.className = 'checkout-saved-address-title';
+
+        const label = document.createElement('strong');
+        label.textContent = address.label || 'Alamat';
+        title.append(label);
+
+        if (address.primary) {
+            const badge = document.createElement('span');
+            badge.className = 'checkout-primary-badge';
+            badge.textContent = 'Alamat utama';
+            title.append(badge);
+        }
+
+        const recipient = document.createElement('strong');
+        recipient.textContent = address.recipient || '';
+        const phone = document.createElement('span');
+        phone.textContent = address.phone || '';
+        const details = document.createElement('small');
+        details.textContent = [
+            address.street, address.district, address.city, address.province, address.postal
+        ].filter(Boolean).join(', ');
+
+        copy.append(title, recipient, phone, details);
+        button.append(radio, copy);
+        list.append(button);
+        document.querySelector('.checkout-address-empty')?.remove();
     }
 
     function openAddressForm() {
@@ -309,26 +355,26 @@
 
     byId('newAddress').addEventListener('click', openAddressForm);
 
-    savedAddressButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            addressId.value = button.dataset.addressSelect;
-            updateSavedAddressSelection(addressId.value);
-            closeAddressForm();
-            newAddressPreview.hidden = true;
-        });
+    document.querySelector('.checkout-address-card').addEventListener('click', event => {
+        const button = event.target.closest('[data-address-select]');
+        if (!button) return;
+
+        addressId.value = button.dataset.addressSelect;
+        lastSelectedAddressId = addressId.value;
+        updateSavedAddressSelection(addressId.value);
+        closeAddressForm();
     });
 
     byId('cancelAddress').addEventListener('click', () => {
-        const savedDefault = savedAddressButtons.some(button => String(button.dataset.addressSelect) === String(initialAddressId))
-            ? initialAddressId
-            : (savedAddressButtons[0]?.dataset.addressSelect || '');
-        addressId.value = savedDefault;
-        updateSavedAddressSelection(savedDefault);
+        const firstSavedAddress = document.querySelector('[data-address-select]')?.dataset.addressSelect || '';
+        const selectedAddress = lastSelectedAddressId || firstSavedAddress;
+        addressId.value = selectedAddress;
+        updateSavedAddressSelection(selectedAddress);
         closeAddressForm();
-        newAddressPreview.hidden = true;
+        byId('addressSaveFeedback').hidden = true;
     });
 
-    byId('saveAddress').addEventListener('click', () => {
+    byId('saveAddress').addEventListener('click', async () => {
         const requiredFields = Array.from(addressFields.querySelectorAll('[data-address-required]'));
         const invalidField = requiredFields.find(field => !field.checkValidity());
         if (invalidField) {
@@ -338,27 +384,58 @@
         }
 
         const value = name => addressFields.querySelector('[name="address[' + name + ']"]').value.trim();
-        const label = value('label') || 'Alamat baru';
-        const addressText = [
-            value('street'),
-            value('district'),
-            value('city'),
-            value('province'),
-            value('postal')
-        ].filter(Boolean).join(', ');
+        const primaryToggle = addressFields.querySelector('[name="primary"]');
+        const payload = {
+            label: value('label'),
+            recipient: value('recipient'),
+            phone: value('phone'),
+            postal: value('postal'),
+            street: value('street'),
+            district: value('district'),
+            city: value('city'),
+            province: value('province'),
+            primary: primaryToggle.checked ? 1 : 0
+        };
+        const saveButton = byId('saveAddress');
+        const feedback = byId('addressSaveFeedback');
+        const originalText = saveButton.textContent;
 
-        byId('newAddressPreviewTitle').textContent = label + ' · ' + value('recipient');
-        byId('newAddressPreviewText').textContent = value('phone') + ' · ' + addressText;
-        addressId.value = 'new';
-        closeAddressForm();
-        newAddressPreview.hidden = false;
-    });
+        saveButton.disabled = true;
+        saveButton.textContent = 'Menyimpan...';
+        feedback.hidden = true;
 
-    byId('editAddress').addEventListener('click', () => {
-        addressPanel.hidden = false;
-        setAddressRequirements(true);
-        const firstField = addressFields.querySelector('input');
-        if (firstField) firstField.focus();
+        try {
+            const response = await fetch(orderForm.dataset.addressSaveUrl, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || ''
+                },
+                body: JSON.stringify(payload)
+            });
+            const result = await response.json();
+
+            if (!response.ok) {
+                const validationMessages = result.errors ? Object.values(result.errors).flat() : [];
+                throw new Error(validationMessages[0] || result.message || 'Alamat belum berhasil disimpan.');
+            }
+
+            const savedAddress = result.address;
+            appendSavedAddress(savedAddress);
+            addressId.value = String(savedAddress.id);
+            lastSelectedAddressId = addressId.value;
+            updateSavedAddressSelection(addressId.value);
+            closeAddressForm();
+            feedback.hidden = true;
+        } catch (error) {
+            feedback.textContent = error.message || 'Terjadi kendala saat menyimpan alamat.';
+            feedback.hidden = false;
+        } finally {
+            saveButton.disabled = false;
+            saveButton.textContent = originalText;
+        }
     });
 
     orderForm.addEventListener('submit', event => {
@@ -367,7 +444,7 @@
             openAddressForm();
             return;
         }
-        if (addressId.value === 'new' && addressPanel.hidden && newAddressPreview.hidden) {
+        if (addressId.value === 'new' && addressPanel.hidden) {
             event.preventDefault();
             openAddressForm();
         }
