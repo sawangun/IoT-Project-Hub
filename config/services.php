@@ -45,6 +45,12 @@ return [
     'admin_whatsapp' => env('ADMIN_WHATSAPP_NUMBER'),
 
     'cnc_whatsapp' => env('CNC_WHATSAPP_NUMBER'),
+    'telegram' => [
+        'bot_token' => env('TELEGRAM_BOT_TOKEN'),
+        'order_chat_id' => env('TELEGRAM_ORDER_CHAT_ID'),
+        'webhook_secret' => env('TELEGRAM_WEBHOOK_SECRET'),
+        'allowed_user_ids' => env('TELEGRAM_ALLOWED_USER_IDS', ''),
+    ],
     'meldapay' => ['key' => env('MELDAPAY_API_KEY')],
 
     'postmark' => [
