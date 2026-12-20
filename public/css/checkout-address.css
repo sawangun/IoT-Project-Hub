@@ -262,37 +262,19 @@
     color: #fff !important;
     box-shadow: 0 4px 10px rgba(37, 99, 235, .17);
 }
-.checkout-new-address-preview {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-top: 18px;
-    padding: 14px 16px;
-    border: 1px solid #dbe6f6;
-    border-radius: 13px;
-    background: #f5f8ff;
-}
-.checkout-new-address-preview > div { min-width: 0; }
-.checkout-new-address-preview strong {
-    display: block;
-    color: #24344c;
+.checkout-address-feedback {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background: #fff5f5;
+    color: #a12b37;
     font-size: 12px;
+    line-height: 1.5;
 }
-.checkout-new-address-preview p {
-    margin: 5px 0 0 !important;
-    color: #687991 !important;
-    font-size: 11px;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-}
-.checkout-ref-page .checkout-new-address-preview button {
-    flex: 0 0 auto;
-    padding: 7px 11px !important;
-    border: 1px solid #cddcf2 !important;
-    background: #fff !important;
-    color: #285fae !important;
-    font-size: 11px !important;
+.checkout-ref-page .checkout-save-address:disabled {
+    cursor: wait;
+    opacity: .7;
 }
 .checkout-notes-card { padding: 26px 28px !important; }
 .checkout-notes-label {
