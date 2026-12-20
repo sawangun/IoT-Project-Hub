@@ -121,6 +121,7 @@
                                 placeholder="Contoh: 081234567890"
                                 inputmode="tel"
                                 maxlength="16"
+                                pattern="\+?[0-9]{8,15}"
                                 data-address-required
                                 {{ $showNewAddressForm ? 'required' : '' }}>
                         </label>
@@ -279,6 +280,8 @@
         addressFields.querySelectorAll('[data-address-required]').forEach(field => {
             field.required = enabled;
         });
+        const primaryToggle = addressFields.querySelector('[name="primary"]');
+        if (primaryToggle) primaryToggle.disabled = !enabled;
     }
 
     function updateSavedAddressSelection(selectedId) {
