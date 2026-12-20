@@ -175,3 +175,17 @@
     .chk-sum-body { padding:16px; }
     .chk-sum-head { padding:16px; }
 }
+
+
+.chk-item-thumb { overflow:hidden; }
+.chk-item-image {
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    padding:4px;
+    box-sizing:border-box;
+    border-radius:12px;
+    background:#fff;
+}
+.chk-item-kind { max-width:100%;text-align:center; }
