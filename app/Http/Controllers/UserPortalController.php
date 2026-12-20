@@ -459,6 +459,7 @@ class UserPortalController extends Controller
                 'user_id' => $profileId, 'checkout_key' => $key, 'total' => 0,
                 'pickup_details' => $pickup ? json_encode($pickup, JSON_THROW_ON_ERROR) : null,
                 'payment_method' => $data['payment_method'], 'status' => 'pending',
+                'telegram_notification_status' => 'pending',
                 'created_at' => now(), 'updated_at' => now(),
             ]);
             $total = 0;
@@ -538,15 +539,22 @@ class UserPortalController extends Controller
         abort_unless($purchase->payment_method === 'qris',410,'Pembayaran COD sudah dihentikan.');
         $confirmationUrl = null;
         $phone = preg_replace('/[\s()+-]/', '', (string) config('services.admin_whatsapp'));
+        $statusLabels = [
+            'pending' => 'Menunggu pembayaran', 'paid' => 'Lunas, menunggu diproses',
+            'processing' => 'Sedang dikemas', 'shipped' => 'Dalam pengiriman',
+            'completed' => 'Pesanan selesai', 'cancelled' => 'Pesanan dibatalkan',
+            'ready_pickup' => 'Siap diambil',
+        ];
+        $statusLabel = $statusLabels[$purchase->status] ?? ucfirst(str_replace('_', ' ', $purchase->status));
         if ($purchase->meldapay_status === 'paid' && preg_match('/^[1-9][0-9]{7,14}$/D', $phone)) {
-            $amount = number_format($purchase->meldapay_total, 0, ',', '.');
             $message = implode("\n", [
-                'Halo Admin IoT Project Hub, saya ingin mengonfirmasi pembayaran QRIS.',
+                'Halo Admin IoT Project Hub, saya ingin menanyakan perkembangan pesanan.',
                 "ID pesanan: #{$purchase->id}",
-                "Invoice Meldapay: {$purchase->meldapay_id}",
-                'Rincian pesanan:',
+                "Status saat ini: {$statusLabel}",
+                'Rincian barang:',
                 $purchase->item_details,
-                "Total dibayar: Rp{$amount}",
+                'Boleh diinformasikan perkembangan pengiriman pesanan saya?',
+                'Terima kasih.',
             ]);
             $confirmationUrl = 'https://wa.me/'.$phone.'?text='.rawurlencode($message);
         }
