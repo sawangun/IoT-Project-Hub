@@ -30,7 +30,7 @@
     <link rel="stylesheet" href="{{ asset('css/sawangun.css') }}?v=2">
 </head>
 <body>
-    @unless(request()->routeIs('login', 'register'))
+    @unless(request()->routeIs('login', 'register', 'user.complete'))
         @include('partials.navbar')
     @endunless
 
