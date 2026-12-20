@@ -265,7 +265,6 @@
     const addressId = byId('addressId');
     const addressPanel = byId('addressFormPanel');
     const addressFields = byId('addressFields');
-    const newAddressPreview = byId('newAddressPreview');
     let lastSelectedAddressId = {{ Illuminate\Support\Js::from((string) $selectedAddressId) }} === 'new'
         ? ''
         : {{ Illuminate\Support\Js::from((string) $selectedAddressId) }};
@@ -342,7 +341,6 @@
         addressId.value = 'new';
         updateSavedAddressSelection('');
         addressPanel.hidden = false;
-        newAddressPreview.hidden = true;
         setAddressRequirements(true);
         const firstField = addressFields.querySelector('input');
         if (firstField) firstField.focus();
