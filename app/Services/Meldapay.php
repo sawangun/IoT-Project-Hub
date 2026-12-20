@@ -74,11 +74,14 @@ class Meldapay
         }
         if ($status !== 'pending') {
             // The existing Supabase cancellation trigger returns reserved stock once.
-            DB::table('orders')->where('id', $order->id)->where('status', 'pending')
+            $updated = DB::table('orders')->where('id', $order->id)->where('status', 'pending')
                 ->where('meldapay_id', $order->meldapay_id)->update([
                     'status' => $status === 'paid' ? 'paid' : 'cancelled',
                     'meldapay_status' => $status, 'updated_at' => now(),
                 ]);
+            if ($status === 'paid' && $updated > 0) {
+                app(TelegramOrderBot::class)->notifyPaidOrder((int) $order->id);
+            }
         }
     }
 }
