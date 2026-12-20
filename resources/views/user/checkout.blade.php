@@ -250,7 +250,7 @@
                                     <input type="hidden" class="item-type-hidden" data-field="type" name="items[{{ $idx }}][type]" value="{{ $product->type }}">
                                     <input type="hidden" class="item-qty-hidden" data-field="qty" name="items[{{ $idx }}][qty]" value="{{ $itemQty }}">
 
-                                    <div class="chk-item-thumb"><span>{{ $itemTypeLabel }}</span></div>
+                                    <div class="chk-item-thumb"><span class="chk-item-kind">{{ $itemTypeLabel }}</span></div>
                                     <div class="chk-item-copy">
                                         <div class="chk-item-title">
                                             <strong class="chk-item-name">{{ $product->name }}</strong>
