@@ -11,7 +11,12 @@ use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\Admin\ApprovalController;
 use App\Http\Controllers\Admin\SystemController;
 use App\Http\Controllers\Admin\PurchaseOrderController;
+use App\Http\Controllers\TelegramWebhookController;
 use App\Http\Controllers\AiChatController;
+
+// Telegram callback webhook; Telegram authenticates requests through its secret-token header.
+Route::post('/telegram/webhook', [TelegramWebhookController::class, 'handle'])
+    ->middleware('throttle:120,1')->name('telegram.webhook');
 
 // Endpoint untuk perangkat loker (dilindungi X-Device-Key)
 Route::get('/perangkat/loker/{code}', [\App\Http\Controllers\SmartLockerController::class, 'device'])->middleware('throttle:120,1');
