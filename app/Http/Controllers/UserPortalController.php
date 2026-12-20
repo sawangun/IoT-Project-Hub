@@ -394,6 +394,55 @@ class UserPortalController extends Controller
         return view('user.checkout',compact('addresses','catalog','initial'));
     }
 
+    /** Simpan alamat pengiriman ke daftar alamat akun sebelum pesanan dibuat. */
+    public function storeShippingAddress(Request $request): \Illuminate\Http\JsonResponse
+    {
+        $profileId = $this->profileId();
+        abort_unless($profileId, 403, 'Profil Supabase tidak ditemukan.');
+
+        $data = $request->validate([
+            'label' => 'required|string|max:50',
+            'recipient' => 'required|string|max:120',
+            'phone' => ['required', 'regex:/^\+?[0-9]{8,15}$/D'],
+            'postal' => 'required|string|digits:5',
+            'street' => 'required|string|min:8|max:400',
+            'district' => 'required|string|max:100',
+            'city' => 'required|string|max:100',
+            'province' => 'required|string|max:100',
+            'primary' => 'sometimes|boolean',
+        ]);
+
+        $saved = DB::transaction(function () use ($data, $profileId) {
+            $book = DB::table('hub_private.addresses')->where('owner_id', $profileId);
+            $primary = !empty($data['primary']) || !(clone $book)->exists();
+
+            if ($primary) {
+                (clone $book)->update(['is_primary' => false]);
+            }
+
+            $address = [
+                'label' => $data['label'],
+                'recipient' => $data['recipient'],
+                'phone' => $data['phone'],
+                'postal' => $data['postal'],
+                'street' => $data['street'],
+                'district' => $data['district'],
+                'city' => $data['city'],
+                'province' => $data['province'],
+            ];
+
+            $id = $book->insertGetId([
+                'owner_id' => $profileId,
+                'payload' => encrypt($address),
+                'is_primary' => $primary,
+            ]);
+
+            return ['id' => $id, 'primary' => $primary] + $address;
+        });
+
+        return response()->json(['address' => $saved], 201);
+    }
+
     public function storePurchase(Request $request): RedirectResponse
     {
         abort_unless(Schema::hasTable('orders') && Schema::hasTable('order_items'), 503,
