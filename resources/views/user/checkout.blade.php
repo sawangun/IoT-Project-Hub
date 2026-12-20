@@ -243,6 +243,12 @@
                                     $product = $catalog->get($itemKey);
                                     $itemQty = min((int) $product->stock, max(1, (int) ($item['qty'] ?? 1)));
                                     $itemTypeLabel = $product->type === 'kit' ? 'KIT' : 'KOMPONEN';
+                                    $itemSku = ($product->type === 'kit' ? 'KIT-' : 'CMP-') . str_pad((string) $product->id, 3, '0', STR_PAD_LEFT);
+                                    $itemSpec = $product->spec ?? $product->description ?? $product->project_title ?? 'Produk IoT Hub yang tersedia di katalog.';
+                                    $itemImage = trim((string) ($product->image_url ?? ''));
+                                    if ($itemImage !== '' && !preg_match('/^https?:\/\//i', $itemImage)) {
+                                        $itemImage = asset(ltrim($itemImage, '/'));
+                                    }
                                 @endphp
                                 <div class="chk-item-row" data-uid="{{ $itemKey }}"
                                      data-price="{{ $product->price }}" data-stock="{{ $product->stock }}">
@@ -250,13 +256,20 @@
                                     <input type="hidden" class="item-type-hidden" data-field="type" name="items[{{ $idx }}][type]" value="{{ $product->type }}">
                                     <input type="hidden" class="item-qty-hidden" data-field="qty" name="items[{{ $idx }}][qty]" value="{{ $itemQty }}">
 
-                                    <div class="chk-item-thumb"><span class="chk-item-kind">{{ $itemTypeLabel }}</span></div>
+                                    <div class="chk-item-thumb">
+                                        @if($itemImage !== '')
+                                            <img class="chk-item-image" src="{{ $itemImage }}" alt="{{ $product->name }}" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+                                            <span class="chk-item-kind" hidden>{{ $itemTypeLabel }}</span>
+                                        @else
+                                            <span class="chk-item-kind">{{ $itemTypeLabel }}</span>
+                                        @endif
+                                    </div>
                                     <div class="chk-item-copy">
                                         <div class="chk-item-title">
                                             <strong class="chk-item-name">{{ $product->name }}</strong>
-                                            <span class="chk-sku-tag">{{ $itemTypeLabel }}</span>
+                                            <span class="chk-sku-tag">{{ $itemSku }}</span>
                                         </div>
-                                        <p class="chk-item-spec">Produk IoT Hub yang tersedia di katalog.</p>
+                                        <p class="chk-item-spec">{{ \Illuminate\Support\Str::limit((string) $itemSpec, 85) }}</p>
                                         <span class="chk-item-price-unit">Harga satuan: Rp {{ number_format((float) $product->price, 0, ',', '.') }}</span>
                                     </div>
                                     <div class="chk-item-right">
@@ -286,12 +299,23 @@
                                 <select id="catalogAddSelect" class="chk-add-select">
                                     <option value="">Pilih kit atau komponen dari katalog</option>
                                     @foreach($catalog as $key => $product)
+                                        @php
+                                            $optionImage = trim((string) ($product->image_url ?? ''));
+                                            if ($optionImage !== '' && !preg_match('/^https?:\/\//i', $optionImage)) {
+                                                $optionImage = asset(ltrim($optionImage, '/'));
+                                            }
+                                            $optionSpec = $product->spec ?? $product->description ?? $product->project_title ?? '';
+                                            $optionSku = ($product->type === 'kit' ? 'KIT-' : 'CMP-') . str_pad((string) $product->id, 3, '0', STR_PAD_LEFT);
+                                        @endphp
                                         <option value="{{ $key }}"
                                                 data-id="{{ $product->id }}"
                                                 data-type="{{ $product->type }}"
                                                 data-name="{{ $product->name }}"
                                                 data-price="{{ $product->price }}"
-                                                data-stock="{{ $product->stock }}">
+                                                data-stock="{{ $product->stock }}"
+                                                data-image="{{ $optionImage }}"
+                                                data-spec="{{ $optionSpec }}"
+                                                data-sku="{{ $optionSku }}">
                                             {{ $product->type === 'kit' ? '[KIT]' : '[KOMPONEN]' }}
                                             {{ $product->name }} — Rp {{ number_format((float) $product->price, 0, ',', '.') }}
                                             (Stok: {{ $product->stock }})
@@ -394,13 +418,16 @@
         <input type="hidden" class="item-id-hidden" data-field="id">
         <input type="hidden" class="item-type-hidden" data-field="type">
         <input type="hidden" class="item-qty-hidden" data-field="qty">
-        <div class="chk-item-thumb"><span class="chk-item-kind"></span></div>
+        <div class="chk-item-thumb">
+            <img class="chk-item-image" alt="" hidden>
+            <span class="chk-item-kind"></span>
+        </div>
         <div class="chk-item-copy">
             <div class="chk-item-title">
                 <strong class="chk-item-name"></strong>
                 <span class="chk-sku-tag chk-item-type-label"></span>
             </div>
-            <p class="chk-item-spec">Produk IoT Hub yang tersedia di katalog.</p>
+            <p class="chk-item-spec"></p>
             <span class="chk-item-price-unit"></span>
         </div>
         <div class="chk-item-right">
@@ -641,9 +668,20 @@
         row.querySelector('[data-field="type"]').value = item.type;
         row.querySelector('[data-field="qty"]').value = item.qty;
 
-        row.querySelector('.chk-item-kind').textContent = item.type === 'kit' ? 'KIT' : 'IOT';
+        const image = row.querySelector('.chk-item-image');
+        const fallback = row.querySelector('.chk-item-kind');
+        if (item.image) {
+            image.src = item.image;
+            image.alt = item.name;
+            image.hidden = false;
+            fallback.hidden = true;
+        } else {
+            fallback.textContent = item.type === 'kit' ? 'KIT' : 'KOMPONEN';
+            fallback.hidden = false;
+        }
         row.querySelector('.chk-item-name').textContent = item.name;
-        row.querySelector('.chk-item-type-label').textContent = item.type === 'kit' ? 'KIT' : 'KOMPONEN';
+        row.querySelector('.chk-item-type-label').textContent = item.sku || (item.type === 'kit' ? 'KIT' : 'KOMPONEN');
+        row.querySelector('.chk-item-spec').textContent = item.spec || 'Produk IoT Hub yang tersedia di katalog.';
         row.querySelector('.chk-item-price-unit').textContent = 'Harga satuan: ' + money(item.price);
         row.querySelector('.chk-qty-val').textContent = item.qty;
         row.querySelector('.chk-line-total').textContent = money(item.price * item.qty);
@@ -698,6 +736,9 @@
                 id: option.dataset.id,
                 type,
                 name: option.dataset.name,
+                sku: option.dataset.sku || '',
+                spec: option.dataset.spec || '',
+                image: option.dataset.image || '',
                 price: Number(option.dataset.price || 0),
                 stock,
                 qty: requested
