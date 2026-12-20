@@ -456,7 +456,13 @@
 
 @php
     $isExpiredOrCancelled = in_array($purchase->meldapay_status, ['expired', 'cancelled'], true);
-    $statusLabel = ucfirst(str_replace('_', ' ', $purchase->status));
+    $statusLabels = [
+        'pending' => 'Menunggu pembayaran', 'paid' => 'Lunas, menunggu diproses',
+        'processing' => 'Sedang dikemas', 'shipped' => 'Dalam pengiriman',
+        'completed' => 'Pesanan selesai', 'cancelled' => 'Dibatalkan',
+        'ready_pickup' => 'Siap diambil',
+    ];
+    $statusLabel = $statusLabels[$purchase->status] ?? ucfirst(str_replace('_', ' ', $purchase->status));
 @endphp
 
 <section class="qrs-shell">
@@ -500,7 +506,7 @@
                 @elseif($isExpiredOrCancelled)
                     <span class="qrs-status-pill expired">● {{ $purchase->meldapay_status === 'expired' ? 'KEDALUWARSA' : 'DIBATALKAN' }}</span>
                 @elseif($purchase->meldapay_status === 'paid' || $purchase->status === 'paid')
-                    <span class="qrs-status-pill paid">● LUNAS</span>
+                    <span class="qrs-status-pill paid">● {{ strtoupper($statusLabel) }}</span>
                 @else
                     <span class="qrs-status-pill other">● {{ strtoupper($statusLabel) }}</span>
                 @endif
@@ -578,14 +584,14 @@
                 </div>
             @endif
 
-            {{-- KONFIRMASI WHATSAPP --}}
+            {{-- HUBUNGI ADMIN TENTANG STATUS PESANAN --}}
             @if($confirmationUrl)
                 <div class="qrs-wa-box">
                     <a class="qrs-btn-wa" href="{{ $confirmationUrl }}" target="_blank" rel="noopener noreferrer">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                        <span>Konfirmasi pembayaran via WhatsApp</span>
+                        <span>Tanyakan status pesanan via WhatsApp</span>
                     </a>
-                    <small class="qrs-wa-hint">WhatsApp akan membuka pesan berisi rincian pesanan. Tekan Kirim untuk menyampaikannya ke admin.</small>
+                    <small class="qrs-wa-hint">WhatsApp akan membuka template berisi ID pesanan, rincian barang, dan status terbaru. Tekan Kirim untuk menghubungi admin IoT Project Hub.</small>
                 </div>
             @endif
         </article>
