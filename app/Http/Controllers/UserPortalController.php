@@ -384,9 +384,9 @@ class UserPortalController extends Controller
             });
         $catalog = DB::table('kits as k')->join('projects as p','p.id','=','k.project_id')
             ->where('p.status','published')->where('k.price','>',0)->where('k.stock','>',0)
-            ->select('k.id','k.name','k.price','k.stock',DB::raw("'kit' as type"))->get()
+            ->select('k.*','p.title as project_title',DB::raw("'kit' as type"))->get()
             ->concat(DB::table('components')->where('price','>',0)->where('stock','>',0)
-                ->select('id','name','price','stock',DB::raw("'component' as type"))->get())
+                ->select('*',DB::raw("'component' as type"))->get())
             ->keyBy(fn($i) => $i->type.'-'.$i->id);
         $type = $request->has('kit_id') || $request->query('type') === 'kit' ? 'kit' : 'component';
         $id = $request->integer($type.'_id') ?: $request->integer('id');
