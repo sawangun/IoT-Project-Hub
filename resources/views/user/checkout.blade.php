@@ -1,10 +1,8 @@
 @extends('layouts.app')
-@section('title','Checkout & Konfirmasi Pesanan | IoT Hub')
+
+@section('title', 'Checkout & Pengiriman — IoT Hub')
 
 @php
-    $defaultAddress = $addresses->firstWhere('primary', true) ?? $addresses->first();
-    $selectedAddressId = old('address_id', data_get($defaultAddress, 'id', ''));
-    $showNewAddressForm = (string) $selectedAddressId === 'new';
     $roleToCustomerType = [
         'mahasiswa' => 'Mahasiswa',
         'dosen' => 'Dosen',
@@ -13,247 +11,408 @@
         'admin' => 'Admin',
     ];
     $customerType = old('customer_type', $roleToCustomerType[auth()->user()->role ?? ''] ?? 'Umum');
+    $defaultAddress = $addresses->firstWhere('primary', true) ?? $addresses->first();
+    $oldAddressId = (string) old('address_id', data_get($defaultAddress, 'id', ''));
+    $selectedAddressId = $oldAddressId === 'new' ? '' : $oldAddressId;
+    $showAddressForm = $oldAddressId === 'new';
+    $validInitial = collect($initial)->filter(function ($line) use ($catalog) {
+        $key = ($line['type'] ?? 'component') . '-' . ($line['id'] ?? '');
+        return $catalog->has($key);
+    })->values();
 @endphp
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/hub-forms.css') }}?v=1">
-    <link rel="stylesheet" href="{{ asset('css/checkout-address.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/checkout-sawangun.css') }}?v=1">
 @endpush
 
 @section('content')
-<div class="hub-page checkout-ref-page">
-    <h1>Checkout &amp; Konfirmasi Pesanan</h1>
-    @include('partials.hub-feedback')
+<div class="chk-shell">
+    <div class="chk-wrap">
+        <nav class="chk-breadcrumb" aria-label="Breadcrumb">
+            <a href="{{ url('/') }}">Beranda</a>
+            <span>/</span>
+            <a href="{{ route('catalog.index') }}">Kit &amp; Komponen</a>
+            <span>/</span>
+            <span class="current">Checkout &amp; Pengiriman</span>
+        </nav>
 
-    <form method="post" action="{{ route('checkout.store') }}" class="hub-layout checkout-flow-layout" id="order" data-address-save-url="{{ route('checkout.address.store') }}">
-        @csrf
-        <input type="hidden" name="checkout_key" value="{{ old('checkout_key',(string) \Illuminate\Support\Str::uuid()) }}">
-        <input type="hidden" name="payment_method" value="qris">
-        <input type="hidden" name="customer_name" value="{{ old('customer_name', auth()->user()->name ?? '') }}">
-        <input type="hidden" name="customer_type" value="{{ $customerType }}">
-        <input type="hidden" name="address_id" id="addressId" value="{{ $selectedAddressId }}">
+        @include('partials.hub-feedback')
+        @if($errors->any())
+            <div class="chk-alert-error" role="alert">{{ $errors->first() }}</div>
+        @endif
 
-        <section class="hub-card checkout-address-card" aria-labelledby="shippingHeading">
-            <div class="checkout-step-heading">
-                <span class="checkout-step-number">1</span>
-                <div>
-                    <h2 id="shippingHeading">Alamat Pengiriman</h2>
-                    <p>Pilih alamat tersimpan atau tambahkan alamat baru</p>
+        <header class="chk-hero">
+            <div class="chk-hero-inner">
+                <div class="chk-pills">
+                    <span class="chk-pill-blue">TRANSAKSI IOT HUB</span>
+                    <span class="chk-pill-slate">Pembayaran aman melalui QRIS</span>
                 </div>
+                <h1>Checkout &amp; Pengiriman Komponen</h1>
+                <p>Periksa alamat tujuan, detail pesanan, dan jumlah barang sebelum melanjutkan pembayaran.</p>
             </div>
+            <div class="chk-hero-visual" aria-hidden="true">
+                <span class="chk-hero-orbit chk-hero-orbit-one"></span>
+                <span class="chk-hero-orbit chk-hero-orbit-two"></span>
+                <span class="chk-hero-chip">IoT</span>
+            </div>
+        </header>
 
-            @if($addresses->isEmpty())
-                <p class="checkout-address-empty">Belum ada alamat tersimpan. Tambahkan alamat pengiriman Anda terlebih dahulu.</p>
-            @else
-                <div class="checkout-saved-addresses" aria-label="Daftar alamat tersimpan">
-                    @foreach($addresses as $a)
-                        @php
-                            $addressText = implode(', ', array_filter([
-                                $a['street'] ?? '',
-                                $a['district'] ?? '',
-                                $a['city'] ?? '',
-                                $a['province'] ?? '',
-                                $a['postal'] ?? '',
-                            ]));
-                            $isSelectedAddress = (string) $selectedAddressId === (string) $a['id'];
-                        @endphp
-                        <button
-                            type="button"
-                            class="checkout-saved-address {{ $isSelectedAddress ? 'is-selected' : '' }}"
-                            data-address-select="{{ $a['id'] }}"
-                            aria-pressed="{{ $isSelectedAddress ? 'true' : 'false' }}">
-                            <span class="checkout-address-radio" aria-hidden="true"></span>
-                            <span class="checkout-saved-address-copy">
-                                <span class="checkout-saved-address-title">
-                                    <strong>{{ $a['label'] ?? 'Alamat' }}</strong>
-                                    @if($a['primary'])
-                                        <span class="checkout-primary-badge">Alamat utama</span>
-                                    @endif
-                                </span>
-                                <strong>{{ $a['recipient'] ?? '' }}</strong>
-                                <span>{{ $a['phone'] ?? '' }}</span>
-                                <small>{{ $addressText }}</small>
-                            </span>
+        <form action="{{ route('checkout.store') }}" method="POST" id="checkoutMainForm"
+              data-address-save-url="{{ route('checkout.address.store') }}">
+            @csrf
+            <input type="hidden" name="checkout_key" value="{{ old('checkout_key', (string) \Illuminate\Support\Str::uuid()) }}">
+            <input type="hidden" name="address_id" id="selectedAddressId" value="{{ $selectedAddressId }}">
+            <input type="hidden" name="payment_method" value="qris">
+
+            <div class="chk-grid">
+                <div class="chk-left-stack">
+                    {{-- STEP 1: ALAMAT PENGIRIMAN --}}
+                    <section class="chk-card">
+                        <div class="chk-card-head">
+                            <div class="chk-step-title">
+                                <span class="chk-step-num">1</span>
+                                <div>
+                                    <h2>Alamat Pengiriman</h2>
+                                    <p>Pilih alamat tersimpan atau tambahkan alamat baru</p>
+                                </div>
+                            </div>
+                            <span class="chk-badge-blue">Pengiriman gratis</span>
+                        </div>
+
+                        @if($addresses->isEmpty())
+                            <p class="chk-addr-empty" id="addrEmptyText">
+                                Belum ada alamat tersimpan. Tambahkan alamat pengiriman Anda terlebih dahulu.
+                            </p>
+                        @else
+                            <p class="chk-addr-empty" id="addrEmptyText" hidden>
+                                Belum ada alamat tersimpan. Tambahkan alamat pengiriman Anda terlebih dahulu.
+                            </p>
+                        @endif
+
+                        <div class="chk-addr-list" id="addressListContainer">
+                            @foreach($addresses as $addr)
+                                @php
+                                    $addressText = implode(', ', array_filter([
+                                        $addr['street'] ?? '',
+                                        $addr['district'] ?? '',
+                                        $addr['city'] ?? '',
+                                        $addr['province'] ?? '',
+                                        $addr['postal'] ?? '',
+                                    ]));
+                                    $isSelected = (string) $addr['id'] === (string) $selectedAddressId;
+                                @endphp
+                                <button type="button"
+                                        class="chk-addr-card {{ $isSelected ? 'active' : '' }}"
+                                        data-address-id="{{ $addr['id'] }}"
+                                        aria-pressed="{{ $isSelected ? 'true' : 'false' }}">
+                                    <span class="chk-radio-dot" aria-hidden="true"></span>
+                                    <span class="chk-addr-info">
+                                        <span class="chk-addr-name">
+                                            <strong>{{ $addr['label'] ?? 'Alamat' }}</strong>
+                                            @if($addr['primary'])
+                                                <span class="chk-tag-green">Utama</span>
+                                            @endif
+                                        </span>
+                                        <strong class="chk-addr-recipient">{{ $addr['recipient'] ?? '' }}</strong>
+                                        <span>{{ $addr['phone'] ?? '' }}</span>
+                                        <small>{{ $addressText }}</small>
+                                    </span>
+                                </button>
+                            @endforeach
+                        </div>
+
+                        <button type="button" class="chk-addr-add" id="btnShowAddressForm">
+                            <span aria-hidden="true">+</span> Tambah Alamat Baru
                         </button>
-                    @endforeach
+
+                        <div class="chk-addr-form" id="addressFormBox" @if(!$showAddressForm) hidden @endif>
+                            <h3>Tambah Alamat Baru</h3>
+                            <div class="chk-form-grid" id="addressFields">
+                                <div class="chk-field">
+                                    <label for="addrLabel">Label Alamat</label>
+                                    <input type="text" id="addrLabel" value="{{ old('address.label') }}"
+                                           maxlength="50" placeholder="Contoh: Rumah / Kos / Kantor"
+                                           data-address-field required>
+                                </div>
+                                <div class="chk-field">
+                                    <label for="addrRecipient">Nama Penerima <b>*</b></label>
+                                    <input type="text" id="addrRecipient"
+                                           value="{{ old('address.recipient', auth()->user()->name ?? '') }}"
+                                           maxlength="120" placeholder="Nama lengkap penerima"
+                                           data-address-field required>
+                                </div>
+                                <div class="chk-field">
+                                    <label for="addrPhone">No. Telepon / WhatsApp Penerima <b>*</b></label>
+                                    <input type="tel" id="addrPhone" value="{{ old('address.phone') }}"
+                                           maxlength="16" inputmode="tel" pattern="\+?[0-9]{8,15}"
+                                           placeholder="Contoh: 081234567890" data-address-field required>
+                                </div>
+                                <div class="chk-field">
+                                    <label for="addrPostal">Kode Pos <b>*</b></label>
+                                    <input type="text" id="addrPostal" value="{{ old('address.postal') }}"
+                                           maxlength="5" inputmode="numeric" pattern="[0-9]{5}"
+                                           placeholder="Contoh: 45311" data-address-field required>
+                                </div>
+                                <div class="chk-field full">
+                                    <label for="addrFull">Alamat Lengkap <b>*</b></label>
+                                    <textarea id="addrFull" rows="3" minlength="8" maxlength="400"
+                                              class="chk-textarea" placeholder="Nama jalan, nomor rumah, RT/RW, patokan..."
+                                              data-address-field required>{{ old('address.street') }}</textarea>
+                                </div>
+                                <div class="chk-field">
+                                    <label for="addrDistrict">Kecamatan <b>*</b></label>
+                                    <input type="text" id="addrDistrict" value="{{ old('address.district') }}"
+                                           maxlength="100" placeholder="Contoh: Sumedang Utara"
+                                           data-address-field required>
+                                </div>
+                                <div class="chk-field">
+                                    <label for="addrCity">Kota / Kabupaten <b>*</b></label>
+                                    <input type="text" id="addrCity" value="{{ old('address.city') }}"
+                                           maxlength="100" placeholder="Contoh: Kabupaten Sumedang"
+                                           data-address-field required>
+                                </div>
+                                <div class="chk-field full">
+                                    <label for="addrProvince">Provinsi <b>*</b></label>
+                                    <input type="text" id="addrProvince" value="{{ old('address.province') }}"
+                                           maxlength="100" placeholder="Contoh: Jawa Barat"
+                                           data-address-field required>
+                                </div>
+                            </div>
+
+                            <label class="chk-addr-primary">
+                                <input type="checkbox" id="addrPrimary" @checked(old('primary', $addresses->isEmpty()))>
+                                <span>Jadikan alamat utama</span>
+                            </label>
+                            <div class="chk-addr-error" id="addrFormError" role="alert" hidden></div>
+                            <div class="chk-addr-actions">
+                                <button type="button" class="chk-addr-cancel" id="btnCancelAddress">Batal</button>
+                                <button type="button" class="chk-addr-save" id="btnSaveAddress">Simpan Alamat</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    {{-- STEP 2: DATA PEMESAN --}}
+                    <section class="chk-card">
+                        <div class="chk-card-head">
+                            <div class="chk-step-title">
+                                <span class="chk-step-num">2</span>
+                                <div>
+                                    <h2>Data Pemesan</h2>
+                                    <p>Pastikan nama dan status pemesan sudah sesuai</p>
+                                </div>
+                            </div>
+                            <span class="chk-badge-blue">Akun terverifikasi</span>
+                        </div>
+
+                        <div class="chk-form-grid">
+                            <div class="chk-field">
+                                <label for="customerName">Nama Lengkap Pemesan <b>*</b></label>
+                                <input type="text" id="customerName" name="customer_name"
+                                       value="{{ old('customer_name', auth()->user()->name ?? '') }}"
+                                       maxlength="120" placeholder="Masukkan nama lengkap" required>
+                            </div>
+                            <div class="chk-field">
+                                <label for="customerType">Status Pemesan <b>*</b></label>
+                                <select id="customerType" name="customer_type" required>
+                                    @foreach(['Mahasiswa','Dosen','Umum','Peneliti','Admin'] as $type)
+                                        <option value="{{ $type }}" @selected($customerType === $type)>{{ $type }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <p class="chk-field-hint">Nomor WhatsApp penerima dan rincian alamat diambil dari alamat pengiriman yang dipilih.</p>
+                    </section>
+
+                    {{-- STEP 3: ITEM PESANAN --}}
+                    <section class="chk-card">
+                        <div class="chk-card-head">
+                            <div class="chk-step-title">
+                                <span class="chk-step-num">3</span>
+                                <div>
+                                    <h2>Komponen yang Dipesan</h2>
+                                    <p>Atur jumlah atau tambahkan kit dan komponen lain dalam satu pesanan</p>
+                                </div>
+                            </div>
+                            <span class="chk-badge-slate" id="badgeSelectedItemsCount">{{ $validInitial->count() }} Jenis Item</span>
+                        </div>
+
+                        <div class="chk-items-list" id="checkoutItemsContainer">
+                            @foreach($validInitial as $idx => $item)
+                                @php
+                                    $itemKey = ($item['type'] ?? 'component') . '-' . ($item['id'] ?? '');
+                                    $product = $catalog->get($itemKey);
+                                    $itemQty = min((int) $product->stock, max(1, (int) ($item['qty'] ?? 1)));
+                                    $itemTypeLabel = $product->type === 'kit' ? 'KIT' : 'KOMPONEN';
+                                @endphp
+                                <div class="chk-item-row" data-uid="{{ $itemKey }}"
+                                     data-price="{{ $product->price }}" data-stock="{{ $product->stock }}">
+                                    <input type="hidden" class="item-id-hidden" data-field="id" name="items[{{ $idx }}][id]" value="{{ $product->id }}">
+                                    <input type="hidden" class="item-type-hidden" data-field="type" name="items[{{ $idx }}][type]" value="{{ $product->type }}">
+                                    <input type="hidden" class="item-qty-hidden" data-field="qty" name="items[{{ $idx }}][qty]" value="{{ $itemQty }}">
+
+                                    <div class="chk-item-thumb"><span>{{ $itemTypeLabel }}</span></div>
+                                    <div class="chk-item-copy">
+                                        <div class="chk-item-title">
+                                            <strong class="chk-item-name">{{ $product->name }}</strong>
+                                            <span class="chk-sku-tag">{{ $itemTypeLabel }}</span>
+                                        </div>
+                                        <p class="chk-item-spec">Produk IoT Hub yang tersedia di katalog.</p>
+                                        <span class="chk-item-price-unit">Harga satuan: Rp {{ number_format((float) $product->price, 0, ',', '.') }}</span>
+                                    </div>
+                                    <div class="chk-item-right">
+                                        <div class="chk-item-controls">
+                                            <div class="chk-stepper">
+                                                <button type="button" class="chk-step-btn" data-qty-step="-1" aria-label="Kurangi jumlah">−</button>
+                                                <span class="chk-qty-val">{{ $itemQty }}</span>
+                                                <button type="button" class="chk-step-btn" data-qty-step="1" aria-label="Tambah jumlah">+</button>
+                                            </div>
+                                            <button type="button" class="chk-remove-btn" data-remove-item aria-label="Hapus item">×</button>
+                                        </div>
+                                        <strong class="chk-line-total">Rp {{ number_format((float) $product->price * $itemQty, 0, ',', '.') }}</strong>
+                                    </div>
+                                </div>
+                            @endforeach
+                            <p class="chk-items-empty" id="checkoutItemsEmpty" @if($validInitial->isNotEmpty()) hidden @endif>
+                                Belum ada barang. Pilih kit atau komponen dari katalog di bawah.
+                            </p>
+                        </div>
+
+                        <div class="chk-add-box">
+                            <div class="chk-add-head">
+                                <strong>Tambah Kit atau Komponen Lainnya</strong>
+                                <span>Pilih barang dari katalog untuk digabung dalam satu pengiriman.</span>
+                            </div>
+                            <div class="chk-add-row">
+                                <select id="catalogAddSelect" class="chk-add-select">
+                                    <option value="">Pilih kit atau komponen dari katalog</option>
+                                    @foreach($catalog as $key => $product)
+                                        <option value="{{ $key }}"
+                                                data-id="{{ $product->id }}"
+                                                data-type="{{ $product->type }}"
+                                                data-name="{{ $product->name }}"
+                                                data-price="{{ $product->price }}"
+                                                data-stock="{{ $product->stock }}">
+                                            {{ $product->type === 'kit' ? '[KIT]' : '[KOMPONEN]' }}
+                                            {{ $product->name }} — Rp {{ number_format((float) $product->price, 0, ',', '.') }}
+                                            (Stok: {{ $product->stock }})
+                                        </option>
+                                    @endforeach
+                                </select>
+                                <input type="number" id="catalogAddQty" value="1" min="1" max="9999" class="chk-add-qty" aria-label="Jumlah barang">
+                                <button type="button" class="chk-add-btn" id="btnAddCatalogItem">+ Tambah</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    {{-- STEP 4: CATATAN & PERSETUJUAN --}}
+                    <section class="chk-card chk-notes-card">
+                        <div class="chk-card-head">
+                            <div class="chk-step-title">
+                                <span class="chk-step-num">4</span>
+                                <div>
+                                    <h2>Catatan Pengiriman</h2>
+                                    <p>Instruksi khusus untuk proses pengiriman (opsional)</p>
+                                </div>
+                            </div>
+                            <span class="chk-badge-slate">Maks. 200 karakter</span>
+                        </div>
+                        <textarea name="notes" id="pickupNotes" rows="3" maxlength="200" class="chk-textarea"
+                                  placeholder="Contoh: Mohon siapkan header pin terpisah, titip ke satpam jika tidak ada di rumah...">{{ old('notes') }}</textarea>
+
+                        <label class="chk-agree-box">
+                            <input type="checkbox" name="consent" value="1" required @checked(old('consent'))>
+                            <span>Saya memastikan <strong>alamat pengiriman</strong> serta <strong>nama dan nomor penerima</strong> yang saya pilih sudah benar. Data pesanan akan diteruskan kepada mitra pengiriman untuk diproses.</span>
+                        </label>
+                    </section>
                 </div>
-            @endif
 
-            <button type="button" class="checkout-add-address-button" id="newAddress">
-                <span aria-hidden="true">+</span>
-                Tambah Alamat Baru
-            </button>
+                {{-- SIDEBAR RINGKASAN --}}
+                <aside class="chk-sidebar">
+                    <div class="chk-summary-card">
+                        <div class="chk-sum-head">
+                            <h3>Ringkasan Biaya</h3>
+                            <span class="chk-ppn-badge">Pengiriman Gratis</span>
+                        </div>
+                        <div class="chk-sum-body">
+                            <div class="chk-sum-rows">
+                                <div class="chk-sum-row">
+                                    <span id="summaryItemCountLabel">Subtotal Produk</span>
+                                    <strong id="summarySubtotalText">Rp 0</strong>
+                                </div>
+                                <div class="chk-sum-row">
+                                    <span>Ongkos Kirim</span>
+                                    <strong class="chk-free-shipping">Gratis</strong>
+                                </div>
+                            </div>
+                            <div class="chk-total-box">
+                                <span class="chk-total-lbl">TOTAL PEMBAYARAN</span>
+                                <div class="chk-total-amount" id="grandTotalText">Rp 0</div>
+                            </div>
 
-            <div class="checkout-new-address-panel" id="addressFormPanel" {{ $showNewAddressForm ? '' : 'hidden' }}>
-                <h3>Tambah Alamat Baru</h3>
-                <fieldset id="addressFields">
-                    <div class="checkout-address-grid">
-                        <label class="checkout-field">
-                            <span>Label Alamat</span>
-                            <input
-                                type="text"
-                                name="address[label]"
-                                value="{{ old('address.label') }}"
-                                placeholder="Contoh: Rumah / Kos / Kantor"
-                                maxlength="50"
-                                data-address-required
-                                {{ $showNewAddressForm ? 'required' : '' }}>
-                        </label>
+                            <div class="chk-payment-method">
+                                <span class="chk-qris-mark">QR</span>
+                                <span><strong>QRIS Meldapay</strong><small>Pembayaran diverifikasi melalui invoice</small></span>
+                                <b>Dipilih</b>
+                            </div>
 
-                        <label class="checkout-field">
-                            <span>Nama Penerima <b>*</b></span>
-                            <input
-                                type="text"
-                                name="address[recipient]"
-                                value="{{ old('address.recipient', auth()->user()->name ?? '') }}"
-                                placeholder="Nama lengkap penerima"
-                                maxlength="120"
-                                data-address-required
-                                {{ $showNewAddressForm ? 'required' : '' }}>
-                        </label>
+                            <button type="submit" class="chk-pay-submit" id="btnSubmitCheckout" @disabled($validInitial->isEmpty())>
+                                <span>Bayar &amp; Konfirmasi Pesanan</span>
+                                <span aria-hidden="true">→</span>
+                            </button>
 
-                        <label class="checkout-field">
-                            <span>No. Telepon / WhatsApp Penerima <b>*</b></span>
-                            <input
-                                type="tel"
-                                name="address[phone]"
-                                value="{{ old('address.phone') }}"
-                                placeholder="Contoh: 081234567890"
-                                inputmode="tel"
-                                maxlength="16"
-                                pattern="\+?[0-9]{8,15}"
-                                data-address-required
-                                {{ $showNewAddressForm ? 'required' : '' }}>
-                        </label>
-
-                        <label class="checkout-field">
-                            <span>Kode Pos <b>*</b></span>
-                            <input
-                                type="text"
-                                name="address[postal]"
-                                value="{{ old('address.postal') }}"
-                                placeholder="Contoh: 45311"
-                                inputmode="numeric"
-                                pattern="[0-9]{5}"
-                                maxlength="5"
-                                data-address-required
-                                {{ $showNewAddressForm ? 'required' : '' }}>
-                        </label>
-
-                        <label class="checkout-field checkout-field-full">
-                            <span>Alamat Lengkap <b>*</b></span>
-                            <textarea
-                                name="address[street]"
-                                minlength="8"
-                                maxlength="400"
-                                placeholder="Nama jalan, nomor rumah, RT/RW, patokan..."
-                                data-address-required
-                                {{ $showNewAddressForm ? 'required' : '' }}>{{ old('address.street') }}</textarea>
-                        </label>
-
-                        <label class="checkout-field">
-                            <span>Kecamatan <b>*</b></span>
-                            <input
-                                type="text"
-                                name="address[district]"
-                                value="{{ old('address.district') }}"
-                                placeholder="Contoh: Sumedang Utara"
-                                maxlength="100"
-                                data-address-required
-                                {{ $showNewAddressForm ? 'required' : '' }}>
-                        </label>
-
-                        <label class="checkout-field">
-                            <span>Kota / Kabupaten <b>*</b></span>
-                            <input
-                                type="text"
-                                name="address[city]"
-                                value="{{ old('address.city') }}"
-                                placeholder="Contoh: Kabupaten Sumedang"
-                                maxlength="100"
-                                data-address-required
-                                {{ $showNewAddressForm ? 'required' : '' }}>
-                        </label>
-
-                        <label class="checkout-field checkout-field-full">
-                            <span>Provinsi <b>*</b></span>
-                            <input
-                                type="text"
-                                name="address[province]"
-                                value="{{ old('address.province') }}"
-                                placeholder="Contoh: Jawa Barat"
-                                maxlength="100"
-                                data-address-required
-                                {{ $showNewAddressForm ? 'required' : '' }}>
-                        </label>
+                            <div class="chk-proc-box">
+                                <strong>Prosedur Pesanan</strong>
+                                <ol>
+                                    <li>Periksa kembali barang dan alamat pengiriman.</li>
+                                    <li>Lanjutkan pembayaran sesuai invoice QRIS Meldapay.</li>
+                                    <li>Pantau perkembangan pesanan melalui riwayat transaksi.</li>
+                                </ol>
+                            </div>
+                            <ul class="chk-sec-notes">
+                                <li>Data alamat disimpan secara terenkripsi.</li>
+                                <li>Status pembayaran diverifikasi melalui invoice.</li>
+                                <li>Pengiriman barang tanpa ongkos kirim.</li>
+                            </ul>
+                        </div>
                     </div>
 
-                    <label class="checkout-primary-option">
-                        <input type="checkbox" name="primary" value="1" @checked(old('primary', $addresses->isEmpty()))>
-                        <span>Jadikan alamat utama</span>
-                    </label>
-                </fieldset>
-
-                <div class="checkout-address-form-actions">
-                    <button type="button" class="checkout-cancel-address" id="cancelAddress">Batal</button>
-                    <button type="button" class="checkout-save-address" id="saveAddress">Simpan Alamat</button>
-                </div>
+                    <div class="chk-help-card">
+                        <div>
+                            <strong>Butuh bantuan pesanan?</strong>
+                            <span>Tanya tentang stok atau kompatibilitas komponen.</span>
+                        </div>
+                        <a href="{{ route('ai.index', ['prompt' => 'Bantu cek kompatibilitas komponen yang akan saya checkout']) }}" class="chk-help-btn">Tanya AI</a>
+                    </div>
+                </aside>
             </div>
-
-            <div class="checkout-address-feedback" id="addressSaveFeedback" role="alert" hidden></div>
-        </section>
-
-        <section class="hub-card checkout-notes-card" aria-labelledby="shippingNotesHeading">
-            <label class="checkout-notes-label" for="shippingNotes">
-                <span id="shippingNotesHeading">Catatan Pengiriman / Instruksi Khusus (Opsional)</span>
-                <small>Maks. 200 karakter</small>
-            </label>
-            <textarea
-                id="shippingNotes"
-                name="notes"
-                maxlength="200"
-                placeholder="Contoh: Mohon siapkan header pin terpisah, titip ke satpam jika tidak ada di rumah...">{{ old('notes') }}</textarea>
-            <div class="checkout-consent-row">
-                <input type="checkbox" name="consent" id="shippingConsent" value="1" required @checked(old('consent'))>
-                <label for="shippingConsent">
-                    Saya memastikan <strong>alamat pengiriman</strong> serta <strong>nama dan nomor penerima</strong> yang saya pilih sudah benar. Data pesanan akan diteruskan kepada mitra CNC untuk proses pengiriman.
-                </label>
-            </div>
-        </section>
-
-        <aside class="hub-card checkout-summary-card">
-            <div class="checkout-summary-heading">
-                <h2>Ringkasan Pesanan</h2>
-                <span>Pengiriman gratis</span>
-            </div>
-            <div id="lines" class="checkout-order-lines"></div>
-            <button type="button" class="secondary checkout-add-item" id="addItem">+ Tambah Barang</button>
-            <div class="checkout-summary-total">
-                <span>Ongkos kirim</span>
-                <strong>Gratis</strong>
-            </div>
-            <div class="checkout-summary-total checkout-grand-total">
-                <span>Total barang</span>
-                <strong id="total" aria-live="polite"></strong>
-            </div>
-            <p class="checkout-payment-note">Bayar dengan QRIS Meldapay. Periksa nominal akhir dan biaya layanan pada invoice sebelum membayar.</p>
-            <button type="submit" class="checkout-submit-button">Lanjut ke QRIS</button>
-        </aside>
-    </form>
+        </form>
+    </div>
 </div>
 
-<template id="lineTemplate">
-    <div class="checkout-order-line">
-        <select required aria-label="Barang">
-            <option value="">Pilih kit atau komponen</option>
-            @foreach($catalog as $key=>$product)
-                <option value="{{ $key }}" data-price="{{ $product->price }}" data-stock="{{ $product->stock }}">{{ $product->name }} · Rp{{ number_format($product->price,0,',','.') }}</option>
-            @endforeach
-        </select>
-        <input type="hidden"><input type="hidden">
-        <div class="checkout-order-line-actions">
-            <label>Jumlah<input type="number" min="1" required></label>
-            <button type="button" class="secondary">Hapus</button>
+<template id="checkoutItemTemplate">
+    <div class="chk-item-row">
+        <input type="hidden" class="item-id-hidden" data-field="id">
+        <input type="hidden" class="item-type-hidden" data-field="type">
+        <input type="hidden" class="item-qty-hidden" data-field="qty">
+        <div class="chk-item-thumb"><span class="chk-item-kind"></span></div>
+        <div class="chk-item-copy">
+            <div class="chk-item-title">
+                <strong class="chk-item-name"></strong>
+                <span class="chk-sku-tag chk-item-type-label"></span>
+            </div>
+            <p class="chk-item-spec">Produk IoT Hub yang tersedia di katalog.</p>
+            <span class="chk-item-price-unit"></span>
+        </div>
+        <div class="chk-item-right">
+            <div class="chk-item-controls">
+                <div class="chk-stepper">
+                    <button type="button" class="chk-step-btn" data-qty-step="-1" aria-label="Kurangi jumlah">−</button>
+                    <span class="chk-qty-val">1</span>
+                    <button type="button" class="chk-step-btn" data-qty-step="1" aria-label="Tambah jumlah">+</button>
+                </div>
+                <button type="button" class="chk-remove-btn" data-remove-item aria-label="Hapus item">×</button>
+            </div>
+            <strong class="chk-line-total">Rp 0</strong>
         </div>
     </div>
 </template>
@@ -261,68 +420,62 @@
 <script>
 (() => {
     const byId = id => document.getElementById(id);
-    const orderForm = byId('order');
-    const addressId = byId('addressId');
-    const addressPanel = byId('addressFormPanel');
-    const addressFields = byId('addressFields');
-    let lastSelectedAddressId = {{ Illuminate\Support\Js::from((string) $selectedAddressId) }} === 'new'
-        ? ''
-        : {{ Illuminate\Support\Js::from((string) $selectedAddressId) }};
-    const lines = byId('lines');
+    const checkoutForm = byId('checkoutMainForm');
+    const addressList = byId('addressListContainer');
+    const addressId = byId('selectedAddressId');
+    const addressFormBox = byId('addressFormBox');
+    const addressError = byId('addrFormError');
+    const itemContainer = byId('checkoutItemsContainer');
+    const itemTemplate = byId('checkoutItemTemplate');
+    let lastSelectedAddressId = addressId.value || '';
 
-    function setAddressRequirements(enabled) {
-        addressFields.querySelectorAll('[data-address-required]').forEach(field => {
-            field.required = enabled;
-        });
-        const primaryToggle = addressFields.querySelector('[name="primary"]');
-        if (primaryToggle) primaryToggle.disabled = !enabled;
+    const money = value => 'Rp ' + Number(value || 0).toLocaleString('id-ID');
+
+    function setAddressFormVisible(visible) {
+        addressFormBox.hidden = !visible;
+        byId('btnShowAddressForm').hidden = visible;
+        addressError.hidden = true;
+        if (visible) byId('addrLabel').focus();
     }
 
-    function updateSavedAddressSelection(selectedId) {
-        document.querySelectorAll('[data-address-select]').forEach(button => {
-            const selected = String(button.dataset.addressSelect) === String(selectedId);
-            button.classList.toggle('is-selected', selected);
-            button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    function updateAddressSelection(selectedId) {
+        addressList.querySelectorAll('[data-address-id]').forEach(card => {
+            const selected = String(card.dataset.addressId) === String(selectedId);
+            card.classList.toggle('active', selected);
+            card.setAttribute('aria-pressed', selected ? 'true' : 'false');
         });
     }
 
-    function appendSavedAddress(address) {
-        let list = document.querySelector('.checkout-saved-addresses');
-        if (!list) {
-            list = document.createElement('div');
-            list.className = 'checkout-saved-addresses';
-            list.setAttribute('aria-label', 'Daftar alamat tersimpan');
-            byId('newAddress').before(list);
-        }
+    function appendAddressCard(address) {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'chk-addr-card';
+        card.dataset.addressId = String(address.id);
+        card.setAttribute('aria-pressed', 'false');
 
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'checkout-saved-address';
-        button.dataset.addressSelect = String(address.id);
-        button.setAttribute('aria-pressed', 'false');
+        const dot = document.createElement('span');
+        dot.className = 'chk-radio-dot';
+        dot.setAttribute('aria-hidden', 'true');
 
-        const radio = document.createElement('span');
-        radio.className = 'checkout-address-radio';
-        radio.setAttribute('aria-hidden', 'true');
-
-        const copy = document.createElement('span');
-        copy.className = 'checkout-saved-address-copy';
+        const info = document.createElement('span');
+        info.className = 'chk-addr-info';
 
         const title = document.createElement('span');
-        title.className = 'checkout-saved-address-title';
-
+        title.className = 'chk-addr-name';
         const label = document.createElement('strong');
         label.textContent = address.label || 'Alamat';
         title.append(label);
 
         if (address.primary) {
+            addressList.querySelectorAll('.chk-tag-green').forEach(tag => tag.remove());
             const badge = document.createElement('span');
-            badge.className = 'checkout-primary-badge';
-            badge.textContent = 'Alamat utama';
+            badge.className = 'chk-tag-green';
+            badge.textContent = 'Utama';
             title.append(badge);
         }
 
         const recipient = document.createElement('strong');
+        recipient.className = 'chk-addr-recipient';
         recipient.textContent = address.recipient || '';
         const phone = document.createElement('span');
         phone.textContent = address.phone || '';
@@ -331,79 +484,59 @@
             address.street, address.district, address.city, address.province, address.postal
         ].filter(Boolean).join(', ');
 
-        copy.append(title, recipient, phone, details);
-        button.append(radio, copy);
-        list.append(button);
-        document.querySelector('.checkout-address-empty')?.remove();
+        info.append(title, recipient, phone, details);
+        card.append(dot, info);
+        addressList.prepend(card);
+        byId('addrEmptyText').hidden = true;
     }
 
-    function openAddressForm() {
-        addressId.value = 'new';
-        updateSavedAddressSelection('');
-        addressPanel.hidden = false;
-        setAddressRequirements(true);
-        const firstField = addressFields.querySelector('input');
-        if (firstField) firstField.focus();
-    }
+    byId('btnShowAddressForm').addEventListener('click', () => setAddressFormVisible(true));
 
-    function closeAddressForm() {
-        addressPanel.hidden = true;
-        setAddressRequirements(false);
-    }
-
-    byId('newAddress').addEventListener('click', openAddressForm);
-
-    document.querySelector('.checkout-address-card').addEventListener('click', event => {
-        const button = event.target.closest('[data-address-select]');
-        if (!button) return;
-
-        addressId.value = button.dataset.addressSelect;
+    addressList.addEventListener('click', event => {
+        const card = event.target.closest('[data-address-id]');
+        if (!card) return;
+        addressId.value = card.dataset.addressId;
         lastSelectedAddressId = addressId.value;
-        updateSavedAddressSelection(addressId.value);
-        closeAddressForm();
+        updateAddressSelection(addressId.value);
+        setAddressFormVisible(false);
     });
 
-    byId('cancelAddress').addEventListener('click', () => {
-        const firstSavedAddress = document.querySelector('[data-address-select]')?.dataset.addressSelect || '';
-        const selectedAddress = lastSelectedAddressId || firstSavedAddress;
-        addressId.value = selectedAddress;
-        updateSavedAddressSelection(selectedAddress);
-        closeAddressForm();
-        byId('addressSaveFeedback').hidden = true;
+    byId('btnCancelAddress').addEventListener('click', () => {
+        addressId.value = lastSelectedAddressId;
+        updateAddressSelection(lastSelectedAddressId);
+        setAddressFormVisible(false);
     });
 
-    byId('saveAddress').addEventListener('click', async () => {
-        const requiredFields = Array.from(addressFields.querySelectorAll('[data-address-required]'));
-        const invalidField = requiredFields.find(field => !field.checkValidity());
-        if (invalidField) {
-            invalidField.reportValidity();
-            invalidField.focus();
+    byId('btnSaveAddress').addEventListener('click', async () => {
+        const fields = Array.from(addressFormBox.querySelectorAll('[data-address-field]'));
+        const invalid = fields.find(field => !field.checkValidity());
+        if (invalid) {
+            invalid.reportValidity();
+            invalid.focus();
             return;
         }
 
-        const value = name => addressFields.querySelector('[name="address[' + name + ']"]').value.trim();
-        const primaryToggle = addressFields.querySelector('[name="primary"]');
+        const value = id => byId(id).value.trim();
         const payload = {
-            label: value('label'),
-            recipient: value('recipient'),
-            phone: value('phone'),
-            postal: value('postal'),
-            street: value('street'),
-            district: value('district'),
-            city: value('city'),
-            province: value('province'),
-            primary: primaryToggle.checked ? 1 : 0
+            label: value('addrLabel'),
+            recipient: value('addrRecipient'),
+            phone: value('addrPhone'),
+            postal: value('addrPostal'),
+            street: value('addrFull'),
+            district: value('addrDistrict'),
+            city: value('addrCity'),
+            province: value('addrProvince'),
+            primary: byId('addrPrimary').checked ? 1 : 0
         };
-        const saveButton = byId('saveAddress');
-        const feedback = byId('addressSaveFeedback');
-        const originalText = saveButton.textContent;
 
-        saveButton.disabled = true;
-        saveButton.textContent = 'Menyimpan...';
-        feedback.hidden = true;
+        const button = byId('btnSaveAddress');
+        const originalText = button.textContent;
+        button.disabled = true;
+        button.textContent = 'Menyimpan...';
+        addressError.hidden = true;
 
         try {
-            const response = await fetch(orderForm.dataset.addressSaveUrl, {
+            const response = await fetch(checkoutForm.dataset.addressSaveUrl, {
                 method: 'POST',
                 credentials: 'same-origin',
                 headers: {
@@ -413,82 +546,172 @@
                 },
                 body: JSON.stringify(payload)
             });
-            const result = await response.json();
+            const result = await response.json().catch(() => ({}));
 
             if (!response.ok) {
-                const validationMessages = result.errors ? Object.values(result.errors).flat() : [];
-                throw new Error(validationMessages[0] || result.message || 'Alamat belum berhasil disimpan.');
+                const messages = result.errors ? Object.values(result.errors).flat() : [];
+                throw new Error(messages[0] || result.message || 'Alamat gagal disimpan.');
             }
 
-            const savedAddress = result.address;
-            appendSavedAddress(savedAddress);
-            addressId.value = String(savedAddress.id);
+            const saved = result.address;
+            appendAddressCard(saved);
+            addressId.value = String(saved.id);
             lastSelectedAddressId = addressId.value;
-            updateSavedAddressSelection(addressId.value);
-            closeAddressForm();
-            feedback.hidden = true;
+            updateAddressSelection(addressId.value);
+            setAddressFormVisible(false);
+
+            ['addrLabel','addrPostal','addrFull','addrDistrict','addrCity','addrProvince'].forEach(id => {
+                byId(id).value = '';
+            });
+            byId('addrPrimary').checked = false;
         } catch (error) {
-            feedback.textContent = error.message || 'Terjadi kendala saat menyimpan alamat.';
-            feedback.hidden = false;
+            addressError.textContent = error.message || 'Koneksi bermasalah. Coba lagi.';
+            addressError.hidden = false;
         } finally {
-            saveButton.disabled = false;
-            saveButton.textContent = originalText;
+            button.disabled = false;
+            button.textContent = originalText;
         }
     });
 
-    orderForm.addEventListener('submit', event => {
+    checkoutForm.addEventListener('submit', event => {
         if (!addressId.value) {
             event.preventDefault();
-            openAddressForm();
+            setAddressFormVisible(true);
+            addressError.textContent = 'Pilih atau simpan alamat pengiriman terlebih dahulu.';
+            addressError.hidden = false;
+            addressFormBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
         }
-        if (addressId.value === 'new' && addressPanel.hidden) {
+        if (!addressFormBox.hidden) {
             event.preventDefault();
-            openAddressForm();
+            addressError.textContent = 'Simpan atau batalkan form alamat sebelum melanjutkan.';
+            addressError.hidden = false;
+            addressFormBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+        if (!itemContainer.querySelector('.chk-item-row')) {
+            event.preventDefault();
+            byId('catalogAddSelect').focus();
+            alert('Tambahkan minimal satu barang ke pesanan.');
         }
     });
 
-    setAddressRequirements(!addressPanel.hidden);
-    updateSavedAddressSelection(addressId.value === 'new' ? '' : addressId.value);
-
-    function total() {
-        let amount = 0;
-        Array.from(lines.children).forEach(row => {
-            const option = row.querySelector('select').selectedOptions[0];
-            const [type, id, qty] = row.querySelectorAll('input');
-            [type.value, id.value] = (option?.value || '').split('-');
-            qty.max = Math.min(9999, Number(option?.dataset.stock || 9999));
-            amount += Number(option?.dataset.price || 0) * Number(qty.value || 1);
-            row.querySelector('button').hidden = lines.children.length === 1;
+    function renumberItemInputs() {
+        itemContainer.querySelectorAll('.chk-item-row').forEach((row, index) => {
+            row.querySelector('[data-field="id"]').name = 'items[' + index + '][id]';
+            row.querySelector('[data-field="type"]').name = 'items[' + index + '][type]';
+            row.querySelector('[data-field="qty"]').name = 'items[' + index + '][qty]';
         });
-        byId('total').textContent = 'Rp' + amount.toLocaleString('id-ID');
     }
 
-    let index = 0;
-    function add(item = {}) {
-        const row = byId('lineTemplate').content.firstElementChild.cloneNode(true);
-        row.querySelectorAll('input').forEach((input, number) => {
-            input.name = 'items[' + index + '][' + ['type', 'id', 'qty'][number] + ']';
+    function recalcItems() {
+        const rows = Array.from(itemContainer.querySelectorAll('.chk-item-row'));
+        let subtotal = 0;
+        let units = 0;
+
+        rows.forEach(row => {
+            const qtyInput = row.querySelector('[data-field="qty"]');
+            const qty = Math.max(1, Number(qtyInput.value || 1));
+            const price = Number(row.dataset.price || 0);
+            qtyInput.value = qty;
+            subtotal += price * qty;
+            units += qty;
+            row.querySelector('.chk-qty-val').textContent = qty;
+            row.querySelector('.chk-line-total').textContent = money(price * qty);
+            const typeInput = row.querySelector('[data-field="type"]');
+            row.querySelector('.chk-item-kind').textContent = typeInput.value === 'kit' ? 'KIT' : 'IOT';
         });
-        index++;
-        const select = row.querySelector('select');
-        select.value = item.type + '-' + item.id;
-        if (select.selectedIndex < 0) select.selectedIndex = 0;
-        row.querySelector('input[type=number]').value = item.qty || 1;
-        row.querySelector('button').onclick = () => {
+
+        renumberItemInputs();
+        byId('badgeSelectedItemsCount').textContent = rows.length + ' Jenis Item';
+        byId('summaryItemCountLabel').textContent = 'Subtotal Produk (' + units + ' Unit)';
+        byId('summarySubtotalText').textContent = money(subtotal);
+        byId('grandTotalText').textContent = money(subtotal);
+        byId('btnSubmitCheckout').disabled = rows.length === 0;
+        byId('checkoutItemsEmpty').hidden = rows.length !== 0;
+    }
+
+    function createItemRow(item) {
+        const row = itemTemplate.content.firstElementChild.cloneNode(true);
+        row.dataset.uid = item.uid;
+        row.dataset.price = String(item.price);
+        row.dataset.stock = String(item.stock);
+
+        row.querySelector('[data-field="id"]').value = item.id;
+        row.querySelector('[data-field="type"]').value = item.type;
+        row.querySelector('[data-field="qty"]').value = item.qty;
+
+        row.querySelector('.chk-item-kind').textContent = item.type === 'kit' ? 'KIT' : 'IOT';
+        row.querySelector('.chk-item-name').textContent = item.name;
+        row.querySelector('.chk-item-type-label').textContent = item.type === 'kit' ? 'KIT' : 'KOMPONEN';
+        row.querySelector('.chk-item-price-unit').textContent = 'Harga satuan: ' + money(item.price);
+        row.querySelector('.chk-qty-val').textContent = item.qty;
+        row.querySelector('.chk-line-total').textContent = money(item.price * item.qty);
+        return row;
+    }
+
+    itemContainer.addEventListener('click', event => {
+        const row = event.target.closest('.chk-item-row');
+        if (!row) return;
+
+        const stepButton = event.target.closest('[data-qty-step]');
+        if (stepButton) {
+            const quantity = row.querySelector('[data-field="qty"]');
+            const stock = Number(row.dataset.stock || 1);
+            const current = Number(quantity.value || 1);
+            const next = Math.max(1, Math.min(stock, current + Number(stepButton.dataset.qtyStep)));
+            quantity.value = next;
+            recalcItems();
+            return;
+        }
+
+        if (event.target.closest('[data-remove-item]')) {
+            if (itemContainer.querySelectorAll('.chk-item-row').length <= 1) {
+                alert('Minimal harus ada satu barang di dalam pesanan.');
+                return;
+            }
             row.remove();
-            total();
-        };
-        lines.append(row);
-        total();
-    }
+            recalcItems();
+        }
+    });
 
-    const initial = {{ Illuminate\Support\Js::from($initial) }};
-    Object.values(initial).forEach(add);
-    if (!lines.children.length) add();
-    lines.addEventListener('input', total);
-    lines.addEventListener('change', total);
-    byId('addItem').addEventListener('click', () => add());
+    byId('btnAddCatalogItem').addEventListener('click', () => {
+        const select = byId('catalogAddSelect');
+        const option = select.selectedOptions[0];
+        if (!option || !option.value) {
+            select.focus();
+            return;
+        }
+
+        const stock = Number(option.dataset.stock || 1);
+        const requested = Math.max(1, Math.min(stock, Number(byId('catalogAddQty').value || 1)));
+        const existing = Array.from(itemContainer.querySelectorAll('.chk-item-row'))
+            .find(row => row.dataset.uid === option.value);
+
+        if (existing) {
+            const quantity = existing.querySelector('[data-field="qty"]');
+            quantity.value = Math.min(stock, Number(quantity.value || 1) + requested);
+        } else {
+            const type = option.dataset.type;
+            itemContainer.append(createItemRow({
+                uid: option.value,
+                id: option.dataset.id,
+                type,
+                name: option.dataset.name,
+                price: Number(option.dataset.price || 0),
+                stock,
+                qty: requested
+            }));
+        }
+
+        byId('catalogAddQty').value = '1';
+        select.selectedIndex = 0;
+        recalcItems();
+    });
+
+    recalcItems();
+    updateAddressSelection(addressId.value);
+    setAddressFormVisible(!addressFormBox.hidden);
 })();
 </script>
 @endsection
