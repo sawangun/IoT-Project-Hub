@@ -151,7 +151,7 @@ class UserManagementController extends Controller
             report($exception);
         }
 
-        $adminWhatsappNumber = preg_replace('/\\\\D+/', '', (string) config('services.admin_whatsapp', ''));
+        $adminWhatsappNumber = preg_replace('/\D+/', '', (string) config('services.admin_whatsapp', ''));
         $adminWhatsappUrl = $adminWhatsappNumber !== ''
             ? 'https://wa.me/' . $adminWhatsappNumber . '?text=' . rawurlencode('Halo Admin Sawangun, saya membutuhkan bantuan terkait IoT Hub.')
             : null;
