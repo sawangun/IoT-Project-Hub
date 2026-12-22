@@ -21,6 +21,8 @@ CREATE TABLE IF NOT EXISTS public.admin_help_tickets (
         CHECK (status IN ('open', 'in_progress', 'resolved', 'closed'))
 );
 
+ALTER TABLE public.admin_help_tickets ENABLE ROW LEVEL SECURITY;
+
 CREATE INDEX IF NOT EXISTS admin_help_tickets_status_created_idx
     ON public.admin_help_tickets (status, created_at DESC);
 CREATE INDEX IF NOT EXISTS admin_help_tickets_reporter_created_idx
