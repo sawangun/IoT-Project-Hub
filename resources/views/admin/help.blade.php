@@ -149,6 +149,11 @@
             <p>Token kedaluwarsa {{ $qrTokenLifetimeHours }} jam setelah persetujuan. Tampilan QR dinamis berganti setiap {{ $qrRefreshSeconds }} detik.</p>
         </article>
         <article class="help-stat">
+            <small>Peminjaman Terlambat</small>
+            <strong>{{ $overdueBorrowings }}</strong>
+            <p>Jumlah peminjaman dengan status <code>overdue</code>. Angka ini belum dikonversi menjadi jam kompensasi.</p>
+        </article>
+        <article class="help-stat">
             <small>Tiket Bantuan</small>
             @if($ticketTableReady)
                 <strong>{{ $ticketStats['open'] + $ticketStats['in_progress'] }}</strong>
@@ -288,7 +293,7 @@
     <section>
         <div class="help-section-head"><div><h2>Status integrasi perangkat</h2><p>Informasi berdasarkan implementasi aktual pada branch aplikasi saat ini.</p></div></div>
         <div class="help-tech-note">
-            <strong>Catatan telemetri:</strong> integrasi Smart Locker yang tersedia saat ini menggunakan polling HTTP dari ESP32 melalui endpoint <code>/perangkat/loker/{code}</code> dan <code>/perangkat/loker/{code}/status</code>, dengan header <code>X-Device-Key</code>. Repository ini belum menunjukkan konfigurasi broker MQTT/EMQX, sehingga uptime broker dan latensi MQTT tidak ditampilkan sebagai angka. Contoh sketsa ESP32 dalam dokumentasi juga masih perlu diuji pada perangkat fisik sebelum dipakai di laboratorium.
+            <strong>Catatan telemetri:</strong> integrasi Smart Locker yang tersedia saat ini menggunakan polling HTTP dari ESP32 melalui endpoint <code>/perangkat/loker/{code}</code> dan <code>/perangkat/loker/{code}/status</code>, dengan header <code>X-Device-Key</code>. Repository ini belum menunjukkan konfigurasi broker MQTT/EMQX, sehingga uptime broker dan latensi MQTT tidak ditampilkan sebagai angka. Modul denda/kompensasi akademik juga belum tersedia pada branch ini; kartu status hanya menampilkan jumlah peminjaman berstatus overdue, bukan jam kompen. Contoh sketsa ESP32 dalam dokumentasi juga masih perlu diuji pada perangkat fisik sebelum dipakai di laboratorium.
         </div>
     </section>
 
