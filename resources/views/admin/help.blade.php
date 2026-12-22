@@ -315,7 +315,7 @@
         @elseif(!$ticketTableReady)
             <div class="help-setup-note">
                 <strong>Fitur tiket belum diaktifkan pada database.</strong><br>
-                Jalankan <code>php artisan migrate --force</code> dari direktori proyek di Render Shell, atau jalankan file <code>database/supabase/12_admin_help_tickets.sql</code> melalui Supabase SQL Editor. Setelah tabel tersedia, muat ulang halaman ini.
+                Buka Supabase Dashboard → SQL Editor, lalu jalankan seluruh isi file <code>database/supabase/12_admin_help_tickets.sql</code> dari repository branch ini. Setelah query berhasil, muat ulang halaman ini. Tidak perlu menjalankan <code>php artisan migrate</code>.
             </div>
         @else
             <div class="help-ticket-layout">
