@@ -3,6 +3,7 @@
 
 @push('styles')
 <style>
+    .help-center [hidden]{display:none!important}
     .help-center{--help-ink:#17233b;--help-muted:#718096;--help-line:#e7edf5;--help-primary:#4169e1;color:var(--help-ink);display:grid;gap:24px}
     .help-hero{position:relative;overflow:hidden;padding:clamp(24px,4vw,42px);border-radius:24px;background:linear-gradient(120deg,#172b55 0%,#294b83 58%,#4268a8 100%);color:#fff;box-shadow:0 16px 40px rgba(29,57,105,.16)}
     .help-hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-70px;top:-120px;box-shadow:0 0 0 34px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025)}
