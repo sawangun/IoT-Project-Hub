@@ -147,7 +147,7 @@ class UserManagementController extends Controller
                     ->select('t.*', 'p.name as reporter_name', 'p.email as reporter_email')
                     ->orderByDesc('t.created_at')->limit(20)->get();
             }
-        } catch (\\Throwable $exception) {
+        } catch (\Throwable $exception) {
             report($exception);
         }
 
