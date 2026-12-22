@@ -151,6 +151,12 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         Route::get('/admin/users/{user}', 'show')->whereUuid('user')->name('admin.users.show');
         Route::get('/admin/profile', 'profile')->name('admin.profile');
         Route::get('/admin/help-center', 'help')->name('admin.help');
+        Route::get('/admin/help-center/documents/{document}', 'downloadHelpDocument')
+            ->where('document', '[a-z-]+')->name('admin.help.documents');
+        Route::post('/admin/help-center/tickets', 'storeHelpTicket')
+            ->middleware('throttle:8,1')->name('admin.help.tickets.store');
+        Route::patch('/admin/help-center/tickets/{ticket}', 'updateHelpTicket')
+            ->whereNumber('ticket')->middleware('throttle:20,1')->name('admin.help.tickets.update');
     });
 
 });
