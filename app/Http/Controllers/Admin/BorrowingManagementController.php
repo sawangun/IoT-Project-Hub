@@ -68,15 +68,35 @@ class BorrowingManagementController extends Controller
             'notes'=>['nullable','string','max:500'],
         ]);
         abort_if(\App\Models\User::findOrFail($data['user_id'])->role === 'umum',403);
-        $unit = DB::table('hardware_units')->where('id',$data['unit_id'])->first();
-        abort_unless($unit && $unit->status === 'available',422,'Unit tidak tersedia.');
         $start = \Carbon\Carbon::parse($data['start']);
-        DB::table('borrowings')->insert([
-            'user_id'=>$data['user_id'],'unit_id'=>$data['unit_id'],'locker_id'=>$data['locker_id'] ?? null,
-            'status'=>'pending','start_date'=>$start->toDateString(),
-            'due_date'=>$start->copy()->addDays((int)$data['duration'])->toDateString(),
-            'purpose'=>$data['notes'] ?? null,'created_at'=>now(),'updated_at'=>now(),
-        ]);
+        DB::transaction(function () use ($data, $start) {
+            $unit = DB::table('hardware_units')
+                ->where('id', $data['unit_id'])
+                ->lockForUpdate()
+                ->first();
+
+            abort_unless($unit && $unit->status === 'available', 422, 'Unit tidak tersedia.');
+
+            $hasOpenRequest = DB::table('borrowings')
+                ->where('unit_id', $unit->id)
+                ->whereIn('status', ['pending', 'approved', 'active', 'overdue'])
+                ->exists();
+
+            abort_if($hasOpenRequest, 422,
+                'Unit sedang diajukan atau dipinjam pengguna lain.');
+
+            DB::table('borrowings')->insert([
+                'user_id' => $data['user_id'],
+                'unit_id' => $unit->id,
+                'locker_id' => $data['locker_id'] ?? null,
+                'status' => 'pending',
+                'start_date' => $start->toDateString(),
+                'due_date' => $start->copy()->addDays((int) $data['duration'])->toDateString(),
+                'purpose' => $data['notes'] ?? null,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        });
         return redirect()->route('admin.borrowings.index')->with('success','Pengajuan peminjaman berhasil dibuat di Supabase dengan status menunggu persetujuan.');
     }
 
@@ -92,7 +112,13 @@ class BorrowingManagementController extends Controller
             ]);
             DB::table('hardware_units')->where('id',$loan->unit_id)->update(['status'=>$status,'condition'=>$data['condition']]);
             if ($loan->locker_id) {
-                DB::table('lockers')->where('id',$loan->locker_id)->update(['status'=>$status,'door_status'=>'closed','updated_at'=>now()]);
+                // Hardware condition and locker availability are separate concerns.
+                // The compartment is reusable even when the returned unit needs repair.
+                DB::table('lockers')->where('id', $loan->locker_id)->update([
+                    'status' => 'available',
+                    'door_status' => 'closed',
+                    'updated_at' => now(),
+                ]);
             }
             return $loan->unit_id;
         });

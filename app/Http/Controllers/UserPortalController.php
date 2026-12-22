@@ -187,7 +187,17 @@ class UserPortalController extends Controller
         abort_unless(Schema::hasTable('projects') && Schema::hasTable('hardware_units'), 503, 'Data proyek dan perangkat belum tersedia.');
         $projectData = DB::table('projects')->where('id', $project)->where('status', 'published')->first();
         abort_if(!$projectData, 404);
-        $units = DB::table('hardware_units')->where('project_id', $project)->where('status', 'available')->orderBy('serial_code')->get();
+        $units = DB::table('hardware_units')
+            ->where('project_id', $project)
+            ->where('status', 'available')
+            ->whereNotExists(function ($query) {
+                $query->selectRaw('1')
+                    ->from('borrowings as open_request')
+                    ->whereColumn('open_request.unit_id', 'hardware_units.id')
+                    ->whereIn('open_request.status', ['pending', 'approved', 'active', 'overdue']);
+            })
+            ->orderBy('serial_code')
+            ->get();
         $profile = DB::table('profiles')->where('id', $profileId)->first();
         return view('borrow.application', compact('projectData', 'units', 'profile'));
     }
@@ -205,9 +215,26 @@ class UserPortalController extends Controller
             'due_date' => ['required', 'date', 'after_or_equal:tomorrow', 'before_or_equal:'.now()->addDays(30)->toDateString()],
             'agree' => ['accepted'],
         ]);
-        $unit = DB::table('hardware_units')->where('id', $data['unit_id'])->where('project_id', $project)->where('status', 'available')->first();
-        abort_unless($unit, 422, 'Unit yang dipilih sudah tidak tersedia. Silakan muat ulang halaman.');
-        $borrowingId = DB::transaction(function () use ($request, $profileId, $data, $unit) {
+        $borrowingId = DB::transaction(function () use ($request, $profileId, $data, $project) {
+            // Serialize requests for the same physical unit. A pending request also
+            // reserves the unit logically, even before an admin approves it.
+            $unit = DB::table('hardware_units')
+                ->where('id', $data['unit_id'])
+                ->where('project_id', $project)
+                ->lockForUpdate()
+                ->first();
+
+            abort_unless($unit && $unit->status === 'available', 422,
+                'Unit yang dipilih sudah tidak tersedia. Silakan muat ulang halaman.');
+
+            $hasOpenRequest = DB::table('borrowings')
+                ->where('unit_id', $unit->id)
+                ->whereIn('status', ['pending', 'approved', 'active', 'overdue'])
+                ->exists();
+
+            abort_if($hasOpenRequest, 422,
+                'Unit sedang diajukan atau dipinjam pengguna lain. Silakan pilih unit berbeda.');
+
             $values = [
                 'user_id' => $profileId, 'unit_id' => $unit->id, 'status' => 'pending',
                 'start_date' => now()->toDateString(), 'due_date' => $data['due_date'],
