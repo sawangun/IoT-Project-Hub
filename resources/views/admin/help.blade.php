@@ -52,6 +52,57 @@
     .help-no-results{display:none;padding:18px;border:1px dashed #cbd5e1;border-radius:12px;color:#718096;text-align:center;font-size:13px}
     @media(max-width:1050px){.help-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.help-workflow{grid-template-columns:repeat(2,minmax(0,1fr))}.help-step:nth-child(2){border-right:0}.help-step:nth-child(-n+2){border-bottom:1px solid var(--help-line)}}
     @media(max-width:700px){.help-center{gap:19px}.help-grid{grid-template-columns:1fr}.help-bottom{grid-template-columns:1fr}.help-section-head{align-items:start;flex-direction:column}.help-hero{border-radius:18px}.help-search{gap:4px}.help-search button{padding:0 12px}.help-workflow{grid-template-columns:1fr}.help-step{border-right:0;border-bottom:1px solid var(--help-line)}.help-step:last-child{border-bottom:0}.help-issue{grid-template-columns:1fr;gap:7px}}
+
+    .help-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+    .help-stat{padding:17px 18px;border:1px solid var(--help-line);border-radius:15px;background:#fff;box-shadow:0 5px 18px rgba(26,45,78,.035)}
+    .help-stat small{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;color:#8793a6;text-transform:uppercase}
+    .help-stat strong{display:block;margin:7px 0 4px;font-size:22px;font-weight:800;color:#1d2e4b}
+    .help-stat p{margin:0;font-size:11px;line-height:1.55;color:#718096}
+    .help-state{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800}
+    .help-state:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+    .help-state.online{color:#16865d}.help-state.offline{color:#c24141}.help-state.pending{color:#a36a12}
+    .help-doc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+    .help-doc{padding:17px;border:1px solid var(--help-line);border-radius:15px;background:#fff;display:flex;flex-direction:column;min-height:155px}
+    .help-doc small{font-size:10px;font-weight:800;letter-spacing:.08em;color:#7c8ba3;text-transform:uppercase}
+    .help-doc h3{font-size:14px;margin:9px 0 6px;color:#20304c}
+    .help-doc p{font-size:11px;line-height:1.6;color:#718096;margin:0 0 14px}
+    .help-doc a{margin-top:auto;color:#3e62ce;text-decoration:none;font-size:12px;font-weight:800}
+    .help-doc a:hover{text-decoration:underline}
+    .help-tech-note{padding:16px 18px;border:1px solid #dce6f8;border-radius:14px;background:#f7f9fe;color:#526581;font-size:12px;line-height:1.7}
+    .help-ticket-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:15px;align-items:start}
+    .help-ticket-form{display:grid;gap:12px}
+    .help-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+    .help-field{display:grid;gap:6px;min-width:0}
+    .help-field.wide{grid-column:1/-1}
+    .help-field label{font-size:11px;font-weight:800;color:#53627a}
+    .help-field input,.help-field select,.help-field textarea{width:100%;min-width:0;border:1px solid #dfe6ef;border-radius:9px;padding:10px 11px;background:#fff;color:#263750;font:inherit;font-size:12px;outline:none}
+    .help-field input:focus,.help-field select:focus,.help-field textarea:focus{border-color:#8aa6ed;box-shadow:0 0 0 3px rgba(65,105,225,.1)}
+    .help-field textarea{min-height:112px;resize:vertical}
+    .help-submit{border:0;border-radius:10px;padding:11px 15px;background:#4169e1;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+    .help-submit:hover{background:#3156c6}
+    .help-ticket-counts{display:flex;flex-wrap:wrap;gap:7px}
+    .help-ticket-counts span{padding:6px 9px;border-radius:30px;background:#f1f4f9;color:#65748b;font-size:10px;font-weight:800}
+    .help-ticket-list{display:grid;gap:11px}
+    .help-ticket{padding:15px;border:1px solid var(--help-line);border-radius:13px;background:#fff}
+    .help-ticket-head{display:flex;justify-content:space-between;gap:10px;align-items:start}
+    .help-ticket-head b{font-size:12px;color:#23334f}
+    .help-ticket-meta{font-size:10px;color:#8290a4;margin-top:5px;line-height:1.6}
+    .help-ticket-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#5d6c83;line-height:1.65;margin:11px 0}
+    .help-ticket-badge{font-size:10px;font-weight:800;padding:5px 8px;border-radius:30px;background:#f1f4f9;color:#64748b;white-space:nowrap}
+    .help-ticket-badge.open{background:#fff4df;color:#9a6700}.help-ticket-badge.in_progress{background:#eaf1ff;color:#365bc7}.help-ticket-badge.resolved,.help-ticket-badge.closed{background:#e8f7ef;color:#18764f}
+    .help-ticket-actions{display:grid;grid-template-columns:150px 1fr auto;gap:8px;align-items:end}
+    .help-ticket-actions .help-field textarea{min-height:58px}
+    .help-ticket-actions .help-submit{white-space:nowrap}
+    .help-contact{display:grid;gap:10px}
+    .help-contact-item{padding:12px;border:1px solid #edf1f6;border-radius:11px}
+    .help-contact-item b{display:block;font-size:12px;color:#33445e;margin-bottom:4px}
+    .help-contact-item p{font-size:11px;line-height:1.6;color:#748198;margin:0}
+    .help-contact-item a{display:inline-block;margin-top:7px;color:#3e62ce;font-size:12px;font-weight:800;text-decoration:none}
+    .help-contact-item a:hover{text-decoration:underline}
+    .help-setup-note{padding:14px;border:1px solid #f1dfb7;border-radius:12px;background:#fffbf1;color:#816022;font-size:11px;line-height:1.7}
+    @media(max-width:1050px){.help-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.help-doc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.help-ticket-layout{grid-template-columns:1fr}}
+    @media(max-width:700px){.help-stats{grid-template-columns:1fr 1fr}.help-doc-grid{grid-template-columns:1fr}.help-form-grid{grid-template-columns:1fr}.help-field.wide{grid-column:auto}.help-ticket-actions{grid-template-columns:1fr}.help-ticket-head{flex-direction:column}.help-stat{padding:14px}.help-stat strong{font-size:19px}}
+
 </style>
 @endpush
 
@@ -74,6 +125,39 @@
             <a href="#panduan-cnc">Pesanan CNC</a>
             <a href="#troubleshooting">Troubleshooting</a>
         </div>
+    </section>
+
+    <section class="help-stats" aria-label="Status sistem terkini">
+        <article class="help-stat">
+            <small>Database · Supabase</small>
+            <strong class="help-state {{ $databaseConnected ? 'online' : 'offline' }}">{{ $databaseConnected ? 'Terhubung' : 'Tidak terhubung' }}</strong>
+            <p>Pemeriksaan koneksi database PostgreSQL saat halaman ini dibuka.</p>
+        </article>
+        <article class="help-stat">
+            <small>Smart Locker · ESP32</small>
+            @if($hasHeartbeat)
+                <strong>{{ $lockerOnline }} / {{ $lockerTotal }}</strong>
+                <p><span class="help-state {{ $lockerOnline > 0 ? 'online' : 'offline' }}">{{ $lockerOnline > 0 ? 'Perangkat terdeteksi online' : 'Belum ada perangkat online' }}</span><br>Offline bila heartbeat lebih dari {{ $offlineAfterSeconds }} detik.</p>
+            @else
+                <strong>Belum aktif</strong>
+                <p><span class="help-state pending">Heartbeat belum tersedia</span><br>Jalankan migration kolom <code>last_seen_at</code> dan hubungkan ESP32.</p>
+            @endif
+        </article>
+        <article class="help-stat">
+            <small>Token QR Peminjaman</small>
+            <strong>{{ $qrTokenLifetimeHours }} jam</strong>
+            <p>Token kedaluwarsa {{ $qrTokenLifetimeHours }} jam setelah persetujuan. Tampilan QR dinamis berganti setiap {{ $qrRefreshSeconds }} detik.</p>
+        </article>
+        <article class="help-stat">
+            <small>Tiket Bantuan</small>
+            @if($ticketTableReady)
+                <strong>{{ $ticketStats['open'] + $ticketStats['in_progress'] }}</strong>
+                <p>Tiket belum selesai · {{ $ticketStats['open'] }} baru, {{ $ticketStats['in_progress'] }} sedang ditangani.</p>
+            @else
+                <strong>Belum aktif</strong>
+                <p>Tabel tiket perlu dibuat melalui migration atau SQL Supabase.</p>
+            @endif
+        </article>
     </section>
 
     <section>
@@ -187,6 +271,149 @@
                 <a href="{{ route('admin.profile') }}">Profil admin <span>→</span></a>
             </div>
         </aside>
+    </section>
+
+    <section id="dokumentasi">
+        <div class="help-section-head"><div><h2>Buku pedoman &amp; dokumentasi teknis</h2><p>File diambil dari dokumentasi proyek yang tersedia di repository dan bisa diunduh langsung.</p></div></div>
+        <div class="help-doc-grid">
+            <article class="help-doc" data-help-item><small>OPERASIONAL · MARKDOWN</small><h3>Panduan Admin Peminjaman</h3><p>Route peminjaman, persetujuan pengajuan, dan penerbitan token QR.</p><a href="{{ route('admin.help.documents', 'borrowings') }}">Unduh panduan <span>↓</span></a></article>
+            <article class="help-doc" data-help-item><small>HARDWARE · MARKDOWN</small><h3>Unit Perangkat Laboratorium</h3><p>Serial number, kondisi, status unit, dan hubungan unit dengan proyek.</p><a href="{{ route('admin.help.documents', 'hardware-units') }}">Unduh panduan <span>↓</span></a></article>
+            <article class="help-doc" data-help-item><small>INVENTARIS · MARKDOWN</small><h3>Kit, Komponen &amp; Loker</h3><p>Struktur tabel inventaris dan pengelolaan stok dari Supabase.</p><a href="{{ route('admin.help.documents', 'inventory') }}">Unduh panduan <span>↓</span></a></article>
+            <article class="help-doc" data-help-item><small>ESP32 · HTTP API</small><h3>Smart Locker ESP32</h3><p>Protokol polling HTTP, heartbeat, reed switch, solenoid, dan konfigurasi perangkat.</p><a href="{{ route('admin.help.documents', 'smart-locker') }}">Unduh panduan <span>↓</span></a></article>
+            <article class="help-doc" data-help-item><small>QRIS · MELDAPAY</small><h3>Pemindaian QR &amp; Pembayaran</h3><p>Petunjuk scan QR peminjaman dan verifikasi invoice QRIS Meldapay.</p><a href="{{ route('admin.help.documents', 'qr-meldapay') }}">Unduh panduan <span>↓</span></a></article>
+            <article class="help-doc" data-help-item><small>TELEGRAM · CNC</small><h3>Integrasi Pesanan Telegram</h3><p>Konfigurasi bot, grup privat, webhook, dan status proses pesanan mitra.</p><a href="{{ route('admin.help.documents', 'telegram-orders') }}">Unduh panduan <span>↓</span></a></article>
+        </div>
+    </section>
+
+    <section>
+        <div class="help-section-head"><div><h2>Status integrasi perangkat</h2><p>Informasi berdasarkan implementasi aktual pada branch aplikasi saat ini.</p></div></div>
+        <div class="help-tech-note">
+            <strong>Catatan telemetri:</strong> integrasi Smart Locker yang tersedia saat ini menggunakan polling HTTP dari ESP32 melalui endpoint <code>/perangkat/loker/{code}</code> dan <code>/perangkat/loker/{code}/status</code>, dengan header <code>X-Device-Key</code>. Repository ini belum menunjukkan konfigurasi broker MQTT/EMQX, sehingga uptime broker dan latensi MQTT tidak ditampilkan sebagai angka. Contoh sketsa ESP32 dalam dokumentasi juga masih perlu diuji pada perangkat fisik sebelum dipakai di laboratorium.
+        </div>
+    </section>
+
+    <section id="tickets">
+        <div class="help-section-head">
+            <div><h2>Kirim tiket kendala operasional</h2><p>Tiket tersimpan di database agar admin dapat memperbarui status dan menambahkan catatan penanganan.</p></div>
+            @if($ticketTableReady)
+                <div class="help-ticket-counts"><span>{{ $ticketStats['open'] }} Baru</span><span>{{ $ticketStats['in_progress'] }} Diproses</span><span>{{ $ticketStats['resolved'] + $ticketStats['closed'] }} Selesai</span></div>
+            @endif
+        </div>
+        @if(!$ticketTableReady)
+            <div class="help-setup-note">
+                <strong>Fitur tiket belum diaktifkan pada database.</strong><br>
+                Jalankan <code>php artisan migrate --force</code> dari direktori proyek di Render Shell, atau jalankan file <code>database/supabase/12_admin_help_tickets.sql</code> melalui Supabase SQL Editor. Setelah tabel tersedia, muat ulang halaman ini.
+            </div>
+        @else
+            <div class="help-ticket-layout">
+                <article class="help-panel">
+                    <h2>Buat tiket baru</h2>
+                    <p class="help-panel-intro">Masukkan detail yang cukup agar kendala dapat ditelusuri. Jangan sertakan password, API key, atau secret.</p>
+                    <form class="help-ticket-form" method="POST" action="{{ route('admin.help.tickets.store') }}">
+                        @csrf
+                        <div class="help-form-grid">
+                            <div class="help-field">
+                                <label for="ticketCategory">Kategori</label>
+                                <select id="ticketCategory" name="category" required>
+                                    <option value="locker">Smart Locker / perangkat</option>
+                                    <option value="borrowing">Peminjaman &amp; pengembalian</option>
+                                    <option value="project">Proyek &amp; verifikasi</option>
+                                    <option value="purchase">Pesanan &amp; pembayaran</option>
+                                    <option value="account">Akun pengguna</option>
+                                    <option value="other">Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="help-field">
+                                <label for="ticketPriority">Tingkat urgensi</label>
+                                <select id="ticketPriority" name="priority" required>
+                                    <option value="low">Rendah</option>
+                                    <option value="normal" selected>Normal</option>
+                                    <option value="high">Tinggi</option>
+                                    <option value="urgent">Darurat</option>
+                                </select>
+                            </div>
+                            <div class="help-field wide">
+                                <label for="ticketReference">Kode loker / ID perangkat / ID transaksi (opsional)</label>
+                                <input id="ticketReference" name="device_reference" maxlength="120" placeholder="Contoh: LKR-01 atau ID pesanan">
+                            </div>
+                            <div class="help-field wide">
+                                <label for="ticketDescription">Jelaskan kendala</label>
+                                <textarea id="ticketDescription" name="description" minlength="10" maxlength="5000" required placeholder="Tuliskan gejala, langkah yang dilakukan, waktu kejadian, dan hasil yang muncul...">{{ old('description') }}</textarea>
+                            </div>
+                        </div>
+                        <button class="help-submit" type="submit">Kirim tiket bantuan</button>
+                    </form>
+                </article>
+
+                <article class="help-panel">
+                    <h2>Tiket terbaru</h2>
+                    <p class="help-panel-intro">20 tiket terbaru dari admin. Perbarui status setelah melakukan tindak lanjut.</p>
+                    <div class="help-ticket-list">
+                        @forelse($tickets as $ticket)
+                            @php
+                                $ticketStatusLabels = ['open' => 'Baru', 'in_progress' => 'Sedang ditangani', 'resolved' => 'Selesai', 'closed' => 'Ditutup'];
+                                $ticketPriorityLabels = ['low' => 'Rendah', 'normal' => 'Normal', 'high' => 'Tinggi', 'urgent' => 'Darurat'];
+                                $ticketCategoryLabels = ['locker' => 'Smart Locker', 'borrowing' => 'Peminjaman', 'project' => 'Proyek', 'purchase' => 'Pesanan', 'account' => 'Akun', 'other' => 'Lainnya'];
+                            @endphp
+                            <div class="help-ticket">
+                                <div class="help-ticket-head">
+                                    <div>
+                                        <b>#{{ $ticket->id }} · {{ $ticketCategoryLabels[$ticket->category] ?? ucfirst($ticket->category) }}</b>
+                                        <div class="help-ticket-meta">{{ $ticket->reporter_name ?: 'Admin tidak ditemukan' }} · {{ $ticket->reporter_email ?: '—' }}<br>{{ \Illuminate\Support\Carbon::parse($ticket->created_at)->format('d M Y, H:i') }} · Prioritas {{ $ticketPriorityLabels[$ticket->priority] ?? $ticket->priority }} · {{ $ticket->device_reference ?: 'Tanpa kode referensi' }}</div>
+                                    </div>
+                                    <span class="help-ticket-badge {{ $ticket->status }}">{{ $ticketStatusLabels[$ticket->status] ?? $ticket->status }}</span>
+                                </div>
+                                <p class="help-ticket-body">{{ $ticket->description }}</p>
+                                <form method="POST" action="{{ route('admin.help.tickets.update', $ticket->id) }}">
+                                    @csrf
+                                    @method('PATCH')
+                                    <div class="help-ticket-actions">
+                                        <div class="help-field">
+                                            <label for="ticketStatus{{ $ticket->id }}">Status</label>
+                                            <select id="ticketStatus{{ $ticket->id }}" name="status">
+                                                @foreach($ticketStatusLabels as $value => $label)
+                                                    <option value="{{ $value }}" @selected($ticket->status === $value)>{{ $label }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="help-field">
+                                            <label for="ticketResponse{{ $ticket->id }}">Catatan / balasan admin</label>
+                                            <textarea id="ticketResponse{{ $ticket->id }}" name="admin_response" maxlength="3000" placeholder="Tulis tindak lanjut atau solusi...">{{ $ticket->admin_response }}</textarea>
+                                        </div>
+                                        <button class="help-submit" type="submit">Simpan</button>
+                                    </div>
+                                </form>
+                            </div>
+                        @empty
+                            <div class="help-setup-note">Belum ada tiket bantuan. Tiket yang dikirim melalui formulir akan muncul di sini.</div>
+                        @endforelse
+                    </div>
+                </article>
+            </div>
+        @endif
+    </section>
+
+    <section id="kontak">
+        <div class="help-section-head"><div><h2>Kontak teknis &amp; jam layanan</h2><p>Kontak menggunakan konfigurasi nomor admin pada environment hosting.</p></div></div>
+        <div class="help-panel help-contact">
+            <div class="help-contact-item">
+                <b>Kontak WhatsApp Admin</b>
+                @if($adminWhatsappUrl)
+                    <p>Nomor bantuan admin telah dikonfigurasi. Gunakan tautan berikut untuk menghubungi pengelola.</p>
+                    <a href="{{ $adminWhatsappUrl }}" target="_blank" rel="noopener noreferrer">Hubungi Admin via WhatsApp ↗</a>
+                @else
+                    <p>Nomor WhatsApp belum dikonfigurasi. Tambahkan <code>ADMIN_WHATSAPP_NUMBER</code> pada Environment Render dengan format internasional tanpa tanda plus, lalu jalankan ulang deployment.</p>
+                @endif
+            </div>
+            <div class="help-contact-item">
+                <b>Jam layanan</b>
+                <p>{{ $adminSupportHours !== '' ? $adminSupportHours : 'Jam layanan belum ditetapkan. Isi ADMIN_SUPPORT_HOURS di Environment Render bila jadwal layanan sudah diputuskan.' }}</p>
+            </div>
+            <div class="help-contact-item">
+                <b>Informasi keamanan</b>
+                <p>Jangan kirim password, service-role key, device key, atau data rahasia melalui tiket maupun WhatsApp. Untuk gangguan perangkat, sertakan kode loker dan waktu kejadian.</p>
+            </div>
+        </div>
     </section>
 </div>
 @endsection
