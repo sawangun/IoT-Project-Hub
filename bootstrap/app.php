@@ -21,7 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
             prepend: \App\Http\Middleware\KeepSupabaseSession::class,
         );
         // ESP32 memakai header X-Device-Key, bukan sesi/CSRF.
-        $middleware->validateCsrfTokens(except: ['perangkat/*']);
+        $middleware->validateCsrfTokens(except: ['perangkat/*', 'telegram/webhook']);
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
         ]);

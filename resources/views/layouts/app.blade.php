@@ -27,10 +27,13 @@
     @stack('styles')
     <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
     <link rel="stylesheet" href="{{ asset('css/user-responsive.css') }}?v=1">
-    <link rel="stylesheet" href="{{ asset('css/sawangun.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/sawangun.css') }}?v=5">
+    @if(request()->routeIs('checkout.index'))
+        <link rel="stylesheet" href="{{ asset('css/checkout-sawangun.css') }}?v=1">
+    @endif
 </head>
 <body>
-    @unless(request()->routeIs('login', 'register'))
+    @unless(request()->routeIs('login', 'register', 'user.complete'))
         @include('partials.navbar')
     @endunless
 

@@ -165,3 +165,31 @@
     :is(.hp-wrapper,.bp-wrapper,.up-wrapper,.sp-wrapper,.chk-wrap,.pdt-wrap) :is(.hp-card,.bp-loan-card,.up-saved-row,.sp-toolbar,.chk-sum-row,.pdt-title-row) { flex-wrap:wrap; gap:12px }
     .chk-wrap .chk-grid,.pdt-shell .pdt-grid,.sp-wrapper .sp-grid { grid-template-columns:minmax(0,1fr) }
 }
+
+
+/* Navbar desktop full-width alignment from the teammate's Sawangun frontend. */
+@media (min-width:1025px) {
+    .gh-navbar .gh-nav-inner {
+        max-width:none;
+        margin-inline:0;
+        padding-inline:clamp(24px,3.2vw,56px);
+        gap:20px;
+    }
+    .gh-navbar .gh-nav-links {
+        flex:1 1 auto;
+        justify-content:center;
+        gap:6px;
+    }
+    .gh-navbar .gh-nav-actions {
+        flex:0 0 auto;
+        margin-left:0;
+    }
+}
+@media (min-width:1400px) {
+    .gh-navbar .gh-nav-links { gap:12px; }
+    .gh-navbar .gh-nav-links > a,
+    .gh-navbar .gh-dropdown-trigger,
+    .gh-navbar:has(.gh-profile-wrap) .gh-nav-links > a,
+    .gh-navbar:has(.gh-profile-wrap) .gh-dropdown-trigger { padding-inline:14px; }
+    .gh-navbar .gh-nav-actions { gap:12px; }
+}

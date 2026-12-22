@@ -4,7 +4,7 @@
 
 @php
     $user = auth()->user();
-    $bisaPinjam = $user->role === 'mahasiswa';
+    $bisaPinjam = in_array($user->role, ['mahasiswa','dosen','admin'], true);
     $now = now('Asia/Jakarta');
     $sapaan = $now->hour < 11 ? 'Selamat pagi' : ($now->hour < 15 ? 'Selamat siang' : ($now->hour < 18 ? 'Selamat sore' : 'Selamat malam'));
     $firstName = \Illuminate\Support\Str::of($user->name ?? 'Pengguna')->trim()->explode(' ')->first();

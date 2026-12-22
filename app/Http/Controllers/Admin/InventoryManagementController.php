@@ -76,6 +76,7 @@ class InventoryManagementController extends Controller
     {
         $data = $request->validate(['status' => ['required', 'in:available,borrowed,maintenance'], 'condition' => ['required', 'in:baik,perlu_perbaikan,rusak']]);
         $before = DB::table('hardware_units')->where('id', $unit)->value('status');
+        abort_if(DB::table('borrowings')->where('unit_id',$unit)->whereIn('status',['approved','active','overdue'])->exists(),422,'Selesaikan peminjaman sebelum mengubah status unit.');
         $updated = DB::table('hardware_units')->where('id', $unit)->update($data);
         abort_if(!$updated, 404);
         if ($before !== 'available') \App\Support\Waitlist::announce($unit);
@@ -92,6 +93,7 @@ class InventoryManagementController extends Controller
     public function lockerStatus(Request $request,int $locker): RedirectResponse
     {
         $data=$request->validate(['status'=>['required','in:available,occupied,maintenance,offline']]);
+        abort_if(DB::table('borrowings')->where('locker_id',$locker)->whereIn('status',['approved','active','overdue'])->exists(),422,'Selesaikan peminjaman sebelum mengubah status loker.');
         $updated=DB::table('lockers')->where('id',$locker)->update([
             'status'=>$data['status'],'updated_at'=>now(),
         ]);
@@ -111,12 +113,12 @@ class InventoryManagementController extends Controller
 
     public function storeKit(Request $request): RedirectResponse
     {
-        $data=$request->validate(['name'=>['required','string','max:120'],'category'=>['required','string','max:80'],'quantity'=>['required','integer','min:0','max:9999'],'description'=>['nullable','string','max:500'],'components'=>['required','array','min:1'],'components.*'=>['integer','exists:components,id']]);
+        $data=$request->validate(['price'=>'required|integer|min:1|max:999999999','name'=>['required','string','max:120'],'category'=>['required','string','max:80'],'quantity'=>['required','integer','min:0','max:9999'],'description'=>['nullable','string','max:500'],'components'=>['required','array','min:1'],'components.*'=>['integer','exists:components,id']]);
         $projectId = $request->integer('project_id') ?: DB::table('projects')->value('id');
         abort_unless($projectId, 422, 'Buat minimal satu proyek terlebih dahulu sebelum membuat kit.');
         $kitId=DB::table('kits')->insertGetId([
             'project_id'=>$projectId,
-            'name'=>$data['name'],'price'=>0,'stock'=>$data['quantity'],
+            'name'=>$data['name'],'price'=>$data['price'],'stock'=>$data['quantity'],
             'code'=>'KIT-'.str_pad((string)(DB::table('kits')->max('id')+1),3,'0',STR_PAD_LEFT),
             'category'=>$data['category'],'description'=>$data['description'] ?? null,
             'created_at'=>now(),'updated_at'=>now(),
@@ -131,9 +133,9 @@ class InventoryManagementController extends Controller
 
     public function storeComponent(Request $request): RedirectResponse
     {
-        $data=$request->validate(['name'=>['required','string','max:120'],'category'=>['required','string','max:80'],'stock'=>['required','integer','min:0','max:99999'],'minimum'=>['required','integer','min:0','max:99999'],'unit'=>['required','string','max:30'],'location'=>['required','string','max:80'],'description'=>['nullable','string','max:500']]);
+        $data=$request->validate(['price'=>'required|integer|min:1|max:999999999','name'=>['required','string','max:120'],'category'=>['required','string','max:80'],'stock'=>['required','integer','min:0','max:99999'],'minimum'=>['required','integer','min:0','max:99999'],'unit'=>['required','string','max:30'],'location'=>['required','string','max:80'],'description'=>['nullable','string','max:500']]);
         DB::table('components')->insert([
-            'name'=>$data['name'],'spec'=>$data['description'] ?? null,'price'=>0,'stock'=>$data['stock'],
+            'name'=>$data['name'],'spec'=>$data['description'] ?? null,'price'=>$data['price'],'stock'=>$data['stock'],
             'low_stock_limit'=>$data['minimum'],'code'=>'CMP-'.str_pad((string)(DB::table('components')->max('id')+1),3,'0',STR_PAD_LEFT),
             'category'=>$data['category'],'unit'=>$data['unit'],'location'=>$data['location'],
             'description'=>$data['description'] ?? null,'created_at'=>now(),'updated_at'=>now(),

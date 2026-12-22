@@ -35,7 +35,7 @@
                             <td>{{ $row->duration_days }} hari</td>
                             <td class="workflow-actions">
                                 <form method="POST" action="{{ route('admin.waitlist.select', $row->id) }}">@csrf
-                                    <button class="workflow-button approve-button" type="submit" @disabled(! $free) onclick="return confirm('Pilih peminjam ini? Peminjaman langsung disetujui.')">Pilih</button>
+                                    <button class="workflow-button approve-button" type="submit" @disabled(! $free) onclick="return confirm('Pilih peminjam ini? Pengajuan akan menunggu verifikasi dokumen.')">Pilih</button>
                                 </form>
                             </td>
                         </tr>

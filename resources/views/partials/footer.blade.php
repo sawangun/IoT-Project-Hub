@@ -221,7 +221,7 @@
         </div>
         <div class="gh-footer-col">
             <h4>Layanan Peminjaman</h4>
-            @if(auth()->user()?->role === 'mahasiswa')
+            @if(in_array(auth()->user()?->role,['mahasiswa','dosen','admin'],true))
                 <a href="{{ route('borrow.index') }}">Peminjaman Berlangsung</a>
             @endif
             @auth

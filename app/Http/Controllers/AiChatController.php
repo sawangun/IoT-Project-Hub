@@ -184,6 +184,16 @@ class AiChatController extends Controller
     }
 
     /** Sematkan / lepas sematan percakapan. */
+    public function rename(Request $request, string $conversation): JsonResponse
+    {
+        $data = $request->validate(['title' => 'required|string|max:80']);
+        $model = $this->ownedConversation($conversation);
+        $model->timestamps = false;
+        $model->title = trim($data['title']);
+        $model->save();
+        return response()->json(['conversation' => $this->conversationPayload($model)]);
+    }
+
     public function pin(Request $request, string $conversation): JsonResponse
     {
         abort_if($this->userId() === null, 401, 'Masuk untuk mengelola riwayat percakapan.');

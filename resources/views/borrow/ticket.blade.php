@@ -579,6 +579,16 @@
 
         {{-- 1. STATUS: PENDING --}}
         @if($loan->status === 'pending')
+            @if(!$hasDocuments)
+                <form method="post" enctype="multipart/form-data" action="{{ route('borrow.documents',$loan->id) }}">
+                    @csrf
+                    @if($errors->any())<p role="alert">{{ $errors->first() }}</p>@endif
+                    @include('partials.identity')
+                    <button class="gh-btn-primary">Kirim dokumen untuk diperiksa</button>
+                </form>
+            @else
+                <p>Dokumen sudah diterima. Menunggu pemeriksaan admin.</p>
+            @endif
             <section class="lst-status-card">
                 <div class="lst-status-header">
                     <div class="lst-status-ico amber" aria-hidden="true">
@@ -629,6 +639,8 @@
             </section>
 
         {{-- 3. STATUS: ACTIVE / OVERDUE --}}
+        @elseif(in_array($loan->status, ['active','overdue']) && !empty($loan->return_photo_path))
+            <section class="lst-status-card"><h2>Menunggu pemeriksaan admin</h2><p>Bukti pengembalian telah dikirim. Waktu penerimaan bukti akan digunakan sebagai waktu kembali.</p></section>
         @elseif(in_array($loan->status, ['active', 'overdue']))
             @php $isOverdue = $loan->status === 'overdue'; @endphp
             <section class="lst-status-card">

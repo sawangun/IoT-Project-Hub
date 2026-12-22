@@ -95,7 +95,8 @@ class WaitlistController extends Controller
             'reason.min' => 'Alasan minimal 10 karakter.',
         ]);
         DB::transaction(function () use ($borrowing, $loan, $data) {
-            DB::table('borrowings')->where('id', $borrowing)->lockForUpdate()->first();
+            $current = DB::table('borrowings')->where('id', $borrowing)->lockForUpdate()->first();
+            abort_unless($current && $current->status === 'active' && !$current->return_photo_path,422);
             if (DB::table('borrowing_extensions')->where('borrowing_id', $borrowing)->where('status', 'pending')->exists()) return;
             DB::table('borrowing_extensions')->insert([
                 'borrowing_id' => $borrowing, 'old_due_date' => $loan->due_date,

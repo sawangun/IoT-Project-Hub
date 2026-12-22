@@ -421,6 +421,21 @@
                 pin.innerHTML = ICONS.pin;
                 pin.addEventListener('click', function () { togglePin(c.id); });
                 actions.appendChild(pin);
+                var rename = makeEl('button', 'ai-icon-btn');
+                rename.type = 'button';
+                rename.title = 'Ubah judul';
+                rename.setAttribute('aria-label', rename.title);
+                rename.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 17 3l4 4-13 13H4zM14 6l4 4"/></svg>';
+                rename.addEventListener('click', function () {
+                    var title = window.prompt('Judul percakapan (maksimal 80 karakter)', c.title);
+                    if (!title || !title.trim() || title.trim() === c.title) return;
+                    request('PATCH', cfg.base + '/percakapan/' + encodeURIComponent(c.id) + '/judul', {title: title.trim()}).then(function (res) {
+                        c.title = res.conversation.title;
+                        if (state.activeId === c.id) setTitle(c.title);
+                        renderHistory();
+                    }).catch(function (e) { setStatus('error', e.message); });
+                });
+                actions.appendChild(rename);
 
                 var del = makeEl('button', 'ai-icon-btn danger');
                 del.type = 'button';
