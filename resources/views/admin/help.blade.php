@@ -135,7 +135,10 @@
         </article>
         <article class="help-stat">
             <small>Smart Locker · ESP32</small>
-            @if($hasHeartbeat)
+            @if(!$databaseConnected)
+                <strong>Data tidak tersedia</strong>
+                <p><span class="help-state pending">Periksa koneksi database</span></p>
+            @elseif($hasHeartbeat)
                 <strong>{{ $lockerOnline }} / {{ $lockerTotal }}</strong>
                 <p><span class="help-state {{ $lockerOnline > 0 ? 'online' : 'offline' }}">{{ $lockerOnline > 0 ? 'Perangkat terdeteksi online' : 'Belum ada perangkat online' }}</span><br>Offline bila heartbeat lebih dari {{ $offlineAfterSeconds }} detik.</p>
             @else
@@ -155,7 +158,10 @@
         </article>
         <article class="help-stat">
             <small>Tiket Bantuan</small>
-            @if($ticketTableReady)
+            @if(!$databaseConnected)
+                <strong>—</strong>
+                <p>Data tiket tidak dapat dibaca karena database belum terhubung.</p>
+            @elseif($ticketTableReady)
                 <strong>{{ $ticketStats['open'] + $ticketStats['in_progress'] }}</strong>
                 <p>Tiket belum selesai · {{ $ticketStats['open'] }} baru, {{ $ticketStats['in_progress'] }} sedang ditangani.</p>
             @else
@@ -304,7 +310,9 @@
                 <div class="help-ticket-counts"><span>{{ $ticketStats['open'] }} Baru</span><span>{{ $ticketStats['in_progress'] }} Diproses</span><span>{{ $ticketStats['resolved'] + $ticketStats['closed'] }} Selesai</span></div>
             @endif
         </div>
-        @if(!$ticketTableReady)
+        @if(!$databaseConnected)
+            <div class="help-setup-note"><strong>Database belum dapat diakses.</strong><br>Periksa koneksi PostgreSQL/Supabase pada Environment Render dan log aplikasi. Fitur tiket baru dapat digunakan setelah koneksi pulih.</div>
+        @elseif(!$ticketTableReady)
             <div class="help-setup-note">
                 <strong>Fitur tiket belum diaktifkan pada database.</strong><br>
                 Jalankan <code>php artisan migrate --force</code> dari direktori proyek di Render Shell, atau jalankan file <code>database/supabase/12_admin_help_tickets.sql</code> melalui Supabase SQL Editor. Setelah tabel tersedia, muat ulang halaman ini.
