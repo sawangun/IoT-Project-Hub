@@ -30,6 +30,10 @@ return new class extends Migration
             $table->index(['status', 'created_at'], 'admin_help_tickets_status_created_idx');
             $table->index(['reported_by', 'created_at'], 'admin_help_tickets_reporter_created_idx');
         });
+
+        // Tickets are accessed by the Laravel server through its PostgreSQL connection.
+        // Keep the public Supabase API from exposing this operational table to anon clients.
+        DB::statement('ALTER TABLE admin_help_tickets ENABLE ROW LEVEL SECURITY');
     }
 
     public function down(): void
