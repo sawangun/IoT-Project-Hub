@@ -103,47 +103,55 @@ class UserManagementController extends Controller
     public function help(): View
     {
         $databaseConnected = false;
+        $hasLockers = false;
+        $hasHeartbeat = false;
+        $lockerTotal = 0;
+        $lockerOnline = 0;
+        $overdueBorrowings = 0;
+        $ticketTableReady = false;
+        $ticketStats = ['open' => 0, 'in_progress' => 0, 'resolved' => 0, 'closed' => 0];
+        $tickets = collect();
+
         try {
             DB::select('select 1');
             $databaseConnected = true;
+
+            $hasLockers = Schema::hasTable('lockers');
+            $hasHeartbeat = $hasLockers && Schema::hasColumn('lockers', 'last_seen_at');
+            if ($hasLockers) {
+                $lockerTotal = DB::table('lockers')->count();
+                if ($hasHeartbeat) {
+                    $lockerOnline = DB::table('lockers')
+                        ->whereNotNull('last_seen_at')
+                        ->where('last_seen_at', '>=', now()->subSeconds((int) config('locker.offline_after_seconds', 60)))
+                        ->count();
+                }
+            }
+
+            if (Schema::hasTable('borrowings')) {
+                $overdueBorrowings = DB::table('borrowings')->where('status', 'overdue')->count();
+            }
+
+            $ticketTableReady = Schema::hasTable('admin_help_tickets');
+            if ($ticketTableReady) {
+                foreach (DB::table('admin_help_tickets')
+                    ->select('status', DB::raw('COUNT(*) as total'))
+                    ->groupBy('status')->get() as $row) {
+                    if (array_key_exists($row->status, $ticketStats)) {
+                        $ticketStats[$row->status] = (int) $row->total;
+                    }
+                }
+
+                $tickets = DB::table('admin_help_tickets as t')
+                    ->leftJoin('profiles as p', 'p.id', '=', 't.reported_by')
+                    ->select('t.*', 'p.name as reporter_name', 'p.email as reporter_email')
+                    ->orderByDesc('t.created_at')->limit(20)->get();
+            }
         } catch (\\Throwable $exception) {
             report($exception);
         }
 
-        $hasLockers = Schema::hasTable('lockers');
-        $hasHeartbeat = $hasLockers && Schema::hasColumn('lockers', 'last_seen_at');
-        $lockerTotal = $hasLockers ? DB::table('lockers')->count() : 0;
-        $lockerOnline = 0;
-        if ($hasHeartbeat) {
-            $lockerOnline = DB::table('lockers')
-                ->whereNotNull('last_seen_at')
-                ->where('last_seen_at', '>=', now()->subSeconds((int) config('locker.offline_after_seconds', 60)))
-                ->count();
-        }
-
-        $overdueBorrowings = Schema::hasTable('borrowings')
-            ? DB::table('borrowings')->where('status', 'overdue')->count()
-            : 0;
-
-        $ticketTableReady = Schema::hasTable('admin_help_tickets');
-        $ticketStats = ['open' => 0, 'in_progress' => 0, 'resolved' => 0, 'closed' => 0];
-        $tickets = collect();
-        if ($ticketTableReady) {
-            foreach (DB::table('admin_help_tickets')
-                ->select('status', DB::raw('COUNT(*) as total'))
-                ->groupBy('status')->get() as $row) {
-                if (array_key_exists($row->status, $ticketStats)) {
-                    $ticketStats[$row->status] = (int) $row->total;
-                }
-            }
-
-            $tickets = DB::table('admin_help_tickets as t')
-                ->leftJoin('profiles as p', 'p.id', '=', 't.reported_by')
-                ->select('t.*', 'p.name as reporter_name', 'p.email as reporter_email')
-                ->orderByDesc('t.created_at')->limit(20)->get();
-        }
-
-        $adminWhatsappNumber = preg_replace('/\\D+/', '', (string) config('services.admin_whatsapp', ''));
+        $adminWhatsappNumber = preg_replace('/\\\\D+/', '', (string) config('services.admin_whatsapp', ''));
         $adminWhatsappUrl = $adminWhatsappNumber !== ''
             ? 'https://wa.me/' . $adminWhatsappNumber . '?text=' . rawurlencode('Halo Admin Sawangun, saya membutuhkan bantuan terkait IoT Hub.')
             : null;
