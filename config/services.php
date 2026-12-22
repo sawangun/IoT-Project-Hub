@@ -43,6 +43,7 @@ return [
     */
 
     'admin_whatsapp' => env('ADMIN_WHATSAPP_NUMBER'),
+    'admin_support_hours' => env('ADMIN_SUPPORT_HOURS', ''),
 
     'cnc_whatsapp' => env('CNC_WHATSAPP_NUMBER'),
     'telegram' => [
