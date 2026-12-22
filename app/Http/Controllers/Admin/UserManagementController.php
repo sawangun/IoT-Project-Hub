@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Schema;
 
 class UserManagementController extends Controller
 {
@@ -97,5 +99,152 @@ class UserManagementController extends Controller
     }
 
     public function profile(): View { return view('admin.profile'); }
-    public function help(): View { return view('admin.help'); }
+
+    public function help(): View
+    {
+        $databaseConnected = false;
+        try {
+            DB::select('select 1');
+            $databaseConnected = true;
+        } catch (\\Throwable $exception) {
+            report($exception);
+        }
+
+        $hasLockers = Schema::hasTable('lockers');
+        $hasHeartbeat = $hasLockers && Schema::hasColumn('lockers', 'last_seen_at');
+        $lockerTotal = $hasLockers ? DB::table('lockers')->count() : 0;
+        $lockerOnline = 0;
+        if ($hasHeartbeat) {
+            $lockerOnline = DB::table('lockers')
+                ->whereNotNull('last_seen_at')
+                ->where('last_seen_at', '>=', now()->subSeconds((int) config('locker.offline_after_seconds', 60)))
+                ->count();
+        }
+
+        $ticketTableReady = Schema::hasTable('admin_help_tickets');
+        $ticketStats = ['open' => 0, 'in_progress' => 0, 'resolved' => 0, 'closed' => 0];
+        $tickets = collect();
+        if ($ticketTableReady) {
+            foreach (DB::table('admin_help_tickets')
+                ->select('status', DB::raw('COUNT(*) as total'))
+                ->groupBy('status')->get() as $row) {
+                if (array_key_exists($row->status, $ticketStats)) {
+                    $ticketStats[$row->status] = (int) $row->total;
+                }
+            }
+
+            $tickets = DB::table('admin_help_tickets as t')
+                ->leftJoin('profiles as p', 'p.id', '=', 't.reported_by')
+                ->select('t.*', 'p.name as reporter_name', 'p.email as reporter_email')
+                ->orderByDesc('t.created_at')->limit(20)->get();
+        }
+
+        $adminWhatsappNumber = preg_replace('/\\D+/', '', (string) config('services.admin_whatsapp', ''));
+        $adminWhatsappUrl = $adminWhatsappNumber !== ''
+            ? 'https://wa.me/' . $adminWhatsappNumber . '?text=' . rawurlencode('Halo Admin Sawangun, saya membutuhkan bantuan terkait IoT Hub.')
+            : null;
+        $adminSupportHours = trim((string) config('services.admin_support_hours', ''));
+
+        // These values mirror the current implementation:
+        // ApprovalController issues a 24-hour token; LockerAccess rotates the visual QR every 30 seconds.
+        $qrTokenLifetimeHours = 24;
+        $qrRefreshSeconds = 30;
+        $offlineAfterSeconds = (int) config('locker.offline_after_seconds', 60);
+
+        return view('admin.help', compact(
+            'databaseConnected',
+            'hasLockers',
+            'hasHeartbeat',
+            'lockerTotal',
+            'lockerOnline',
+            'ticketTableReady',
+            'ticketStats',
+            'tickets',
+            'adminWhatsappNumber',
+            'adminWhatsappUrl',
+            'adminSupportHours',
+            'qrTokenLifetimeHours',
+            'qrRefreshSeconds',
+            'offlineAfterSeconds'
+        ));
+    }
+
+    public function downloadHelpDocument(string $document)
+    {
+        $documents = [
+            'borrowings' => ['ADMIN_BORROWINGS_GUIDE.md', 'Panduan-Admin-Peminjaman.md'],
+            'hardware-units' => ['ADMIN_HARDWARE_UNITS_GUIDE.md', 'Panduan-Unit-Perangkat.md'],
+            'inventory' => ['ADMIN_INVENTORY_GUIDE.md', 'Panduan-Inventaris.md'],
+            'smart-locker' => ['PANDUAN_ESP32_LOKER.md', 'Panduan-Smart-Locker-ESP32.md'],
+            'qr-meldapay' => ['PANDUAN_QR_MELDAPAY.md', 'Panduan-QR-dan-Meldapay.md'],
+            'telegram-orders' => ['PANDUAN_TELEGRAM_PESANAN.md', 'Panduan-Integrasi-Telegram-Pesanan.md'],
+        ];
+
+        abort_unless(isset($documents[$document]), 404);
+        [$file, $downloadName] = $documents[$document];
+        $path = base_path($file);
+        abort_unless(is_file($path), 404, 'Dokumentasi tidak ditemukan di server.');
+
+        return response()->download($path, $downloadName, [
+            'Content-Type' => 'text/markdown; charset=UTF-8',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    public function storeHelpTicket(Request $request): RedirectResponse
+    {
+        abort_unless(Schema::hasTable('admin_help_tickets'), 503,
+            'Tabel tiket bantuan belum tersedia. Jalankan migration admin_help_tickets terlebih dahulu.');
+
+        $data = $request->validate([
+            'category' => ['required', 'in:locker,borrowing,project,purchase,account,other'],
+            'priority' => ['required', 'in:low,normal,high,urgent'],
+            'device_reference' => ['nullable', 'string', 'max:120'],
+            'description' => ['required', 'string', 'min:10', 'max:5000'],
+        ]);
+
+        $ticketId = DB::table('admin_help_tickets')->insertGetId([
+            'reported_by' => auth()->id(),
+            'category' => $data['category'],
+            'priority' => $data['priority'],
+            'device_reference' => $data['device_reference'] ?? null,
+            'description' => $data['description'],
+            'status' => 'open',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return redirect()->to(route('admin.help') . '#tickets')
+            ->with('success', 'Tiket bantuan #' . $ticketId . ' berhasil dikirim.');
+    }
+
+    public function updateHelpTicket(Request $request, int $ticket): RedirectResponse
+    {
+        abort_unless(Schema::hasTable('admin_help_tickets'), 503);
+
+        $data = $request->validate([
+            'status' => ['required', 'in:open,in_progress,resolved,closed'],
+            'admin_response' => ['nullable', 'string', 'max:3000'],
+        ]);
+
+        $existing = DB::table('admin_help_tickets')->where('id', $ticket)->first();
+        abort_if(!$existing, 404, 'Tiket bantuan tidak ditemukan.');
+
+        $update = [
+            'status' => $data['status'],
+            'handled_by' => auth()->id(),
+            'updated_at' => now(),
+        ];
+        if (array_key_exists('admin_response', $data)) {
+            $update['admin_response'] = $data['admin_response'];
+        }
+        $update['resolved_at'] = in_array($data['status'], ['resolved', 'closed'], true)
+            ? ($existing->resolved_at ?: now())
+            : null;
+
+        DB::table('admin_help_tickets')->where('id', $ticket)->update($update);
+
+        return redirect()->to(route('admin.help') . '#tickets')
+            ->with('success', 'Status tiket bantuan #' . $ticket . ' berhasil diperbarui.');
+    }
 }
