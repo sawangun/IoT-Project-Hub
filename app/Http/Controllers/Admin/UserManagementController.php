@@ -121,6 +121,10 @@ class UserManagementController extends Controller
                 ->count();
         }
 
+        $overdueBorrowings = Schema::hasTable('borrowings')
+            ? DB::table('borrowings')->where('status', 'overdue')->count()
+            : 0;
+
         $ticketTableReady = Schema::hasTable('admin_help_tickets');
         $ticketStats = ['open' => 0, 'in_progress' => 0, 'resolved' => 0, 'closed' => 0];
         $tickets = collect();
@@ -165,7 +169,8 @@ class UserManagementController extends Controller
             'adminSupportHours',
             'qrTokenLifetimeHours',
             'qrRefreshSeconds',
-            'offlineAfterSeconds'
+            'offlineAfterSeconds',
+            'overdueBorrowings'
         ));
     }
 
