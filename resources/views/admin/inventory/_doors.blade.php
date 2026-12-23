@@ -1,4 +1,4 @@
-@php $loan = $loans->get($d->id); $on = in_array($loan?->status, ['active', 'overdue'], true); @endphp
+@php $loan = $loans->get($d->id); $on = config('locker.admin_free_control') || in_array($loan?->status, ['active', 'overdue'], true); @endphp
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-top:1px solid #e2e8f0">
     @php $online = $hasHeartbeat ? \App\Support\LockerAccess::isOnline($d) : null; @endphp
     <strong style="flex:1 0 100%">Pintu {{ $d->door_status === 'open' ? 'terbuka' : 'tertutup' }}

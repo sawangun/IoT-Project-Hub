@@ -30,7 +30,7 @@ class SmartLockerController extends Controller
     public function door(Request $request, int $locker)
     {
         $door = $request->validate(['door' => ['required', 'in:open,closed']])['door'];
-        abort_unless(DB::table('borrowings')->where('locker_id', $locker)->whereIn('status', ['active', 'overdue'])->exists(), 403, 'Scan QR atau buka via remote dulu.');
+        abort_unless(config('locker.admin_free_control') || DB::table('borrowings')->where('locker_id', $locker)->whereIn('status', ['active', 'overdue'])->exists(), 403, 'Scan QR atau buka via remote dulu.');
         $admin = DB::table('profiles')->where('email', auth()->user()->email)->value('id');
         LockerAccess::setDoor($locker, $door, $admin, 'admin');
         return back()->with('success', ($door === 'open' ? 'Pintu dibuka.' : 'Pintu ditutup.') . LockerAccess::offlineNote($locker));
@@ -63,8 +63,16 @@ class SmartLockerController extends Controller
         }
         $this->heartbeat($locker);
 
+        // Status peminjaman untuk LED & LCD di loker.
+        $loans = DB::table('borrowings')->where('locker_id', $locker->id)
+            ->whereIn('status', ['approved', 'active', 'overdue'])->pluck('status');
+        $status = $loans->contains('active') || $loans->contains('overdue')
+            ? 'dipinjam'
+            : ($loans->contains('approved') ? 'menunggu' : 'tersedia');
+
         return response()->json([
             'door' => $door,
+            'status' => $status,
             'unlock_seconds' => (int) config('locker.unlock_seconds'),
             'server_time' => now()->toIso8601String(),
         ])->header('Cache-Control', 'no-store');
