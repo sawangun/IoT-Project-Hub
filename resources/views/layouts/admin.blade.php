@@ -18,7 +18,6 @@
         try { if (localStorage.getItem('adminSidebarCollapsed') === '1') document.documentElement.classList.add('sidebar-collapsed'); } catch (e) {}
     </script>
     <link rel="stylesheet" href="{{ asset('css/sawangun-admin.css') }}?v=3">
-    @include('partials.admin.responsive-ui')
 </head>
 <body class="admin-body">
     <div class="admin-shell">
@@ -93,6 +92,7 @@
             });
         });
     </script>
+    @include('partials.admin.responsive-ui')
     @stack('scripts')
 </body>
 </html>

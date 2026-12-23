@@ -31,7 +31,6 @@
     @if(request()->routeIs('checkout.index'))
         <link rel="stylesheet" href="{{ asset('css/checkout-sawangun.css') }}?v=1">
     @endif
-    @include('partials.sawangun-responsive-ui')
 </head>
 <body>
     @unless(request()->routeIs('login', 'register', 'user.complete'))
@@ -62,6 +61,9 @@
     @auth
         <script src="{{ asset('js/project-save.js') }}?v=1" defer></script>
     @endauth
+
+    {{-- Dimuat terakhir agar aturan responsif, dropdown, kalender, upload, dan navbar selalu menang dari inline style halaman --}}
+    @include('partials.sawangun-responsive-ui')
 
     {{-- Interaksi navbar (menu, dropdown, klik di luar, Escape, dan Ctrl/Cmd+K)
          ditangani satu kali di partials/navbar.blade.php. --}}

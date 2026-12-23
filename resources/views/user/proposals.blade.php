@@ -60,17 +60,24 @@
                 </div>
                 <div class="sw-upload-zone" data-sw-upload>
                     <input class="sw-upload-native" type="file" name="image" accept="image/jpeg,image/png">
-                    <span class="sw-upload-icon" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="3" width="18" height="18" rx="3"/>
-                            <circle cx="8.5" cy="8.5" r="1.5"/>
-                            <polyline points="21 15 16 10 5 21"/>
-                        </svg>
-                    </span>
-                    <span class="sw-upload-title"><strong>Pilih foto proyek</strong> atau seret gambar ke sini</span>
-                    <span class="sw-upload-hint">Gunakan foto tajam dengan rasio lanskap agar tampilan kartu katalog terlihat rapi.</span>
+                    <div class="sw-upload-empty">
+                        <span class="sw-upload-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                                <circle cx="8.5" cy="8.5" r="1.5"/>
+                                <polyline points="21 15 16 10 5 21"/>
+                            </svg>
+                        </span>
+                        <div class="sw-upload-copy">
+                            <span class="sw-upload-title"><strong>Pilih foto proyek</strong> atau seret gambar ke sini</span>
+                            <span class="sw-upload-hint">Gunakan foto tajam dengan rasio lanskap agar tampilan kartu katalog terlihat rapi.</span>
+                        </div>
+                    </div>
                     <div class="sw-upload-meta">
                         <img class="sw-upload-thumb" data-sw-thumb alt="Pratinjau foto proyek">
+                        <span class="sw-upload-fileicon" data-sw-fileicon aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        </span>
                         <div class="sw-upload-fileinfo">
                             <span class="sw-upload-filename" data-sw-filename></span>
                             <span class="sw-upload-filesize" data-sw-filesize></span>

@@ -1668,8 +1668,8 @@
                             </svg>
                         </div>
                         <div>
-                            Gratis ongkir
-                            Berlaku untuk kit dan komponen.
+                            <h4>Gratis Ongkir</h4>
+                            <p>Berlaku untuk kit dan komponen.</p>
                         </div>
                     </div>
 

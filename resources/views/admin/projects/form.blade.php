@@ -40,11 +40,16 @@ DHT22 DATA → ESP32 GPIO 4">{{ old('wiring_guide', $project['wiring_guide'] ?? 
         </div>
         <aside class="pm-form-aside"><section class="pm-form-card pm-preview-card"><div class="pm-form-section-title"><div><h2>Pratinjau kartu</h2><p>Gambaran sederhana tampilan proyek.</p></div></div><div class="pm-preview-art"><span>⌘</span><small>SAWANGUN / IOT</small></div><div class="pm-preview-copy"><span class="pm-preview-category">{{ old('category', $project['category'] ?? 'Kategori proyek') }}</span><h3>{{ old('title', $project['title'] ?? 'Nama proyek akan tampil di sini') }}</h3><p>{{ old('description', $project['description'] ?? 'Deskripsi singkat membantu pengunjung memahami proyek ini.') }}</p></div><div class="pm-field full"><span>Upload gambar proyek (opsional)</span>
             <div class="sw-upload-zone" data-sw-upload>
-                <input type="file" name="image_file" id="project-image-file" accept="image/jpeg,image/png,image/webp">
-                <span class="sw-upload-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
-                <span class="sw-upload-title"><strong>Pilih gambar</strong> atau seret ke sini</span>
-                <span class="sw-upload-hint">JPG, PNG, atau WEBP · Maks. 5 MB</span>
+                <input class="sw-upload-native" type="file" name="image_file" id="project-image-file" accept="image/jpeg,image/png,image/webp">
+                <div class="sw-upload-empty">
+                    <span class="sw-upload-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+                    <div class="sw-upload-copy">
+                        <span class="sw-upload-title"><strong>Pilih gambar</strong> atau seret ke sini</span>
+                        <span class="sw-upload-hint">JPG, PNG, atau WEBP · Maks. 5 MB</span>
+                    </div>
+                </div>
                 <div class="sw-upload-meta">
+                    <img class="sw-upload-thumb" data-sw-thumb alt="Pratinjau gambar proyek">
                     <div class="sw-upload-fileinfo"><span class="sw-upload-filename" data-sw-filename></span><span class="sw-upload-filesize" data-sw-filesize></span></div>
                     <button type="button" class="sw-upload-clear" data-sw-clear>Hapus</button>
                 </div>

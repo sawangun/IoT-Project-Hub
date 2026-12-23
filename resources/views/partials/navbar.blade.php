@@ -106,15 +106,16 @@
                     <kbd>Ctrl K</kbd>
                 </form>
 
-                {{-- IKON LOVE (PROYEK DISUKAI -> DATABASE SAVED PROJECTS) --}}
+                {{-- IKON LOVE (PROYEK DISUKAI -> DATABASE SAVED PROJECTS, TANPA BADGE MERAH) --}}
                 <a href="{{ Route::has('projects.saved') ? route('projects.saved') : url('/proyek-tersimpan') }}"
-                   class="gh-icon-btn nav-saved-link {{ request()->routeIs('projects.saved') ? 'active' : '' }}"
-                   title="Proyek Disimpan">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="{{ request()->routeIs('projects.saved') ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="2">
+                   class="gh-icon-btn nav-saved-link nav-love-link {{ request()->routeIs('projects.saved') ? 'active' : '' }}"
+                   title="Proyek Disimpan"
+                   aria-label="Proyek Disimpan">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="{{ request()->routeIs('projects.saved') ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="2">
                         <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
                     </svg>
-                    {{-- Total proyek tersimpan; diperbarui otomatis oleh public/js/project-save.js --}}
-                    <span class="nav-saved-badge" data-saved-total {{ ($navSavedCount ?? 0) > 0 ? '' : 'hidden' }}>{{ $navSavedCount ?? 0 }}</span>
+                    {{-- Disembunyikan agar tidak menampilkan badge merah, namun tetap dipertahankan untuk kompatibilitas project-save.js --}}
+                    <span data-saved-total hidden aria-hidden="true" style="display:none !important">{{ $navSavedCount ?? 0 }}</span>
                 </a>
 
                 @if(auth()->user()->role !== 'admin')
@@ -122,9 +123,9 @@
                         $navProfile = \App\Support\Waitlist::profileId();
                         $navUnread = $navProfile ? \Illuminate\Support\Facades\DB::table('notifications')->where('user_id', $navProfile)->where('is_read', false)->count() : 0;
                     @endphp
-                    <a href="{{ route('notifications.index') }}" class="gh-icon-btn nav-saved-link {{ request()->routeIs('notifications.*') ? 'active' : '' }}" title="Notifikasi" aria-label="Notifikasi, {{ $navUnread }} belum dibaca">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-                        @if($navUnread > 0)<span class="nav-saved-badge">{{ $navUnread }}</span>@endif
+                    <a href="{{ route('notifications.index') }}" class="gh-icon-btn nav-saved-link nav-bell-link {{ request()->routeIs('notifications.*') ? 'active' : '' }}" title="Notifikasi" aria-label="Notifikasi, {{ $navUnread }} belum dibaca">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+                        @if($navUnread > 0)<span class="nav-saved-badge nav-bell-badge">{{ $navUnread > 99 ? '99+' : $navUnread }}</span>@endif
                     </a>
                 @endif
 
