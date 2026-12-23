@@ -15,7 +15,12 @@ class BorrowingJourneyTest extends TestCase
     public function test_student_can_save_a_project_borrow_a_unit_collect_it_and_return_it(): void
     {
         Storage::fake('public');
+        DB::statement("ATTACH DATABASE ':memory:' AS hub_private");
         DB::unprepared('
+            CREATE TABLE hub_private.loan_files (
+                borrowing_id INTEGER PRIMARY KEY, identity_file TEXT NOT NULL, letter TEXT,
+                submitted_at TEXT DEFAULT CURRENT_TIMESTAMP
+            );
             CREATE TABLE profiles (id TEXT PRIMARY KEY, name TEXT, email TEXT, role TEXT, nim TEXT, phone TEXT, is_verified INTEGER);
             CREATE TABLE projects (id INTEGER PRIMARY KEY, title TEXT, description TEXT, difficulty TEXT, status TEXT, created_at TEXT, creator_id TEXT);
             CREATE TABLE hardware_units (id INTEGER PRIMARY KEY, project_id INTEGER, serial_code TEXT, condition TEXT, status TEXT);
@@ -45,6 +50,7 @@ class BorrowingJourneyTest extends TestCase
         $this->post('/peminjaman/ajukan/1', [
             'unit_id' => 3, 'activity_type' => 'riset', 'purpose' => 'Pengamatan kualitas udara',
             'due_date' => now()->addWeek()->toDateString(), 'agree' => 1,
+            'identity_file' => UploadedFile::fake()->image('ktm.jpg'),
         ])->assertRedirect(route('borrow.ticket', 1));
         $this->get('/peminjaman/1/tiket')->assertOk()->assertSee('menunggu pemeriksaan');
         $this->actingAs($admin)->post('/admin/borrowing-approval/1/approve')->assertRedirect();

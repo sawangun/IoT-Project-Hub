@@ -207,6 +207,7 @@ class UserPortalController extends Controller
         $profileId = $this->profileId();
         abort_unless($profileId, 403, 'Profil akun kampus belum terhubung.');
         abort_unless(Schema::hasTable('borrowings') && Schema::hasTable('hardware_units'), 503, 'Fitur peminjaman belum tersedia.');
+        \\App\\Support\\LoanFiles::assertStorageReady();
         abort_unless(DB::table('projects')->where('id', $project)->where('status', 'published')->exists(), 404);
         $data = $request->validate([
             'unit_id' => ['required', 'integer'],
@@ -253,6 +254,7 @@ class UserPortalController extends Controller
     {
         $profileId = $this->profileId();
         abort_unless($profileId && Schema::hasTable('borrowings'), 403);
+        \\App\\Support\\LoanFiles::assertStorageReady();
         $loan = DB::table('borrowings as b')
             ->join('hardware_units as hu', 'hu.id', '=', 'b.unit_id')
             ->join('projects as p', 'p.id', '=', 'hu.project_id')
@@ -267,6 +269,7 @@ class UserPortalController extends Controller
 
     public function documents(Request $request, int $borrowing): RedirectResponse
     {
+        \\App\\Support\\LoanFiles::assertStorageReady();
         DB::transaction(function () use ($request, $borrowing) {
             $loan = DB::table('borrowings')->where('id',$borrowing)->where('user_id',$this->profileId())
                 ->where('status','pending')->lockForUpdate()->first();
