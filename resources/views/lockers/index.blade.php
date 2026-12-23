@@ -399,6 +399,15 @@
             border-radius: 20px;
         }
     }
+
+    /* Sawangun Responsive Polish */
+    @media (max-width: 1024px) {
+        .lkm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    }
+    @media (max-width: 640px) {
+        .lkm-grid { grid-template-columns: 1fr !important; }
+    }
+
 </style>
 
 @php

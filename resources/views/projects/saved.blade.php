@@ -561,6 +561,13 @@
             width: 150px;
         }
     }
+
+    /* Sawangun Responsive Polish */
+    @media (max-width: 640px) {
+        .sv-actions, .sv-card-actions { flex-wrap: wrap !important; gap: 8px !important; }
+        .sv-card-actions > a, .sv-card-actions > button { width: 100% !important; justify-content: center !important; }
+    }
+
 </style>
 
 <div class="sp-wrapper">

@@ -1463,6 +1463,13 @@
             border-radius: 22px;
         }
     }
+
+    /* Sawangun Responsive Polish */
+    @media (max-width: 640px) {
+        .pdt-actions, .pdt-hero-actions, .pdt-cta-group { flex-direction: column !important; align-items: stretch !important; }
+        .pdt-actions > a, .pdt-actions > button, .pdt-hero-actions > a, .pdt-hero-actions > button { width: 100% !important; justify-content: center !important; }
+    }
+
 </style>
 
 <div class="pdt-shell">

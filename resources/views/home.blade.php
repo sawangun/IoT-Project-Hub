@@ -878,6 +878,13 @@
             border-radius: 24px;
         }
     }
+
+    /* Sawangun Responsive Polish */
+    @media (max-width: 640px) {
+        .hm-hero-actions, .hm-cta-actions { flex-direction: column !important; align-items: stretch !important; }
+        .hm-hero-actions > a, .hm-cta-actions > a { width: 100% !important; justify-content: center !important; }
+    }
+
 </style>
 
 <div class="hm-shell">

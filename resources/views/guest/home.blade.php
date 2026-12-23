@@ -234,7 +234,14 @@
             .gh-ai-chat-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 18px; border-top: 1px solid #E2E8F0; font-size: 12px; color: #64748B; background: #FFFFFF; }
             .gh-ai-lock { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #1D4ED8; }
             @media (max-width: 900px) { .gh-ai-grid { grid-template-columns: 1fr; gap: 28px; } }
-        </style>
+        
+    /* Sawangun Responsive Polish */
+    @media (max-width: 640px) {
+        .gh-hero-actions, .gh-actions { flex-direction: column !important; align-items: stretch !important; }
+        .gh-hero-actions > a, .gh-actions > a { width: 100% !important; justify-content: center !important; }
+    }
+
+</style>
         <div class="gh-container">
             <div class="gh-ai-grid">
                 <div class="gh-ai-copy">

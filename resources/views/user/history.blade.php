@@ -624,6 +624,13 @@
         .hp-card-right { align-items: flex-start; text-align: left; width: 100%; }
         .hp-search-input input { width: 140px; }
     }
+
+    /* Sawangun Responsive Polish */
+    @media (max-width: 640px) {
+        .uh-tabs, .uh-actions, .uh-card-foot { flex-wrap: wrap !important; gap: 8px !important; }
+        .uh-card-foot > a, .uh-card-foot > button { width: 100% !important; justify-content: center !important; }
+    }
+
 </style>
 
 <div class="hp-wrapper">

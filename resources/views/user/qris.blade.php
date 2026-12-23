@@ -452,6 +452,13 @@
             gap: 4px;
         }
     }
+
+    /* Sawangun Responsive Polish */
+    @media (max-width: 640px) {
+        .qr-actions { flex-direction: column !important; align-items: stretch !important; }
+        .qr-actions > a, .qr-actions > button { width: 100% !important; justify-content: center !important; }
+    }
+
 </style>
 
 @php

@@ -898,7 +898,7 @@
                 </form>
 
                 <p class="reg-login-line" style="margin-bottom:10px">Atau daftar cepat dengan akun pribadi</p>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <div class="rg-inline-two">
                     <a href="{{ route('google.redirect') }}" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;border:1px solid #dbe3ef;border-radius:12px;text-decoration:none;color:inherit;font-weight:700">
                         <img src="{{ asset('logo/google.png') }}" alt="" width="20" height="20" style="object-fit:contain">Google (email pribadi)
                     </a>

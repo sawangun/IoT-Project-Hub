@@ -899,7 +899,14 @@
                 grid-template-columns: 1fr;
             }
         }
-    </style>
+    
+    /* Sawangun Responsive Polish */
+    @media (max-width: 640px) {
+        .pr-filter-bar, .pr-actions, .pr-hero-actions { flex-wrap: wrap !important; gap: 8px !important; }
+        .pr-hero-actions > a, .pr-hero-actions > button { width: 100% !important; justify-content: center !important; }
+    }
+
+</style>
 @endpush
 
 @section('content')

@@ -564,6 +564,13 @@
             grid-template-columns: 1fr;
         }
     }
+
+    /* Sawangun Responsive Polish */
+    @media (max-width: 640px) {
+        .lst-actions, .tk-actions { flex-direction: column !important; align-items: stretch !important; }
+        .lst-actions > a, .lst-actions > button, .tk-actions > a, .tk-actions > button { width: 100% !important; justify-content: center !important; }
+    }
+
 </style>
 
 <div class="lst-shell">

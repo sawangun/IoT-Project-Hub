@@ -460,11 +460,6 @@
 
     function setAddressFormVisible(visible) {
         addressFormBox.hidden = !visible;
-
-        addressFormBox.querySelectorAll('[data-address-field]').forEach(field => {
-            field.disabled = !visible;
-        });
-
         byId('btnShowAddressForm').hidden = visible;
         addressError.hidden = true;
         if (visible) byId('addrLabel').focus();

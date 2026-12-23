@@ -594,6 +594,16 @@
             grid-template-columns: 1fr;
         }
     }
+
+    /* Sawangun Responsive Polish */
+    @media (max-width: 1024px) {
+        .ba-grid, .ba-layout { grid-template-columns: 1fr !important; }
+    }
+    @media (max-width: 640px) {
+        .ba-actions, .ba-btn-row { flex-direction: column !important; align-items: stretch !important; }
+        .ba-actions > *, .ba-btn-row > * { width: 100% !important; justify-content: center !important; }
+    }
+
 </style>
 
 <div class="la-wrapper">

@@ -671,6 +671,13 @@
             min-height: 220px;
         }
     }
+
+    /* Sawangun Responsive Polish */
+    @media (max-width: 640px) {
+        .ret-cam-actions, .ret-actions, .ret-footer-actions { flex-direction: column !important; align-items: stretch !important; }
+        .ret-cam-actions > button, .ret-actions > button, .ret-actions > a { width: 100% !important; justify-content: center !important; }
+    }
+
 </style>
 
 <div class="ret-shell">

@@ -723,6 +723,17 @@
         .bp-unit-footer { flex-direction: column; align-items: stretch; }
         .bp-unit-search input { width: 150px; }
     }
+
+    /* Sawangun Responsive Polish */
+    @media (max-width: 1024px) {
+        .bi-grid, .bi-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    }
+    @media (max-width: 640px) {
+        .bi-stats { grid-template-columns: 1fr !important; }
+        .bi-card-actions, .bi-actions, .bi-tabs { flex-wrap: wrap !important; gap: 8px !important; }
+        .bi-card-actions > a, .bi-card-actions > button { flex: 1 1 100% !important; justify-content: center !important; }
+    }
+
 </style>
 
 <div class="bp-wrapper">

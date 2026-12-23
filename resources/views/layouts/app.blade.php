@@ -31,6 +31,7 @@
     @if(request()->routeIs('checkout.index'))
         <link rel="stylesheet" href="{{ asset('css/checkout-sawangun.css') }}?v=1">
     @endif
+    @include('partials.sawangun-responsive-ui')
 </head>
 <body>
     @unless(request()->routeIs('login', 'register', 'user.complete'))

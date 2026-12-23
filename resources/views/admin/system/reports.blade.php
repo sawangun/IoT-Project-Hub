@@ -24,7 +24,7 @@
         </div><p>Kompartemen tersedia dari seluruh loker.</p>
     </section>
 </div>
-<section class="panel" style="padding:24px"><h2>Rincian penjualan komponen</h2><table class="table"><thead><tr><th>Komponen</th><th>Jumlah terjual</th></tr></thead><tbody>
+<section class="panel" style="padding:24px"><h2>Rincian penjualan komponen</h2><div class="table-wrap"><table class="table"><thead><tr><th>Komponen</th><th>Jumlah terjual</th></tr></thead><tbody>
 @forelse($popularComponents as $item)<tr><td>{{ $item->name }}</td><td>{{ $item->quantity }}</td></tr>@empty<tr><td colspan="2">Belum ada transaksi komponen.</td></tr>@endforelse
-</tbody></table></section>
+</tbody></table></div></section>
 @endsection

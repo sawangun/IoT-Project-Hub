@@ -1382,7 +1382,14 @@
             .catalog-cards-grid > *, .catalog-features-grid > * { min-width: 0; }
             .catalog-page-wrapper button, .catalog-page-wrapper a { -webkit-tap-highlight-color: transparent; }
         }
-    </style>
+    
+    /* Sawangun Responsive Polish */
+    @media (max-width: 640px) {
+        .cat-card-actions, .cat-actions, .cat-toolbar { flex-wrap: wrap !important; gap: 8px !important; }
+        .cat-card-actions > a, .cat-card-actions > button { width: 100% !important; justify-content: center !important; }
+    }
+
+</style>
 @endpush
 
 @section('content')
