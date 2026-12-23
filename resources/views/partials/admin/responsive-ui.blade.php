@@ -1076,3 +1076,58 @@
     }
 })();
 </script>
+
+<style id="sawangun-admin-ui-polish-layer">
+    .admin-topbar-unified {
+        transition: box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .admin-topbar-unified.is-scrolled {
+        background: rgba(255, 255, 255, 0.94) !important;
+        backdrop-filter: saturate(180%) blur(12px);
+        -webkit-backdrop-filter: saturate(180%) blur(12px);
+        box-shadow: 0 10px 26px -18px rgba(15, 23, 42, 0.25) !important;
+    }
+    .sw-btn-loading {
+        position: relative !important;
+        pointer-events: none !important;
+        opacity: 0.85 !important;
+    }
+    .sw-btn-loading::after {
+        content: "";
+        width: 13px;
+        height: 13px;
+        margin-left: 7px;
+        border: 2px solid currentColor;
+        border-right-color: transparent;
+        border-radius: 999px;
+        display: inline-block;
+        vertical-align: middle;
+        animation: sw-adm-spin 0.65s linear infinite;
+    }
+    @keyframes sw-adm-spin {
+        to { transform: rotate(360deg); }
+    }
+    .sw-scroll-top {
+        position: fixed;
+        right: 18px;
+        bottom: 20px;
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        border: 1px solid #CBD5E1;
+        background: rgba(255, 255, 255, 0.94);
+        color: #1D4ED8;
+        box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 950;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px) scale(0.94);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .sw-scroll-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+    .sw-scroll-top:hover { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
+</style>

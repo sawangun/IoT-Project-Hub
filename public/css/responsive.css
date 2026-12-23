@@ -223,42 +223,33 @@ button, input, select, textarea { min-width: 0; }
  .gh-navbar .gh-brand-icon { width:42px; height:42px; flex:0 0 42px; }
  .gh-navbar .gh-brand-text strong { font-size:15px; }
  .gh-navbar .gh-brand-text small { font-size:9px; }
- .gh-navbar .gh-nav-actions { display:flex; align-items:center; gap:5px; margin-left:auto; }
- .gh-navbar .gh-icon-btn { display:inline-flex; width:36px; height:36px; flex:0 0 36px; }
+ .gh-navbar .gh-nav-actions { display:flex; align-items:center; gap:8px; margin-left:auto; }
+ .gh-navbar .gh-icon-btn { display:inline-flex; width:34px; height:34px; flex:0 0 34px; }
  .gh-navbar .gh-profile-wrap { display:block; }
- .gh-navbar .gh-profile-trigger { display:inline-flex; align-items:center; justify-content:center; min-width:42px; min-height:42px; padding:4px; border-radius:13px; }
+ .gh-navbar .gh-profile-trigger { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; padding:2px; border-radius:999px; }
  .gh-navbar .gh-profile-avatar { width:32px; height:32px; }
  .gh-navbar .gh-profile-info { display:flex!important; }
  .gh-navbar .gh-profile-info strong { display:none; }
  .gh-navbar .gh-profile-info small { display:block; font-size:10px; font-weight:700; color:#475569; }
- .gh-navbar .gh-nav-toggle { display:inline-flex; width:42px; height:42px; flex:0 0 42px; border-radius:12px; }
+ .gh-navbar .gh-nav-toggle { display:inline-flex; width:36px; height:36px; flex:0 0 36px; border-radius:10px; }
  .gh-navbar.gh-nav-open .gh-nav-links { max-height:calc(100dvh - 82px); padding:10px 14px 16px; }
  .gh-profile-menu { right:0; width:min(250px,calc(100vw - 28px)); }
 }
 @media (max-width:380px) {
  .gh-navbar .gh-brand-text small { letter-spacing:.035em; }
- .gh-navbar .gh-nav-actions { gap:2px; }
- .gh-navbar .gh-icon-btn { width:32px; flex-basis:32px; }
- .gh-navbar .gh-profile-trigger { min-width:38px; }
- .gh-navbar .gh-nav-toggle { width:39px; flex-basis:39px; }
+ .gh-navbar .gh-nav-actions { gap:6px; }
+ .gh-navbar .gh-icon-btn { width:34px; flex-basis:34px; }
+ .gh-navbar .gh-profile-trigger { width:36px; min-width:36px; }
+ .gh-navbar .gh-nav-toggle { width:36px; flex-basis:36px; }
 }
-@media (max-width: 640px) {
-  .gh-navbar .gh-profile-info small { display: none; }
-  .gh-navbar .gh-profile-info::after {
-    content: "Profil";
-    display: inline-block;
-    color: #475569;
-    font-size: 10px;
-    font-weight: 700;
-  }
-}
+/* Redundant mobile "Profil" pseudo-label removed for clean icon alignment */
 
 /* Mobile profile control: keep the avatar/dropdown, remove the redundant text label. */
 @media (max-width: 640px) {
   .gh-navbar .gh-profile-info,
   .gh-navbar .gh-profile-info small,
   .gh-navbar .gh-profile-info strong { display: none !important; }
-  .gh-navbar .gh-profile-trigger { min-width: 42px; width: 42px; padding: 4px; }
+  .gh-navbar .gh-profile-trigger { min-width: 36px; width: 36px; padding: 2px; }
   .gh-navbar .gh-profile-avatar { display: grid; place-items: center; }
 }
 

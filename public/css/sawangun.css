@@ -26,7 +26,7 @@
     .gh-navbar .gh-nav-links > a, .gh-navbar .gh-dropdown-trigger {
         font-size:13px; padding:8px 14px; line-height:1.6;
     }
-    .gh-navbar .gh-nav-actions { gap:8px }
+    .gh-navbar .gh-nav-actions { gap:10px }
     .gh-navbar:has(.gh-profile-wrap) .gh-nav-links > a, .gh-navbar:has(.gh-profile-wrap) .gh-dropdown-trigger { padding-inline:9px }
     .gh-navbar .gh-nav-actions .gh-search-box { min-width:0 }
     .gh-navbar .gh-search-box input { min-width:0; width:clamp(52px,6.7vw,95px) }
@@ -52,7 +52,7 @@
 }
 @media (min-width:1025px) and (max-width:1199px) {
     .gh-navbar .gh-nav-links > a, .gh-navbar .gh-dropdown-trigger { padding-inline:8px; font-size:12px }
-    .gh-navbar .gh-nav-inner, .gh-navbar .gh-nav-actions { gap:6px }
+    .gh-navbar .gh-nav-inner, .gh-navbar .gh-nav-actions { gap:10px }
     .gh-navbar .gh-profile-info, .gh-navbar .gh-search-box kbd { display:none }
 }
 @media (max-width:640px) {

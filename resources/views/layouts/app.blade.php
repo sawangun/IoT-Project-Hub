@@ -14,8 +14,10 @@
         <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}?v=2">
     @endif
     <link rel="stylesheet" href="{{ asset('css/user-pages.css') }}?v=1">
-    <link rel="stylesheet" href="{{ asset('css/login.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/signup.css') }}">
+    @if (request()->routeIs('login', 'register', 'password.*', 'user.complete'))
+        <link rel="stylesheet" href="{{ asset('css/login.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/signup.css') }}">
+    @endif
     @if (request()->routeIs('projects.*'))
         <link rel="stylesheet" href="{{ asset('css/projects.css') }}">
     @endif
@@ -25,9 +27,9 @@
     <link rel="stylesheet" href="{{ asset('css/unified.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/stats.css') }}?v=1">
     @stack('styles')
-    <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/responsive.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/user-responsive.css') }}?v=1">
-    <link rel="stylesheet" href="{{ asset('css/sawangun.css') }}?v=5">
+    <link rel="stylesheet" href="{{ asset('css/sawangun.css') }}?v=6">
     @if(request()->routeIs('checkout.index'))
         <link rel="stylesheet" href="{{ asset('css/checkout-sawangun.css') }}?v=1">
     @endif
@@ -42,25 +44,11 @@
     @unless(request()->routeIs('login', 'register'))
         @include('partials.footer')
     @endunless
-    <!-- <script>
-      document.addEventListener('DOMContentLoaded', () => {
-          const toggle = document.querySelector('.nav-toggle');
-          const menu = document.querySelector('.nav-menu');
-          if (!toggle || !menu) return;
-          toggle.addEventListener('click', () => {
-              const open = menu.classList.toggle('is-open');
-              toggle.setAttribute('aria-expanded', String(open));
-          });
-          menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-              menu.classList.remove('is-open');
-              toggle.setAttribute('aria-expanded', 'false');
-          }));
-      });
-    </script> -->
 
     @auth
         <script src="{{ asset('js/project-save.js') }}?v=1" defer></script>
     @endauth
+    <script src="{{ asset('js/ui-polish.js') }}?v=1" defer></script>
 
     {{-- Dimuat terakhir agar aturan responsif, dropdown, kalender, upload, dan navbar selalu menang dari inline style halaman --}}
     @include('partials.sawangun-responsive-ui')

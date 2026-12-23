@@ -2139,3 +2139,117 @@
     }
 })();
 </script>
+
+<style id="sawangun-ui-polish-layer">
+    /* Sticky navbar glassmorphism */
+    .gh-navbar {
+        background: rgba(255, 255, 255, 0.88) !important;
+        backdrop-filter: saturate(180%) blur(14px);
+        -webkit-backdrop-filter: saturate(180%) blur(14px);
+        transition: box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+    .gh-navbar.is-scrolled {
+        background: rgba(255, 255, 255, 0.96) !important;
+        box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.28) !important;
+        border-bottom-color: #CBD5E1 !important;
+    }
+
+    /* Smooth card elevation on desktop hover */
+    @media (hover: hover) and (pointer: fine) {
+        .project-item-card,
+        .catalog-item-card,
+        .sp-card,
+        .bp-unit-card,
+        .hm-feat-card,
+        .lkm-card {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease !important;
+        }
+        .project-item-card:hover,
+        .catalog-item-card:hover,
+        .sp-card:hover,
+        .bp-unit-card:hover,
+        .hm-feat-card:hover,
+        .lkm-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 34px -18px rgba(15, 23, 42, 0.22) !important;
+            border-color: #BFDBFE !important;
+        }
+    }
+
+    /* Accessible focus-visible rings */
+    .gh-navbar a:focus-visible,
+    .gh-navbar button:focus-visible,
+    .sw-select-trigger:focus-visible,
+    .sw-date-trigger:focus-visible,
+    .sw-scroll-top:focus-visible,
+    .hub-btn-primary:focus-visible,
+    .la-submit-btn:focus-visible {
+        outline: 2px solid #2563EB;
+        outline-offset: 2px;
+    }
+
+    /* Anti double-submit loading spinner */
+    .sw-btn-loading {
+        position: relative !important;
+        pointer-events: none !important;
+        opacity: 0.85 !important;
+    }
+    .sw-btn-loading::after {
+        content: "";
+        width: 14px;
+        height: 14px;
+        margin-left: 8px;
+        border: 2px solid currentColor;
+        border-right-color: transparent;
+        border-radius: 999px;
+        display: inline-block;
+        vertical-align: middle;
+        animation: sw-spin 0.65s linear infinite;
+    }
+    @keyframes sw-spin {
+        to { transform: rotate(360deg); }
+    }
+
+    /* Floating scroll-to-top button */
+    .sw-scroll-top {
+        position: fixed;
+        right: 20px;
+        bottom: 22px;
+        width: 42px;
+        height: 42px;
+        border-radius: 999px;
+        border: 1px solid #CBD5E1;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: #1D4ED8;
+        box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.3);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 950;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px) scale(0.94);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .sw-scroll-top.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+    }
+    .sw-scroll-top:hover {
+        background: #2563EB;
+        border-color: #2563EB;
+        color: #FFFFFF;
+    }
+    @media (max-width: 640px) {
+        .sw-scroll-top {
+            right: 14px;
+            bottom: 16px;
+            width: 38px;
+            height: 38px;
+        }
+    }
+</style>

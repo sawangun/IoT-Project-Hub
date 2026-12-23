@@ -92,6 +92,7 @@
             });
         });
     </script>
+    <script src="{{ asset('js/ui-polish.js') }}?v=1" defer></script>
     @include('partials.admin.responsive-ui')
     @stack('scripts')
 </body>
