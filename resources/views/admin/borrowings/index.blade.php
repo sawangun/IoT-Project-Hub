@@ -49,9 +49,14 @@
                 @elseif($row['status'] === 'approved')
                     <form method="POST" action="{{ route('admin.borrowings.status',$row['id']) }}">@csrf @method('PATCH')<input type="hidden" name="status" value="active"><button class="br-action-approve" type="submit">Tandai dipinjam</button></form>
                 @elseif(in_array($row['status'], ['active','overdue']))
+                    @if(!empty($row['return_photo_path']))
+                        @php $proofUrl = \Illuminate\Support\Str::startsWith($row['return_photo_path'], ['http://', 'https://']) ? $row['return_photo_path'] : asset('storage/'.ltrim($row['return_photo_path'], '/')); @endphp
+                        <button type="button" class="br-action-approve" data-proof-url="{{ $proofUrl }}" data-proof-title="Bukti Pengembalian {{ $row['code'] }}" data-proof-time="{{ $row['return_photo_taken_at'] ? \Carbon\Carbon::parse($row['return_photo_taken_at'])->format('d M Y H:i:s') : 'Waktu tidak tersedia' }}">Lihat foto bukti</button>
+                    @endif
                     <form method="POST" action="{{ route('admin.borrowings.status',$row['id']) }}">@csrf @method('PATCH')<input type="hidden" name="status" value="returned"><button class="br-action-return" type="submit">Konfirmasi kembali</button></form>
                 @elseif($row['status'] === 'returned' && !empty($row['return_photo_path']))
-                    <a class="br-action-approve" target="_blank" rel="noopener" href="{{ asset('storage/'.$row['return_photo_path']) }}">Lihat foto bukti</a>
+                    @php $proofUrl = \Illuminate\Support\Str::startsWith($row['return_photo_path'], ['http://', 'https://']) ? $row['return_photo_path'] : asset('storage/'.ltrim($row['return_photo_path'], '/')); @endphp
+                    <button type="button" class="br-action-approve" data-proof-url="{{ $proofUrl }}" data-proof-title="Bukti Pengembalian {{ $row['code'] }}" data-proof-time="{{ $row['return_photo_taken_at'] ? \Carbon\Carbon::parse($row['return_photo_taken_at'])->format('d M Y H:i:s') : 'Waktu tidak tersedia' }}">Lihat foto bukti</button>
                     <small>{{ $row['return_photo_taken_at'] ? \Carbon\Carbon::parse($row['return_photo_taken_at'])->format('d M Y H:i:s') : 'Waktu tidak tersedia' }}</small>
                 @else
                     <span class="br-action-done">Selesai</span>
@@ -66,4 +71,69 @@
     </section>
     <p class="br-disclaimer">Data operasional tersimpan di database Supabase.</p>
 </div>
+
+<div id="brProofModal" class="br-proof-modal" hidden>
+    <div class="br-proof-backdrop" data-proof-close></div>
+    <div class="br-proof-dialog" role="dialog" aria-modal="true" aria-labelledby="brProofTitle">
+        <div class="br-proof-head">
+            <div>
+                <h3 id="brProofTitle">Bukti Pengembalian</h3>
+                <small id="brProofTime"></small>
+            </div>
+            <button type="button" class="br-proof-close" data-proof-close aria-label="Tutup">✕</button>
+        </div>
+        <div class="br-proof-body">
+            <img id="brProofImg" alt="Foto bukti pengembalian" hidden>
+            <div id="brProofError" class="br-proof-error" hidden>
+                <strong>Foto bukti tidak ditemukan di server</strong>
+                <p>File gambar tidak tersedia di penyimpanan lokal server (pada hosting container seperti Render, file di <code>storage/app/public</code> terhapus otomatis saat server restart/deploy ulang).</p>
+            </div>
+        </div>
+        <div class="br-proof-foot">
+            <a id="brProofOpenTab" class="br-secondary" target="_blank" rel="noopener" href="#">Buka di tab baru</a>
+            <button type="button" class="br-primary" data-proof-close>Tutup</button>
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const modal = document.getElementById('brProofModal');
+    const img = document.getElementById('brProofImg');
+    const err = document.getElementById('brProofError');
+    const title = document.getElementById('brProofTitle');
+    const time = document.getElementById('brProofTime');
+    const openTab = document.getElementById('brProofOpenTab');
+    if (!modal || !img || !err) return;
+
+    function closeModal() {
+        modal.hidden = true;
+        img.hidden = true;
+        img.removeAttribute('src');
+        err.hidden = true;
+    }
+
+    document.addEventListener('click', function (e) {
+        const trigger = e.target.closest('[data-proof-url]');
+        if (trigger) {
+            const url = trigger.getAttribute('data-proof-url');
+            title.textContent = trigger.getAttribute('data-proof-title') || 'Bukti Pengembalian';
+            time.textContent = 'Diambil: ' + (trigger.getAttribute('data-proof-time') || '—');
+            openTab.href = url;
+            img.hidden = true;
+            err.hidden = true;
+            modal.hidden = false;
+            img.onload = function () { img.hidden = false; err.hidden = true; };
+            img.onerror = function () { img.hidden = true; err.hidden = false; };
+            img.src = url;
+            return;
+        }
+        if (e.target.closest('[data-proof-close]')) {
+            closeModal();
+        }
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) closeModal();
+    });
+});
+</script>
 @endsection

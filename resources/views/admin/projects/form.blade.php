@@ -3,6 +3,93 @@
 @section('title', ($mode === 'edit' ? 'Edit Proyek' : 'Tambah Proyek Baru').' | Sawangun IoT Hub')
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/admin-projects.css') }}?v=2">
+<style>
+    .pm-ktm-upload {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        padding: 14px;
+        border-radius: 14px;
+        background: #F8FAFC;
+        border: 1.5px dashed #CBD5E1;
+        transition: border-color 0.2s ease, background 0.2s ease;
+        margin-top: 4px;
+    }
+    .pm-ktm-upload:hover,
+    .pm-ktm-upload:focus-within {
+        border-color: #2563EB;
+        background: #EFF6FF;
+    }
+    .pm-ktm-upload-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #0F172A;
+    }
+    .pm-ktm-badge {
+        font-size: 10.5px;
+        font-weight: 800;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #E2E8F0;
+        color: #475569;
+        white-space: nowrap;
+    }
+    .pm-ktm-file-input {
+        width: 100%;
+        font-size: 12px;
+        color: #334155;
+        background: #FFFFFF;
+        border: 1px solid #CBD5E1;
+        border-radius: 10px;
+        padding: 7px 9px;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+    .pm-ktm-file-input::file-selector-button {
+        margin-right: 10px;
+        padding: 6px 12px;
+        border: 0;
+        border-radius: 8px;
+        background: #2563EB;
+        color: #FFFFFF;
+        font-weight: 700;
+        font-size: 11.5px;
+        cursor: pointer;
+        transition: background 0.15s ease;
+    }
+    .pm-ktm-file-input::file-selector-button:hover {
+        background: #1D4ED8;
+    }
+    .pm-ktm-upload-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .pm-ktm-upload-foot small {
+        margin: 0 !important;
+        font-size: 11.5px;
+        color: #64748B;
+    }
+    .pm-ktm-clear {
+        border: 1px solid #FECACA;
+        background: #FEF2F2;
+        color: #B91C1C;
+        font-size: 11.5px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    .pm-ktm-clear:hover {
+        background: #FEE2E2;
+    }
+</style>
 @endpush
 
 @section('content')
@@ -38,20 +125,16 @@ DHT22 DATA → ESP32 GPIO 4">{{ old('wiring_guide', $project['wiring_guide'] ?? 
                 <div class="pm-publish-options"><label class="pm-publish-option"><input type="radio" name="status" value="draft" @checked(old('status', $project['status'] ?? 'draft') === 'draft')><span><b>Simpan sebagai draft</b><small>Belum ditampilkan sebagai proyek terbit.</small></span></label><label class="pm-publish-option"><input type="radio" name="status" value="published" @checked(old('status', $project['status'] ?? '') === 'published')><span><b>Publikasikan proyek</b><small>Tandai proyek sebagai siap ditampilkan di katalog.</small></span></label></div>
             </section>
         </div>
-        <aside class="pm-form-aside"><section class="pm-form-card pm-preview-card"><div class="pm-form-section-title"><div><h2>Pratinjau kartu</h2><p>Gambaran sederhana tampilan proyek.</p></div></div><div class="pm-preview-art"><span>⌘</span><small>SAWANGUN / IOT</small></div><div class="pm-preview-copy"><span class="pm-preview-category">{{ old('category', $project['category'] ?? 'Kategori proyek') }}</span><h3>{{ old('title', $project['title'] ?? 'Nama proyek akan tampil di sini') }}</h3><p>{{ old('description', $project['description'] ?? 'Deskripsi singkat membantu pengunjung memahami proyek ini.') }}</p></div><div class="pm-field full"><span>Upload gambar proyek (opsional)</span>
-            <div class="sw-upload-zone" data-sw-upload>
-                <input class="sw-upload-native" type="file" name="image_file" id="project-image-file" accept="image/jpeg,image/png,image/webp">
-                <div class="sw-upload-empty">
-                    <span class="sw-upload-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
-                    <div class="sw-upload-copy">
-                        <span class="sw-upload-title"><strong>Pilih gambar</strong> atau seret ke sini</span>
-                        <span class="sw-upload-hint">JPG, PNG, atau WEBP · Maks. 5 MB</span>
-                    </div>
-                </div>
-                <div class="sw-upload-meta">
-                    <img class="sw-upload-thumb" data-sw-thumb alt="Pratinjau gambar proyek">
-                    <div class="sw-upload-fileinfo"><span class="sw-upload-filename" data-sw-filename></span><span class="sw-upload-filesize" data-sw-filesize></span></div>
-                    <button type="button" class="sw-upload-clear" data-sw-clear>Hapus</button>
+        <aside class="pm-form-aside"><section class="pm-form-card pm-preview-card"><div class="pm-form-section-title"><div><h2>Pratinjau kartu</h2><p>Gambaran sederhana tampilan proyek.</p></div></div><div class="pm-preview-art"><span>⌘</span><small>SAWANGUN / IOT</small></div><div class="pm-preview-copy"><span class="pm-preview-category">{{ old('category', $project['category'] ?? 'Kategori proyek') }}</span><h3>{{ old('title', $project['title'] ?? 'Nama proyek akan tampil di sini') }}</h3><p>{{ old('description', $project['description'] ?? 'Deskripsi singkat membantu pengunjung memahami proyek ini.') }}</p></div><div class="pm-field full">
+            <div class="pm-ktm-upload">
+                <label for="project-image-file" class="pm-ktm-upload-head">
+                    <span>Upload gambar proyek</span>
+                    <span class="pm-ktm-badge">Opsional</span>
+                </label>
+                <input class="pm-ktm-file-input" type="file" name="image_file" id="project-image-file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+                <div class="pm-ktm-upload-foot">
+                    <small>Format JPG, PNG, atau WEBP · Maks. 5 MB</small>
+                    <button type="button" class="pm-ktm-clear" id="project-image-clear" hidden>Hapus gambar</button>
                 </div>
             </div>
             <small>Gambar akan tersimpan di server project, tidak perlu link eksternal.</small></div>
@@ -68,13 +151,27 @@ DHT22 DATA → ESP32 GPIO 4">{{ old('wiring_guide', $project['wiring_guide'] ?? 
 document.addEventListener('DOMContentLoaded', function () {
     const input = document.getElementById('project-image-file');
     const preview = document.getElementById('project-image-preview');
+    const clearBtn = document.getElementById('project-image-clear');
     if (!input || !preview) return;
-    input.addEventListener('change', function () {
+    function syncPreview() {
         const file = input.files && input.files[0];
-        if (!file) { preview.hidden = true; preview.removeAttribute('src'); return; }
+        if (!file) {
+            preview.hidden = true;
+            preview.removeAttribute('src');
+            if (clearBtn) clearBtn.hidden = true;
+            return;
+        }
         preview.src = URL.createObjectURL(file);
         preview.hidden = false;
-    });
+        if (clearBtn) clearBtn.hidden = false;
+    }
+    input.addEventListener('change', syncPreview);
+    if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+            input.value = '';
+            syncPreview();
+        });
+    }
 });
 </script>
 @endpush
