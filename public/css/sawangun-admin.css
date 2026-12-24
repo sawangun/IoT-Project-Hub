@@ -579,3 +579,396 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* ==========================================================================
+   Sawangun Admin UI/UX Polish v2 — Filters, Custom Select, Settings & Profile
+   ========================================================================== */
+
+/* A. Guarantee .br-steps never overlaps on mobile & .br-filter-button never squishes */
+.admin-body .br-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+.admin-body .br-steps > div {
+    grid-column: auto !important;
+}
+.admin-body .br-filter-button {
+    height: auto !important;
+    min-height: 42px !important;
+    padding: 10px 16px !important;
+    flex: 0 0 auto !important;
+    font-size: 13px !important;
+}
+
+/* B. Admin Projects Filter Panel — remove double borders & fix truncation */
+.admin-body .pm-filter-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 14px;
+}
+.admin-body .pm-filter-panel > label:not(.pm-filter-search) {
+    height: auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    min-width: 170px;
+    flex: 1 1 170px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #475569;
+}
+.admin-body .pm-filter-panel .pm-filter-search {
+    flex: 2 1 220px;
+    min-height: 42px;
+    height: auto;
+}
+.admin-body .pm-filter-submit,
+.admin-body .pm-reset {
+    min-height: 42px;
+    height: auto;
+    padding: 9px 16px;
+    font-size: 13px;
+}
+
+/* C. Admin Projects Form — fix 04 Publikasi radio alignment & empty preview img */
+.admin-body .pm-publish-option {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    padding: 14px !important;
+}
+.admin-body .pm-publish-option input[type="radio"] {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    min-height: 18px !important;
+    flex: 0 0 18px !important;
+    margin: 2px 0 0 !important;
+    padding: 0 !important;
+}
+.admin-body .pm-preview-card img[src=""],
+.admin-body .pm-preview-card img:not([src]) {
+    display: none !important;
+}
+.admin-body .pm-preview-card input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    font-size: 12.5px;
+    cursor: pointer;
+}
+.admin-body .pm-preview-card input[type="file"]::file-selector-button {
+    padding: 7px 12px;
+    margin-right: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* D. Admin Inventory — Hardware Units inline table form & filters */
+.admin-body .inv-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+.admin-body .inv-filters > input {
+    flex: 2 1 200px;
+    min-height: 42px;
+    height: auto;
+}
+.admin-body .inv-filters > .sw-select {
+    flex: 1 1 170px;
+    min-width: 160px;
+}
+.admin-body .inv-filters > button,
+.admin-body .inv-filters > .inv-btn {
+    min-height: 42px;
+    padding: 9px 16px;
+    flex-shrink: 0;
+}
+.admin-body .inv-table td form {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0;
+}
+.admin-body .inv-table td form .sw-select {
+    width: auto !important;
+    min-width: 132px;
+    flex: 0 0 auto;
+}
+.admin-body .inv-table td form .sw-select-trigger {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+}
+.admin-body .inv-table td form .inv-btn {
+    min-height: 36px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* E. Admin Users — non-selectable pill tabs & clean filterbar */
+.admin-body .tabs > * {
+    user-select: none;
+    -webkit-user-select: none;
+}
+.admin-body .filterbar .sw-select {
+    width: 100%;
+}
+
+/* F. Admin Settings Page — fix chaos: tabs, toggles, broker/critical buttons, savebar */
+.admin-body .setting-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.admin-body .setting-tabs::-webkit-scrollbar {
+    display: none;
+}
+.admin-body .setting-tabs > * {
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.admin-body .setting-tabs > b {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+.admin-body .form-panel .toggle-row,
+.admin-body .form-panel .danger-zone {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.admin-body .form-panel .toggle-row b {
+    flex: 1 1 200px;
+    min-width: 0;
+    font-size: 13.5px;
+    line-height: 1.4;
+}
+.admin-body .form-panel .danger-zone > span {
+    flex: 1 1 100%;
+    margin: 2px 0 4px;
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+.admin-body .form-panel .toggle-row button,
+.admin-body .form-panel .danger-zone button {
+    float: none !important;
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 7px 16px;
+    font-size: 12.5px;
+    border-radius: 9px;
+}
+.admin-body .choice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.admin-body .choice button {
+    min-height: 38px;
+    padding: 8px 14px;
+    font-size: 12.5px;
+}
+.admin-body .broker button,
+.admin-body .settings-grid aside .panel > button {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+    min-height: 40px;
+    font-size: 13px;
+    text-align: center;
+}
+.admin-body .critical button {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 6px 0 14px;
+    min-height: 38px;
+    font-size: 12.5px;
+}
+.admin-body .critical button:last-child {
+    margin-bottom: 0;
+}
+.admin-body .savebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.35);
+    padding: 14px 18px;
+}
+.admin-body .savebar > span {
+    flex: 1 1 220px;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.45;
+}
+.admin-body .savebar > span small {
+    font-size: 12px;
+    margin-top: 2px;
+}
+.admin-body .savebar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 9px 16px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* G. Admin Profile Page — badge wrap & security footer overlap */
+.admin-body .hero-name h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.admin-body .hero-name h2 span {
+    white-space: nowrap;
+    font-size: 11px;
+    padding: 4px 10px;
+}
+.admin-body .security footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+}
+.admin-body .security footer button {
+    float: none !important;
+    min-height: 40px;
+    padding: 9px 16px;
+    font-size: 13px;
+}
+
+/* H. Mobile Overrides for v2 Fixes */
+@media (max-width: 760px) {
+    .admin-body .br-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+    .admin-body .pm-filter-panel {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .admin-body .pm-filter-panel > label:not(.pm-filter-search),
+    .admin-body .pm-filter-panel .pm-filter-search,
+    .admin-body .pm-filter-submit,
+    .admin-body .pm-reset {
+        width: 100%;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+    .admin-body .inv-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .admin-body .inv-filters > input,
+    .admin-body .inv-filters > .sw-select,
+    .admin-body .inv-filters > button,
+    .admin-body .inv-filters > .inv-btn {
+        width: 100%;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+    .admin-body .baycards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    /* Settings savebar: static on mobile so it never blocks 35% of viewport */
+    .admin-body .savebar {
+        position: static !important;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 16px;
+        margin-top: 20px;
+    }
+    .admin-body .savebar button {
+        width: 100%;
+        white-space: normal;
+    }
+    .admin-body .sys-title .actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .admin-body .sys-title .actions button {
+        width: 100%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+    .admin-body .sys-title .actions button.primary {
+        grid-column: 1 / -1;
+    }
+    .admin-body .profile-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .admin-body .advisor {
+        text-align: left;
+        width: 100%;
+        padding-top: 10px;
+        border-top: 1px solid #edf0f6;
+    }
+    .admin-body .security footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .admin-body .security footer button,
+    .admin-body .profile-form .right button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-body .br-steps {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+    .admin-body .sys-title .actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
