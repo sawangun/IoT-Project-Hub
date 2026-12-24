@@ -162,15 +162,420 @@
     .admin-body .admin-content :is(.table-responsive,.table-wrap,.workflow-table-wrap) table { min-width:620px }
 }
 
-.admin-body .admin-main,.admin-body .admin-content,.admin-body .locker-card {min-width:0}
-.admin-content :is(.br-table-wrap,.table-responsive,.workflow-table-wrap,.inv-table-wrap){max-width:100%;overflow-x:auto}
-.admin-content :is(.br-actions,.workflow-actions form,.locker-card form){flex-wrap:wrap;gap:8px}
-.admin-content .locker-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:16px}
-.admin-content .locker-card{height:auto;overflow-wrap:anywhere}
-.admin-content .locker-card form{margin:4px 0}
-.admin-content .br-table details{white-space:normal;min-width:190px;max-width:320px;overflow-wrap:anywhere}
-.admin-content .br-table summary{cursor:pointer;color:#1655c5}
-.admin-content .br-table details small{display:block}
-.admin-content .scan-page #pickup[hidden]{display:none}
-.admin-content .hub-page{margin:18px 0;padding:0}
-@media(max-width:640px){.admin-content :is(.br-heading,.inv-heading,.inv-panel-head,.workflow-heading){flex-wrap:wrap;gap:12px}.admin-content :is(.inv-filters,.br-filters){display:grid;grid-template-columns:minmax(0,1fr)}}
+/* ==========================================================================
+   Sawangun Admin UI/UX Polish — Responsive Buttons, Typography & Scroll Fix
+   ========================================================================== */
+
+/* 1. Smooth touch scrolling for all admin tables & horizontal bars */
+.admin-body :is(.table-responsive,.table-wrap,.inv-table-wrap,.br-table-wrap,.workflow-table-wrap,.setting-tabs,.tabs) {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 2. Composite search boxes (no double border, clean focus ring on wrapper) */
+.admin-body .br-filter-search,
+.admin-body .pm-filter-search {
+    min-height: 42px;
+    height: auto;
+    padding: 0 12px;
+    border: 1px solid #cbd5e6;
+    border-radius: 10px;
+    background: #fff;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.admin-body .br-filter-search:focus-within,
+.admin-body .pm-filter-search:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+.admin-body .br-filter-search input,
+.admin-body .pm-filter-search input {
+    font-size: 13.5px !important;
+    min-height: 0 !important;
+    padding: 8px 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* 3. Admin Borrowings — readable typography, step cards, metric spacing, action links */
+.admin-body .br-metrics article > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.admin-body .br-metrics small {
+    font-size: 11px;
+    line-height: 1.35;
+}
+.admin-body .br-metrics p {
+    font-size: 12px;
+    line-height: 1.45;
+}
+.admin-body .br-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+}
+.admin-body .br-steps > div {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.admin-body .br-steps > div span {
+    width: 28px;
+    height: 28px;
+    font-size: 11.5px;
+}
+.admin-body .br-steps b {
+    font-size: 13px;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+.admin-body .br-steps small {
+    font-size: 12px;
+    line-height: 1.45;
+    color: #64748b;
+}
+.admin-body .br-list-head p,
+.admin-body .br-workflow-title p {
+    font-size: 12.5px;
+}
+.admin-body .br-list-count,
+.admin-body .br-workflow-badge {
+    font-size: 11px;
+}
+.admin-body .br-table td,
+.admin-body .br-table th {
+    font-size: 12.5px;
+}
+.admin-body .br-table td > small,
+.admin-body .br-person small,
+.admin-body .br-table td:nth-child(3) small {
+    font-size: 11.5px;
+}
+.admin-body .br-code,
+.admin-body .br-person b,
+.admin-body .br-project-name {
+    font-size: 12.5px;
+}
+.admin-body .br-locker,
+.admin-body .br-state {
+    font-size: 11.5px;
+    padding: 5px 9px;
+}
+.admin-body .br-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+.admin-body .br-actions button,
+.admin-body .br-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 34px;
+    padding: 7px 11px;
+    border: 0;
+    border-radius: 8px;
+    font: 700 12px/1.2 'Plus Jakarta Sans', sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.admin-body .br-action-done {
+    font-size: 12px;
+}
+.admin-body .br-table-footer,
+.admin-body .br-disclaimer {
+    font-size: 12px;
+}
+
+/* 4. Admin Approvals / Workflow — centered non-underlined buttons & clean table actions */
+.admin-body .workflow-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font: 700 12.5px/1.25 'Plus Jakarta Sans', sans-serif;
+    text-decoration: none !important;
+    text-align: center;
+    white-space: nowrap;
+    box-sizing: border-box;
+    transition: background .15s ease, transform .12s ease, box-shadow .15s ease;
+}
+.admin-body .workflow-button.approve-button {
+    background: #2563eb;
+    color: #fff;
+    box-shadow: 0 4px 12px -4px rgba(37, 99, 235, 0.45);
+}
+.admin-body .workflow-button.approve-button:hover {
+    background: #1d4ed8;
+}
+.admin-body .workflow-button.reject-button {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+.admin-body .workflow-button.reject-button:hover {
+    background: #fee2e2;
+}
+.admin-body .workflow-actions {
+    min-width: 240px;
+}
+.admin-body .workflow-actions form {
+    display: inline-flex;
+    margin: 3px 6px 3px 0;
+    vertical-align: middle;
+}
+.admin-body .workflow-actions .workflow-button {
+    min-height: 36px;
+    padding: 8px 12px;
+    font-size: 12px;
+}
+.admin-body .workflow-actions a:not(.workflow-button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    margin: 3px 6px 3px 0;
+}
+.admin-body .workflow-stats small { font-size: 11px; }
+.admin-body .workflow-stats p { font-size: 12px; }
+.admin-body .workflow-card-heading p { font-size: 12.5px; }
+.admin-body .workflow-count { font-size: 11.5px; }
+.admin-body .workflow-table td strong { font-size: 13px; }
+.admin-body .workflow-table td small { font-size: 11.5px; }
+.admin-body .workflow-status { font-size: 11.5px; padding: 5px 10px; }
+.admin-body .workflow-issued,
+.admin-body .workflow-muted { font-size: 12px; }
+
+/* 5. Admin Users — back link, readable table & clean mobile buttons */
+.admin-body .detail-title > .detail-title-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    justify-content: flex-start;
+}
+.admin-body .detail-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    color: #1d4ed8;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .15s ease, border-color .15s ease;
+}
+.admin-body .detail-back-link:hover {
+    background: #dbeafe;
+    border-color: #93c5fd;
+}
+.admin-body .u-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12.5px;
+    padding: 9px 14px;
+    text-align: center;
+}
+.admin-body .u-stats small,
+.admin-body .u-stats span,
+.admin-body .u-stats em { font-size: 11.5px; }
+.admin-body .policy p,
+.admin-body .policy small,
+.admin-body .policy-cards span { font-size: 12px; }
+.admin-body .tabs > * { font-size: 12px; white-space: nowrap; }
+.admin-body .user-table { overflow: visible; }
+.admin-body .user-table .table-wrap { overflow-x: auto; border-radius: 16px 16px 0 0; }
+.admin-body .user-table td { font-size: 12.5px; }
+.admin-body .user-table td > small,
+.admin-body .person small,
+.admin-body .person em,
+.admin-body .user-table code,
+.admin-body .user-table footer { font-size: 11.5px; }
+.admin-body .hero-stats span { font-size: 11.5px; }
+.admin-body .hero-stats b { font-size: 14px; }
+
+/* 6. Admin Inventory & Smart Locker Controls */
+.admin-body .inv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+}
+.admin-body .inv-btn:disabled {
+    opacity: .42;
+    cursor: not-allowed;
+    filter: none;
+}
+.admin-body .inv-door-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    border-top: 1px solid #e2e8f0;
+}
+.admin-body .inv-door-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    flex: 1 1 200px;
+}
+.admin-body .inv-door-meta strong {
+    font-size: 13.5px;
+    color: #0f172a;
+}
+.admin-body .inv-door-state {
+    font-size: 12px;
+    font-weight: 600;
+}
+.admin-body .inv-door-state.is-online { color: #047857; }
+.admin-body .inv-door-state.is-offline { color: #b91c1c; }
+.admin-body .inv-door-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.admin-body .inv-door-actions form { margin: 0; }
+.admin-body .locker-card form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+}
+.admin-body .locker-card form select {
+    flex: 1 1 140px;
+    min-width: 0;
+}
+.admin-body .locker-card form button {
+    flex-shrink: 0;
+}
+
+/* 7. Mobile Responsive Admin Breakpoints */
+@media (max-width: 760px) {
+    .admin-body .br-page {
+        padding: 16px 4px 28px;
+    }
+    .admin-body .br-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .admin-body .br-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .admin-body .br-filters > label,
+    .admin-body .br-filters select,
+    .admin-body .br-filter-button {
+        width: 100%;
+    }
+    .admin-body .br-heading-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .admin-body .br-heading-actions a {
+        width: 100%;
+        text-align: center;
+        white-space: normal;
+    }
+    .admin-body .workflow-heading > .workflow-button {
+        width: 100%;
+    }
+    .admin-body .u-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        justify-content: stretch;
+    }
+    .admin-body .u-actions .btn {
+        width: 100%;
+    }
+    .admin-body .u-actions .btn.primary {
+        grid-column: 1 / -1;
+    }
+    .admin-body .policy {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .admin-body .policy-cards {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .admin-body .policy-cards span {
+        width: auto;
+    }
+    .admin-body .filterbar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .admin-body .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .admin-body .detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .admin-body .inv-door-actions {
+        width: 100%;
+    }
+    .admin-body .inv-door-actions form {
+        flex: 1 1 auto;
+    }
+    .admin-body .inv-door-actions .inv-btn {
+        width: 100%;
+    }
+    .admin-body .locker-card form button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-body .br-steps {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .admin-body .br-heading-actions,
+    .admin-body .u-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .admin-body .policy-cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

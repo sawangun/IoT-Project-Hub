@@ -718,22 +718,18 @@
 
     @media (max-width: 640px) {
         .bp-stats-grid { grid-template-columns: 1fr; }
-        .bp-loan-card { flex-direction: column; align-items: flex-start; }
-        .bp-loan-right { align-items: flex-start; width: 100%; }
+        .bp-panel-head { flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+        .bp-loan-card { flex-direction: column; align-items: stretch; gap: 14px; }
+        .bp-loan-dates { flex-direction: column; gap: 4px; }
+        .bp-loan-dates .bp-date-sep { display: none; }
+        .bp-loan-right { align-items: stretch; width: 100%; }
+        .bp-loan-right .bp-status-pill { align-self: flex-start; }
+        .bp-loan-right .bp-btn { width: 100%; justify-content: center; text-align: center; }
         .bp-unit-footer { flex-direction: column; align-items: stretch; }
-        .bp-unit-search input { width: 150px; }
+        .bp-unit-footer .bp-btn { width: 100%; justify-content: center; text-align: center; }
+        .bp-unit-search { width: 100%; }
+        .bp-unit-search input { width: 100%; }
     }
-
-    /* Sawangun Responsive Polish */
-    @media (max-width: 1024px) {
-        .bi-grid, .bi-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-    }
-    @media (max-width: 640px) {
-        .bi-stats { grid-template-columns: 1fr !important; }
-        .bi-card-actions, .bi-actions, .bi-tabs { flex-wrap: wrap !important; gap: 8px !important; }
-        .bi-card-actions > a, .bi-card-actions > button { flex: 1 1 100% !important; justify-content: center !important; }
-    }
-
 </style>
 
 <div class="bp-wrapper">
@@ -960,7 +956,7 @@
                                     </div>
                                     <div class="bp-loan-dates">
                                         <span>Mulai: {{ \Illuminate\Support\Carbon::parse($loan->start_date ?: $loan->created_at)->format('d M Y') }}</span>
-                                        <span>·</span>
+                                        <span class="bp-date-sep" aria-hidden="true">·</span>
                                         <span>Batas kembali: {{ \Illuminate\Support\Carbon::parse($loan->due_date)->format('d M Y') }}</span>
                                     </div>
                                 </div>
@@ -977,8 +973,6 @@
                                     <a class="bp-btn bp-btn-primary" href="{{ route('borrow.ticket', $loan->id) }}">
                                         Lihat Tiket & Kode Loker
                                     </a>
-                                @elseif(in_array($loan->status, ['active', 'overdue']) && !empty($loan->return_photo_path))
-                                    <strong>Menunggu pemeriksaan admin</strong>
                                 @elseif(in_array($loan->status, ['active', 'overdue']))
                                     <a class="bp-link" href="{{ route('borrow.ticket', $loan->id) }}">Detail &amp; perpanjang</a>
                                     <a class="bp-btn bp-btn-emerald" href="{{ route('borrow.return.form', $loan->id) }}">

@@ -386,13 +386,6 @@
             gap: 4px;
         }
     }
-
-    /* Sawangun Responsive Polish */
-    @media (max-width: 640px) {
-        .ps-actions { flex-direction: column !important; align-items: stretch !important; }
-        .ps-actions > a, .ps-actions > button { width: 100% !important; justify-content: center !important; }
-    }
-
 </style>
 
 @php
@@ -479,7 +472,7 @@
                     <p>Ini hanya ilustrasi metode pembayaran. Tidak ada kode QR aktif ataupun nomor rekening/Virtual Account sungguhan yang perlu dibayar.</p>
                 </div>
 
-                <form method="POST" action="{{ route('checkout.simulation.success', $purchase->id) }}" onsubmit="return confirm('Jalankan simulasi pembayaran berhasil? Tidak ada uang sungguhan yang diproses.');">
+                <form method="POST" action="{{ route('checkout.simulation.success', $purchase->id) }}" data-confirm="Jalankan simulasi pembayaran berhasil? Tidak ada uang sungguhan yang diproses." data-confirm-title="Simulasi Pembayaran" data-confirm-ok="Jalankan Simulasi">
                     @csrf
                     <button class="sim-btn-primary" type="submit">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>

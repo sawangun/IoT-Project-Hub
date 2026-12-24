@@ -636,10 +636,29 @@
         line-height: 1.55;
     }
 
+    .ret-grid > *,
+    .ret-stack,
+    .ret-card,
+    .ret-cam-frame {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .ret-cam-frame {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .ret-cam-frame video,
+    .ret-cam-frame img {
+        max-width: 100%;
+        max-height: 100%;
+    }
+
     /* Responsive */
     @media (max-width: 920px) {
         .ret-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
         }
 
         .ret-sidebar {
@@ -648,18 +667,22 @@
     }
 
     @media (max-width: 640px) {
-        .ret-hero {
-            padding: 24px 20px;
-            border-radius: 22px;
+        .ret-shell {
+            padding: 18px 14px 56px;
         }
 
-        .ret-card {
+        .ret-hero {
             padding: 22px 18px;
             border-radius: 20px;
         }
 
+        .ret-card {
+            padding: 20px 16px;
+            border-radius: 18px;
+        }
+
         .ret-options {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
         }
 
         .ret-actions {
@@ -667,17 +690,23 @@
             align-items: stretch;
         }
 
+        .ret-actions .ret-btn,
+        .ret-cam-controls .ret-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
         .ret-cam-frame {
-            min-height: 220px;
+            width: 100%;
+            min-height: 0;
+            aspect-ratio: 4 / 3;
+            border-radius: 14px;
+        }
+
+        .ret-cam-placeholder {
+            padding: 18px 14px;
         }
     }
-
-    /* Sawangun Responsive Polish */
-    @media (max-width: 640px) {
-        .ret-cam-actions, .ret-actions, .ret-footer-actions { flex-direction: column !important; align-items: stretch !important; }
-        .ret-cam-actions > button, .ret-actions > button, .ret-actions > a { width: 100% !important; justify-content: center !important; }
-    }
-
 </style>
 
 <div class="ret-shell">

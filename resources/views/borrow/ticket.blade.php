@@ -541,18 +541,44 @@
         background: #EFF6FF;
     }
 
+    .lst-flash {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 16px;
+        border-radius: 14px;
+        margin-bottom: 18px;
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.45;
+    }
+    .lst-flash.success {
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        color: #065f46;
+    }
+    .lst-flash.error {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+    }
+
     /* Responsive */
     @media (max-width: 920px) {
         .lst-ticket-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
         }
     }
 
     @media (max-width: 640px) {
+        .lst-shell {
+            padding: 18px 14px 56px;
+        }
+
         .lst-status-card,
         .lst-detail-card {
-            padding: 24px 20px;
-            border-radius: 22px;
+            padding: 22px 18px;
+            border-radius: 20px;
         }
 
         .lst-status-header {
@@ -561,16 +587,19 @@
         }
 
         .lst-specs-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .lst-btn-primary,
+        .lst-btn-outline,
+        .lst-actions-bar .lst-btn-outline,
+        .lst-actions-bar .lst-btn-primary {
+            width: 100%;
+            justify-content: center;
+            text-align: center;
+            box-sizing: border-box;
         }
     }
-
-    /* Sawangun Responsive Polish */
-    @media (max-width: 640px) {
-        .lst-actions, .tk-actions { flex-direction: column !important; align-items: stretch !important; }
-        .lst-actions > a, .lst-actions > button, .tk-actions > a, .tk-actions > button { width: 100% !important; justify-content: center !important; }
-    }
-
 </style>
 
 <div class="lst-shell">
@@ -586,16 +615,6 @@
 
         {{-- 1. STATUS: PENDING --}}
         @if($loan->status === 'pending')
-            @if(!$hasDocuments)
-                <form method="post" enctype="multipart/form-data" action="{{ route('borrow.documents',$loan->id) }}">
-                    @csrf
-                    @if($errors->any())<p role="alert">{{ $errors->first() }}</p>@endif
-                    @include('partials.identity')
-                    <button class="gh-btn-primary">Kirim dokumen untuk diperiksa</button>
-                </form>
-            @else
-                <p>Dokumen sudah diterima. Menunggu pemeriksaan admin.</p>
-            @endif
             <section class="lst-status-card">
                 <div class="lst-status-header">
                     <div class="lst-status-ico amber" aria-hidden="true">
@@ -646,8 +665,6 @@
             </section>
 
         {{-- 3. STATUS: ACTIVE / OVERDUE --}}
-        @elseif(in_array($loan->status, ['active','overdue']) && !empty($loan->return_photo_path))
-            <section class="lst-status-card"><h2>Menunggu pemeriksaan admin</h2><p>Bukti pengembalian telah dikirim. Waktu penerimaan bukti akan digunakan sebagai waktu kembali.</p></section>
         @elseif(in_array($loan->status, ['active', 'overdue']))
             @php $isOverdue = $loan->status === 'overdue'; @endphp
             <section class="lst-status-card">

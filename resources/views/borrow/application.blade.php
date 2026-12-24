@@ -449,18 +449,26 @@
     .la-profile-row {
         display: flex;
         justify-content: space-between;
-        gap: 10px;
+        align-items: baseline;
+        gap: 12px;
         font-size: 0.84rem;
     }
 
     .la-profile-row span {
         color: var(--la-muted);
+        flex-shrink: 0;
+        white-space: nowrap;
+        overflow-wrap: normal;
+        word-break: normal;
     }
 
     .la-profile-row strong {
         color: var(--la-ink);
         font-weight: 700;
         text-align: right;
+        min-width: 0;
+        overflow-wrap: break-word;
+        word-break: break-word;
     }
 
     .la-link {
@@ -593,17 +601,53 @@
         .la-stepper {
             grid-template-columns: 1fr;
         }
-    }
 
-    /* Sawangun Responsive Polish */
-    @media (max-width: 1024px) {
-        .ba-grid, .ba-layout { grid-template-columns: 1fr !important; }
-    }
-    @media (max-width: 640px) {
-        .ba-actions, .ba-btn-row { flex-direction: column !important; align-items: stretch !important; }
-        .ba-actions > *, .ba-btn-row > * { width: 100% !important; justify-content: center !important; }
-    }
+        .la-profile-row {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+        }
 
+        .la-profile-row strong {
+            text-align: left;
+            font-size: 0.86rem;
+        }
+
+        .la-unit-option {
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .la-unit-left {
+            flex: 1 1 180px;
+            min-width: 0;
+        }
+
+        .la-unit-left strong,
+        .la-unit-code {
+            white-space: nowrap;
+            overflow-wrap: normal;
+        }
+
+        .la-unit-status {
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        .la-submit-row,
+        .la-actions {
+            flex-direction: column-reverse;
+            align-items: stretch;
+        }
+
+        .la-submit-row .la-btn,
+        .la-actions .la-btn,
+        .la-submit-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
 </style>
 
 <div class="la-wrapper">
@@ -651,7 +695,7 @@
     @endif
 
     {{-- FORM UTAMA --}}
-    <form enctype="multipart/form-data" method="POST" action="{{ route('borrow.submit', $projectData->id) }}" class="la-grid">
+    <form method="POST" action="{{ route('borrow.submit', $projectData->id) }}" class="la-grid">
         @csrf
 
         {{-- KOLOM KIRI: 3 LANGKAH ISIAN --}}
@@ -794,7 +838,6 @@
                 </ol>
             </section>
 
-            @include('partials.identity')
             <label class="la-agree-box">
                 <input type="checkbox" name="agree" value="1" @checked(old('agree')) required>
                 <span>Saya menyetujui ketentuan peminjaman dan bersedia menjaga keutuhan komponen serta mengembalikan perangkat tepat waktu.</span>

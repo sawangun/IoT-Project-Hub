@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 @section('title', 'Persetujuan Peminjaman | IoT Project Hub')
 @push('styles')
-<link rel="stylesheet" href="{{ asset('css/admin-workflow.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('css/admin-workflow.css') }}?v=2">
 @endpush
 @section('content')
 <div class="approval-borrowings-page">
@@ -54,13 +54,9 @@
                             <td><span class="workflow-status {{ strtolower($request->status) }}">{{ ucfirst($request->status) }}</span></td>
                             <td class="workflow-actions">
                                 @if($request->status === 'pending')
-                                    @if($request->submitted)
-                                        <a href="{{ route('admin.document',[$request->id,'identity_file']) }}" target="_blank" rel="noopener">Periksa identitas</a>
-                                        @if($request->has_letter)<a href="{{ route('admin.document',[$request->id,'letter']) }}" target="_blank" rel="noopener">Surat pengantar</a>@endif
-                                    <form method="POST" action="{{ route('admin.approvals.borrowings.approve', $request->id) }}">@csrf<button class="workflow-button approve-button" type="submit" onclick="return confirm('Setujui pengajuan ini dan terbitkan QR?')">✓ Setujui &amp; Terbitkan QR</button></form>
-                                    @else<small>Menunggu dokumen di halaman tiket</small>@endif
-                                    <form method="POST" action="{{ route('admin.approvals.borrowings.reject', $request->id) }}">@csrf<button class="workflow-button reject-button" type="submit" onclick="return confirm('Tolak pengajuan ini?')">Tolak</button></form>
-                                @elseif($request->status === 'approved')
+                                    <form method="POST" action="{{ route('admin.approvals.borrowings.approve', $request->id) }}" data-confirm="Setujui pengajuan ini dan terbitkan tiket QR?" data-confirm-title="Setujui Peminjaman" data-confirm-ok="Setujui &amp; Terbitkan QR">@csrf<button class="workflow-button approve-button" type="submit">✓ Setujui &amp; Terbitkan QR</button></form>
+                                    <form method="POST" action="{{ route('admin.approvals.borrowings.reject', $request->id) }}" data-confirm="Tolak pengajuan peminjaman ini?" data-confirm-title="Tolak Pengajuan" data-confirm-ok="Ya, Tolak" data-confirm-danger="1">@csrf<button class="workflow-button reject-button" type="submit">Tolak</button></form>
+                                @elseif($request->qr_token)
                                     <span class="workflow-issued">✓ QR diterbitkan</span>
                                 @else
                                     <span class="workflow-muted">Tidak ada tindakan</span>

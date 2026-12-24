@@ -1,0 +1,148 @@
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+#include <ESP32Servo.h>
+#include <WiFi.h>
+#include <WiFiClientSecure.h>
+#include <HTTPClient.h>
+#include <ArduinoJson.h>   // v7
+
+// ====== ISI BAGIAN INI ======
+const char* WIFI_SSID   = "NAMA_WIFI";          // wajib 2,4 GHz
+const char* WIFI_PASS   = "PASSWORD_WIFI";
+const char* BASE_URL    = "https://iot-project-hub.onrender.com";
+const char* LOCKER_CODE = "A-01"; // lockers.code di web
+const char* DEVICE_KEY  = "f6d02ff372ec49a08b25e5c89dd623cd1ead8e4807c64beb8149097e6a6c5f8e";
+
+// === HARDWARE ===
+Servo kunciServo;
+const int SERVO_PIN = 18;
+const int SUDUT_TUTUP = 30;
+const int SUDUT_BUKA = 80;
+LiquidCrystal_I2C lcd(0x27, 16, 2);             // ganti 0x3F jika perlu
+const int SDA_PIN = 21, SCL_PIN = 22;
+const int PIN_LED_HIJAU = 25, PIN_LED_KUNING = 26, PIN_LED_MERAH = 27;
+
+const unsigned long JEDA_POLL = 2000;
+const unsigned long BATAS_PUTUS = 15000;        // putus selama ini -> kunci
+
+String status = "tersedia";                     // tersedia | menunggu | dipinjam
+bool terbuka = false;
+bool modeManual = false;                        // true = abaikan server (uji Serial)
+unsigned long pollTerakhir = 0, suksesTerakhir = 0, pesanSampai = 0;
+String lcdLama = "";
+
+void tampilkanLCD(const String& a, const String& b) {
+  if (a + "|" + b == lcdLama) return;           // hindari kedip
+  lcdLama = a + "|" + b;
+  lcd.clear();
+  lcd.setCursor(0, 0); lcd.print(a);
+  lcd.setCursor(0, 1); lcd.print(b);
+}
+
+void perbaruiLED() {
+  digitalWrite(PIN_LED_HIJAU,  status == "tersedia");
+  digitalWrite(PIN_LED_KUNING, status == "menunggu");
+  digitalWrite(PIN_LED_MERAH,  status == "dipinjam");
+}
+
+void perbaruiLCD() {
+  if (pesanSampai && millis() < pesanSampai) return;
+  pesanSampai = 0;
+  if (terbuka)                    tampilkanLCD("Loker terbuka,", status == "dipinjam" ? "ambil proyek" : "mode admin");
+  else if (status == "menunggu")  tampilkanLCD("Menunggu buka", "Ada peminjaman");
+  else if (status == "dipinjam")  tampilkanLCD("Sedang dipinjam", "Loker terkunci");
+  else                            tampilkanLCD("Loker tersedia", "Siap dipinjam");
+}
+
+void aturPintu(bool buka) {
+  if (buka == terbuka) return;
+  terbuka = buka;
+  kunciServo.write(buka ? SUDUT_BUKA : SUDUT_TUTUP);
+  Serial.println(buka ? "Servo: BUKA" : "Servo: TUTUP");
+  pesanSampai = 0;
+  if (!buka) {
+    tampilkanLCD("Loker tertutup,", "selamat tinggal!");
+    pesanSampai = millis() + 3000;
+  }
+}
+
+void tanyaServer() {
+  WiFiClient biasa;
+  WiFiClientSecure aman;
+  aman.setInsecure();   // cukup untuk prototipe; produksi: pakai setCACert()
+  HTTPClient http;
+  http.setTimeout(5000);
+
+  String url = String(BASE_URL) + "/perangkat/loker/" + LOCKER_CODE;
+  bool ok = url.startsWith("https") ? http.begin(aman, url) : http.begin(biasa, url);
+  if (!ok) return;
+  http.addHeader("X-Device-Key", DEVICE_KEY);
+  http.addHeader("Accept", "application/json");
+
+  int kode = http.GET();
+  JsonDocument doc;
+  if (kode == 200 && !deserializeJson(doc, http.getString())) {
+    suksesTerakhir = millis();
+    status = doc["status"] | "tersedia";
+    aturPintu(String(doc["door"] | "closed") == "open");
+  } else {
+    Serial.printf("Server gagal, kode HTTP: %d\n", kode);
+  }
+  http.end();
+}
+
+void bacaSerial() {
+  if (!Serial.available()) return;
+  String cmd = Serial.readStringUntil('\n');
+  cmd.trim();
+  cmd.toLowerCase();
+
+  if (cmd == "auto") { modeManual = false; suksesTerakhir = millis(); Serial.println("Mode: AUTO"); return; }
+  if (cmd == "buka" || cmd == "tutup") { modeManual = true; aturPintu(cmd == "buka"); }
+  else if (cmd == "tersedia" || cmd == "menunggu" || cmd == "dipinjam") {
+    modeManual = true; status = cmd; aturPintu(cmd == "dipinjam");
+  } else return;
+  Serial.println("Mode: MANUAL (ketik 'auto' untuk ikut server)");
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(PIN_LED_HIJAU, OUTPUT);
+  pinMode(PIN_LED_KUNING, OUTPUT);
+  pinMode(PIN_LED_MERAH, OUTPUT);
+
+  Wire.begin(SDA_PIN, SCL_PIN);
+  lcd.init();
+  lcd.backlight();
+
+  kunciServo.setPeriodHertz(50);
+  kunciServo.attach(SERVO_PIN, 500, 2400);
+  kunciServo.write(SUDUT_TUTUP);
+
+  tampilkanLCD("Menghubungkan", "WiFi...");
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
+}
+
+void loop() {
+  bacaSerial();
+  unsigned long now = millis();
+
+  if (!modeManual && now - pollTerakhir >= JEDA_POLL) {
+    if (WiFi.status() == WL_CONNECTED) tanyaServer();
+    else { Serial.println("WiFi belum terhubung"); WiFi.reconnect(); }
+    pollTerakhir = millis();
+  }
+
+  bool putus = !modeManual && (suksesTerakhir == 0 || millis() - suksesTerakhir > BATAS_PUTUS);
+  if (putus) {
+    aturPintu(false);                            // gagal aman: terkunci
+    if (!pesanSampai || millis() >= pesanSampai) tampilkanLCD("Server terputus", "Loker terkunci");
+    digitalWrite(PIN_LED_HIJAU, LOW);
+    digitalWrite(PIN_LED_KUNING, (millis() / 500) % 2);
+    digitalWrite(PIN_LED_MERAH, LOW);
+  } else {
+    perbaruiLED();
+    perbaruiLCD();
+  }
+}

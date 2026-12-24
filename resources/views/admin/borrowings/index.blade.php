@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 @section('title', 'Manajemen Peminjaman | Sawangun IoT Hub')
 @push('styles')
-<link rel="stylesheet" href="{{ asset('css/admin-borrowings.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('css/admin-borrowings.css') }}?v=2">
 @endpush
 @section('content')
 <div class="br-page">
@@ -44,23 +44,12 @@
             <td><span class="br-state {{ $row['status'] }}">{{ ['pending'=>'Menunggu','approved'=>'Siap diambil','active'=>'Sedang dipinjam','overdue'=>'Terlambat','returned'=>'Dikembalikan','rejected'=>'Ditolak'][$row['status']] ?? ucfirst($row['status']) }}</span></td>
             <td><div class="br-actions">
                 @if($row['status'] === 'pending')
-                    <a href="{{ route('admin.approvals.borrowings') }}">Periksa pengajuan</a>
+                    <form method="POST" action="{{ route('admin.approvals.borrowings.approve',$row['id']) }}">@csrf<button class="br-action-approve" type="submit">Setujui & terbitkan QR</button></form>
+                    <form method="POST" action="{{ route('admin.approvals.borrowings.reject',$row['id']) }}">@csrf<button class="br-action-reject" type="submit" title="Tolak">Tolak</button></form>
                 @elseif($row['status'] === 'approved')
-                    <a href="{{ route('admin.qr.show') }}">Pindai QR</a>
+                    <form method="POST" action="{{ route('admin.borrowings.status',$row['id']) }}">@csrf @method('PATCH')<input type="hidden" name="status" value="active"><button class="br-action-approve" type="submit">Tandai dipinjam</button></form>
                 @elseif(in_array($row['status'], ['active','overdue']))
-                    @if($row['return_photo_path'])
-                        <a href="{{ asset('storage/'.$row['return_photo_path']) }}" target="_blank" rel="noopener">Lihat foto</a>
-                        <small>{{ $row['return_condition'] }} · {{ $row['return_notes'] }}</small>
-                        <form method="POST" action="{{ route('admin.borrowings.status',$row['id']) }}">
-                            @csrf @method('PATCH')
-                            <input type="hidden" name="status" value="returned">
-                            <select required name="condition" aria-label="Hasil pemeriksaan">
-                                <option value="">Hasil pemeriksaan</option>
-                                <option value="baik">Baik</option><option value="perlu_perbaikan">Perlu perbaikan</option><option value="rusak">Rusak</option>
-                            </select>
-                            <button class="br-action-return">Konfirmasi kembali</button>
-                        </form>
-                    @else <small>Menunggu bukti pengembalian</small> @endif
+                    <form method="POST" action="{{ route('admin.borrowings.status',$row['id']) }}">@csrf @method('PATCH')<input type="hidden" name="status" value="returned"><button class="br-action-return" type="submit">Konfirmasi kembali</button></form>
                 @elseif($row['status'] === 'returned' && !empty($row['return_photo_path']))
                     <a class="br-action-approve" target="_blank" rel="noopener" href="{{ asset('storage/'.$row['return_photo_path']) }}">Lihat foto bukti</a>
                     <small>{{ $row['return_photo_taken_at'] ? \Carbon\Carbon::parse($row['return_photo_taken_at'])->format('d M Y H:i:s') : 'Waktu tidak tersedia' }}</small>

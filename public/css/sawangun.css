@@ -26,7 +26,7 @@
     .gh-navbar .gh-nav-links > a, .gh-navbar .gh-dropdown-trigger {
         font-size:13px; padding:8px 14px; line-height:1.6;
     }
-    .gh-navbar .gh-nav-actions { gap:10px }
+    .gh-navbar .gh-nav-actions { gap:8px }
     .gh-navbar:has(.gh-profile-wrap) .gh-nav-links > a, .gh-navbar:has(.gh-profile-wrap) .gh-dropdown-trigger { padding-inline:9px }
     .gh-navbar .gh-nav-actions .gh-search-box { min-width:0 }
     .gh-navbar .gh-search-box input { min-width:0; width:clamp(52px,6.7vw,95px) }
@@ -52,7 +52,7 @@
 }
 @media (min-width:1025px) and (max-width:1199px) {
     .gh-navbar .gh-nav-links > a, .gh-navbar .gh-dropdown-trigger { padding-inline:8px; font-size:12px }
-    .gh-navbar .gh-nav-inner, .gh-navbar .gh-nav-actions { gap:10px }
+    .gh-navbar .gh-nav-inner, .gh-navbar .gh-nav-actions { gap:6px }
     .gh-navbar .gh-profile-info, .gh-navbar .gh-search-box kbd { display:none }
 }
 @media (max-width:640px) {
@@ -166,30 +166,174 @@
     .chk-wrap .chk-grid,.pdt-shell .pdt-grid,.sp-wrapper .sp-grid { grid-template-columns:minmax(0,1fr) }
 }
 
+/* ==========================================================================
+   Sawangun User UI/UX Polish — Navbar Badges, Hero Mobile, Buttons & Scroll
+   ========================================================================== */
 
-/* Navbar desktop full-width alignment from the teammate's Sawangun frontend. */
-@media (min-width:1025px) {
-    .gh-navbar .gh-nav-inner {
-        max-width:none;
-        margin-inline:0;
-        padding-inline:clamp(24px,3.2vw,56px);
-        gap:20px;
+/* 1. Consistent Navbar Icon Buttons & Compact Notification/Saved Badges */
+.gh-icon-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #334155;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+.gh-icon-btn:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+}
+.gh-icon-btn .nav-saved-badge,
+.nav-saved-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+    pointer-events: none;
+}
+
+/* 2. Projects Catalog — Smooth Hidden-Scrollbar Category Pills */
+.category-pills-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.category-pills-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+/* 3. Smooth Touch Scrolling for Tables & Code Blocks */
+.pdt-wrap :is(.pdt-table-wrap, pre),
+.chk-wrap .chk-items-list,
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 4. Mobile Responsive Refinements (Guest Home, Navbar, Buttons, AI Chat) */
+@media (max-width: 640px) {
+    .gh-icon-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
     }
-    .gh-navbar .gh-nav-links {
-        flex:1 1 auto;
-        justify-content:center;
-        gap:6px;
+    .gh-icon-btn svg {
+        width: 18px;
+        height: 18px;
     }
-    .gh-navbar .gh-nav-actions {
-        flex:0 0 auto;
-        margin-left:0;
+
+    /* Guest Hero Locker Card — stop squished badges & top/bottom clipping */
+    .gh-hero-card {
+        overflow: visible;
+        padding: 18px 16px;
+        border-radius: 22px;
+    }
+    .gh-hero-card-top {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+    .gh-live-tag {
+        align-self: flex-start;
+    }
+    .gh-qr-badge,
+    .gh-loadcell-badge {
+        position: static !important;
+        margin: 0 !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 14px;
+    }
+    .gh-loadcell-badge {
+        margin-top: 12px !important;
+    }
+
+    /* Uniform full-width centered CTA buttons on mobile */
+    .gh-hero-actions,
+    .gh-ai-actions,
+    .gh-cta-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        width: 100%;
+    }
+    .gh-hero-actions > a,
+    .gh-hero-actions > button,
+    .gh-ai-actions > a,
+    .gh-ai-actions > button,
+    .gh-cta-actions > a,
+    .gh-cta-actions > button {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    /* Clean mobile heading scale */
+    .gh-hero-title,
+    .bp-hero-copy h1,
+    .hp-hero-copy h1,
+    .sp-hero-copy h1 {
+        font-size: clamp(1.55rem, 6.5vw, 2.05rem);
+        line-height: 1.18;
+    }
+
+    /* Notifications page mobile header & button balance */
+    .nt-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .nt-head button,
+    .nt-head a {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
     }
 }
-@media (min-width:1400px) {
-    .gh-navbar .gh-nav-links { gap:12px; }
-    .gh-navbar .gh-nav-links > a,
-    .gh-navbar .gh-dropdown-trigger,
-    .gh-navbar:has(.gh-profile-wrap) .gh-nav-links > a,
-    .gh-navbar:has(.gh-profile-wrap) .gh-dropdown-trigger { padding-inline:14px; }
-    .gh-navbar .gh-nav-actions { gap:12px; }
+
+@media (max-width: 900px) {
+    /* Ensure AI Chat never locks page scroll on mobile */
+    .ai-page .ai-shell {
+        height: auto;
+        min-height: 520px;
+        max-height: none;
+        overflow: visible;
+    }
+    .ai-page .ai-messages {
+        max-height: 58vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
 }

@@ -18,6 +18,8 @@ body.admin-body{font-size:14px;line-height:1.55;background:var(--page)}
 .admin-body .admin-content :is(button,a):disabled{opacity:.55;cursor:not-allowed}
 /* Formulir */
 .admin-body .admin-content :is(input:not([type=checkbox],[type=radio],[type=file],[type=hidden],[type=range]),select,textarea){font:inherit;min-height:42px;max-width:100%;padding:9px 12px;border:1px solid #cbd5e6;border-radius:10px;background:#fff;color:var(--ink)}
+.admin-body .admin-content :is(.br-filter-search,.pm-filter-search,.topbar-search,.br-top-search) input{min-height:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.admin-body .admin-content :is(.br-filter-search,.pm-filter-search,.topbar-search,.br-top-search) input:focus{border:0;box-shadow:none}
 .admin-body .admin-content textarea{min-height:104px}
 .admin-body .admin-content label{font-weight:600}
 .admin-body .admin-content :is(input,select,textarea):focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(33,87,217,.16);outline:none}

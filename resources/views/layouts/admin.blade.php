@@ -11,8 +11,8 @@
     <link rel="stylesheet" href="{{ asset('css/admin-dashboard.css') }}?v=1">
     @stack('styles')
     <link rel="stylesheet" href="{{ asset('css/admin-responsive.css') }}?v=2">
-    <link rel="stylesheet" href="{{ asset('css/admin-polish.css') }}?v=1">
-    <link rel="stylesheet" href="{{ asset('css/admin-refresh.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/admin-polish.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/admin-refresh.css') }}?v=5">
     <link rel="stylesheet" href="{{ asset('css/admin-nav.css') }}?v=1">
     <script>
         try { if (localStorage.getItem('adminSidebarCollapsed') === '1') document.documentElement.classList.add('sidebar-collapsed'); } catch (e) {}
@@ -92,8 +92,7 @@
             });
         });
     </script>
-    <script src="{{ asset('js/ui-polish.js') }}?v=1" defer></script>
-    @include('partials.admin.responsive-ui')
+    @include('partials.ui-dialog')
     @stack('scripts')
 </body>
 </html>

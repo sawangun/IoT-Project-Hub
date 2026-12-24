@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 @section('title','Manajemen Pengguna | Sawangun IoT Hub')
-@push('styles')<link rel="stylesheet" href="{{ asset('css/admin-users.css') }}?v=1">@endpush
+@push('styles')<link rel="stylesheet" href="{{ asset('css/admin-users.css') }}?v=3">@endpush
 @section('content')
 <section class="u-head"><div><p class="u-kicker">OTORISASI & KEAMANAN <b>•</b> Sistem Manajemen Terpadu</p><h1>Manajemen Pengguna & Otorisasi<br>Akses Lab</h1><p>Kelola data mahasiswa peneliti, dosen pembimbing, izin akses RFID/QR Smart Locker, dan verifikasi status bebas kompen secara terpusat.</p></div><div class="u-actions"><button class="btn ghost">⇧ Impor SIAKAD</button><button class="btn ghost">⇩ Ekspor Kredensial</button><a class="btn primary" href="{{ route('admin.users.create') }}">♙ Tambah Pengguna</a></div></section>
 <section class="u-stats"><article><small>TOTAL TERDAFTAR</small><strong>{{ $totalUsers }}</strong><span>Profil Supabase terdaftar</span><em>Data akun tersinkron</em></article><article><small>AKTIVITAS RISET AKTIF</small><strong>{{ $researchProjects }}</strong><span>Mahasiswa Sedang Riset</span><em>Proyek pending & published</em></article><article><small>AKSES LOCKER TERVERIFIKASI</small><strong>{{ $verifiedUsers }}</strong><span>RFID & SHA-256 Valid</span><em>Akun email terverifikasi</em></article><article class="danger"><small>KENDALA / KOMPEN</small><strong>{{ $overdueBorrowings }}</strong><span>Peminjaman melewati tenggat</span><em>Tersuspend · Review Kasus</em></article></section>
