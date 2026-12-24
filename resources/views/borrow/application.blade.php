@@ -648,6 +648,93 @@
             justify-content: center;
         }
     }
+
+    /* Dokumen Verifikasi Upload */
+    .la-upload-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 6px;
+    }
+
+    .la-upload-box {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 16px;
+        border-radius: 16px;
+        background: #F8FAFC;
+        border: 1.5px dashed #CBD5E1;
+        transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .la-upload-box:hover,
+    .la-upload-box:focus-within {
+        border-color: #2563EB;
+        background: #EFF6FF;
+    }
+
+    .la-upload-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #0F172A;
+    }
+
+    .la-upload-badge {
+        font-size: 10.5px;
+        font-weight: 800;
+        padding: 2px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+
+    .la-upload-badge.req {
+        background: #FEE2E2;
+        color: #B91C1C;
+    }
+
+    .la-upload-badge.opt {
+        background: #E2E8F0;
+        color: #475569;
+    }
+
+    .la-file-input {
+        width: 100%;
+        font-size: 12.5px;
+        color: #334155;
+        background: #FFFFFF;
+        border: 1px solid #CBD5E1;
+        border-radius: 10px;
+        padding: 8px 10px;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+    .la-file-input::file-selector-button {
+        margin-right: 10px;
+        padding: 6px 12px;
+        border: 0;
+        border-radius: 8px;
+        background: #2563EB;
+        color: #FFFFFF;
+        font-weight: 700;
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    .la-file-input::file-selector-button:hover {
+        background: #1D4ED8;
+    }
+
+    @media (max-width: 640px) {
+        .la-upload-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
 </style>
 
 <div class="la-wrapper">
@@ -671,7 +758,7 @@
 
     {{-- STEPPER 4 LANGKAH --}}
     <nav class="la-stepper" aria-label="Bagian formulir">
-        @foreach(['perangkat' => 'Detail perangkat', 'tujuan' => 'Tujuan riset', 'jadwal' => 'Jadwal', 'konfirmasi' => 'Konfirmasi'] as $target => $label)
+        @foreach(['perangkat' => 'Detail perangkat', 'tujuan' => 'Tujuan riset', 'jadwal' => 'Jadwal', 'dokumen' => 'Dokumen'] as $target => $label)
             <a href="#{{ $target }}" class="la-step-link {{ $loop->first ? 'active' : '' }}">
                 <span class="la-step-num">0{{ $loop->iteration }}</span>
                 <span>{{ $label }}</span>
@@ -695,7 +782,7 @@
     @endif
 
     {{-- FORM UTAMA --}}
-    <form method="POST" action="{{ route('borrow.submit', $projectData->id) }}" class="la-grid">
+    <form method="POST" action="{{ route('borrow.submit', $projectData->id) }}" enctype="multipart/form-data" class="la-grid">
         @csrf
 
         {{-- KOLOM KIRI: 3 LANGKAH ISIAN --}}
@@ -791,6 +878,42 @@
                        class="la-control">
 
                 <small class="la-helper-text">Maksimal durasi pengajuan 30 hari. Jadwal final mengikuti persetujuan pengelola lab.</small>
+            </section>
+
+            {{-- 04 · DOKUMEN VERIFIKASI --}}
+            <section id="dokumen" class="la-card">
+                <span class="la-kicker">04 · DOKUMEN VERIFIKASI LAB</span>
+                <h2>Unggah Identitas &amp; Surat Izin</h2>
+                <p class="la-project-desc">Lampiran kartu identitas wajib diunggah agar admin laboratorium dapat memverifikasi pengajuan peminjaman perangkat.</p>
+
+                <div class="la-upload-grid">
+                    <div class="la-upload-box">
+                        <label for="identity_file" class="la-upload-title">
+                            <span>Foto KTM / KTP</span>
+                            <span class="la-upload-badge req">Wajib</span>
+                        </label>
+                        <input id="identity_file"
+                               type="file"
+                               name="identity_file"
+                               accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                               required
+                               class="la-file-input">
+                        <small class="la-helper-text" style="margin:0;">Format JPG/PNG, ukuran maksimal 2 MB.</small>
+                    </div>
+
+                    <div class="la-upload-box">
+                        <label for="letter" class="la-upload-title">
+                            <span>Surat Izin / Pengantar</span>
+                            <span class="la-upload-badge opt">Opsional</span>
+                        </label>
+                        <input id="letter"
+                               type="file"
+                               name="letter"
+                               accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"
+                               class="la-file-input">
+                        <small class="la-helper-text" style="margin:0;">Format JPG/PNG/PDF, ukuran maksimal 3 MB.</small>
+                    </div>
+                </div>
             </section>
         </div>
 

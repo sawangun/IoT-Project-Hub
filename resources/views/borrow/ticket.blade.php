@@ -600,6 +600,91 @@
             box-sizing: border-box;
         }
     }
+
+    /* Dokumen Verifikasi di Status Pending */
+    .lst-doc-panel {
+        margin-top: 20px;
+        padding: 18px 20px;
+        border-radius: 16px;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+    }
+
+    .lst-doc-panel.done {
+        background: #ECFDF5;
+        border-color: #A7F3D0;
+        color: #065F46;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13.5px;
+        font-weight: 700;
+    }
+
+    .lst-doc-panel h3 {
+        font-size: 14.5px;
+        font-weight: 800;
+        color: #0F172A;
+        margin: 0 0 6px;
+    }
+
+    .lst-doc-panel p {
+        font-size: 13px;
+        color: #475569;
+        margin: 0 0 14px;
+    }
+
+    .lst-doc-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+
+    .lst-doc-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        background: #FFFFFF;
+        border: 1px solid #CBD5E1;
+        border-radius: 12px;
+        padding: 12px;
+    }
+
+    .lst-doc-field label {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #0F172A;
+    }
+
+    .lst-doc-field input[type="file"] {
+        font-size: 12px;
+        color: #334155;
+        width: 100%;
+    }
+
+    .lst-doc-field input[type="file"]::file-selector-button {
+        margin-right: 8px;
+        padding: 5px 10px;
+        border: 0;
+        border-radius: 7px;
+        background: #2563EB;
+        color: #FFFFFF;
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .lst-doc-field small {
+        font-size: 11.5px;
+        color: #64748B;
+    }
+
+    @media (max-width: 640px) {
+        .lst-doc-fields {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
 </style>
 
 <div class="lst-shell">
@@ -612,6 +697,27 @@
             <span>/</span>
             <span class="current">Status Pengajuan</span>
         </nav>
+
+        @if(session('success'))
+            <div class="lst-flash success">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>{{ session('success') }}</span>
+            </div>
+        @endif
+
+        @if(session('error'))
+            <div class="lst-flash error">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span>{{ session('error') }}</span>
+            </div>
+        @endif
+
+        @if($errors->any())
+            <div class="lst-flash error">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span>{{ $errors->first() }}</span>
+            </div>
+        @endif
 
         {{-- 1. STATUS: PENDING --}}
         @if($loan->status === 'pending')
@@ -637,6 +743,36 @@
                             <span class="lst-dot"></span>
                             <span>STATUS: MENUNGGU PERSETUJUAN ADMIN</span>
                         </div>
+
+                        @if(!empty($hasDocuments))
+                            <div class="lst-doc-panel done">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                <span>Dokumen identitas sudah diterima dan siap diperiksa admin laboratorium.</span>
+                            </div>
+                        @else
+                            <div class="lst-doc-panel">
+                                <h3>Lengkapi Dokumen Verifikasi</h3>
+                                <p>Unggah foto kartu identitas (KTM/KTP) agar pengajuan kamu bisa segera disetujui admin.</p>
+                                <form method="POST" action="{{ route('borrow.documents', $loan->id) }}" enctype="multipart/form-data">
+                                    @csrf
+                                    <div class="lst-doc-fields">
+                                        <div class="lst-doc-field">
+                                            <label for="ticket_identity_file">Foto KTM / KTP (Wajib)</label>
+                                            <input id="ticket_identity_file" type="file" name="identity_file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required>
+                                            <small>JPG/PNG, maks. 2 MB</small>
+                                        </div>
+                                        <div class="lst-doc-field">
+                                            <label for="ticket_letter">Surat Izin / Pengantar (Opsional)</label>
+                                            <input id="ticket_letter" type="file" name="letter" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf">
+                                            <small>JPG/PNG/PDF, maks. 3 MB</small>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="lst-btn-primary" style="border:0;cursor:pointer;">
+                                        <span>Unggah Dokumen Verifikasi</span>
+                                    </button>
+                                </form>
+                            </div>
+                        @endif
                     </div>
                 </div>
             </section>
