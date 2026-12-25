@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
     <link rel="stylesheet" href="{{ asset('css/user-responsive.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/sawangun.css') }}?v=4">
+    @include('partials.sawangun-responsive-ui')
 </head>
 <body>
     @unless(request()->routeIs('login', 'register'))
