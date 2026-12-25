@@ -116,7 +116,7 @@
                     <h2>Verifikasi dosen</h2>
                     @forelse($pending as $p)
                         <details class="sw-details-card">
-                            <summary>{{ $p->title }}</summary>
+                            <summary><span>{{ $p->title }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
                             <div class="sw-details-form">
                                 <p><strong>{{ $p->maker_name }}</strong> · {{ $p->category }}</p>
                                 <p>{{ $p->description }}</p>

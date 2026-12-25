@@ -2128,7 +2128,7 @@
 
     function initAll() {
         initUploadZones();
-        document.querySelectorAll('select').forEach(enhanceSelect);
+        // Custom select ditangani tunggal oleh partials/ui-dialog.blade.php agar tidak pernah double
         document.querySelectorAll('input[type="date"]').forEach(enhanceDateInput);
     }
 

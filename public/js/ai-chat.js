@@ -427,13 +427,26 @@
                 rename.setAttribute('aria-label', rename.title);
                 rename.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 17 3l4 4-13 13H4zM14 6l4 4"/></svg>';
                 rename.addEventListener('click', function () {
-                    var title = window.prompt('Judul percakapan (maksimal 80 karakter)', c.title);
-                    if (!title || !title.trim() || title.trim() === c.title) return;
-                    request('PATCH', cfg.base + '/percakapan/' + encodeURIComponent(c.id) + '/judul', {title: title.trim()}).then(function (res) {
-                        c.title = res.conversation.title;
-                        if (state.activeId === c.id) setTitle(c.title);
-                        renderHistory();
-                    }).catch(function (e) { setStatus('error', e.message); });
+                    var ask = window.swPrompt
+                        ? window.swPrompt({
+                            title: 'Ubah judul percakapan',
+                            message: 'Masukkan judul baru (maksimal 80 karakter).',
+                            defaultValue: c.title || '',
+                            placeholder: 'Contoh: Wiring ESP32 & DHT22',
+                            maxLength: 80,
+                            confirmText: 'Simpan Judul',
+                            cancelText: 'Batal'
+                        })
+                        : Promise.resolve(window.prompt('Judul percakapan (maksimal 80 karakter)', c.title));
+                    ask.then(function (title) {
+                        if (!title || !title.trim() || title.trim() === c.title) return;
+                        request('PATCH', cfg.base + '/percakapan/' + encodeURIComponent(c.id) + '/judul', {title: title.trim()}).then(function (res) {
+                            c.title = res.conversation.title;
+                            if (state.activeId === c.id) setTitle(c.title);
+                            renderHistory();
+                            if (window.swToast) window.swToast('Judul percakapan diperbarui.', 'success');
+                        }).catch(function (e) { setStatus('error', e.message); });
+                    });
                 });
                 actions.appendChild(rename);
 

@@ -622,7 +622,7 @@
         if (!itemContainer.querySelector('.chk-item-row')) {
             event.preventDefault();
             byId('catalogAddSelect').focus();
-            alert('Tambahkan minimal satu barang ke pesanan.');
+            (window.swAlert ? window.swAlert({ title: 'Pesanan masih kosong', message: 'Tambahkan minimal satu barang ke pesanan.', confirmText: 'Mengerti' }) : alert('Tambahkan minimal satu barang ke pesanan.'));
         }
     });
 
@@ -708,7 +708,7 @@
 
         if (event.target.closest('[data-remove-item]')) {
             if (itemContainer.querySelectorAll('.chk-item-row').length <= 1) {
-                alert('Minimal harus ada satu barang di dalam pesanan.');
+                (window.swAlert ? window.swAlert({ title: 'Tidak bisa dihapus', message: 'Minimal harus ada satu barang di dalam pesanan.', confirmText: 'Mengerti' }) : alert('Minimal harus ada satu barang di dalam pesanan.'));
                 return;
             }
             row.remove();

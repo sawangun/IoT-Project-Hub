@@ -6,9 +6,9 @@
 .hub-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start;gap:20px}
 .hub-card{border:1px solid #dce5f1;background:white;border-radius:18px;padding:clamp(16px,2.2vw,28px);margin-bottom:18px;box-shadow:0 6px 22px #17376908;min-width:0}
 .hub-page label,.hub-page summary{display:block;font-weight:650;margin:10px 0}
-.hub-page summary{cursor:pointer;display:list-item}
-.hub-page :is(input:not([type=checkbox]),select,textarea){display:block;width:100%;box-sizing:border-box;font:inherit;font-weight:400;color:#13294a;background:white;min-height:44px;border:1px solid #cbd7e6;border-radius:10px;padding:10px;margin:6px 0;min-width:0}
-.hub-page button{font:inherit;font-weight:700;background:#145cd0;color:white;padding:11px 16px;border-radius:10px;cursor:pointer;border:0}
+.hub-page details:not(.sw-details-card) > summary{cursor:pointer;display:list-item}
+.hub-page :is(input:not([type=checkbox]):not([type=file]):not(.sw-select-search):not(.sw-cd-input),select:not(.sw-select-native),textarea){display:block;width:100%;box-sizing:border-box;font:inherit;font-weight:400;color:#13294a;background:white;min-height:44px;border:1px solid #cbd7e6;border-radius:10px;padding:10px;margin:6px 0;min-width:0}
+.hub-page button:not([class^="sw-"]):not([class*=" sw-"]){font:inherit;font-weight:700;background:#145cd0;color:white;padding:11px 16px;border-radius:10px;cursor:pointer;border:0}
 .hub-page button.secondary{background:#eef5ff;color:#16499b}
 .hub-page [hidden]{display:none!important}
 .hub-page [role=alert]{color:#a61c30}
