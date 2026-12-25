@@ -63,12 +63,8 @@ class SmartLockerController extends Controller
         }
         $this->heartbeat($locker);
 
-        // Status peminjaman untuk LED & LCD di loker.
-        $loans = DB::table('borrowings')->where('locker_id', $locker->id)
-            ->whereIn('status', ['approved', 'active', 'overdue'])->pluck('status');
-        $status = $loans->contains('active') || $loans->contains('overdue')
-            ? 'dipinjam'
-            : ($loans->contains('approved') ? 'menunggu' : 'tersedia');
+        // Status untuk LED & LCD di loker.
+        $status = $this->ledStatus($locker);
 
         return response()->json([
             'door' => $door,
@@ -104,6 +100,28 @@ class SmartLockerController extends Controller
         }
 
         return response()->json(['door' => $door]);
+    }
+
+    /**
+     * tersedia = hijau, menunggu = kuning (diajukan/disetujui, belum diambil),
+     * dipinjam / nonaktif = merah.
+     */
+    private function ledStatus(object $locker): string
+    {
+        $loans = DB::table('borrowings')->where('locker_id', $locker->id)
+            ->whereIn('status', ['pending', 'approved', 'active', 'overdue'])->pluck('status');
+
+        if ($loans->contains('active') || $loans->contains('overdue')) return 'dipinjam';
+        if (in_array($locker->status, ['maintenance', 'offline'], true)) return 'nonaktif';
+        if ($loans->contains('approved') || $loans->contains('pending')) return 'menunggu';
+        if ($locker->status !== 'available') return 'nonaktif';
+
+        // Pengajuan pending belum punya locker_id: loker dialokasikan saat disetujui,
+        // urut kode. Jadi N pengajuan pending menandai N loker kosong pertama.
+        $pending = DB::table('borrowings')->where('status', 'pending')->whereNull('locker_id')->count();
+        $antrean = DB::table('lockers')->where('status', 'available')->where('code', '<', $locker->code)->count();
+
+        return $antrean < $pending ? 'menunggu' : 'tersedia';
     }
 
     private function heartbeat(object $locker, ?string $sensor = null): void
