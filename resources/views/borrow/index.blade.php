@@ -968,7 +968,7 @@
                                 </span>
 
                                 @if($loan->status === 'pending')
-                                    <a class="bp-link" href="{{ route('borrow.ticket', $loan->id) }}">Lihat detail pengajuan &rarr;</a>
+                                    <a class="bp-link sw-ico-link" href="{{ route('borrow.ticket', $loan->id) }}"><svg class="sw-ico-inline" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Lihat detail pengajuan</span></a>
                                 @elseif($loan->status === 'approved')
                                     <a class="bp-btn bp-btn-primary" href="{{ route('borrow.ticket', $loan->id) }}">
                                         Lihat Tiket & Kode Loker

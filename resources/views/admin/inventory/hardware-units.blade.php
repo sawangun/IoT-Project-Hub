@@ -6,7 +6,7 @@
     <div class="inv-breadcrumb">Admin Panel <b>/</b> <strong>Hardware Units</strong></div>
     @if(session('success'))<div class="inv-alert">✓ {{ session('success') }}</div>@endif
     @if($errors->any())<div class="inv-errors">@foreach($errors->all() as $error)<div>{{ $error }}</div>@endforeach</div>@endif
-    <section class="inv-heading"><div><p class="inv-eyebrow">INVENTORY / PHYSICAL DEVICES</p><h1>Hardware Units</h1><p>Daftarkan unit fisik untuk setiap proyek. Unit berstatus available akan muncul pada halaman pengajuan pengguna.</p></div><span class="inv-chip">Supabase Synced</span></section>
+    <section class="inv-heading"><div><p class="inv-eyebrow">INVENTORY / PHYSICAL DEVICES</p><h1>Hardware Units</h1><p>Daftarkan unit fisik untuk setiap proyek. Unit berstatus available akan muncul pada halaman pengajuan pengguna.</p></div><span class="inv-chip">Tersinkronisasi</span></section>
     <section class="inv-stats">
         <article><span>Total unit</span><strong>{{ $units->count() }}</strong><small>Hasil sesuai filter</small></article>
         <article><span>Tersedia</span><strong>{{ $units->where('status','available')->count() }}</strong><small class="green">Bisa diajukan</small></article>

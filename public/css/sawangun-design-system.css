@@ -546,3 +546,341 @@ table th,
         animation: none !important;
     }
 }
+
+/* === V2 POLISH EXTENSIONS === */
+
+/* 1. Inline SVG icon links (Eye, External-link, Chevron) */
+.sw-ico-link {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.35;
+}
+.sw-ico-inline,
+.sw-ico-pin {
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+/* 2. Active Navbar Pill Symmetry (Peminjaman dropdown & nav links) */
+.gh-navbar .gh-nav-links > a,
+.gh-navbar .gh-dropdown-trigger {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    white-space: nowrap;
+}
+.gh-navbar .gh-dropdown-trigger svg {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    transition: transform 0.2s ease;
+}
+.gh-navbar .gh-dropdown-trigger.active,
+.gh-navbar .gh-nav-links > a.active {
+    color: #ffffff !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+}
+.gh-navbar .gh-dropdown-trigger.active svg {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+    opacity: 0.95;
+}
+
+/* 3. Register Page — Symmetrical Google & GitHub Buttons */
+.reg-social-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0 12px;
+    color: #64748b;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+.reg-social-divider::before,
+.reg-social-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
+}
+.reg-social-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    margin-bottom: 16px;
+}
+.reg-social-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 10px 14px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+.reg-social-btn img {
+    width: 19px;
+    height: 19px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+.reg-social-btn:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+}
+@media (max-width: 420px) {
+    .reg-social-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* 4. Guest Footer — Clean 2-Column Layout */
+@media (min-width: 1025px) {
+    .gh-footer .gh-footer-grid.gh-container.is-guest {
+        grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr) !important;
+        gap: 48px !important;
+        align-items: start;
+    }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+    .gh-footer .gh-footer-grid.gh-container.is-guest {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) !important;
+        gap: 32px !important;
+    }
+}
+
+/* 5. AI Chat — Gemini-style Collapsible Desktop Sidebar */
+.ai-page .ai-sidebar-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #334155;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.ai-page .ai-sidebar-toggle:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+.ai-page .ai-sidebar-toggle svg {
+    width: 19px;
+    height: 19px;
+}
+@media (min-width: 901px) {
+    .ai-page .ai-shell {
+        transition: grid-template-columns 0.22s ease;
+    }
+    .ai-page .ai-shell.sidebar-collapsed {
+        grid-template-columns: 0px minmax(0, 1fr) !important;
+    }
+    .ai-page .ai-shell.sidebar-collapsed .ai-sidebar {
+        width: 0 !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+        border-right: 0 !important;
+        overflow: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+}
+
+/* 6. About Page — Proper Map-Pin SVG Styling */
+.ab-lab-loc {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+.ab-lab-loc .sw-ico-pin {
+    color: #2563eb;
+}
+.ab-cta-addr {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+.ab-cta-pin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    color: #93c5fd;
+    flex-shrink: 0;
+}
+
+/* 7. Catalog Trust / Feature Cards Polish */
+.catalog-features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+.catalog-features-grid .feature-mini-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    height: 100%;
+}
+.catalog-features-grid .feature-mini-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.12);
+    transform: translateY(-1px);
+}
+.catalog-features-grid .feature-mini-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.catalog-features-grid .feature-mini-card h4 {
+    margin: 0 0 4px 0 !important;
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    color: #0f172a !important;
+}
+.catalog-features-grid .feature-mini-card p {
+    margin: 0 !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    color: #64748b !important;
+}
+@media (max-width: 1024px) {
+    .catalog-features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 560px) {
+    .catalog-features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 8. "Menampilkan ... dari ..." Typography & Breathing Room */
+.results-counter-text,
+.projects-results-count,
+.br-table-footer,
+.locker-foot {
+    font-size: 13.5px !important;
+    line-height: 1.6 !important;
+    letter-spacing: 0.015em !important;
+    word-spacing: 0.08em !important;
+    color: #475569 !important;
+}
+.results-counter-text strong,
+.projects-results-count strong,
+.br-table-footer strong,
+.locker-foot strong {
+    color: #0f172a !important;
+    font-weight: 700 !important;
+    padding-inline: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 9. History Page — Refined Identity & Sync Status Strip */
+.hp-identity-bar.sw-identity-strip {
+    display: inline-flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 16px;
+    margin-top: 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.sw-id-user {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+.sw-id-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #dbeafe;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.sw-id-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+.sw-id-meta small {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 0.01em;
+}
+.sw-id-meta strong {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+}
+.sw-id-sep {
+    width: 1px;
+    height: 24px;
+    background: #e2e8f0;
+}
+.sw-sync-pill {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #047857 !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+}
+.sw-sync-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+@media (max-width: 560px) {
+    .hp-identity-bar.sw-identity-strip {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .sw-id-sep {
+        display: none;
+    }
+}

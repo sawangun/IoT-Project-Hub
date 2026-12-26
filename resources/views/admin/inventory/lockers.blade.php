@@ -3,7 +3,7 @@
 @push('styles')<link rel="stylesheet" href="{{ asset('css/admin-inventory.css') }}?v=1">@endpush
 @section('content')
 <div class="inv-page"><div class="inv-breadcrumb">Admin Panel <b>/</b> <strong>Smart Locker</strong></div>@if(session('success'))<div class="inv-alert">✓ {{ session('success') }}</div>@endif
-<section class="inv-heading"><div><p class="inv-eyebrow">INFRASTRUCTURE / HARDWARE</p><h1>Manajemen Smart Locker</h1><p>Pantau kondisi loker dan ubah status ketersediaannya dari satu halaman.</p></div><span class="inv-chip"><i></i> Supabase Synced</span></section>
+<section class="inv-heading"><div><p class="inv-eyebrow">INFRASTRUCTURE / HARDWARE</p><h1>Manajemen Smart Locker</h1><p>Pantau kondisi loker dan ubah status ketersediaannya dari satu halaman.</p></div><span class="inv-chip"><i></i> Tersinkronisasi</span></section>
 <section class="inv-stats"><article><span>Total loker</span><strong>{{ $all->count() }}</strong><small>Semua ruang penyimpanan</small></article><article><span>Tersedia</span><strong>{{ $all->where('status','available')->count() }}</strong><small class="green">Siap digunakan</small></article><article><span>Terisi / reservasi</span><strong>{{ $all->whereIn('status',['occupied'])->count() }}</strong><small class="blue">Sedang digunakan atau dipesan</small></article><article><span>Perlu pemeriksaan</span><strong>{{ $all->where('status','maintenance')->count() }}</strong><small class="red">Pemeliharaan</small></article></section>
 @php
 $doors = \Illuminate\Support\Facades\DB::table('lockers')->orderBy('code')->get()->keyBy('id');
@@ -15,5 +15,5 @@ $loans = \Illuminate\Support\Facades\DB::table('borrowings')->whereIn('status', 
 @if($doors->has($locker['id']))
     @include('admin.inventory._doors', ['d'=>$doors->get($locker['id'])])
 @endif
-</article>@empty<div class="inv-empty">Tidak ada locker yang sesuai dengan filter.</div>@endforelse</div><p class="inv-note">Status locker disimpan di Supabase; status perangkat fisik mengikuti sinkronisasi sensor/firmware.</p></section></div>
+</article>@empty<div class="inv-empty">Tidak ada locker yang sesuai dengan filter.</div>@endforelse</div><p class="inv-note">Status perangkat fisik mengikuti sinkronisasi sensor dan firmware loker.</p></section></div>
 @endsection

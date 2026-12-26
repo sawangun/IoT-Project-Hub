@@ -177,7 +177,7 @@
 </style>
 
 <footer class="gh-footer">
-    <div class="gh-container gh-footer-grid {{ auth()->check() ? 'is-auth' : '' }}">
+    <div class="gh-container gh-footer-grid {{ auth()->check() ? 'is-auth' : 'is-guest' }}">
         <div class="gh-footer-brand">
             <a href="{{ auth()->check() && Route::has('dashboard') ? route('dashboard') : url('/') }}" class="gh-brand">
                 <span class="gh-brand-icon">
@@ -202,6 +202,7 @@
             </div>
         </div>
 
+        @auth
         <div class="gh-footer-col">
             <h4>Navigasi Utama</h4>
             <a href="{{ auth()->check() && Route::has('dashboard') ? route('dashboard') : url('/') }}">Beranda Utama</a>
@@ -219,6 +220,7 @@
                 <a href="{{ route('projects.index') }}">Semua kategori proyek</a>
             @endforelse
         </div>
+        @endauth
         <div class="gh-footer-col">
             <h4>Layanan Peminjaman</h4>
             @if(in_array(auth()->user()?->role,['mahasiswa','dosen','admin'],true))

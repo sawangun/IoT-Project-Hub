@@ -822,7 +822,7 @@
                                 <span class="reg-input-ico" aria-hidden="true">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                                 </span>
-                                <input id="name" name="name" type="text" value="{{ old('name') }}" placeholder="Rafi Pratama" required autocomplete="name">
+                                <input id="name" name="name" type="text" value="{{ old('name') }}" placeholder="Masukkan nama lengkap" required autocomplete="name">
                             </div>
                             @error('name')<small class="reg-error">{{ $message }}</small>@enderror
                         </div>
@@ -848,7 +848,7 @@
                                 </span>
                                 <input id="phone" name="phone" type="tel" value="{{ old('phone') }}" placeholder="081234567890" required autocomplete="tel">
                             </div>
-                            <small class="reg-hint">Digunakan untuk notifikasi peminjaman &amp; verifikasi loker.</small>
+                            <small class="reg-hint">Untuk notifikasi dan verifikasi.</small>
                             @error('phone')<small class="reg-error">{{ $message }}</small>@enderror
                         </div>
 
@@ -897,13 +897,15 @@
                     </button>
                 </form>
 
-                <p class="reg-login-line" style="margin-bottom:10px">Atau daftar cepat dengan akun pribadi</p>
-                <div class="rg-inline-two">
-                    <a href="{{ route('google.redirect') }}" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;border:1px solid #dbe3ef;border-radius:12px;text-decoration:none;color:inherit;font-weight:700">
-                        <img src="{{ asset('logo/google.png') }}" alt="" width="20" height="20" style="object-fit:contain">Google (email pribadi)
+                <div class="reg-social-divider"><span>Atau daftar cepat dengan</span></div>
+                <div class="rg-inline-two reg-social-grid">
+                    <a href="{{ route('google.redirect') }}" class="reg-social-btn">
+                        <img src="{{ asset('logo/google.png') }}" alt="" width="19" height="19">
+                        <span>Google</span>
                     </a>
-                    <a href="{{ route('github.redirect') }}" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;border:1px solid #dbe3ef;border-radius:12px;text-decoration:none;color:inherit;font-weight:700">
-                        <img src="{{ asset('logo/github.png') }}" alt="" width="20" height="20" style="object-fit:contain">GitHub
+                    <a href="{{ route('github.redirect') }}" class="reg-social-btn">
+                        <img src="{{ asset('logo/github.png') }}" alt="" width="19" height="19">
+                        <span>GitHub</span>
                     </a>
                 </div>
 

@@ -604,8 +604,8 @@
             <section class="ai-main" aria-label="Percakapan dengan IoT Hub AI Assistant">
                 <header class="ai-main-head">
                     <div class="ai-head-left">
-                        <button type="button" class="ai-sidebar-toggle" id="aiToggle" aria-label="Buka riwayat obrolan" aria-controls="aiSidebar" aria-expanded="false">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                        <button type="button" class="ai-sidebar-toggle" id="aiToggle" title="Sembunyikan / tampilkan riwayat obrolan" aria-label="Sembunyikan atau tampilkan riwayat obrolan" aria-controls="aiSidebar" aria-expanded="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
                         </button>
                         <div class="ai-bot-avatar" aria-hidden="true">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">

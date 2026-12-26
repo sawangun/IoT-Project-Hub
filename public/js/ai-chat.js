@@ -643,12 +643,35 @@
             ta.remove();
         }
 
-        /* ---------- sidebar mobile ---------- */
-        function openSidebar() { app.classList.add('sidebar-open'); el.toggle.setAttribute('aria-expanded', 'true'); }
-        function closeSidebar() { app.classList.remove('sidebar-open'); el.toggle.setAttribute('aria-expanded', 'false'); }
+        /* ---------- sidebar desktop (collapse) & mobile (drawer) ---------- */
+        var SIDEBAR_KEY = 'sawangun_ai_sidebar_collapsed';
+        function isDesktopView() { return window.innerWidth > 900; }
+        function syncToggleState() {
+            var expanded = isDesktopView() ? !app.classList.contains('sidebar-collapsed') : app.classList.contains('sidebar-open');
+            el.toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            el.toggle.setAttribute('title', expanded ? 'Sembunyikan riwayat obrolan' : 'Tampilkan riwayat obrolan');
+        }
+        function openSidebar() { app.classList.add('sidebar-open'); syncToggleState(); }
+        function closeSidebar() { app.classList.remove('sidebar-open'); syncToggleState(); }
+        function setDesktopCollapsed(collapsed) {
+            app.classList.toggle('sidebar-collapsed', collapsed);
+            try { localStorage.setItem(SIDEBAR_KEY, collapsed ? '1' : '0'); } catch (err) { /* abaikan */ }
+            syncToggleState();
+        }
+        try {
+            if (isDesktopView() && localStorage.getItem(SIDEBAR_KEY) === '1') {
+                app.classList.add('sidebar-collapsed');
+            }
+        } catch (err) { /* abaikan */ }
+        syncToggleState();
         el.toggle.addEventListener('click', function () {
-            app.classList.contains('sidebar-open') ? closeSidebar() : openSidebar();
+            if (isDesktopView()) {
+                setDesktopCollapsed(!app.classList.contains('sidebar-collapsed'));
+            } else {
+                app.classList.contains('sidebar-open') ? closeSidebar() : openSidebar();
+            }
         });
+        window.addEventListener('resize', syncToggleState);
         el.backdrop.addEventListener('click', closeSidebar);
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSidebar(); });
 

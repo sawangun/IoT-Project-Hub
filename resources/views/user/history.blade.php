@@ -653,10 +653,21 @@
             <h1>Riwayat Transaksi & Peminjaman Hardware</h1>
             <p>Pantau semua riwayat pembelian komponen, peminjaman prototipe riset, serta status verifikasi smart locker dalam satu halaman terpadu.</p>
 
-            <div class="hp-identity-bar">
-                <span>👤 Identitas Pengguna: <strong>{{ auth()->user()->name ?? 'Pengunjung' }}</strong></span>
-                <span>•</span>
-                <span class="sync-tag">● Sinkronisasi akun aktif</span>
+            <div class="hp-identity-bar sw-identity-strip">
+                <div class="sw-id-user">
+                    <span class="sw-id-avatar" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </span>
+                    <span class="sw-id-meta">
+                        <small>Akun aktif</small>
+                        <strong>{{ auth()->user()->name ?? 'Pengunjung' }}</strong>
+                    </span>
+                </div>
+                <span class="sw-id-sep" aria-hidden="true"></span>
+                <span class="sync-tag sw-sync-pill">
+                    <span class="sw-sync-dot" aria-hidden="true"></span>
+                    Sinkronisasi aktif
+                </span>
             </div>
         </div>
 
@@ -756,7 +767,7 @@
                                 ● {{ $purchase->status === 'paid' ? ($purchase->meldapay_status === 'paid' ? 'Lunas' : 'Lunas (Simulasi)') : ucfirst(str_replace('_',' ',$purchase->status)) }}
                             </span>
                             @if($purchase->payment_method === 'qris' && ($purchase->status === 'pending' || $purchase->meldapay_status === 'paid'))
-                                <a class="hp-action-link" href="{{ route('checkout.payment', $purchase->id) }}">Lihat pembayaran &rarr;</a>
+                                <a class="hp-action-link sw-ico-link" href="{{ route('checkout.payment', $purchase->id) }}"><svg class="sw-ico-inline" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Lihat pembayaran</span></a>
                             @endif
                         </div>
                     </article>
@@ -802,7 +813,7 @@
                             <span class="hp-status-pill hp-status-{{ $loan->status }}">
                                 ● {{ ucfirst(str_replace('_',' ',$loan->status)) }}
                             </span>
-                            <a class="hp-action-link" href="{{ route('borrow.index') }}">Detail peminjaman &rarr;</a>
+                            <a class="hp-action-link sw-ico-link" href="{{ route('borrow.index') }}"><svg class="sw-ico-inline" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Detail peminjaman</span></a>
                         </div>
                     </article>
                 @empty

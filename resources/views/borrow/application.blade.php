@@ -949,7 +949,7 @@
                     </div>
                 </div>
 
-                <a href="{{ route('user.profile') }}" class="la-link">Perbarui profil &rarr;</a>
+                <a href="{{ route('user.profile') }}" class="la-link sw-ico-link"><span>Perbarui profil</span><svg class="sw-ico-inline" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
             </section>
 
             <section class="la-flow-card">
@@ -978,7 +978,7 @@
             @endif
 
             <div class="la-back-wrap">
-                <a class="la-link" href="{{ route('projects.show', $projectData->id) }}">&larr; Kembali ke detail proyek</a>
+                <a class="la-link sw-ico-link" href="{{ route('projects.show', $projectData->id) }}"><svg class="sw-ico-inline" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span>Kembali ke detail proyek</span></a>
             </div>
         </aside>
     </form>

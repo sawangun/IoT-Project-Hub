@@ -21,7 +21,7 @@
  <small>{{ $pickup['method'] === 'smart_locker' ? 'Preferensi loker '.$pickup['locker'] : 'Meja pelayanan lab' }}</small>
  <small>{{ $pickup['name'] }} · {{ $pickup['phone'] }}</small>
  @if($pickup['notes'])<small>{{ $pickup['notes'] }}</small>@endif
- @endif</td><td>{{ $order->quantity }}</td><td>Rp{{ number_format((float)$order->total, 0, ',', '.') }}</td><td>{{ strtoupper(str_replace('_', ' ', $order->payment_method)) }}<br><small class="text-muted">{{ $order->meldapay_status === 'paid' ? 'Lunas via Meldapay' : ($order->status === 'paid' ? 'Lunas (simulasi)' : 'Transaksi Supabase') }}</small></td><td><span class="br-state">{{ ucfirst(str_replace('_', ' ', $order->status)) }}</span>
+ @endif</td><td>{{ $order->quantity }}</td><td>Rp{{ number_format((float)$order->total, 0, ',', '.') }}</td><td>{{ strtoupper(str_replace('_', ' ', $order->payment_method)) }}<br><small class="text-muted">{{ $order->meldapay_status === 'paid' ? 'Lunas via Meldapay' : ($order->status === 'paid' ? 'Lunas (simulasi)' : 'Transaksi Tercatat') }}</small></td><td><span class="br-state">{{ ucfirst(str_replace('_', ' ', $order->status)) }}</span>
  @if(isset($order->delivery))
  <small class="d-block text-muted mt-1">Telegram: {{ $order->telegram_notification_status === 'sent' ? 'Terkirim ke grup' : ($order->telegram_notification_status === 'failed' ? 'Menunggu kirim ulang' : ($order->telegram_notification_status === 'sending' ? 'Sedang dikirim' : 'Menunggu notifikasi')) }}</small>
  @endif

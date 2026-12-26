@@ -3,8 +3,8 @@
 @push('styles')<link rel="stylesheet" href="{{ asset('css/admin-system.css') }}?v=1"><link rel="stylesheet" href="{{ asset('css/admin-workflow.css') }}?v=1">@endpush
 @section('content')
 <div class="activity-log-page">
-<div class="sys-kicker">SISTEM & AUDIT <span>Supabase Database</span></div>
-<section class="sys-title"><div><small>AUDIT TRAIL</small><h1>Log Aktivitas & Audit Trail</h1><p>Aktivitas yang tercatat pada tabel activity_logs di Supabase.</p></div></section>
+<div class="sys-kicker">SISTEM & AUDIT <span>Database</span></div>
+<section class="sys-title"><div><small>AUDIT TRAIL</small><h1>Log Aktivitas & Audit Trail</h1><p>Riwayat aktivitas operasional yang tercatat pada sistem.</p></div></section>
 <section class="metric-grid"><article><small>TOTAL LOG</small><h2>{{ number_format($total) }}</h2><b>Catatan database</b></article><article><small>DITAMPILKAN</small><h2>{{ $logs->count() }}</h2><b>100 log terbaru maksimal</b></article>
 <article><small>PENGGUNA</small><h2>{{ $logs->pluck('user_id')->filter()->unique()->count() }}</h2><b>Di daftar ini</b></article>
 <article><small>LOKER</small><h2>{{ $logs->pluck('locker_code')->filter()->unique()->count() }}</h2><b>Di daftar ini</b></article></section>

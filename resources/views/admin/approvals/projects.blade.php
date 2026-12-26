@@ -3,7 +3,7 @@
 @push('styles')<link rel="stylesheet" href="{{ asset('css/admin-approvals.css') }}?v=3">@endpush
 @section('content')
 <div class="ap-page">
-<section class="ap-title"><div><small>MANAJEMEN & VERIFIKASI</small><h1>Persetujuan Proyek IoT &amp; Verifikasi Kelayakan Lab</h1><p>Daftar proposal yang menunggu keputusan admin, diambil langsung dari Supabase.</p></div></section>
+<section class="ap-title"><div><small>MANAJEMEN & VERIFIKASI</small><h1>Persetujuan Proyek IoT &amp; Verifikasi Kelayakan Lab</h1><p>Daftar proposal proyek yang menunggu verifikasi dan keputusan admin.</p></div></section>
 @if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
 <div class="sw-numbers">
     <article><small>Proposal</small><strong>{{ $projects->count() }}</strong></article>

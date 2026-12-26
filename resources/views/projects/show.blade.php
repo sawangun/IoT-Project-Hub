@@ -1599,7 +1599,7 @@
                             </div>
                             <div class="pdt-strip-item">
                                 <span class="pdt-strip-lbl">REPOSITORI</span>
-                                <a href="{{ $githubUrl }}" target="_blank" rel="noopener noreferrer">Buka GitHub ↗</a>
+                                <a class="sw-ico-link" href="{{ $githubUrl }}" target="_blank" rel="noopener noreferrer"><span>Buka GitHub</span><svg class="sw-ico-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
                             </div>
                         </div>
                     </div>
@@ -1774,7 +1774,7 @@ void setup() {
                                     <div class="pdt-member-foot">
                                         <span>{{ $member->nim_or_div ?? 'Mahasiswa Periset UNSAP' }}</span>
                                         @if(!empty($member->github))
-                                            <a href="{{ $member->github }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                                            <a class="sw-ico-link" href="{{ $member->github }}" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg class="sw-ico-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
                                         @endif
                                     </div>
                                 </div>
@@ -1879,7 +1879,7 @@ void setup() {
                         <span class="pdt-kicker">EKSPLORASI REFERENSI LAIN</span>
                         <h2>Proyek Terkait Lainnya</h2>
                     </div>
-                    <a href="{{ url('/projects') }}" class="pdt-view-all">Lihat Semua Proyek →</a>
+                    <a href="{{ url('/projects') }}" class="pdt-view-all sw-ico-link"><svg class="sw-ico-inline" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Lihat Semua Proyek</span></a>
                 </div>
 
                 <div class="pdt-related-grid">

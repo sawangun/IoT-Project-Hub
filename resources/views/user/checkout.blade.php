@@ -381,7 +381,7 @@
 
                             <button type="submit" class="chk-pay-submit" id="btnSubmitCheckout" @disabled($validInitial->isEmpty())>
                                 <span>Bayar &amp; Konfirmasi Pesanan</span>
-                                <span aria-hidden="true">→</span>
+                                <span aria-hidden="true"><svg class="sw-ico-inline" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
                             </button>
 
                             <div class="chk-proc-box">

@@ -1264,7 +1264,7 @@
                 <div class="ab-three-grid">
                     <article class="ab-lab-card">
                         <div>
-                            <span class="ab-lab-loc">📍 GEDUNG LAB TERPADU LT. 2</span>
+                            <span class="ab-lab-loc"><svg class="sw-ico-pin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>GEDUNG LAB TERPADU LT. 2</span></span>
                             <h3>Lab Sistem Tertanam &amp; IoT</h3>
                             <p>Fokus pada komputasi mikrokontroler ESP32, sistem sensor, dan debugging logika I/O.</p>
                         </div>
@@ -1273,7 +1273,7 @@
 
                     <article class="ab-lab-card">
                         <div>
-                            <span class="ab-lab-loc">📍 GEDUNG RISET LT. 1</span>
+                            <span class="ab-lab-loc"><svg class="sw-ico-pin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>GEDUNG RISET LT. 1</span></span>
                             <h3>Lab Energi Terbarukan &amp; LoRaWAN</h3>
                             <p>Pengembangan gateway LoRaWAN dan riset komunikasi jarak jauh untuk sistem pemantauan.</p>
                         </div>
@@ -1282,7 +1282,7 @@
 
                     <article class="ab-lab-card">
                         <div>
-                            <span class="ab-lab-loc">📍 GEDUNG BENGKEL LT. 0</span>
+                            <span class="ab-lab-loc"><svg class="sw-ico-pin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>GEDUNG BENGKEL LT. 0</span></span>
                             <h3>Bengkel Robotika &amp; Fabrikasi Prototipe</h3>
                             <p>Fasilitas cetak 3D, perakitan PCB, dan pengujian mekanik prototipe.</p>
                         </div>
@@ -1291,33 +1291,12 @@
                 </div>
             </section>
 
-            {{-- TIM PEMBINA & 4 PENGEMBANG PLATFORM --}}
+            {{-- 4 PENGEMBANG PLATFORM --}}
             <section id="team" class="ab-section">
                 <div class="ab-heading-center">
-                    <span class="ab-kicker">KOLABORASI PENELITI &amp; MAHASISWA</span>
-                    <h2>Tim Pembina &amp; Pengembang Platform</h2>
-                    <p>Dikembangkan oleh tim mahasiswa lintas spesialisasi bersama dosen pembimbing laboratorium kampus.</p>
-                </div>
-
-                {{-- Dosen Pembina --}}
-                <div class="ab-mentors-row">
-                    <article class="ab-mentor-card">
-                        <div class="ab-mentor-avatar">HW</div>
-                        <div class="ab-mentor-info">
-                            <small>Dosen Pembina</small>
-                            <strong>Dr. H. Hendra Wijaya, M.T.</strong>
-                            <span>Fakultas Teknologi Informasi · Universitas Sebelas April</span>
-                        </div>
-                    </article>
-
-                    <article class="ab-mentor-card">
-                        <div class="ab-mentor-avatar">RS</div>
-                        <div class="ab-mentor-info">
-                            <small>Koordinator Riset &amp; Lab</small>
-                            <strong>Dr. Eng. Ratna Sulistiawati</strong>
-                            <span>Laboratorium Sistem Tertanam &amp; IoT · UNSAP</span>
-                        </div>
-                    </article>
+                    <span class="ab-kicker">TIM PENGEMBANG</span>
+                    <h2>Tim Pengembang Platform</h2>
+                    <p>Dikembangkan oleh tim mahasiswa Universitas Sebelas April (UNSAP).</p>
                 </div>
 
                 {{-- Tim Pengembang. Isi 'github' dengan username GitHub masing-masing (tanpa @); tombol baru muncul kalau terisi. --}}
@@ -1364,7 +1343,7 @@
                     <h2>Ingin Berkolaborasi atau<br>Mendaftarkan Riset Tim Kamu?</h2>
                     <p>Dapatkan dukungan kit mikrokontroler, storage hardware, dan kesempatan dokumentasi repositori open-hardware kampus.</p>
                     <div class="ab-cta-addr">
-                        <span>📍</span>
+                        <span class="ab-cta-pin"><svg class="sw-ico-pin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
                         <span>Jl. Angkrek Situ No. 19, Situ, Kec. Sumedang Utara, Kabupaten Sumedang, Jawa Barat 45621</span>
                     </div>
                 </div>

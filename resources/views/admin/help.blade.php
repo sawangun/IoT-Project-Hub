@@ -129,7 +129,7 @@
 
     <section class="help-stats" aria-label="Status sistem terkini">
         <article class="help-stat">
-            <small>Database · Supabase</small>
+            <small>Database · Aktif</small>
             <strong class="help-state {{ $databaseConnected ? 'online' : 'offline' }}">{{ $databaseConnected ? 'Terhubung' : 'Tidak terhubung' }}</strong>
             <p>Pemeriksaan koneksi database PostgreSQL saat halaman ini dibuka.</p>
         </article>
@@ -166,7 +166,7 @@
                 <p>Tiket belum selesai · {{ $ticketStats['open'] }} baru, {{ $ticketStats['in_progress'] }} sedang ditangani.</p>
             @else
                 <strong>Belum aktif</strong>
-                <p>Tabel tiket perlu dibuat melalui migration atau SQL Supabase.</p>
+                <p>Tabel tiket bantuan belum tersedia di database.</p>
             @endif
         </article>
     </section>
@@ -180,55 +180,55 @@
                 <div class="help-card-top"><span class="help-icon">▦</span><span class="help-tag">Konten</span></div>
                 <h3>Manajemen Proyek</h3>
                 <p>Kelola informasi proyek, perbarui detail, dan atur konten proyek yang ditampilkan pada katalog.</p>
-                <a href="{{ route('admin.projects.index') }}">Buka manajemen proyek <span>→</span></a>
+                <a href="{{ route('admin.projects.index') }}">Buka manajemen proyek <span style="display:inline-flex;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span></a>
             </article>
             <article class="help-card" data-help-item>
                 <div class="help-card-top"><span class="help-icon">✓</span><span class="help-tag">Verifikasi</span></div>
                 <h3>Verifikasi Proyek</h3>
                 <p>Tinjau pengajuan, periksa informasi dan repositori, lalu berikan keputusan sesuai hasil pemeriksaan.</p>
-                <a href="{{ route('admin.approvals.projects') }}">Buka verifikasi proyek <span>→</span></a>
+                <a href="{{ route('admin.approvals.projects') }}">Buka verifikasi proyek <span style="display:inline-flex;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span></a>
             </article>
             <article class="help-card" data-help-item>
                 <div class="help-card-top"><span class="help-icon">⌁</span><span class="help-tag">Peminjaman</span></div>
                 <h3>Persetujuan Peminjaman</h3>
                 <p>Periksa pengajuan dan dokumen pendukung sebelum menyetujui atau menolak permintaan peminjaman.</p>
-                <a href="{{ route('admin.approvals.borrowings') }}">Buka persetujuan <span>→</span></a>
+                <a href="{{ route('admin.approvals.borrowings') }}">Buka persetujuan <span style="display:inline-flex;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span></a>
             </article>
             <article class="help-card" data-help-item>
                 <div class="help-card-top"><span class="help-icon">▣</span><span class="help-tag">Perangkat</span></div>
                 <h3>Unit Perangkat</h3>
                 <p>Kelola unit perangkat laboratorium, nomor seri, dan informasi kondisi unit yang digunakan untuk peminjaman.</p>
-                <a href="{{ route('admin.inventory.hardware-units') }}">Buka unit perangkat <span>→</span></a>
+                <a href="{{ route('admin.inventory.hardware-units') }}">Buka unit perangkat <span style="display:inline-flex;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span></a>
             </article>
             <article class="help-card" data-help-item>
                 <div class="help-card-top"><span class="help-icon">⌗</span><span class="help-tag">Smart Locker</span></div>
                 <h3>Smart Locker</h3>
                 <p>Pantau data loker dan statusnya. Gunakan kontrol pintu atau remote hanya setelah memastikan unit dan peminjam yang benar.</p>
-                <a href="{{ route('admin.inventory.lockers') }}">Buka Smart Locker <span>→</span></a>
+                <a href="{{ route('admin.inventory.lockers') }}">Buka Smart Locker <span style="display:inline-flex;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span></a>
             </article>
             <article class="help-card" data-help-item>
                 <div class="help-card-top"><span class="help-icon">▤</span><span class="help-tag">Inventaris</span></div>
                 <h3>Kit &amp; Komponen</h3>
                 <p>Kelola katalog kit dan komponen yang tersedia untuk pembelian, termasuk informasi harga dan stok.</p>
-                <a href="{{ route('admin.inventory.kits') }}">Buka inventaris penjualan <span>→</span></a>
+                <a href="{{ route('admin.inventory.kits') }}">Buka inventaris penjualan <span style="display:inline-flex;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span></a>
             </article>
             <article class="help-card" data-help-item>
                 <div class="help-card-top"><span class="help-icon">⌕</span><span class="help-tag">Transaksi</span></div>
                 <h3>Pesanan Pembelian CNC</h3>
                 <p>Periksa pesanan, status pembayaran, detail penerima, dan proses penerusan pesanan ke mitra CNC.</p>
-                <a href="{{ route('admin.purchase-orders.index') }}">Buka pesanan pembelian <span>→</span></a>
+                <a href="{{ route('admin.purchase-orders.index') }}">Buka pesanan pembelian <span style="display:inline-flex;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span></a>
             </article>
             <article class="help-card" data-help-item>
                 <div class="help-card-top"><span class="help-icon">◎</span><span class="help-tag">Akun</span></div>
                 <h3>Manajemen Pengguna</h3>
                 <p>Periksa data pengguna dan kelola akun sesuai kewenangan serta kebutuhan operasional.</p>
-                <a href="{{ route('admin.users.index') }}">Buka daftar pengguna <span>→</span></a>
+                <a href="{{ route('admin.users.index') }}">Buka daftar pengguna <span style="display:inline-flex;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span></a>
             </article>
             <article class="help-card" data-help-item>
                 <div class="help-card-top"><span class="help-icon">▥</span><span class="help-tag">Audit</span></div>
                 <h3>Laporan &amp; Log Aktivitas</h3>
                 <p>Gunakan laporan dan log aktivitas untuk membantu menelusuri kejadian serta perubahan di sistem.</p>
-                <a href="{{ route('admin.reports') }}">Buka laporan <span>→</span></a>
+                <a href="{{ route('admin.reports') }}">Buka laporan <span style="display:inline-flex;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span></a>
             </article>
         </div>
         <div class="help-no-results" id="helpNoResults">Tidak ada panduan yang cocok. Coba kata kunci lain.</div>
@@ -276,10 +276,10 @@
             <h2>Butuh penelusuran lebih lanjut?</h2>
             <p class="help-panel-intro">Gunakan halaman berikut untuk menelusuri data operasional. Sertakan ID transaksi, unit, atau waktu kejadian saat melaporkan kendala kepada pengelola sistem.</p>
             <div class="help-link-list">
-                <a href="{{ route('admin.activity') }}">Log aktivitas <span>→</span></a>
-                <a href="{{ route('admin.reports') }}">Laporan sistem <span>→</span></a>
-                <a href="{{ route('admin.settings') }}">Pengaturan sistem <span>→</span></a>
-                <a href="{{ route('admin.profile') }}">Profil admin <span>→</span></a>
+                <a href="{{ route('admin.activity') }}">Log aktivitas <span style="display:inline-flex;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span></a>
+                <a href="{{ route('admin.reports') }}">Laporan sistem <span style="display:inline-flex;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span></a>
+                <a href="{{ route('admin.settings') }}">Pengaturan sistem <span style="display:inline-flex;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span></a>
+                <a href="{{ route('admin.profile') }}">Profil admin <span style="display:inline-flex;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span></a>
             </div>
         </aside>
     </section>
@@ -289,7 +289,7 @@
         <div class="help-doc-grid">
             <article class="help-doc" data-help-item><small>OPERASIONAL · MARKDOWN</small><h3>Panduan Admin Peminjaman</h3><p>Route peminjaman, persetujuan pengajuan, dan penerbitan token QR.</p><a href="{{ route('admin.help.documents', 'borrowings') }}">Unduh panduan <span>↓</span></a></article>
             <article class="help-doc" data-help-item><small>HARDWARE · MARKDOWN</small><h3>Unit Perangkat Laboratorium</h3><p>Serial number, kondisi, status unit, dan hubungan unit dengan proyek.</p><a href="{{ route('admin.help.documents', 'hardware-units') }}">Unduh panduan <span>↓</span></a></article>
-            <article class="help-doc" data-help-item><small>INVENTARIS · MARKDOWN</small><h3>Kit, Komponen &amp; Loker</h3><p>Struktur tabel inventaris dan pengelolaan stok dari Supabase.</p><a href="{{ route('admin.help.documents', 'inventory') }}">Unduh panduan <span>↓</span></a></article>
+            <article class="help-doc" data-help-item><small>INVENTARIS · MARKDOWN</small><h3>Kit, Komponen &amp; Loker</h3><p>Struktur tabel inventaris dan pengelolaan stok perangkat.</p><a href="{{ route('admin.help.documents', 'inventory') }}">Unduh panduan <span>↓</span></a></article>
             <article class="help-doc" data-help-item><small>ESP32 · HTTP API</small><h3>Smart Locker ESP32</h3><p>Protokol polling HTTP, heartbeat, reed switch, solenoid, dan konfigurasi perangkat.</p><a href="{{ route('admin.help.documents', 'smart-locker') }}">Unduh panduan <span>↓</span></a></article>
             <article class="help-doc" data-help-item><small>QRIS · MELDAPAY</small><h3>Pemindaian QR &amp; Pembayaran</h3><p>Petunjuk scan QR peminjaman dan verifikasi invoice QRIS Meldapay.</p><a href="{{ route('admin.help.documents', 'qr-meldapay') }}">Unduh panduan <span>↓</span></a></article>
             <article class="help-doc" data-help-item><small>TELEGRAM · CNC</small><h3>Integrasi Pesanan Telegram</h3><p>Konfigurasi bot, grup privat, webhook, dan status proses pesanan mitra.</p><a href="{{ route('admin.help.documents', 'telegram-orders') }}">Unduh panduan <span>↓</span></a></article>
@@ -311,11 +311,11 @@
             @endif
         </div>
         @if(!$databaseConnected)
-            <div class="help-setup-note"><strong>Database belum dapat diakses.</strong><br>Periksa koneksi PostgreSQL/Supabase pada Environment Render dan log aplikasi. Fitur tiket baru dapat digunakan setelah koneksi pulih.</div>
+            <div class="help-setup-note"><strong>Database belum dapat diakses.</strong><br>Periksa koneksi database pada konfigurasi server dan log aplikasi. Fitur tiket baru dapat digunakan setelah koneksi pulih.</div>
         @elseif(!$ticketTableReady)
             <div class="help-setup-note">
                 <strong>Fitur tiket belum diaktifkan pada database.</strong><br>
-                Buka Supabase Dashboard → SQL Editor, lalu jalankan seluruh isi file <code>database/supabase/12_admin_help_tickets.sql</code> dari repository branch ini. Setelah query berhasil, muat ulang halaman ini. Tidak perlu menjalankan <code>php artisan migrate</code>.
+                Jalankan skrip migrasi tabel tiket bantuan pada database server, lalu muat ulang halaman ini.
             </div>
         @else
             <div class="help-ticket-layout">
@@ -413,7 +413,7 @@
                 <b>Kontak WhatsApp Admin</b>
                 @if($adminWhatsappUrl)
                     <p>Nomor bantuan admin telah dikonfigurasi. Gunakan tautan berikut untuk menghubungi pengelola.</p>
-                    <a href="{{ $adminWhatsappUrl }}" target="_blank" rel="noopener noreferrer">Hubungi Admin via WhatsApp ↗</a>
+                    <a href="{{ $adminWhatsappUrl }}" target="_blank" rel="noopener noreferrer"><span>Hubungi Admin via WhatsApp</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
                 @else
                     <p>Nomor WhatsApp belum dikonfigurasi. Tambahkan <code>ADMIN_WHATSAPP_NUMBER</code> pada Environment Render dengan format internasional tanpa tanda plus, lalu jalankan ulang deployment.</p>
                 @endif

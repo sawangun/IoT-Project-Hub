@@ -17,7 +17,7 @@
 
     <section class="pm-hero">
         <div class="pm-hero-art"><span class="pm-live"><i></i> WORKSPACE PROYEK</span><h2>Ide bagus layak punya tempat.</h2><p class="pm-hero-copy">Satu tempat untuk mengelola proyek, hardware, dan kesiapan publikasi tim lab.</p><div class="pm-hero-meta"><span>▦ {{ $totalProjects }} proyek terdaftar</span><span>◷ Diperbarui {{ now()->format('d M Y') }}</span></div><div class="pm-orbit"></div><div class="pm-orbit pm-orbit-two"></div><div class="pm-core">⌘</div><span class="pm-node node-a">·</span><span class="pm-node node-b">+</span><span class="pm-node node-c">·</span><span class="pm-node node-d">+</span></div>
-        <div class="pm-hero-side"><div class="pm-hero-side-head"><span>RINGKASAN PUBLIKASI</span><small>SUPABASE DATABASE</small></div><div class="pm-progress-row"><span>Sudah dipublikasikan</span><b>{{ $publishedProjects }}</b></div><div class="pm-progress"><i style="width:{{ $totalProjects ? ($publishedProjects / $totalProjects) * 100 : 0 }}%"></i></div><div class="pm-progress-row"><span>Masih berupa draft</span><b>{{ $draftProjects }}</b></div><div class="pm-progress"><i class="yellow" style="width:{{ $totalProjects ? ($draftProjects / $totalProjects) * 100 : 0 }}%"></i></div><div class="pm-telemetry"><span>● Semua perubahan bersifat lokal</span><small>Belum tersambung ke database. Data demo disimpan dalam session selama sesi aktif.</small></div><div class="pm-sync"><span>Status penyimpanan</span><b>Session mode</b></div></div>
+        <div class="pm-hero-side"><div class="pm-hero-side-head"><span>RINGKASAN PUBLIKASI</span><small>DATABASE AKTIF</small></div><div class="pm-progress-row"><span>Sudah dipublikasikan</span><b>{{ $publishedProjects }}</b></div><div class="pm-progress"><i style="width:{{ $totalProjects ? ($publishedProjects / $totalProjects) * 100 : 0 }}%"></i></div><div class="pm-progress-row"><span>Masih berupa draft</span><b>{{ $draftProjects }}</b></div><div class="pm-progress"><i class="yellow" style="width:{{ $totalProjects ? ($draftProjects / $totalProjects) * 100 : 0 }}%"></i></div><div class="pm-telemetry"><span>● Tersinkronisasi</span><small>Seluruh perubahan katalog proyek langsung tersimpan di database.</small></div><div class="pm-sync"><span>Status penyimpanan</span><b>Database aktif</b></div></div>
     </section>
 
     <section class="pm-metrics">
@@ -44,13 +44,13 @@
                 <span class="pm-card-category">{{ $project['category'] }}</span><span class="pm-card-icon">{{ ['⌘','⌁','⌬','⌖','◉'][$loop->index % 5] }}</span><span class="pm-card-orbit"></span><span class="pm-card-orbit second"></span><span class="pm-card-code">SAWANGUN / IOT</span>
             </div>
             <div class="pm-card-body"><div class="pm-card-tags"><span>{{ $project['year'] }} · {{ $project['level'] }}</span><span class="pm-state {{ $project['status'] }}">{{ $project['status'] === 'published' ? '● Dipublikasikan' : '● Draft' }}</span></div><h3>{{ $project['title'] }}</h3><p>{{ $project['description'] }}</p><div class="pm-card-specs"><span>♙ {{ $project['team'] }}</span><span>▣ {{ $project['locker'] }}</span></div><small class="pm-modules-label">HARDWARE / KOMPONEN</small><div class="pm-tags">@foreach(explode(',', $project['hardware']) as $tag)<span>{{ trim($tag) }}</span>@endforeach</div>
-                <div class="pm-card-footer"><a class="pm-detail" href="{{ route('admin.projects.edit', $project['id']) }}">Edit detail</a><form method="POST" action="{{ route('admin.projects.destroy', $project['id']) }}" data-confirm="Hapus proyek ini dari Supabase? Tindakan ini tidak dapat dibatalkan." data-confirm-title="Hapus Proyek" data-confirm-ok="Ya, Hapus" data-confirm-danger="1">@csrf @method('DELETE')<button class="pm-icon-button" type="submit" aria-label="Hapus proyek" title="Hapus proyek">⌫</button></form></div>
+                <div class="pm-card-footer"><a class="pm-detail" href="{{ route('admin.projects.edit', $project['id']) }}">Edit detail</a><form method="POST" action="{{ route('admin.projects.destroy', $project['id']) }}" data-confirm="Hapus proyek ini secara permanen? Tindakan ini tidak dapat dibatalkan." data-confirm-title="Hapus Proyek" data-confirm-ok="Ya, Hapus" data-confirm-danger="1">@csrf @method('DELETE')<button class="pm-icon-button" type="submit" aria-label="Hapus proyek" title="Hapus proyek">⌫</button></form></div>
             </div>
         </article>
         @empty
         <div class="pm-empty"><span>⌕</span><h3>Belum ada proyek yang cocok</h3><p>Coba kata kunci atau filter lain. Kalau proyek baru, kamu bisa menambahkannya sekarang.</p><a class="pm-primary" href="{{ route('admin.projects.create') }}">＋ Tambah proyek</a></div>
         @endforelse
     </section>
-    <p class="pm-demo-note">Proyek dan seluruh perubahan pada halaman ini tersimpan di database Supabase.</p>
+    
 </div>
 @endsection

@@ -13,7 +13,7 @@
     </section>
     <section class="br-overview">
         <div class="br-overview-copy"><span class="br-live"><i></i> LAB OPERATIONS</span><h2>Semua kit, tetap terpantau.</h2><p>Ringkasan peminjaman untuk membantu admin memeriksa barang yang sedang digunakan, menunggu persetujuan, atau perlu ditindaklanjuti.</p><div class="br-overview-foot"><span>▦ {{ $total }} data peminjaman</span><span>◷ Diperbarui {{ now()->format('d M Y') }}</span></div><div class="br-graphic"><span class="br-ring ring-one"></span><span class="br-ring ring-two"></span><span class="br-chip">⌘</span><span class="br-dot dot-one"></span><span class="br-dot dot-two"></span></div></div>
-        <div class="br-overview-status"><div class="br-status-head"><span>STATUS OPERASIONAL</span><small>SUPABASE DATABASE</small></div><div class="br-status-line"><span><i class="status-dot green"></i> Sedang dipinjam</span><b>{{ $active }}</b></div><div class="br-status-line"><span><i class="status-dot amber"></i> Menunggu persetujuan</span><b>{{ $pending }}</b></div><div class="br-status-line"><span><i class="status-dot red"></i> Terlambat</span><b>{{ $overdue }}</b></div><div class="br-status-note">Data peminjaman dibaca langsung dari Supabase.</div></div>
+        <div class="br-overview-status"><div class="br-status-head"><span>STATUS OPERASIONAL</span><small>DATABASE AKTIF</small></div><div class="br-status-line"><span><i class="status-dot green"></i> Sedang dipinjam</span><b>{{ $active }}</b></div><div class="br-status-line"><span><i class="status-dot amber"></i> Menunggu persetujuan</span><b>{{ $pending }}</b></div><div class="br-status-line"><span><i class="status-dot red"></i> Terlambat</span><b>{{ $overdue }}</b></div><div class="br-status-note">Data peminjaman tersinkronisasi secara real-time.</div></div>
     </section>
     <section class="br-metrics">
         <article><div><small>TOTAL PEMINJAMAN</small><span class="br-metric-icon">⇄</span></div><strong>{{ $total }}</strong><p>Seluruh data di workspace ini</p></article>
@@ -67,9 +67,9 @@
         <tr><td colspan="7"><div class="br-empty"><h3>Tidak ada data yang cocok</h3><p>Coba kata kunci lain atau reset filter untuk melihat semua peminjaman.</p></div></td></tr>
         @endforelse
         </tbody></table></div>
-        <div class="br-table-footer"><span>Menampilkan {{ $borrowings->count() }} dari {{ $total }} data</span><span>Data tersimpan di Supabase</span></div>
+        <div class="br-table-footer"><span>Menampilkan {{ $borrowings->count() }} dari {{ $total }} data</span><span>Tersimpan di database</span></div>
     </section>
-    <p class="br-disclaimer">Data operasional tersimpan di database Supabase.</p>
+    
 </div>
 
 <div id="brProofModal" class="br-proof-modal" hidden>

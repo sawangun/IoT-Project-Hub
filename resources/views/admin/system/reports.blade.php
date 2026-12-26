@@ -2,7 +2,7 @@
 @section('title','Laporan & Analitik Lab IoT | Sawangun IoT Hub')
 @push('styles')<link rel="stylesheet" href="{{ asset('css/admin-system.css') }}?v=1">@endpush
 @section('content')
-<div class="sys-kicker">LAPORAN & ANALITIK <span>Data Supabase</span></div>
+<div class="sys-kicker">LAPORAN & ANALITIK <span>Database</span></div>
 <section class="sys-title"><div><h1>Laporan Komprehensif &amp; Analitik Lab IoT</h1><p>Ringkasan proyek, peminjaman, locker, dan transaksi berdasarkan data aktual.</p></div></section>
 <section class="metric-grid">
 @foreach([['TOTAL PEMINJAMAN',$metrics['borrowings'],'Seluruh pengajuan'],['SUDAH DIKEMBALIKAN',$metrics['returned'],'Peminjaman selesai'],['TERLAMBAT',$metrics['overdue'],'Perlu tindak lanjut'],['TOTAL PESANAN',$metrics['orders'],'Transaksi toko'],['PROYEK TERBIT',$metrics['projects_published'],'Katalog publik'],['MENUNGGU REVIEW',$metrics['projects_pending'],'Proposal pending'],['LOCKER TERSEDIA',$metrics['lockers_available'],'Dari '.$metrics['lockers_total'].' locker']] as $m)

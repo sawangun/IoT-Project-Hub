@@ -945,7 +945,7 @@
                     <span>Proyek disukai</span>
                 </div>
             </div>
-            <span class="up-stat-arrow">&rarr;</span>
+            <span class="up-stat-arrow" aria-hidden="true"><svg class="sw-ico-inline" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
         </a>
 
         <a href="{{ route('borrow.index') }}" class="up-stat-card blue">
@@ -958,7 +958,7 @@
                     <span>Total peminjaman</span>
                 </div>
             </div>
-            <span class="up-stat-arrow">&rarr;</span>
+            <span class="up-stat-arrow" aria-hidden="true"><svg class="sw-ico-inline" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
         </a>
 
         <a href="{{ route('projects.index') }}" class="up-stat-card indigo">
@@ -971,7 +971,7 @@
                     <span>Proyek dibuat</span>
                 </div>
             </div>
-            <span class="up-stat-arrow">&rarr;</span>
+            <span class="up-stat-arrow" aria-hidden="true"><svg class="sw-ico-inline" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
         </a>
     </section>
 
@@ -1170,7 +1170,7 @@
                             <p>Proyek yang kamu tandai untuk referensi riset.</p>
                         </div>
                     </div>
-                    <a class="up-link" href="{{ route('projects.saved') }}">Lihat semua &rarr;</a>
+                    <a class="up-link sw-ico-link" href="{{ route('projects.saved') }}"><svg class="sw-ico-inline" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Lihat semua</span></a>
                 </div>
 
                 @if($savedProjects->isEmpty())
@@ -1191,7 +1191,7 @@
                                         <small>{{ \Illuminate\Support\Str::limit($project->description, 88) }}</small>
                                     </div>
                                 </div>
-                                <span style="color:#2563EB;font-weight:700;font-size:13px;white-space:nowrap;">Buka &rarr;</span>
+                                <span class="sw-ico-link" style="color:#2563EB;font-weight:700;font-size:13px;white-space:nowrap;"><svg class="sw-ico-inline" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Buka</span></span>
                             </a>
                         @endforeach
                     </div>
