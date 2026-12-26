@@ -589,80 +589,166 @@ details.sw-details-card[open] > .sw-details-form {
 }
 
 /* ==========================================================================
-   3. Global Toast Stack (Upgraded with Cute Icons & Smooth Spring)
+   3. Global Production-Ready SaaS Toast Stack (Top-Right Desktop / Top Mobile)
    ========================================================================== */
 .sw-toast-stack {
     position: fixed;
+    top: 20px;
     right: 20px;
-    bottom: 20px;
-    z-index: 99999;
+    z-index: 100000;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    max-width: 380px;
+    max-width: 400px;
     width: calc(100% - 32px);
     pointer-events: none;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 .sw-toast {
     pointer-events: auto;
+    position: relative;
+    overflow: hidden;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 12px;
-    padding: 13px 15px;
-    border-radius: 16px;
-    background: rgba(15, 23, 42, 0.96);
-    color: #f8fafc;
-    font-size: 13.5px;
-    line-height: 1.45;
-    font-weight: 600;
-    box-shadow: 0 18px 40px -10px rgba(15, 23, 42, 0.36);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    animation: swToastIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    padding: 14px 15px 16px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #2563eb;
+    box-shadow: 0 20px 44px -14px rgba(15, 23, 42, 0.22), 0 4px 14px -4px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    animation: swToastSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.sw-toast.is-success { background: linear-gradient(135deg, #065f46 0%, #064e3b 100%); border-color: rgba(52, 211, 153, 0.35); }
-.sw-toast.is-warning { background: linear-gradient(135deg, #92400e 0%, #78350f 100%); border-color: rgba(251, 191, 36, 0.35); }
-.sw-toast.is-error   { background: linear-gradient(135deg, #9f1239 0%, #7f1d1d 100%); border-color: rgba(251, 113, 133, 0.35); }
+.sw-toast.is-success,
+.sw-toast.is-door-open {
+    border-left-color: #10b981;
+}
+.sw-toast.is-door-closed {
+    border-left-color: #2563eb;
+}
+.sw-toast.is-warning {
+    border-left-color: #f59e0b;
+}
+.sw-toast.is-error {
+    border-left-color: #ef4444;
+}
 .sw-toast-ico {
-    width: 28px;
-    height: 28px;
+    width: 34px;
+    height: 34px;
     border-radius: 10px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    background: rgba(255, 255, 255, 0.14);
-    color: #38bdf8;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #2563eb;
 }
-.sw-toast.is-success .sw-toast-ico { color: #34d399; }
-.sw-toast.is-warning .sw-toast-ico { color: #fbbf24; }
-.sw-toast.is-error   .sw-toast-ico { color: #fda4af; }
-.sw-toast-text { flex: 1; min-width: 0; }
+.sw-toast.is-success .sw-toast-ico,
+.sw-toast.is-door-open .sw-toast-ico {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #059669;
+}
+.sw-toast.is-door-closed .sw-toast-ico {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #2563eb;
+}
+.sw-toast.is-warning .sw-toast-ico {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #d97706;
+}
+.sw-toast.is-error .sw-toast-ico {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #dc2626;
+}
+.sw-toast-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.sw-toast-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #0f172a;
+    line-height: 1.3;
+}
+.sw-toast-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+    line-height: 1.48;
+    word-break: break-word;
+}
 .sw-toast-close {
     background: transparent;
     border: 0;
-    color: rgba(248, 250, 252, 0.72);
+    color: #94a3b8;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 18px;
     line-height: 1;
-    padding: 4px 6px;
+    width: 28px;
+    height: 28px;
     border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin: -2px -4px 0 0;
     transition: background 0.15s ease, color 0.15s ease;
 }
-.sw-toast-close:hover { color: #fff; background: rgba(255, 255, 255, 0.14); }
-@keyframes swToastIn {
-    0%   { opacity: 0; transform: translateY(14px) scale(0.94); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
+.sw-toast-close:hover {
+    color: #334155;
+    background: #f1f5f9;
+}
+.sw-toast-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: #f1f5f9;
+}
+.sw-toast-bar-fill {
+    height: 100%;
+    width: 100%;
+    transform-origin: left center;
+    background: linear-gradient(90deg, #38bdf8, #2563eb);
+}
+.sw-toast.is-success .sw-toast-bar-fill,
+.sw-toast.is-door-open .sw-toast-bar-fill {
+    background: linear-gradient(90deg, #34d399, #059669);
+}
+.sw-toast.is-warning .sw-toast-bar-fill {
+    background: linear-gradient(90deg, #fbbf24, #d97706);
+}
+.sw-toast.is-error .sw-toast-bar-fill {
+    background: linear-gradient(90deg, #fb7185, #dc2626);
+}
+@keyframes swToastSlideIn {
+    0%   { opacity: 0; transform: translateX(24px) scale(0.97); }
+    100% { opacity: 1; transform: translateX(0) scale(1); }
 }
 @media (max-width: 640px) {
     .sw-toast-stack {
-        right: 16px;
-        left: 16px;
-        bottom: 16px;
+        top: 12px;
+        right: 12px;
+        left: 12px;
         width: auto;
         max-width: none;
+    }
+    @keyframes swToastSlideIn {
+        0%   { opacity: 0; transform: translateY(-16px) scale(0.97); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 }
 
@@ -1192,136 +1278,230 @@ details.sw-details-card[open] > .sw-details-form {
     };
 
     /* ======================================================================
-       2. Cute Animated Notification Popup Modal (Pintu Loker, Success, Error)
+       2 & 3. Executive Production-Ready SaaS Notifications (Toast + Inline Banners)
        ====================================================================== */
-    const cutePopup = document.getElementById('swCutePopup');
-    const cuteBadge = document.getElementById('swCuteBadge');
-    const cuteTitle = document.getElementById('swCuteTitle');
-    const cuteMsg = document.getElementById('swCuteMsg');
-    const cuteBtn = document.getElementById('swCuteBtn');
-    const cuteProgressWrap = document.getElementById('swCuteProgressWrap');
-    const cuteProgressBar = document.getElementById('swCuteProgressBar');
-    let cuteTimer = null;
-
-    const CUTE_SVGS = {
+    const NOTIF_ICONS = {
         'door-open':
-            '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
-            '<rect x="4" y="3" width="16" height="18" rx="3" stroke-opacity="0.38"/>' +
-            '<g class="sw-svg-door-leaf"><rect x="6" y="4.5" width="10" height="15" rx="2" fill="rgba(255,255,255,0.22)"/><circle cx="13.5" cy="12" r="1.1" fill="currentColor" stroke="none"/></g>' +
-            '<path d="M18.5 8.5l1.8-1.2M18.5 12h2.2M18.5 15.5l1.8 1.2" stroke-width="1.8"/>' +
-            '</svg>',
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
+            '<rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>',
         'door-closed':
-            '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
-            '<rect x="4" y="3" width="16" height="18" rx="3" stroke-opacity="0.38"/>' +
-            '<g class="sw-svg-door-shut"><rect x="6" y="4.5" width="12" height="15" rx="2" fill="rgba(255,255,255,0.22)"/><path d="M10.5 11.5v-1a1.5 1.5 0 0 1 3 0v1"/><rect x="9.5" y="11.5" width="5" height="3.8" rx="1" fill="currentColor" stroke="none"/></g>' +
-            '</svg>',
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
+            '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
         'success':
-            '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
-            '<polyline class="sw-svg-check" points="20 6 9 17 4 12"/>' +
-            '</svg>',
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+        'warning':
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
         'error':
-            '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
-            '<circle cx="12" cy="12" r="9" stroke-opacity="0.35"/>' +
-            '<line x1="12" y1="8" x2="12" y2="12.5"/>' +
-            '<circle cx="12" cy="16" r="0.8" fill="currentColor"/>' +
-            '</svg>'
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+        'info':
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>'
     };
 
-    function closeCutePopup() {
-        if (!cutePopup || !cutePopup.open) return;
-        clearTimeout(cuteTimer);
-        cutePopup.classList.add('is-closing');
-        setTimeout(() => {
-            cutePopup.classList.remove('is-closing');
-            if (cutePopup.open) cutePopup.close();
-        }, 190);
-    }
-
-    cuteBtn?.addEventListener('click', closeCutePopup);
-    cutePopup?.addEventListener('cancel', (e) => { e.preventDefault(); closeCutePopup(); });
-    cutePopup?.addEventListener('click', (e) => { if (e.target === cutePopup) closeCutePopup(); });
-
-    function detectPopupContext(message, type) {
-        const msg = String(message || '');
+    function detectNotifContext(message, type) {
+        const msg = String(message || '').replace(/^[\s✓✔•]+/, '').trim();
         if (type === 'error') {
-            return { variant: 'error', title: 'Ups, Ada Kendala', buttonText: 'Mengerti', autoClose: 0 };
+            return { variant: 'error', title: 'Gagal Memproses', cleanMessage: msg, duration: 6000 };
+        }
+        if (type === 'warning') {
+            return { variant: 'warning', title: 'Perhatian', cleanMessage: msg, duration: 5200 };
         }
         if (/pintu.*dibuka|loker.*dibuka|buka\s+loker|pintu\s+terbuka/i.test(msg)) {
-            return { variant: 'door-open', title: 'Pintu Loker Terbuka!', buttonText: 'Mantap, Oke!', autoClose: 4500 };
+            return { variant: 'door-open', title: 'Status Loker Diperbarui', cleanMessage: msg, duration: 4800 };
         }
         if (/pintu.*ditutup|loker.*ditutup|tutup\s+loker|pintu\s+tertutup|dikunci/i.test(msg)) {
-            return { variant: 'door-closed', title: 'Pintu Loker Tertutup!', buttonText: 'Oke, Siap!', autoClose: 4500 };
+            return { variant: 'door-closed', title: 'Status Loker Diperbarui', cleanMessage: msg, duration: 4800 };
         }
-        return { variant: 'success', title: 'Berhasil!', buttonText: 'Oke, Siap!', autoClose: 4200 };
+        if (type === 'info') {
+            return { variant: 'info', title: 'Informasi', cleanMessage: msg, duration: 4600 };
+        }
+        return { variant: 'success', title: 'Berhasil', cleanMessage: msg, duration: 4600 };
     }
+
+    window.swToast = function (message, type, extraOpts) {
+        const stack = document.getElementById('swToastStack');
+        if (!stack || !message) return;
+
+        const opts = Object.assign({}, extraOpts || {});
+        const ctx = detectNotifContext(message, type || 'info');
+        const variant = opts.variant || ctx.variant;
+        const title = opts.title || ctx.title;
+        const duration = opts.duration !== undefined ? opts.duration : ctx.duration;
+
+        const el = document.createElement('div');
+        el.className = 'sw-toast is-' + variant;
+        el.setAttribute('role', variant === 'error' ? 'alert' : 'status');
+        el.innerHTML =
+            '<span class="sw-toast-ico" aria-hidden="true">' + (NOTIF_ICONS[variant] || NOTIF_ICONS.info) + '</span>' +
+            '<div class="sw-toast-body">' +
+                '<div class="sw-toast-title"></div>' +
+                '<div class="sw-toast-text"></div>' +
+            '</div>' +
+            '<button type="button" class="sw-toast-close" aria-label="Tutup notifikasi">&times;</button>' +
+            (duration > 0 ? '<div class="sw-toast-bar"><div class="sw-toast-bar-fill"></div></div>' : '');
+
+        el.querySelector('.sw-toast-title').textContent = title;
+        el.querySelector('.sw-toast-text').textContent = ctx.cleanMessage;
+
+        let timer = null;
+        let remaining = duration;
+        let startedAt = Date.now();
+        const barFill = el.querySelector('.sw-toast-bar-fill');
+
+        const remove = () => {
+            if (el.dataset.removing === '1') return;
+            el.dataset.removing = '1';
+            clearTimeout(timer);
+            el.style.opacity = '0';
+            el.style.transform = 'translateX(18px) scale(0.97)';
+            el.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+            setTimeout(() => el.remove(), 210);
+        };
+
+        el.querySelector('.sw-toast-close').addEventListener('click', remove);
+        stack.appendChild(el);
+
+        if (duration > 0) {
+            const startCountdown = (ms) => {
+                startedAt = Date.now();
+                if (barFill) {
+                    barFill.style.transition = 'none';
+                    const ratio = Math.max(0, Math.min(1, ms / duration));
+                    barFill.style.transform = 'scaleX(' + ratio + ')';
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            barFill.style.transition = 'transform ' + ms + 'ms linear';
+                            barFill.style.transform = 'scaleX(0)';
+                        });
+                    });
+                }
+                timer = setTimeout(remove, ms);
+            };
+            startCountdown(remaining);
+
+            el.addEventListener('mouseenter', () => {
+                clearTimeout(timer);
+                remaining = Math.max(400, remaining - (Date.now() - startedAt));
+                if (barFill) {
+                    const ratio = Math.max(0, Math.min(1, remaining / duration));
+                    barFill.style.transition = 'none';
+                    barFill.style.transform = 'scaleX(' + ratio + ')';
+                }
+            });
+            el.addEventListener('mouseleave', () => {
+                if (el.dataset.removing !== '1') startCountdown(remaining);
+            });
+        }
+    };
 
     window.swPopup = function (opts) {
         const cfg = typeof opts === 'string' ? { message: opts } : (opts || {});
-        if (!cutePopup || typeof cutePopup.showModal !== 'function' || !cfg.message) {
-            if (cfg.message) window.swToast(cfg.message, cfg.type || 'success');
-            return;
-        }
+        if (!cfg.message) return;
+        window.swToast(cfg.message, cfg.type || 'success', {
+            title: cfg.title,
+            variant: cfg.variant,
+            duration: cfg.autoClose !== undefined ? cfg.autoClose : undefined
+        });
+    };
 
-        const detected = detectPopupContext(cfg.message, cfg.type || 'success');
-        const variant = cfg.variant || detected.variant;
-        const autoClose = cfg.autoClose !== undefined ? cfg.autoClose : detected.autoClose;
+    /* Auto-upgrade legacy inline flash alerts (e.g. "✓ Pintu ditutup.") into executive banners */
+    function upgradeInlineAlerts(root) {
+        const selector = [
+            '.inv-alert',
+            '.br-alert',
+            '.pm-alert',
+            '.workflow-alert',
+            '.scan-msg',
+            '.alert.alert-success',
+            '.alert.alert-danger',
+            '.bp-alert',
+            '.la-alert',
+            '.ret-alert',
+            '.chk-alert-error',
+            '.auth-alert-success',
+            '.auth-alert-error',
+            '.fp-alert-error'
+        ].join(', ');
 
-        clearTimeout(cuteTimer);
-        cutePopup.classList.remove('is-success', 'is-error', 'is-door-open', 'is-door-closed', 'is-closing');
-        cutePopup.classList.add('is-' + variant);
+        (root || document).querySelectorAll(selector).forEach((el) => {
+            if (el.dataset.swBannerUpgraded === '1') return;
+            if (el.hidden || el.style.display === 'none') return;
+            el.dataset.swBannerUpgraded = '1';
 
-        cuteBadge.innerHTML = CUTE_SVGS[variant] || CUTE_SVGS.success;
-        cuteTitle.textContent = cfg.title || detected.title;
-        cuteMsg.textContent = cfg.message;
-        cuteBtn.textContent = cfg.buttonText || detected.buttonText;
+            const isError =
+                el.classList.contains('error') ||
+                el.classList.contains('br-error') ||
+                el.classList.contains('err') ||
+                el.classList.contains('alert-danger') ||
+                el.classList.contains('ret-alert') ||
+                el.classList.contains('chk-alert-error') ||
+                el.classList.contains('auth-alert-error') ||
+                el.classList.contains('fp-alert-error') ||
+                el.getAttribute('role') === 'alert';
 
-        if (autoClose > 0) {
-            cuteProgressWrap.hidden = false;
-            cuteProgressBar.style.transition = 'none';
-            cuteProgressBar.style.transform = 'scaleX(1)';
-            requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    cuteProgressBar.style.transition = 'transform ' + autoClose + 'ms linear';
-                    cuteProgressBar.style.transform = 'scaleX(0)';
+            if (isError && el.classList.contains('inv-alert')) {
+                el.classList.add('is-error');
+            }
+
+            const rawText = (el.textContent || '').trim();
+            if (!rawText) return;
+
+            const hasList = !!el.querySelector('ul, ol');
+            const ctx = detectNotifContext(rawText, isError ? 'error' : 'success');
+            const variant = isError ? 'error' : ctx.variant;
+
+            // Preserve original list/rich content if present, otherwise use clean text
+            const existingChildren = hasList ? Array.from(el.childNodes) : null;
+            el.innerHTML = '';
+
+            const ico = document.createElement('span');
+            ico.className = 'sw-banner-ico is-' + variant;
+            ico.setAttribute('aria-hidden', 'true');
+            ico.innerHTML = NOTIF_ICONS[variant] || NOTIF_ICONS.success;
+
+            const body = document.createElement('div');
+            body.className = 'sw-banner-body';
+
+            const title = document.createElement('div');
+            title.className = 'sw-banner-title';
+            title.textContent = ctx.title;
+
+            const msg = document.createElement('div');
+            msg.className = 'sw-banner-msg';
+            if (existingChildren) {
+                existingChildren.forEach((node) => {
+                    if (node.nodeType === Node.TEXT_NODE) {
+                        node.textContent = node.textContent.replace(/^[\s✓✔•]+/, '');
+                    }
+                    msg.appendChild(node);
                 });
+            } else {
+                msg.textContent = ctx.cleanMessage;
+            }
+
+            body.appendChild(title);
+            body.appendChild(msg);
+
+            const closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'sw-banner-close';
+            closeBtn.setAttribute('aria-label', 'Tutup pemberitahuan');
+            closeBtn.innerHTML = '&times;';
+            closeBtn.addEventListener('click', () => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-4px)';
+                el.style.transition = 'opacity 0.18s ease, transform 0.18s ease';
+                setTimeout(() => el.remove(), 190);
             });
-            cuteTimer = setTimeout(closeCutePopup, autoClose);
-        } else {
-            cuteProgressWrap.hidden = true;
-        }
 
-        if (cutePopup.open) cutePopup.close();
-        cutePopup.showModal();
-        cuteBtn.focus();
-    };
-
-    /* ======================================================================
-       3. Global Toast Notification
-       ====================================================================== */
-    window.swToast = function (message, type) {
-        const stack = document.getElementById('swToastStack');
-        if (!stack || !message) return;
-        const t = type || 'info';
-        const icons = {
-            success: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
-            warning: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
-            error: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
-            info: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>'
-        };
-        const el = document.createElement('div');
-        el.className = 'sw-toast' + (type ? ' is-' + type : '');
-        el.innerHTML = '<span class="sw-toast-ico" aria-hidden="true">' + (icons[t] || icons.info) + '</span><span class="sw-toast-text"></span><button type="button" class="sw-toast-close" aria-label="Tutup">&times;</button>';
-        el.querySelector('.sw-toast-text').textContent = message;
-        const remove = () => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(8px) scale(0.96)';
-            el.style.transition = 'opacity 0.18s ease, transform 0.18s ease';
-            setTimeout(() => el.remove(), 190);
-        };
-        el.querySelector('.sw-toast-close').addEventListener('click', remove);
-        stack.appendChild(el);
-        setTimeout(remove, 4200);
-    };
+            el.appendChild(ico);
+            el.appendChild(body);
+            el.appendChild(closeBtn);
+        });
+    }
 
     /* Auto-upgrade any remaining inline confirm('...') handlers on forms/buttons */
     function upgradeInlineConfirms(root) {
@@ -1628,6 +1808,7 @@ details.sw-details-card[open] > .sw-details-form {
     const flashPayload = @json($swFlashPayload);
 
     function bootstrap() {
+        upgradeInlineAlerts(document);
         upgradeInlineConfirms(document);
         enhanceAllSelects(document);
 

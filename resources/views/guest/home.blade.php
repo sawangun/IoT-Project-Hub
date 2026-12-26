@@ -12,7 +12,9 @@
     <link rel="stylesheet" href="{{ asset('css/stats.css') }}">
     <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
     <link rel="stylesheet" href="{{ asset('css/user-responsive.css') }}?v=1">
-    <link rel="stylesheet" href="{{ asset('css/sawangun.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/sawangun.css') }}?v=4">
+    @include('partials.sawangun-responsive-ui')
+    <link rel="stylesheet" href="{{ asset('css/sawangun-design-system.css') }}?v=1">
 </head>
 <body>
 
@@ -575,5 +577,7 @@
 {{-- FOOTER SERAGAM --}}
 @include('partials.footer')
 
+<script src="{{ asset('js/ui-polish.js') }}?v=2" defer></script>
+@include('partials.ui-dialog')
 </body>
 </html>

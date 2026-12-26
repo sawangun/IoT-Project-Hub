@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="{{ asset('css/user-responsive.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/sawangun.css') }}?v=4">
     @include('partials.sawangun-responsive-ui')
+    <link rel="stylesheet" href="{{ asset('css/sawangun-design-system.css') }}?v=1">
 </head>
 <body>
     @unless(request()->routeIs('login', 'register'))
@@ -62,6 +63,7 @@
 
     {{-- Interaksi navbar (menu, dropdown, klik di luar, Escape, dan Ctrl/Cmd+K)
          ditangani satu kali di partials/navbar.blade.php. --}}
+    <script src="{{ asset('js/ui-polish.js') }}?v=2" defer></script>
     @include('partials.ui-dialog')
 </body>
 </html>

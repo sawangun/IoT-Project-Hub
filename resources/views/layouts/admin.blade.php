@@ -19,6 +19,7 @@
     </script>
     <link rel="stylesheet" href="{{ asset('css/sawangun-admin.css') }}?v=5">
     @include('partials.admin.responsive-ui')
+    <link rel="stylesheet" href="{{ asset('css/sawangun-design-system.css') }}?v=1">
 </head>
 <body class="admin-body">
     <div class="admin-shell">
@@ -93,6 +94,7 @@
             });
         });
     </script>
+    <script src="{{ asset('js/ui-polish.js') }}?v=2" defer></script>
     @include('partials.ui-dialog')
     @stack('scripts')
 </body>

@@ -1,0 +1,548 @@
+/* ==========================================================================
+   Sawangun IoT Project Hub — Unified Design System, Typography & Responsive Polish
+   Backend-safe: purely visual & responsive refinements without touching any DOM hooks.
+   ========================================================================== */
+
+:root {
+    --sw-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --sw-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Cohesive Type Scale */
+    --sw-text-xs: 0.75rem;      /* 12px */
+    --sw-text-sm: 0.8125rem;    /* 13px */
+    --sw-text-base: 0.875rem;   /* 14px */
+    --sw-text-md: 0.9375rem;    /* 15px */
+    --sw-text-lg: 1.0625rem;    /* 17px */
+    --sw-text-xl: 1.25rem;      /* 20px */
+    --sw-text-2xl: 1.5rem;      /* 24px */
+
+    /* Brand & Neutral Palette */
+    --sw-brand-50: #EFF6FF;
+    --sw-brand-100: #DBEAFE;
+    --sw-brand-200: #BFDBFE;
+    --sw-brand-500: #3B82F6;
+    --sw-brand-600: #2563EB;
+    --sw-brand-700: #1D4ED8;
+    --sw-brand-900: #0F172A;
+
+    --sw-ink-900: #0F172A;
+    --sw-ink-700: #334155;
+    --sw-ink-500: #64748B;
+    --sw-ink-400: #94A3B8;
+
+    --sw-surface-0: #FFFFFF;
+    --sw-surface-50: #F8FAFC;
+    --sw-surface-100: #F1F5F9;
+    --sw-line: #E2E8F0;
+    --sw-line-strong: #CBD5E1;
+
+    /* Shadows */
+    --sw-elev-1: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 14px -6px rgba(15, 23, 42, 0.08);
+    --sw-elev-2: 0 10px 30px -12px rgba(15, 23, 42, 0.14), 0 2px 8px -2px rgba(15, 23, 42, 0.06);
+    --sw-elev-3: 0 24px 54px -16px rgba(15, 23, 42, 0.24), 0 6px 18px -6px rgba(15, 23, 42, 0.10);
+}
+
+/* ==========================================================================
+   1. Global Font Consistency & Rendering Crispness
+   ========================================================================== */
+html {
+    font-family: var(--sw-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+}
+
+body {
+    font-family: var(--sw-font-sans);
+    font-size: var(--sw-text-base);
+    line-height: 1.55;
+    color: var(--sw-ink-900);
+    overflow-x: clip;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+/* Tabular numbers for KPIs, prices, codes, and data tables */
+table td,
+table th,
+.stat-card strong,
+.br-metrics strong,
+.inv-stats strong,
+.pm-metrics strong,
+.hp-metric-card strong,
+.bp-stat-card strong,
+.up-stat-card strong,
+.qrs-sum-total strong,
+.qrs-sum-line strong,
+.chk-total strong {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   2. Harmonized Heading & Body Rhythm (User Portal & Admin)
+   ========================================================================== */
+.admin-body h1,
+.admin-content h1,
+.br-heading h1,
+.inv-heading h1,
+.pm-heading h1,
+.u-head h1,
+.workflow-heading h1 {
+    font-family: var(--sw-font-sans) !important;
+    font-size: clamp(1.375rem, 2.2vw, 1.85rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.22 !important;
+    letter-spacing: -0.025em !important;
+    color: var(--sw-ink-900);
+}
+
+.admin-body h2,
+.inv-panel-head h2,
+.br-workflow-title h2,
+.br-list-head h2,
+.pm-list-heading h2,
+.pm-form-section-title h2,
+.br-form-section h2 {
+    font-family: var(--sw-font-sans) !important;
+    font-size: clamp(1.02rem, 1.3vw, 1.15rem) !important;
+    font-weight: 750 !important;
+    line-height: 1.3 !important;
+    letter-spacing: -0.015em !important;
+}
+
+.admin-body .inv-heading p,
+.admin-body .br-heading p:not(.br-eyebrow),
+.admin-body .pm-heading p:not(.pm-eyebrow),
+.admin-body .inv-panel-head p,
+.admin-body .br-list-head p,
+.admin-body .pm-list-heading p {
+    font-size: 13.5px !important;
+    line-height: 1.6 !important;
+    color: var(--sw-ink-500);
+}
+
+/* Admin Tables — clean, readable, deployment-ready density */
+.admin-body table th,
+.admin-table th,
+.workflow-table th,
+.br-table th,
+.inv-table th {
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.055em !important;
+    text-transform: uppercase;
+    color: #475569 !important;
+    background: #F8FAFC;
+    padding: 12px 14px !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+}
+
+.admin-body table td,
+.admin-table td,
+.workflow-table td,
+.br-table td,
+.inv-table td {
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+    color: #1E293B;
+    padding: 13px 14px !important;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.admin-body table td small,
+.br-table td > small,
+.br-person small,
+.inv-table td small,
+.inv-table td p {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    color: #64748B !important;
+}
+
+.admin-body table tbody tr {
+    transition: background-color 0.14s ease;
+}
+
+.admin-body table tbody tr:hover {
+    background-color: #F8FAFF !important;
+}
+
+/* Admin Form Inputs & Buttons — consistent readable sizing */
+.admin-body input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),
+.admin-body textarea,
+.admin-body .br-field input,
+.admin-body .br-field textarea,
+.admin-body .inv-field input,
+.admin-body .inv-field textarea,
+.admin-body .pm-field input,
+.admin-body .pm-field textarea,
+.admin-body .inv-filters input,
+.admin-body .br-filter-search input {
+    font-size: 13.5px !important;
+    line-height: 1.45 !important;
+}
+
+.admin-body .inv-btn,
+.admin-body .br-primary,
+.admin-body .br-secondary,
+.admin-body .br-filter-button,
+.admin-body .pm-heading-actions a,
+.admin-body .pm-filter-submit,
+.admin-body .pm-reset,
+.admin-body .pm-form-actions a,
+.admin-body .pm-form-actions button {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    border-radius: 10px !important;
+    transition: transform 0.15s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.admin-body .br-actions button,
+.admin-body .locker-card form .inv-btn {
+    font-size: 12.5px !important;
+    padding: 8px 12px !important;
+    border-radius: 9px !important;
+}
+
+/* Status pills & badges — crisp minimum size */
+.admin-body .inv-status,
+.admin-body .br-state,
+.admin-body .br-locker,
+.admin-body .pm-state,
+.admin-body .pm-tags span,
+.admin-body .inv-chip,
+.admin-body .br-workflow-badge {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+}
+
+/* Elevated SaaS Cards on Admin & User Portal */
+.admin-body .inv-panel,
+.admin-body .inv-stats article,
+.admin-body .br-workflow,
+.admin-body .br-table-section,
+.admin-body .br-metrics article,
+.admin-body .br-form-card,
+.admin-body .br-preview-card,
+.admin-body .pm-form-card,
+.admin-body .pm-project-card,
+.admin-body .pm-metrics article,
+.admin-body .locker-card {
+    border-color: #E2E8F0;
+    box-shadow: var(--sw-elev-1);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.admin-body .locker-card:hover {
+    box-shadow: var(--sw-elev-2);
+}
+
+/* ==========================================================================
+   3. User Portal Typography & Visual Consistency
+   ========================================================================== */
+.chk-shell .chk-hero p,
+.chk-shell .chk-addr-empty,
+.chk-shell .chk-step-title p,
+.chk-shell .chk-breadcrumb {
+    font-size: 13.5px !important;
+    line-height: 1.6 !important;
+}
+
+.chk-shell .chk-pill-blue,
+.chk-shell .chk-pill-slate,
+.chk-shell .chk-badge-blue,
+.chk-shell .chk-badge-slate {
+    font-size: 11.5px !important;
+    letter-spacing: 0.04em !important;
+}
+
+/* Ensure user portal cards & hero titles stay proportional */
+.gh-hero .gh-hero-left h1 {
+    font-size: clamp(1.85rem, 3.6vw, 2.75rem) !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.03em !important;
+}
+
+.projects-page-wrapper .projects-hero-title,
+.catalog-page-wrapper .catalog-hero-title {
+    font-size: clamp(1.7rem, 3vw, 2.45rem) !important;
+    line-height: 1.16 !important;
+    letter-spacing: -0.028em !important;
+}
+
+/* Subtle custom scrollbars for horizontal tables & sidebars */
+.table-wrap::-webkit-scrollbar,
+.table-responsive::-webkit-scrollbar,
+.br-table-wrap::-webkit-scrollbar,
+.inv-table-wrap::-webkit-scrollbar,
+.workflow-table-wrap::-webkit-scrollbar,
+.pdt-table-wrap::-webkit-scrollbar {
+    height: 7px;
+    width: 7px;
+}
+
+.table-wrap::-webkit-scrollbar-track,
+.table-responsive::-webkit-scrollbar-track,
+.br-table-wrap::-webkit-scrollbar-track,
+.inv-table-wrap::-webkit-scrollbar-track,
+.workflow-table-wrap::-webkit-scrollbar-track,
+.pdt-table-wrap::-webkit-scrollbar-track {
+    background: #F1F5F9;
+    border-radius: 999px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb,
+.table-responsive::-webkit-scrollbar-thumb,
+.br-table-wrap::-webkit-scrollbar-thumb,
+.inv-table-wrap::-webkit-scrollbar-thumb,
+.workflow-table-wrap::-webkit-scrollbar-thumb,
+.pdt-table-wrap::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 999px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb:hover,
+.br-table-wrap::-webkit-scrollbar-thumb:hover,
+.inv-table-wrap::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+}
+
+/* ==========================================================================
+   4. Production-Ready Inline Alert / Notification Banners
+      Replaces plain flat green/red boxes (e.g., "✓ Pintu ditutup.") across ALL pages
+   ========================================================================== */
+:is(
+    .inv-alert,
+    .br-alert,
+    .pm-alert,
+    .workflow-alert,
+    .scan-msg,
+    .alert.alert-success,
+    .alert.alert-danger,
+    .bp-alert,
+    .la-alert,
+    .ret-alert,
+    .chk-alert-error,
+    .auth-alert-success,
+    .auth-alert-error,
+    .fp-alert-error
+) {
+    position: relative !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 13px !important;
+    padding: 14px 16px !important;
+    margin: 0 0 18px 0 !important;
+    border-radius: 14px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-left-width: 4px !important;
+    box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.16), 0 2px 6px -2px rgba(15, 23, 42, 0.05) !important;
+    color: #0F172A !important;
+    font-family: var(--sw-font-sans) !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    animation: swBannerSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes swBannerSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Success semantic accent */
+:is(
+    .inv-alert:not(.is-error),
+    .br-alert:not(.br-error),
+    .pm-alert.success,
+    .workflow-alert.success,
+    .scan-msg:not(.err),
+    .alert.alert-success,
+    .bp-alert.success,
+    .la-alert.success,
+    .auth-alert-success
+) {
+    border-color: #BBF7D0 !important;
+    border-left-color: #10B981 !important;
+    background: linear-gradient(90deg, #F0FDF4 0%, #FFFFFF 32%) !important;
+}
+
+/* Error semantic accent */
+:is(
+    .inv-alert.is-error,
+    .br-alert.br-error,
+    .pm-alert.error,
+    .workflow-alert.error,
+    .scan-msg.err,
+    .alert.alert-danger,
+    .bp-alert.error,
+    .la-alert.error,
+    .ret-alert,
+    .chk-alert-error,
+    .auth-alert-error,
+    .fp-alert-error
+) {
+    border-color: #FECACA !important;
+    border-left-color: #EF4444 !important;
+    background: linear-gradient(90deg, #FEF2F2 0%, #FFFFFF 32%) !important;
+    color: #7F1D1D !important;
+}
+
+/* Enhanced Banner Inner Structure (injected by ui-dialog.blade.php) */
+.sw-banner-ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #ECFDF5;
+    color: #059669;
+    border: 1px solid #A7F3D0;
+}
+
+.sw-banner-ico.is-error {
+    background: #FEF2F2;
+    color: #DC2626;
+    border-color: #FECACA;
+}
+
+.sw-banner-ico.is-door-closed {
+    background: #EFF6FF;
+    color: #2563EB;
+    border-color: #BFDBFE;
+}
+
+.sw-banner-ico.is-warning {
+    background: #FFFBEB;
+    color: #D97706;
+    border-color: #FDE68A;
+}
+
+.sw-banner-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sw-banner-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #0F172A;
+    line-height: 1.3;
+}
+
+.sw-banner-ico.is-error + .sw-banner-body .sw-banner-title {
+    color: #991B1B;
+}
+
+.sw-banner-msg {
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.sw-banner-close {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #94A3B8;
+    font-size: 18px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sw-banner-close:hover {
+    background: rgba(15, 23, 42, 0.06);
+    color: #334155;
+}
+
+/* ==========================================================================
+   5. Full Laptop, Tablet & Mobile Responsive Guardrails
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .chk-shell .chk-grid,
+    .pdt-shell .pdt-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 20px !important;
+    }
+
+    .chk-wrap {
+        width: calc(100% - 32px) !important;
+    }
+}
+
+@media (max-width: 640px) {
+    /* Prevent iOS Safari auto-zoom on form controls */
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),
+    textarea,
+    select {
+        font-size: 16px !important;
+    }
+
+    .chk-hero {
+        padding: 22px 18px !important;
+        border-radius: 20px !important;
+        min-height: 0 !important;
+    }
+
+    .chk-hero-visual {
+        display: none !important;
+    }
+
+    .chk-card {
+        padding: 18px 16px !important;
+        border-radius: 18px !important;
+    }
+
+    .sw-banner-ico {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+    }
+
+    .admin-body .br-page,
+    .admin-body .inv-page,
+    .admin-body .pm-page {
+        padding-inline: 0 !important;
+    }
+
+    .admin-body .br-heading,
+    .admin-body .inv-heading,
+    .admin-body .pm-heading {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(.inv-alert, .br-alert, .pm-alert, .workflow-alert, .scan-msg, .alert, .bp-alert, .la-alert, .ret-alert) {
+        animation: none !important;
+    }
+}
