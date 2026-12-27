@@ -27,7 +27,7 @@
     @stack('styles')
     <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
     <link rel="stylesheet" href="{{ asset('css/user-responsive.css') }}?v=1">
-    <link rel="stylesheet" href="{{ asset('css/sawangun.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/sawangun.css') }}?v=5">
     @include('partials.sawangun-responsive-ui')
     <link rel="stylesheet" href="{{ asset('css/sawangun-design-system.css') }}?v=1">
 </head>

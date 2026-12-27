@@ -28,6 +28,13 @@ class ProjectController extends Controller
             } else {
                 $query->selectRaw('0 as available_count');
             }
+            if (Schema::hasTable('hardware_units') && Schema::hasTable('borrowings')) {
+                $query->selectSub(
+                    DB::table('borrowings as br')->join('hardware_units as u', 'u.id', '=', 'br.unit_id')
+                        ->selectRaw('COUNT(*)')->whereColumn('u.project_id', 'projects.id'),
+                    'borrow_count'
+                );
+            }
             // Jumlah disimpan (dari saved_projects) dan dilihat ikut dihitung per proyek.
             HubStats::withProjectStats($query);
             // The catalogue filters and paginates this collection after applying all selections.

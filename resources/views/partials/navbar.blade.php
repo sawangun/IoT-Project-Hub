@@ -90,7 +90,7 @@
                     Asisten AI
                 </a>
                 <a href="{{ Route::has('about') ? route('about') : url('/tentang-kami') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">Tentang Kami</a>
-                <form action="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}" method="GET" class="gh-search-box gh-mobile-search" role="search">
+                <form action="{{ request()->routeIs('catalog.*') ? route('catalog.index') : route('projects.index') }}" method="GET" class="gh-search-box gh-mobile-search" role="search">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                     <input type="search" id="navSearchInputMobile" name="q" placeholder="Cari proyek, kit, atau komponen..." value="{{ request('q') }}" aria-label="Cari proyek, kit, atau komponen">
                     <button type="submit" aria-label="Cari">Cari</button>
@@ -98,7 +98,7 @@
             </nav>
 
             <div class="gh-nav-actions">
-                <form action="{{ Route::has('projects.index') ? route('projects.index') : url('/projects') }}" method="GET" class="gh-search-box">
+                <form action="{{ request()->routeIs('catalog.*') ? route('catalog.index') : route('projects.index') }}" method="GET" class="gh-search-box">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
                     </svg>
@@ -106,16 +106,11 @@
                     <kbd>Ctrl K</kbd>
                 </form>
 
-                {{-- IKON LOVE (PROYEK DISUKAI -> DATABASE SAVED PROJECTS, TANPA BADGE MERAH) --}}
-                <a href="{{ Route::has('projects.saved') ? route('projects.saved') : url('/proyek-tersimpan') }}"
-                   class="gh-icon-btn nav-saved-link nav-love-link {{ request()->routeIs('projects.saved') ? 'active' : '' }}"
-                   title="Proyek Disimpan"
-                   aria-label="Proyek Disimpan">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="{{ request()->routeIs('projects.saved') ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="2">
-                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                    </svg>
-                    {{-- Disembunyikan agar tidak menampilkan badge merah, namun tetap dipertahankan untuk kompatibilitas project-save.js --}}
-                    <span data-saved-total hidden aria-hidden="true" style="display:none !important">{{ $navSavedCount ?? 0 }}</span>
+                <a href="{{ route('cart.index') }}"
+                   class="gh-icon-btn nav-saved-link {{ request()->routeIs('cart.*') ? 'active' : '' }}"
+                   title="Keranjang" aria-label="Keranjang">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+                    <span class="nav-saved-badge" data-cart-count @if($navCartCount < 1) hidden @endif>{{ $navCartCount > 99 ? '99+' : $navCartCount }}</span>
                 </a>
 
                 @if(auth()->user()->role !== 'admin')
@@ -152,6 +147,8 @@
                         <a href="{{ Route::has('user.profile') ? route('user.profile') : url('/profil-saya') }}" class="gh-pm-link">
                             Profil Saya
                         </a>
+
+                        <a href="{{ route('projects.saved') }}" class="gh-pm-link">Proyek disimpan</a>
 
                         <div class="gh-pm-divider"></div>
 

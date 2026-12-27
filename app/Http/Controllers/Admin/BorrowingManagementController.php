@@ -46,6 +46,15 @@ class BorrowingManagementController extends Controller
         ]);
     }
 
+    /** Foto bukti pengembalian dari bucket privat. */
+    public function proof(int $borrowing)
+    {
+        $path = (string) DB::table('borrowings')->where('id', $borrowing)->value('return_photo_path');
+        abort_unless(\App\Support\MediaStorage::isPrivate($path), 404);
+
+        return \App\Support\MediaStorage::downloadPrivate($path);
+    }
+
     public function create(): View
     {
         return view('admin.borrowings.form',[

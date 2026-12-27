@@ -158,7 +158,7 @@ class TelegramOrderBot
         $name = $e($i['name'] ?? $o->profile_name);
         $phone = $e($a['phone'] ?? '-');
         $address = implode(', ', array_filter([
-            $a['street'] ?? null, $a['district'] ?? null, $a['city'] ?? null, $a['province'] ?? null, $a['postal'] ?? null,
+            $a['street'] ?? null, $a['village'] ?? null, $a['district'] ?? null, $a['city'] ?? null, $a['province'] ?? null, $a['postal'] ?? null,
         ], fn ($v) => trim((string) $v) !== ''));
 
         $lines = [

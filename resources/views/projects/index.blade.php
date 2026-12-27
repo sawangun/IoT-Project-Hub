@@ -939,8 +939,27 @@
     $aiBaseUrl = Route::has('ai.index') ? route('ai.index') : url('/asisten-ai');
 
     $categoriesFromDb = $projectsCollection->pluck('category')->filter()->unique()->values();
-    $mcusFromDb = $projectsCollection->pluck('microcontroller')->filter()->unique()->values();
-    $protocolsFromDb = $projectsCollection->pluck('protocol')->filter()->unique()->values();
+    // Tabel proyek tidak punya kolom board/protokol, jadi dibaca dari teks hardware, judul, dan deskripsi.
+    $detect = function ($project, array $patterns) {
+        $text = implode(' ', [$project->hardware ?? '', $project->title ?? '', $project->description ?? '', $project->wiring_guide ?? '']);
+        return array_keys(array_filter($patterns, fn ($pattern) => preg_match($pattern, $text) === 1));
+    };
+    $mcuPatterns = [
+        'ESP32' => '/esp[\s-]?32/i', 'ESP8266' => '/esp[\s-]?8266|nodemcu|wemos/i',
+        'Arduino' => '/arduino/i', 'Raspberry Pi' => '/raspberry/i', 'STM32' => '/stm32/i',
+    ];
+    $protocolPatterns = [
+        'MQTT' => '/mqtt/i', 'HTTP' => '/\bhttp\b(?!:)|rest ?api/i', 'WiFi' => '/wi-?fi/i',
+        'LoRa' => '/\blora(wan)?\b/i', 'Bluetooth' => '/bluetooth|\bble\b/i', 'Blynk' => '/blynk/i', 'Zigbee' => '/zigbee/i',
+    ];
+    $projectsCollection = $projectsCollection->map(function ($project) use ($detect, $mcuPatterns, $protocolPatterns) {
+        $project->mcu_tags = $detect($project, $mcuPatterns);
+        $project->protocol_tags = $detect($project, $protocolPatterns);
+        return $project;
+    });
+    $mcusFromDb = $projectsCollection->pluck('mcu_tags')->flatten()->unique()->sort()->values();
+    $protocolsFromDb = $projectsCollection->pluck('protocol_tags')->flatten()->unique()->sort()->values();
+    $lockerCodes = $projectsCollection->pluck('locker')->filter()->unique()->sort()->values();
     $difficultiesFromDb = $projectsCollection->pluck('difficulty')->filter()->unique()->values();
 
     $filteredProjects = $projectsCollection->filter(function ($project) use (
@@ -955,10 +974,9 @@
         $cat = (string) ($project->category ?? '');
         $title = (string) ($project->title ?? $project->name ?? '');
         $desc = (string) ($project->description ?? $project->summary ?? '');
-        $mcu = (string) ($project->microcontroller ?? $project->board ?? '');
-        $proto = (string) ($project->protocol ?? $project->network_protocol ?? '');
+        $mcu = implode(' ', $project->mcu_tags);
         $diff = (string) ($project->difficulty ?? $project->level ?? '');
-        $lockerName = (string) ($project->locker_name ?? $project->location ?? 'Lab IoT Terpadu');
+        $hardware = (string) ($project->hardware ?? '');
         $isReady = (bool) ($project->available_count > 0);
 
         if ($activeCategory !== '' && strtolower($cat) !== strtolower($activeCategory)) {
@@ -971,7 +989,8 @@
                 strpos(strtolower($title), $q) === false &&
                 strpos(strtolower($desc), $q) === false &&
                 strpos(strtolower($cat), $q) === false &&
-                strpos(strtolower($mcu), $q) === false
+                strpos(strtolower($mcu), $q) === false &&
+                strpos(strtolower($hardware), $q) === false
             ) {
                 return false;
             }
@@ -984,11 +1003,11 @@
             return false;
         }
 
-        if ($activeMcu !== '' && strpos(strtolower($mcu), strtolower($activeMcu)) === false) {
+        if ($activeMcu !== '' && ! in_array($activeMcu, $project->mcu_tags, true)) {
             return false;
         }
 
-        if ($activeProtocol !== '' && strpos(strtolower($proto), strtolower($activeProtocol)) === false) {
+        if ($activeProtocol !== '' && ! in_array($activeProtocol, $project->protocol_tags, true)) {
             return false;
         }
 
@@ -996,7 +1015,7 @@
             return false;
         }
 
-        if ($activeLockerLocation !== '' && strpos(strtolower($lockerName), strtolower($activeLockerLocation)) === false) {
+        if ($activeLockerLocation !== '' && (string) ($project->locker ?? '') !== $activeLockerLocation) {
             return false;
         }
 
@@ -1019,7 +1038,11 @@
             })->values();
             break;
         default:
-            $filteredProjects = $filteredProjects->values();
+            $filteredProjects = $filteredProjects->sortBy([
+                fn ($a, $b) => (int) ($b->borrow_count ?? 0) <=> (int) ($a->borrow_count ?? 0),
+                fn ($a, $b) => (int) ($b->saves_count ?? 0) <=> (int) ($a->saves_count ?? 0),
+                fn ($a, $b) => (int) ($b->views_count ?? 0) <=> (int) ($a->views_count ?? 0),
+            ])->values();
             break;
     }
 
@@ -1156,80 +1179,54 @@
                         {{-- 1. Status Loker Hardware --}}
                         <div class="filter-field-group">
                             <label for="filterLockerStatus">STATUS LOKER HARDWARE</label>
-                            <select name="locker_status" id="filterLockerStatus" class="filter-select-box">
+                            <select name="locker_status" id="filterLockerStatus" class="filter-select-box" onchange="this.form.requestSubmit()">
                                 <option value="" {{ $activeLockerStatus === '' ? 'selected' : '' }}>Semua Status</option>
                                 <option value="ready" {{ $activeLockerStatus === 'ready' ? 'selected' : '' }}>Siap di Smart Locker</option>
-                                <option value="borrowed" {{ $activeLockerStatus === 'borrowed' ? 'selected' : '' }}>Sedang Dipinjam</option>
+                                <option value="borrowed" {{ $activeLockerStatus === 'borrowed' ? 'selected' : '' }}>Unit tidak tersedia</option>
                             </select>
                         </div>
 
                         {{-- 2. Mikrokontroler & SBC --}}
                         <div class="filter-field-group">
                             <label for="filterMcu">MIKROKONTROLER &amp; SBC</label>
-                            <select name="mcu" id="filterMcu" class="filter-select-box">
+                            <select name="mcu" id="filterMcu" class="filter-select-box" onchange="this.form.requestSubmit()">
                                 <option value="">Semua Board</option>
-                                @forelse($mcusFromDb as $mcuName)
-                                    <option value="{{ $mcuName }}" {{ strtolower($activeMcu) === strtolower((string) $mcuName) ? 'selected' : '' }}>
-                                        {{ $mcuName }}
-                                    </option>
-                                @empty
-                                    <option value="ESP32" {{ $activeMcu === 'ESP32' ? 'selected' : '' }}>ESP32 DevKit / S3</option>
-                                    <option value="Arduino" {{ $activeMcu === 'Arduino' ? 'selected' : '' }}>Arduino Uno / Nano</option>
-                                    <option value="Wemos" {{ $activeMcu === 'Wemos' ? 'selected' : '' }}>Wemos D1 Mini</option>
-                                @endforelse
+                                @foreach($mcusFromDb as $o)
+                                    <option value="{{ $o }}" @selected($activeMcu === (string) $o)>{{ $o }}</option>
+                                @endforeach
                             </select>
                         </div>
 
                         {{-- 3. Protokol Jaringan --}}
                         <div class="filter-field-group">
                             <label for="filterProtocol">PROTOKOL JARINGAN</label>
-                            <select name="protocol" id="filterProtocol" class="filter-select-box">
+                            <select name="protocol" id="filterProtocol" class="filter-select-box" onchange="this.form.requestSubmit()">
                                 <option value="">Semua Protokol</option>
-                                @forelse($protocolsFromDb as $protoName)
-                                    <option value="{{ $protoName }}" {{ strtolower($activeProtocol) === strtolower((string) $protoName) ? 'selected' : '' }}>
-                                        {{ $protoName }}
-                                    </option>
-                                @empty
-                                    <option value="MQTT" {{ $activeProtocol === 'MQTT' ? 'selected' : '' }}>MQTT</option>
-                                    <option value="HTTP" {{ $activeProtocol === 'HTTP' ? 'selected' : '' }}>HTTP / REST API</option>
-                                    <option value="Blynk" {{ $activeProtocol === 'Blynk' ? 'selected' : '' }}>Blynk Cloud</option>
-                                    <option value="LoRa" {{ $activeProtocol === 'LoRa' ? 'selected' : '' }}>LoRa</option>
-                                @endforelse
+                                @foreach($protocolsFromDb as $o)
+                                    <option value="{{ $o }}" @selected($activeProtocol === (string) $o)>{{ $o }}</option>
+                                @endforeach
                             </select>
                         </div>
 
                         {{-- 4. Tingkat Kerumitan --}}
                         <div class="filter-field-group">
                             <label for="filterDifficulty">TINGKAT KERUMITAN</label>
-                            <select name="difficulty" id="filterDifficulty" class="filter-select-box">
+                            <select name="difficulty" id="filterDifficulty" class="filter-select-box" onchange="this.form.requestSubmit()">
                                 <option value="">Semua Tingkat</option>
-                                @forelse($difficultiesFromDb as $diffName)
-                                    <option value="{{ $diffName }}" {{ strtolower($activeDifficulty) === strtolower((string) $diffName) ? 'selected' : '' }}>
-                                        {{ $diffName }}
-                                    </option>
-                                @empty
-                                    <option value="Pemula" {{ $activeDifficulty === 'Pemula' ? 'selected' : '' }}>Pemula</option>
-                                    <option value="Menengah" {{ $activeDifficulty === 'Menengah' ? 'selected' : '' }}>Menengah</option>
-                                    <option value="Lanjutan" {{ $activeDifficulty === 'Lanjutan' ? 'selected' : '' }}>Lanjutan</option>
-                                @endforelse
+                                @foreach($difficultiesFromDb as $o)
+                                    <option value="{{ $o }}" @selected($activeDifficulty === (string) $o)>{{ ucfirst($o) }}</option>
+                                @endforeach
                             </select>
                         </div>
 
                         {{-- 5. Lokasi Locker Lab --}}
                         <div class="filter-field-group">
-                            <label for="filterLockerLocation">LOKASI LOCKER LAB</label>
-                            <select name="locker" id="filterLockerLocation" class="filter-select-box">
-                                <option value="">Semua Lokasi Loker</option>
-                                @forelse($lockersCollection as $locker)
-                                    @php $lName = $locker->name ?? $locker->location ?? 'Lab IoT Terpadu'; @endphp
-                                    <option value="{{ $lName }}" {{ $activeLockerLocation === $lName ? 'selected' : '' }}>
-                                        {{ $lName }}
-                                    </option>
-                                @empty
-                                    <option value="Lab IoT Terpadu" {{ $activeLockerLocation === 'Lab IoT Terpadu' ? 'selected' : '' }}>
-                                        Lab IoT Terpadu Lt. 2
-                                    </option>
-                                @endforelse
+                            <label for="filterLockerLocation">LOKER PROYEK</label>
+                            <select name="locker" id="filterLockerLocation" class="filter-select-box" onchange="this.form.requestSubmit()">
+                                <option value="">Semua Loker</option>
+                                @foreach($lockerCodes as $o)
+                                    <option value="{{ $o }}" @selected($activeLockerLocation === (string) $o)>{{ $o }}</option>
+                                @endforeach
                             </select>
                         </div>
                     </div>
@@ -1253,8 +1250,8 @@
                             $projAuthor = $project->author_name ?? $project->creator ?? 'Mahasiswa Periset UNSAP';
                             $projSaves = (int) ($project->saves_count ?? 0);
                             $projViews = (int) ($project->views_count ?? 0);
-                            $projMcu = $project->microcontroller ?? $project->board ?? 'ESP32';
-                            $projProto = $project->protocol ?? $project->network_protocol ?? 'MQTT';
+                            $projMcu = $project->mcu_tags[0] ?? null;
+                            $projProto = $project->protocol_tags[0] ?? null;
                             $rawImg = trim((string) ($project->thumbnail_url ?? $project->image_url ?? ''));
                             if ($rawImg !== '' && !preg_match('/^https?:\/\//i', $rawImg)) {
                                 $projImage = asset(ltrim($rawImg, '/'));
@@ -1318,8 +1315,8 @@
                                 <p class="project-desc">{{ \Illuminate\Support\Str::limit($projDesc, 105) }}</p>
 
                                 <div class="project-specs-chips">
-                                    <span class="spec-chip mcu">{{ $projMcu }}</span>
-                                    <span class="spec-chip">{{ $projProto }}</span>
+                                    @if($projMcu)<span class="spec-chip mcu">{{ $projMcu }}</span>@endif
+                                    @if($projProto)<span class="spec-chip">{{ $projProto }}</span>@endif
                                 </div>
                             </div>
 

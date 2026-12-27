@@ -94,6 +94,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         Route::get('/create', 'create')->name('create');
         Route::post('/', 'store')->name('store');
         Route::patch('/{borrowing}/status', 'updateStatus')->whereNumber('borrowing')->name('status');
+        Route::get('/{borrowing}/bukti', 'proof')->whereNumber('borrowing')->name('proof');
     });
 
     // Antrean proyek dan perpanjangan peminjaman.
@@ -216,7 +217,18 @@ Route::middleware(['auth', 'role:pengguna'])->group(function () {
 
     // Halaman tambahan untuk role pengguna (tanpa role/vendor).
     Route::get('/riwayat-transaksi', [UserPortalController::class, 'history'])->name('user.history');
+    Route::controller(\App\Http\Controllers\CartController::class)->group(function () {
+        Route::get('/keranjang', 'index')->name('cart.index');
+        Route::post('/keranjang', 'store')->middleware('throttle:60,1')->name('cart.store');
+        Route::patch('/keranjang/{type}/{id}', 'update')->whereIn('type', ['kit', 'component'])->whereNumber('id')->name('cart.update');
+        Route::delete('/keranjang/{type}/{id}', 'destroy')->whereIn('type', ['kit', 'component'])->whereNumber('id')->name('cart.destroy');
+    });
+    Route::get('/wilayah/{level}/{code?}', \App\Http\Controllers\WilayahController::class)
+        ->whereIn('level', ['provinces', 'regencies', 'districts', 'villages'])->whereNumber('code')
+        ->middleware('throttle:120,1')->name('wilayah');
     Route::get('/checkout', [UserPortalController::class, 'checkout'])->name('checkout.index');
+    Route::put('/checkout/alamat/{address}', [UserPortalController::class, 'updateShippingAddress'])->whereNumber('address')->middleware('throttle:20,1')->name('checkout.address.update');
+    Route::delete('/checkout/alamat/{address}', [UserPortalController::class, 'destroyShippingAddress'])->whereNumber('address')->middleware('throttle:20,1')->name('checkout.address.destroy');
     Route::post('/checkout/alamat', [UserPortalController::class, 'storeShippingAddress'])->middleware('throttle:20,1')->name('checkout.address.store');
     Route::post('/checkout', [UserPortalController::class, 'storePurchase'])->name('checkout.store');
     Route::get('/checkout/{order}/pembayaran', [UserPortalController::class, 'payment'])->whereNumber('order')->name('checkout.payment');

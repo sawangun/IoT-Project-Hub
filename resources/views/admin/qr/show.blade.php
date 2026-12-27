@@ -26,6 +26,23 @@
         </form>
     </div>
 </section>
+
+@if($pickup = session('pickup'))
+    <dialog id="pickup-done" aria-labelledby="pickup-done-title" style="border:0;border-radius:18px;padding:26px;width:min(92vw,420px);box-shadow:0 24px 60px rgba(15,23,42,.3)">
+        <h2 id="pickup-done-title" style="margin:0 0 8px">Loker {{ $pickup['locker_code'] }} terbuka</h2>
+        <p style="margin:0 0 6px">Serahkan unit <strong>{{ $pickup['serial_code'] }}</strong> kepada <strong>{{ $pickup['name'] }}</strong>.</p>
+        <p style="margin:0 0 18px;color:#64748b;font-size:14px">Setelah barang dikeluarkan, tekan tombol di bawah untuk mengunci loker.@if(config('locker.auto_lock_seconds') > 0) Kalau tidak ditekan, loker terkunci sendiri setelah {{ config('locker.auto_lock_seconds') }} detik.@endif</p>
+        <form method="POST" action="{{ route('admin.lockers.door', $pickup['locker_id']) }}">
+            @csrf
+            <input type="hidden" name="door" value="closed">
+            <button class="scan-btn" type="submit" style="width:100%">Barang sudah diambil, kunci loker</button>
+        </form>
+        <form method="dialog" style="margin-top:8px;text-align:center">
+            <button style="border:0;background:none;color:#64748b;cursor:pointer;padding:8px">Tutup tanpa mengunci</button>
+        </form>
+    </dialog>
+    <script>document.getElementById('pickup-done').showModal();</script>
+@endif
 @endsection
 @push('scripts')
 <script defer src="{{ asset('js/pickup-scanner.js') }}"></script>

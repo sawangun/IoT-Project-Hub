@@ -29,7 +29,7 @@ class PurchaseOrderController extends Controller
             $info = decrypt($details['details']);
             $a = $info['address'];
             $order->delivery = $info;
-            $order->destination = implode(', ',[$a['street'],$a['district'],$a['city'],$a['province'],$a['postal']]);
+            $order->destination = implode(', ',array_filter([$a['street'],$a['village'] ?? null,$a['district'],$a['city'],$a['province'],$a['postal']]));
             // Penerusan pesanan ke mitra CNC kini dilakukan otomatis melalui Telegram.
         }
         return view('admin.purchase-orders.index', compact('orders'));

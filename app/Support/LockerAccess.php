@@ -22,6 +22,20 @@ class LockerAccess
         return $secret && hash_equals(self::code((int) $m[1], $secret, (int) $m[2]), $code) ? (int) $m[1] : null;
     }
 
+    /**
+     * Tiket yang SAMA terkirim dua kali (scan ulang / klik ganda) sesaat setelah berhasil.
+     * Hanya untuk menampilkan hasil yang benar; tidak membuka pintu lagi.
+     */
+    public static function justPickedUp(string $code): ?int
+    {
+        if (! preg_match('/^LK1\.(\d+)\.(\d+)\.[a-f0-9]{20}$/', $code, $m)) return null;
+        $secret = DB::table('qr_tokens')->where('borrowing_id', $m[1])->where('status', 'used')->orderByDesc('id')->value('token');
+        if (! $secret || ! hash_equals(self::code((int) $m[1], $secret, (int) $m[2]), $code)) return null;
+        $pickedUp = DB::table('borrowings')->where('id', $m[1])->where('status', 'active')->value('picked_up_at');
+
+        return $pickedUp && Carbon::parse($pickedUp)->gt(now()->subMinutes(3)) ? (int) $m[1] : null;
+    }
+
     /** Atur status pintu (yang dibaca ESP32) dan catat siapa yang melakukannya. */
     public static function setDoor(int $lockerId, string $door, ?string $actorProfileId = null, string $via = ''): void
     {

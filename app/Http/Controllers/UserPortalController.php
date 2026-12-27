@@ -10,7 +10,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class UserPortalController extends Controller
@@ -333,7 +332,7 @@ class UserPortalController extends Controller
         $loan = DB::table('borrowings')->where('id', $borrowing)->where('user_id', $profileId)->first();
         abort_unless($loan && in_array($loan->status, ['active', 'overdue'], true), 403, 'Peminjaman ini tidak dapat dikembalikan.');
 
-        $path = $request->file('return_photo')->store("return-evidence/{$borrowing}", 'public');
+        $path = \App\Support\MediaStorage::putPrivate($request->file('return_photo'), "return-evidence/{$borrowing}");
         if (! $path) {
             return back()->withInput()->with('error', 'Foto gagal disimpan. Silakan ambil ulang foto.');
         }
@@ -358,7 +357,7 @@ class UserPortalController extends Controller
                 \App\Support\LockerAccess::closeDoor($lockedLoan->locker_id);
             });
         } catch (\Throwable $e) {
-            Storage::disk('public')->delete($path);
+            \App\Support\MediaStorage::delete($path);
             throw $e;
         }
 
@@ -412,16 +411,19 @@ class UserPortalController extends Controller
             ->orderByDesc('is_primary')->orderByDesc('id')->get()->map(function ($row) {
                 return ['id'=>$row->id,'primary'=>$row->is_primary] + decrypt($row->payload);
             });
-        $catalog = DB::table('kits as k')->join('projects as p','p.id','=','k.project_id')
-            ->where('p.status','published')->where('k.price','>',0)->where('k.stock','>',0)
-            ->select('k.*','p.title as project_title',DB::raw("'kit' as type"))->get()
-            ->concat(DB::table('components')->where('price','>',0)->where('stock','>',0)
-                ->select('*',DB::raw("'component' as type"))->get())
-            ->keyBy(fn($i) => $i->type.'-'.$i->id);
+        $catalog = \App\Support\Cart::catalog();
         $type = $request->has('kit_id') || $request->query('type') === 'kit' ? 'kit' : 'component';
         $id = $request->integer($type.'_id') ?: $request->integer('id');
-        $initial = old('items', [['type'=>$type,'id'=>$id,'qty'=>max(1,$request->integer('qty',1))]]);
-        return view('user.checkout',compact('addresses','catalog','initial'));
+        $default = [['type'=>$type,'id'=>$id,'qty'=>max(1,$request->integer('qty',1))]];
+        $fromCart = (bool) old('from_cart', $request->boolean('cart'));
+        if ($request->boolean('cart')) {
+            $chosen = array_filter((array) $request->query('pilih', []), 'is_string');
+            $default = \App\Support\Cart::items($owner)
+                ->filter(fn ($i) => $i->available && (! $chosen || in_array($i->key, $chosen, true)))
+                ->map(fn ($i) => ['type'=>$i->type,'id'=>$i->id,'qty'=>$i->qty])->values()->all();
+        }
+        $initial = old('items', $default);
+        return view('user.checkout',compact('addresses','catalog','initial','fromCart'));
     }
 
     /** Simpan alamat pengiriman ke daftar alamat akun sebelum pesanan dibuat. */
@@ -430,17 +432,7 @@ class UserPortalController extends Controller
         $profileId = $this->profileId();
         abort_unless($profileId, 403, 'Profil Supabase tidak ditemukan.');
 
-        $data = $request->validate([
-            'label' => 'required|string|max:50',
-            'recipient' => 'required|string|max:120',
-            'phone' => ['required', 'regex:/^\+?[0-9]{8,15}$/D'],
-            'postal' => 'required|string|digits:5',
-            'street' => 'required|string|min:8|max:400',
-            'district' => 'required|string|max:100',
-            'city' => 'required|string|max:100',
-            'province' => 'required|string|max:100',
-            'primary' => 'sometimes|boolean',
-        ]);
+        $data = $request->validate($this->addressRules());
 
         $saved = DB::transaction(function () use ($data, $profileId) {
             $book = DB::table('hub_private.addresses')->where('owner_id', $profileId);
@@ -450,16 +442,7 @@ class UserPortalController extends Controller
                 (clone $book)->update(['is_primary' => false]);
             }
 
-            $address = [
-                'label' => $data['label'],
-                'recipient' => $data['recipient'],
-                'phone' => $data['phone'],
-                'postal' => $data['postal'],
-                'street' => $data['street'],
-                'district' => $data['district'],
-                'city' => $data['city'],
-                'province' => $data['province'],
-            ];
+            $address = \Illuminate\Support\Arr::only($data, self::ADDRESS_FIELDS);
 
             $id = $book->insertGetId([
                 'owner_id' => $profileId,
@@ -471,6 +454,66 @@ class UserPortalController extends Controller
         });
 
         return response()->json(['address' => $saved], 201);
+    }
+
+    private const ADDRESS_FIELDS = ['label', 'recipient', 'phone', 'postal', 'street', 'village', 'district', 'city', 'province'];
+
+    private function addressRules(): array
+    {
+        return [
+            'label' => 'required|string|max:50',
+            'recipient' => 'required|string|max:120',
+            'phone' => ['required', 'regex:/^\+?[0-9]{8,15}$/D'],
+            'postal' => 'required|string|digits:5',
+            'street' => 'required|string|min:8|max:400',
+            'village' => 'required|string|max:100',
+            'district' => 'required|string|max:100',
+            'city' => 'required|string|max:100',
+            'province' => 'required|string|max:100',
+            'primary' => 'sometimes|boolean',
+        ];
+    }
+
+    public function updateShippingAddress(Request $request, int $address): \Illuminate\Http\JsonResponse
+    {
+        $profileId = $this->profileId();
+        abort_unless($profileId, 403);
+        $data = $request->validate($this->addressRules());
+
+        $saved = DB::transaction(function () use ($data, $profileId, $address) {
+            $book = DB::table('hub_private.addresses')->where('owner_id', $profileId);
+            $row = (clone $book)->where('id', $address)->lockForUpdate()->first();
+            abort_unless($row, 404);
+            // Alamat utama tidak bisa "dicabut" begitu saja; pilih alamat lain sebagai utama.
+            $primary = !empty($data['primary']) || $row->is_primary;
+            if ($primary) (clone $book)->update(['is_primary' => false]);
+            $values = \Illuminate\Support\Arr::only($data, self::ADDRESS_FIELDS);
+            (clone $book)->where('id', $address)->update(['payload' => encrypt($values), 'is_primary' => $primary]);
+
+            return ['id' => $address, 'primary' => (bool) $primary] + $values;
+        });
+
+        return response()->json(['address' => $saved]);
+    }
+
+    public function destroyShippingAddress(int $address): \Illuminate\Http\JsonResponse
+    {
+        $profileId = $this->profileId();
+        abort_unless($profileId, 403);
+
+        $newPrimary = DB::transaction(function () use ($profileId, $address) {
+            $book = DB::table('hub_private.addresses')->where('owner_id', $profileId);
+            $row = (clone $book)->where('id', $address)->lockForUpdate()->first();
+            abort_unless($row, 404);
+            (clone $book)->where('id', $address)->delete();
+            if (! $row->is_primary) return null;
+            $next = (clone $book)->orderByDesc('id')->value('id');
+            if ($next) (clone $book)->where('id', $next)->update(['is_primary' => true]);
+
+            return $next;
+        });
+
+        return response()->json(['primary_id' => $newPrimary]);
     }
 
     public function storePurchase(Request $request): RedirectResponse
@@ -498,18 +541,20 @@ class UserPortalController extends Controller
             'customer_name' => 'required|string|max:120',
             'customer_type' => 'required|in:Mahasiswa,Dosen,Umum,Peneliti,Admin',
             'address_id' => ['required','string','max:18','regex:/^(new|[1-9][0-9]*)$/D'],
-            'address' => 'exclude_unless:address_id,new|required|array:label,recipient,phone,postal,street,district,city,province',
+            'address' => 'exclude_unless:address_id,new|required|array:label,recipient,phone,postal,street,village,district,city,province',
             'address.label' => 'exclude_unless:address_id,new|required|string|max:50',
             'address.recipient' => 'exclude_unless:address_id,new|required|string|max:120',
             'address.phone' => 'exclude_unless:address_id,new|required|regex:/^\+?[0-9]{8,15}$/D',
             'address.postal' => 'exclude_unless:address_id,new|required|string|digits:5',
             'address.street' => 'exclude_unless:address_id,new|required|string|min:8|max:400',
+            'address.village' => 'exclude_unless:address_id,new|sometimes|nullable|string|max:100',
             'address.district' => 'exclude_unless:address_id,new|required|string|max:100',
             'address.city' => 'exclude_unless:address_id,new|required|string|max:100',
             'address.province' => 'exclude_unless:address_id,new|required|string|max:100',
             'primary' => 'sometimes|boolean',
             'notes' => 'nullable|string|max:200',
             'consent' => 'accepted',
+            'from_cart' => 'sometimes|boolean',
         ]);
 
         $orderId = DB::transaction(function () use ($data, $profileId) {
@@ -565,6 +610,13 @@ class UserPortalController extends Controller
             }
             return $id;
         });
+
+        // Barang yang sudah jadi pesanan dikeluarkan dari keranjang.
+        if (!empty($data['from_cart']) && \App\Support\Cart::ready()) {
+            foreach ($data['items'] as $line) {
+                \App\Support\Cart::remove($profileId, $line['type'], (int) $line['id']);
+            }
+        }
 
         return redirect()->route('checkout.payment', $orderId);
     }
@@ -664,7 +716,7 @@ class UserPortalController extends Controller
         ]);
         unset($data['image']);
         if ($request->hasFile('image')) {
-            $data['image_url'] = $request->file('image')->store('projects','public');
+            $data['image_url'] = \App\Support\MediaStorage::putPublic($request->file('image'), 'projects');
         }
         DB::table('projects')->insert($data + [
             'creator_id'=>$me,'maker_name'=>auth()->user()->name,'status'=>'pending',

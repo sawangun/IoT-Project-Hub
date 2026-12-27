@@ -337,3 +337,5 @@
         -webkit-overflow-scrolling: touch;
     }
 }
+
+.gh-icon-btn .nav-saved-badge[hidden], .nav-saved-badge[hidden] { display: none !important; }

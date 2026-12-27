@@ -7,6 +7,8 @@ return [
         // Server-side only. Never expose this key through Vite or browser code.
         'service_role_key' => env('SUPABASE_SERVICE_ROLE_KEY'),
         'auto_confirm' => env('SUPABASE_AUTO_CONFIRM', false),
+        'public_bucket' => env('SUPABASE_PUBLIC_BUCKET', 'project-images'),
+        'private_bucket' => env('SUPABASE_PRIVATE_BUCKET', 'return-evidence'),
         // Informational display only; the actual token lifetime is controlled in Supabase Dashboard.
         'recovery_link_minutes' => (int) env('SUPABASE_RECOVERY_LINK_MINUTES', 60),
     ],
@@ -41,6 +43,8 @@ return [
     | a conventional file to locate the various service credentials.
     |
     */
+
+    'wilayah_url' => env('WILAYAH_API_URL', 'https://emsifa.github.io/api-wilayah-indonesia/api'),
 
     'admin_whatsapp' => env('ADMIN_WHATSAPP_NUMBER'),
     'admin_support_hours' => env('ADMIN_SUPPORT_HOURS', ''),

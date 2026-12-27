@@ -50,12 +50,12 @@
                     <form method="POST" action="{{ route('admin.borrowings.status',$row['id']) }}">@csrf @method('PATCH')<input type="hidden" name="status" value="active"><button class="br-action-approve" type="submit">Tandai dipinjam</button></form>
                 @elseif(in_array($row['status'], ['active','overdue']))
                     @if(!empty($row['return_photo_path']))
-                        @php $proofUrl = \Illuminate\Support\Str::startsWith($row['return_photo_path'], ['http://', 'https://']) ? $row['return_photo_path'] : asset('storage/'.ltrim($row['return_photo_path'], '/')); @endphp
+                        @php $proofUrl = \App\Support\MediaStorage::isPrivate($row['return_photo_path']) ? route('admin.borrowings.proof', $row['id']) : (\Illuminate\Support\Str::startsWith($row['return_photo_path'], ['http://', 'https://']) ? $row['return_photo_path'] : asset('storage/'.ltrim($row['return_photo_path'], '/'))); @endphp
                         <button type="button" class="br-action-approve" data-proof-url="{{ $proofUrl }}" data-proof-title="Bukti Pengembalian {{ $row['code'] }}" data-proof-time="{{ $row['return_photo_taken_at'] ? \Carbon\Carbon::parse($row['return_photo_taken_at'])->format('d M Y H:i:s') : 'Waktu tidak tersedia' }}">Lihat foto bukti</button>
                     @endif
                     <form method="POST" action="{{ route('admin.borrowings.status',$row['id']) }}">@csrf @method('PATCH')<input type="hidden" name="status" value="returned"><button class="br-action-return" type="submit">Konfirmasi kembali</button></form>
                 @elseif($row['status'] === 'returned' && !empty($row['return_photo_path']))
-                    @php $proofUrl = \Illuminate\Support\Str::startsWith($row['return_photo_path'], ['http://', 'https://']) ? $row['return_photo_path'] : asset('storage/'.ltrim($row['return_photo_path'], '/')); @endphp
+                    @php $proofUrl = \App\Support\MediaStorage::isPrivate($row['return_photo_path']) ? route('admin.borrowings.proof', $row['id']) : (\Illuminate\Support\Str::startsWith($row['return_photo_path'], ['http://', 'https://']) ? $row['return_photo_path'] : asset('storage/'.ltrim($row['return_photo_path'], '/'))); @endphp
                     <button type="button" class="br-action-approve" data-proof-url="{{ $proofUrl }}" data-proof-title="Bukti Pengembalian {{ $row['code'] }}" data-proof-time="{{ $row['return_photo_taken_at'] ? \Carbon\Carbon::parse($row['return_photo_taken_at'])->format('d M Y H:i:s') : 'Waktu tidak tersedia' }}">Lihat foto bukti</button>
                     <small>{{ $row['return_photo_taken_at'] ? \Carbon\Carbon::parse($row['return_photo_taken_at'])->format('d M Y H:i:s') : 'Waktu tidak tersedia' }}</small>
                 @else
@@ -86,7 +86,7 @@
             <img id="brProofImg" alt="Foto bukti pengembalian" hidden>
             <div id="brProofError" class="br-proof-error" hidden>
                 <strong>Foto bukti tidak ditemukan di server</strong>
-                <p>File gambar tidak tersedia di penyimpanan lokal server (pada hosting container seperti Render, file di <code>storage/app/public</code> terhapus otomatis saat server restart/deploy ulang).</p>
+                <p>Foto ini kemungkinan dulu disimpan di disk server, yang terhapus saat server restart atau deploy ulang.</p>
             </div>
         </div>
         <div class="br-proof-foot">

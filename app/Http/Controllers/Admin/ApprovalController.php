@@ -119,13 +119,23 @@ class ApprovalController extends Controller
     {
         $token = $request->validate(['token' => ['required', 'string', 'max:255']])['token'];
         $id = \App\Support\LockerAccess::borrowingFromCode($token);
-        $receipt = $id && \App\Support\LockerAccess::open($id)
+        if (! $id || ! \App\Support\LockerAccess::open($id)) {
+            // Kiriman kedua dari tiket yang baru saja berhasil bukan kegagalan.
+            $id = \App\Support\LockerAccess::justPickedUp($token);
+        }
+        $receipt = $id
             ? DB::table('borrowings as b')->join('profiles as p', 'p.id', '=', 'b.user_id')
                 ->join('hardware_units as h', 'h.id', '=', 'b.unit_id')
-                ->where('b.id', $id)->select('b.id', 'p.name', 'h.serial_code')->first()
+                ->leftJoin('lockers as l', 'l.id', '=', 'b.locker_id')
+                ->where('b.id', $id)->select('b.id', 'b.locker_id', 'l.code as locker_code', 'p.name', 'h.serial_code')->first()
             : null;
-        return redirect()->route('admin.qr.show')->with($receipt
-            ? ['success' => "Pengambilan #{$receipt->id} tercatat untuk {$receipt->name}, unit {$receipt->serial_code}."]
-            : ['error' => 'Tiket tidak berlaku. Periksa apakah QR sudah dipakai, kedaluwarsa, atau peminjaman belum disetujui.']);
+        if (! $receipt) {
+            return redirect()->route('admin.qr.show')->with('error', 'Tiket tidak berlaku. Periksa apakah QR sudah dipakai, kedaluwarsa, atau peminjaman belum disetujui.');
+        }
+
+        return redirect()->route('admin.qr.show')->with([
+            'success' => "Pengambilan #{$receipt->id} tercatat untuk {$receipt->name}, unit {$receipt->serial_code}.",
+            'pickup' => (array) $receipt,
+        ]);
     }
 }

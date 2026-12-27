@@ -20,9 +20,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         \Illuminate\Support\Facades\Auth::provider('supabase-profiles', fn ($app, array $config) => new \App\Auth\SupabaseUserProvider());
-        // Badge jumlah proyek tersimpan di ikon hati navbar.
+        // Badge jumlah barang di ikon keranjang navbar.
         \Illuminate\Support\Facades\View::composer('partials.navbar', function ($view) {
-            $view->with('navSavedCount', auth()->check() ? \App\Support\HubStats::savedCountFor(auth()->id()) : 0);
+            $view->with('navCartCount', auth()->check() ? \App\Support\Cart::count(\App\Support\Waitlist::profileId()) : 0);
         });
     }
 }

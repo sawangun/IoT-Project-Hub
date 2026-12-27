@@ -65,7 +65,7 @@ class ProjectManagementController extends Controller
         $data['status'] = $this->dbStatus($request->input('save_action'), $data['status']);
         $data['difficulty'] = $this->difficulty($data['level']);
         $data['image_url'] = $request->hasFile('image_file')
-            ? $request->file('image_file')->store('projects', 'public')
+            ? \App\Support\MediaStorage::putPublic($request->file('image_file'), 'projects')
             : ($data['image_url'] ?? null);
         unset($data['level'], $data['image_file']);
         $id = DB::table('projects')->insertGetId($this->dbFields($data) + [
@@ -90,11 +90,9 @@ class ProjectManagementController extends Controller
         $data['difficulty'] = $this->difficulty($data['level']);
 
         if ($request->hasFile('image_file')) {
-            $oldImage = $existing->image_url ?? null;
-            if ($oldImage && !preg_match('~^https?://~i', $oldImage)) {
-                Storage::disk('public')->delete(ltrim($oldImage, '/'));
-            }
-            $data['image_url'] = $request->file('image_file')->store('projects', 'public');
+            // Unggah dulu: kalau gagal, gambar lama tetap ada.
+            $data['image_url'] = \App\Support\MediaStorage::putPublic($request->file('image_file'), 'projects');
+            \App\Support\MediaStorage::delete($existing->image_url ?? null);
         } elseif (!empty($data['image_url'])) {
             $oldImage = $existing->image_url ?? null;
             if ($oldImage && !preg_match('~^https?://~i', $oldImage) && $oldImage !== $data['image_url']) {

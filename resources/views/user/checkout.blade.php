@@ -23,6 +23,15 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/checkout-sawangun.css') }}?v=1">
+    <style>
+        .chk-addr-item{display:flex;flex-direction:column;gap:4px;min-width:0}
+        .chk-addr-item .chk-addr-card{flex:1;width:100%}
+        .chk-addr-tools{display:flex;justify-content:flex-end;gap:6px}
+        .chk-addr-tools button{border:0;background:none;color:#1d4ed8;font-weight:700;font-size:13px;cursor:pointer;padding:6px 10px}
+        .chk-addr-tools button.danger{color:#b91c1c}
+        .chk-field select:disabled{opacity:.55;cursor:not-allowed}
+        .chk-field .sw-select-trigger:disabled{opacity:.55;cursor:not-allowed}
+    </style>
 @endpush
 
 @section('content')
@@ -63,6 +72,7 @@
             <input type="hidden" name="checkout_key" value="{{ old('checkout_key', (string) \Illuminate\Support\Str::uuid()) }}">
             <input type="hidden" name="address_id" id="selectedAddressId" value="{{ $selectedAddressId }}">
             <input type="hidden" name="payment_method" value="qris">
+            @if($fromCart)<input type="hidden" name="from_cart" value="1">@endif
 
             <div class="chk-grid">
                 <div class="chk-left-stack">
@@ -89,44 +99,14 @@
                             </p>
                         @endif
 
-                        <div class="chk-addr-list" id="addressListContainer">
-                            @foreach($addresses as $addr)
-                                @php
-                                    $addressText = implode(', ', array_filter([
-                                        $addr['street'] ?? '',
-                                        $addr['district'] ?? '',
-                                        $addr['city'] ?? '',
-                                        $addr['province'] ?? '',
-                                        $addr['postal'] ?? '',
-                                    ]));
-                                    $isSelected = (string) $addr['id'] === (string) $selectedAddressId;
-                                @endphp
-                                <button type="button"
-                                        class="chk-addr-card {{ $isSelected ? 'active' : '' }}"
-                                        data-address-id="{{ $addr['id'] }}"
-                                        aria-pressed="{{ $isSelected ? 'true' : 'false' }}">
-                                    <span class="chk-radio-dot" aria-hidden="true"></span>
-                                    <span class="chk-addr-info">
-                                        <span class="chk-addr-name">
-                                            <strong>{{ $addr['label'] ?? 'Alamat' }}</strong>
-                                            @if($addr['primary'])
-                                                <span class="chk-tag-green">Utama</span>
-                                            @endif
-                                        </span>
-                                        <strong class="chk-addr-recipient">{{ $addr['recipient'] ?? '' }}</strong>
-                                        <span>{{ $addr['phone'] ?? '' }}</span>
-                                        <small>{{ $addressText }}</small>
-                                    </span>
-                                </button>
-                            @endforeach
-                        </div>
+                        <div class="chk-addr-list" id="addressListContainer"></div>
 
                         <button type="button" class="chk-addr-add" id="btnShowAddressForm">
                             <span aria-hidden="true">+</span> Tambah Alamat Baru
                         </button>
 
                         <div class="chk-addr-form" id="addressFormBox" @if(!$showAddressForm) hidden @endif>
-                            <h3>Tambah Alamat Baru</h3>
+                            <h3 id="addrFormTitle">Tambah Alamat Baru</h3>
                             <div class="chk-form-grid" id="addressFields">
                                 <div class="chk-field">
                                     <label for="addrLabel">Label Alamat</label>
@@ -160,22 +140,20 @@
                                               data-address-field required>{{ old('address.street') }}</textarea>
                                 </div>
                                 <div class="chk-field">
-                                    <label for="addrDistrict">Kecamatan <b>*</b></label>
-                                    <input type="text" id="addrDistrict" value="{{ old('address.district') }}"
-                                           maxlength="100" placeholder="Contoh: Sumedang Utara"
-                                           data-address-field required>
+                                    <label for="addrProvince">Provinsi <b>*</b></label>
+                                    <select id="addrProvince" data-address-field required disabled></select>
                                 </div>
                                 <div class="chk-field">
                                     <label for="addrCity">Kota / Kabupaten <b>*</b></label>
-                                    <input type="text" id="addrCity" value="{{ old('address.city') }}"
-                                           maxlength="100" placeholder="Contoh: Kabupaten Sumedang"
-                                           data-address-field required>
+                                    <select id="addrCity" data-address-field required disabled></select>
                                 </div>
-                                <div class="chk-field full">
-                                    <label for="addrProvince">Provinsi <b>*</b></label>
-                                    <input type="text" id="addrProvince" value="{{ old('address.province') }}"
-                                           maxlength="100" placeholder="Contoh: Jawa Barat"
-                                           data-address-field required>
+                                <div class="chk-field">
+                                    <label for="addrDistrict">Kecamatan <b>*</b></label>
+                                    <select id="addrDistrict" data-address-field required disabled></select>
+                                </div>
+                                <div class="chk-field">
+                                    <label for="addrVillage">Desa / Kelurahan <b>*</b></label>
+                                    <select id="addrVillage" data-address-field required disabled></select>
                                 </div>
                             </div>
 
@@ -444,6 +422,7 @@
     </div>
 </template>
 
+<script src="{{ asset('js/wilayah-select.js') }}?v=1"></script>
 <script>
 (() => {
     const byId = id => document.getElementById(id);
@@ -458,91 +437,172 @@
 
     const money = value => 'Rp ' + Number(value || 0).toLocaleString('id-ID');
 
+    let addresses = @json($addresses->values());
+    let editingId = null;
+    const addressBase = checkoutForm.dataset.addressSaveUrl;
+    const region = createWilayahSelect({
+        baseUrl: @json(url('/wilayah')),
+        selects: ['addrProvince', 'addrCity', 'addrDistrict', 'addrVillage'].map(byId),
+        onError: (message, retry) => {
+            addressError.textContent = message + ' ';
+            const again = document.createElement('button');
+            again.type = 'button';
+            again.textContent = 'Coba lagi';
+            again.addEventListener('click', () => { addressError.hidden = true; retry(); });
+            addressError.append(again);
+            addressError.hidden = false;
+        },
+    });
+    const textFields = { label: 'addrLabel', recipient: 'addrRecipient', phone: 'addrPhone', postal: 'addrPostal', street: 'addrFull' };
+
     function setAddressFormVisible(visible) {
         addressFormBox.hidden = !visible;
-        addressFormBox.querySelectorAll('[data-address-field]').forEach(field => {
+        addressFormBox.querySelectorAll('input[data-address-field], textarea[data-address-field]').forEach(field => {
             field.disabled = !visible;
         });
+        region.setEnabled(visible);
         byId('btnShowAddressForm').hidden = visible;
         addressError.hidden = true;
-        if (visible) byId('addrLabel').focus();
+        if (!visible) editingId = null;
     }
 
-    function updateAddressSelection(selectedId) {
+    function openAddressForm(address) {
+        editingId = address ? address.id : null;
+        byId('addrFormTitle').textContent = address ? 'Ubah Alamat' : 'Tambah Alamat Baru';
+        Object.entries(textFields).forEach(([key, id]) => {
+            byId(id).value = address ? (address[key] || '') : (key === 'recipient' ? @json(auth()->user()->name ?? '') : '');
+        });
+        byId('addrPrimary').checked = address ? !!address.primary : addresses.length === 0;
+        setAddressFormVisible(true);
+        editingId = address ? address.id : null;
+        region.set(address ? [address.province, address.city, address.district, address.village] : []);
+        addressFormBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        byId('addrLabel').focus({ preventScroll: true });
+    }
+
+    function selectAddress(id) {
+        addressId.value = id ? String(id) : '';
+        lastSelectedAddressId = addressId.value;
         addressList.querySelectorAll('[data-address-id]').forEach(card => {
-            const selected = String(card.dataset.addressId) === String(selectedId);
+            const selected = card.dataset.addressId === addressId.value;
             card.classList.toggle('active', selected);
             card.setAttribute('aria-pressed', selected ? 'true' : 'false');
         });
     }
 
-    function appendAddressCard(address) {
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'chk-addr-card';
-        card.dataset.addressId = String(address.id);
-        card.setAttribute('aria-pressed', 'false');
+    const el = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    };
 
-        const dot = document.createElement('span');
-        dot.className = 'chk-radio-dot';
-        dot.setAttribute('aria-hidden', 'true');
+    function renderAddresses() {
+        addressList.replaceChildren(...addresses.map(address => {
+            const item = el('div', 'chk-addr-item');
+            const card = el('button', 'chk-addr-card');
+            card.type = 'button';
+            card.dataset.addressId = String(address.id);
 
-        const info = document.createElement('span');
-        info.className = 'chk-addr-info';
+            const dot = el('span', 'chk-radio-dot');
+            dot.setAttribute('aria-hidden', 'true');
+            const info = el('span', 'chk-addr-info');
+            const title = el('span', 'chk-addr-name');
+            title.append(el('strong', '', address.label || 'Alamat'));
+            if (address.primary) title.append(el('span', 'chk-tag-green', 'Utama'));
+            info.append(title,
+                el('strong', 'chk-addr-recipient', address.recipient || ''),
+                el('span', '', address.phone || ''),
+                el('small', '', [address.street, address.village, address.district, address.city, address.province, address.postal].filter(Boolean).join(', ')));
+            card.append(dot, info);
 
-        const title = document.createElement('span');
-        title.className = 'chk-addr-name';
-        const label = document.createElement('strong');
-        label.textContent = address.label || 'Alamat';
-        title.append(label);
-
-        if (address.primary) {
-            addressList.querySelectorAll('.chk-tag-green').forEach(tag => tag.remove());
-            const badge = document.createElement('span');
-            badge.className = 'chk-tag-green';
-            badge.textContent = 'Utama';
-            title.append(badge);
-        }
-
-        const recipient = document.createElement('strong');
-        recipient.className = 'chk-addr-recipient';
-        recipient.textContent = address.recipient || '';
-        const phone = document.createElement('span');
-        phone.textContent = address.phone || '';
-        const details = document.createElement('small');
-        details.textContent = [
-            address.street, address.district, address.city, address.province, address.postal
-        ].filter(Boolean).join(', ');
-
-        info.append(title, recipient, phone, details);
-        card.append(dot, info);
-        addressList.prepend(card);
-        byId('addrEmptyText').hidden = true;
+            const actions = el('div', 'chk-addr-tools');
+            const edit = el('button', '', 'Ubah');
+            edit.type = 'button';
+            edit.dataset.editAddress = address.id;
+            const remove = el('button', 'danger', 'Hapus');
+            remove.type = 'button';
+            remove.dataset.deleteAddress = address.id;
+            actions.append(edit, remove);
+            item.append(card, actions);
+            return item;
+        }));
+        byId('addrEmptyText').hidden = addresses.length > 0;
+        selectAddress(addressId.value);
     }
 
-    byId('btnShowAddressForm').addEventListener('click', () => setAddressFormVisible(true));
+    async function addressRequest(method, url, body) {
+        const response = await fetch(url, {
+            method,
+            credentials: 'same-origin',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || ''
+            },
+            body: body ? JSON.stringify(body) : undefined
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            const messages = result.errors ? Object.values(result.errors).flat() : [];
+            throw new Error(messages[0] || result.message || 'Permintaan gagal. Coba lagi.');
+        }
+        return result;
+    }
 
-    addressList.addEventListener('click', event => {
+    byId('btnShowAddressForm').addEventListener('click', () => openAddressForm(null));
+
+    addressList.addEventListener('click', async event => {
+        const edit = event.target.closest('[data-edit-address]');
+        if (edit) return openAddressForm(addresses.find(a => String(a.id) === edit.dataset.editAddress));
+
+        const remove = event.target.closest('[data-delete-address]');
+        if (remove) {
+            const message = 'Alamat ini akan dihapus dari akunmu.';
+            const sure = window.swConfirm
+                ? await window.swConfirm({ title: 'Hapus alamat?', message, confirmText: 'Hapus', danger: true })
+                : confirm(message);
+            if (!sure) return;
+            const id = remove.dataset.deleteAddress;
+            try {
+                const result = await addressRequest('DELETE', addressBase + '/' + id);
+                addresses = addresses.filter(a => String(a.id) !== id);
+                if (result.primary_id) addresses.forEach(a => { a.primary = String(a.id) === String(result.primary_id); });
+                if (String(editingId) === id) setAddressFormVisible(false);
+                if (addressId.value === id) {
+                    const next = addresses.find(a => a.primary) || addresses[0];
+                    addressId.value = next ? String(next.id) : '';
+                    lastSelectedAddressId = addressId.value;
+                }
+                renderAddresses();
+            } catch (error) {
+                window.swAlert ? window.swAlert({ title: 'Gagal menghapus', message: error.message }) : alert(error.message);
+            }
+            return;
+        }
+
         const card = event.target.closest('[data-address-id]');
         if (!card) return;
-        addressId.value = card.dataset.addressId;
-        lastSelectedAddressId = addressId.value;
-        updateAddressSelection(addressId.value);
+        selectAddress(card.dataset.addressId);
         setAddressFormVisible(false);
     });
 
     byId('btnCancelAddress').addEventListener('click', () => {
-        addressId.value = lastSelectedAddressId;
-        updateAddressSelection(lastSelectedAddressId);
+        selectAddress(lastSelectedAddressId);
         setAddressFormVisible(false);
     });
 
     byId('btnSaveAddress').addEventListener('click', async () => {
-        const fields = Array.from(addressFormBox.querySelectorAll('[data-address-field]'));
-        const invalid = fields.find(field => !field.checkValidity());
+        const invalid = Array.from(addressFormBox.querySelectorAll('[data-address-field]'))
+            .find(field => field.disabled || !field.checkValidity());
         if (invalid) {
-            invalid.reportValidity();
-            invalid.focus();
+            if (invalid.tagName === 'SELECT') {
+                addressError.textContent = 'Lengkapi provinsi sampai desa / kelurahan.';
+                addressError.hidden = false;
+            } else {
+                invalid.reportValidity();
+                invalid.focus();
+            }
             return;
         }
 
@@ -553,9 +613,10 @@
             phone: value('addrPhone'),
             postal: value('addrPostal'),
             street: value('addrFull'),
-            district: value('addrDistrict'),
-            city: value('addrCity'),
             province: value('addrProvince'),
+            city: value('addrCity'),
+            district: value('addrDistrict'),
+            village: value('addrVillage'),
             primary: byId('addrPrimary').checked ? 1 : 0
         };
 
@@ -566,34 +627,16 @@
         addressError.hidden = true;
 
         try {
-            const response = await fetch(checkoutForm.dataset.addressSaveUrl, {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: {
-                    'Accept': 'application/json',
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || ''
-                },
-                body: JSON.stringify(payload)
-            });
-            const result = await response.json().catch(() => ({}));
-
-            if (!response.ok) {
-                const messages = result.errors ? Object.values(result.errors).flat() : [];
-                throw new Error(messages[0] || result.message || 'Alamat gagal disimpan.');
-            }
-
-            const saved = result.address;
-            appendAddressCard(saved);
+            const id = editingId;
+            const saved = (await addressRequest(id ? 'PUT' : 'POST', id ? addressBase + '/' + id : addressBase, payload)).address;
+            if (saved.primary) addresses.forEach(a => { a.primary = false; });
+            const index = addresses.findIndex(a => String(a.id) === String(saved.id));
+            if (index >= 0) addresses[index] = saved;
+            else addresses.unshift(saved);
             addressId.value = String(saved.id);
             lastSelectedAddressId = addressId.value;
-            updateAddressSelection(addressId.value);
             setAddressFormVisible(false);
-
-            ['addrLabel','addrPostal','addrFull','addrDistrict','addrCity','addrProvince'].forEach(id => {
-                byId(id).value = '';
-            });
-            byId('addrPrimary').checked = false;
+            renderAddresses();
         } catch (error) {
             addressError.textContent = error.message || 'Koneksi bermasalah. Coba lagi.';
             addressError.hidden = false;
@@ -754,8 +797,9 @@
     });
 
     recalcItems();
-    updateAddressSelection(addressId.value);
-    setAddressFormVisible(!addressFormBox.hidden);
+    renderAddresses();
+    if (addressFormBox.hidden) setAddressFormVisible(false);
+    else openAddressForm(null);
 })();
 </script>
 @endsection

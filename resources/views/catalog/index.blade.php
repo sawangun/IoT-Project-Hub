@@ -1025,6 +1025,8 @@
             justify-content: center;
             flex-shrink: 0;
             transition: all 0.2s ease;
+            cursor: pointer;
+            padding: 0;
         }
 
         .btn-item-cart-icon:hover {
@@ -1412,13 +1414,6 @@
     $borrowUrl = Route::has('borrow.index') ? route('borrow.index') : url('/peminjaman');
     $loginUrl = Route::has('login') ? route('login') : url('/login');
 
-    $categoriesFromDb = $componentsCollection
-        ->pluck('category')
-        ->merge($kitsCollection->pluck('category'))
-        ->filter()
-        ->unique()
-        ->values();
-
     $allItems = collect();
     foreach ($kitsCollection as $k) {
         $rawKImg = trim((string) ($k->image_url ?? $k->thumbnail_url ?? ''));
@@ -1437,6 +1432,7 @@
             'stock' => (int) ($k->stock ?? $k->available_stock ?? 0),
             'purchases' => (int) ($k->purchase_count ?? 0),
             'image_url' => $resolvedKImg,
+            'created_at' => (string) ($k->created_at ?? ''),
         ]);
     }
 
@@ -1452,13 +1448,17 @@
             'name' => $c->name ?? 'Komponen IoT',
             'sku' => $c->sku ?? ('CMP-' . str_pad($c->id ?? 1, 3, '0', STR_PAD_LEFT)),
             'category' => $c->category ?? 'Sensor & Modul',
-            'description' => $c->description ?? 'Modul komponen elektronik teruji untuk integrasi mikrokontroler IoT.',
+            'description' => $c->description ?? $c->spec ?? 'Modul komponen elektronik teruji untuk integrasi mikrokontroler IoT.',
             'price' => (float) ($c->price ?? 0),
             'stock' => (int) ($c->stock ?? 0),
             'purchases' => (int) ($c->purchase_count ?? 0),
             'image_url' => $resolvedCImg,
+            'created_at' => (string) ($c->created_at ?? ''),
         ]);
     }
+
+    // Diambil dari item yang sudah punya kategori bawaan, supaya daftar kategori tidak kosong.
+    $categoriesFromDb = $allItems->pluck('category')->filter()->unique()->sort()->values();
 
     $featuredKit = $allItems->first(fn($i) => $i->item_type === 'kit' && $i->stock > 0 && $i->price > 0);
 
@@ -1505,7 +1505,7 @@
             $filteredItems = $filteredItems->sortByDesc('stock')->values();
             break;
         case 'newest':
-            $filteredItems = $filteredItems->sortByDesc('id')->values();
+            $filteredItems = $filteredItems->sortByDesc('created_at')->values();
             break;
         default:
             $filteredItems = $filteredItems->values();
@@ -1734,7 +1734,7 @@
                         <div class="filter-dropdowns-grid">
                             <div class="filter-field-group">
                                 <label for="filterType">JENIS KATALOG</label>
-                                <select name="type" id="filterType" class="filter-select-box">
+                                <select name="type" id="filterType" class="filter-select-box" onchange="this.form.requestSubmit()">
                                     <option value="all" {{ $activeTab === 'all' ? 'selected' : '' }}>Semua Kit &amp; Komponen</option>
                                     <option value="kit" {{ $activeTab === 'kit' ? 'selected' : '' }}>Bundle Kit Proyek</option>
                                     <option value="component" {{ $activeTab === 'component' ? 'selected' : '' }}>Komponen Elektronik Satuan</option>
@@ -1743,7 +1743,7 @@
 
                             <div class="filter-field-group">
                                 <label for="filterCategory">KATEGORI HARDWARE</label>
-                                <select name="category" id="filterCategory" class="filter-select-box">
+                                <select name="category" id="filterCategory" class="filter-select-box" onchange="this.form.requestSubmit()">
                                     <option value="">Semua Kategori</option>
                                     @foreach($categoriesFromDb as $catName)
                                         <option value="{{ $catName }}" {{ strtolower($activeCategory) === strtolower($catName) ? 'selected' : '' }}>
@@ -1755,7 +1755,7 @@
 
                             <div class="filter-field-group">
                                 <label for="filterStock">STATUS KETERSEDIAAN</label>
-                                <select name="stock" id="filterStock" class="filter-select-box">
+                                <select name="stock" id="filterStock" class="filter-select-box" onchange="this.form.requestSubmit()">
                                     <option value="" {{ $activeStock === '' ? 'selected' : '' }}>Semua Status Stok</option>
                                     <option value="ready" {{ $activeStock === 'ready' ? 'selected' : '' }}>Tersedia di CNC</option>
                                     <option value="low" {{ $activeStock === 'low' ? 'selected' : '' }}>Stok Terbatas (≤ 5 Unit)</option>
@@ -1764,7 +1764,7 @@
 
                             <div class="filter-field-group">
                                 <label for="filterPrice">RENTANG HARGA (RP)</label>
-                                <select name="price_range" id="filterPrice" class="filter-select-box">
+                                <select name="price_range" id="filterPrice" class="filter-select-box" onchange="this.form.requestSubmit()">
                                     <option value="" {{ $activePriceRange === '' ? 'selected' : '' }}>Semua Rentang Harga</option>
                                     <option value="under_50k" {{ $activePriceRange === 'under_50k' ? 'selected' : '' }}>Di bawah Rp 50.000</option>
                                     <option value="50k_150k" {{ $activePriceRange === '50k_150k' ? 'selected' : '' }}>Rp 50.000 – Rp 150.000</option>
@@ -1808,6 +1808,12 @@
                                 <a href="{{ $checkoutBaseUrl . '?kit_id=' . $featuredKit->id }}" class="btn-banner-primary">
                                     Beli Paket Lengkap
                                 </a>
+                                <form method="POST" action="{{ route('cart.store') }}" data-cart-add data-no-loading>
+                                    @csrf
+                                    <input type="hidden" name="type" value="kit">
+                                    <input type="hidden" name="id" value="{{ $featuredKit->id }}">
+                                    <button type="submit" class="btn-banner-secondary" style="width:100%;cursor:pointer">Tambah ke keranjang</button>
+                                </form>
                             @else
                                 <a href="{{ $loginUrl }}" class="btn-banner-primary">
                                     Beli Paket Lengkap
@@ -1915,15 +1921,14 @@
                                             <a href="{{ $itemCheckoutUrl }}" class="btn-item-buy">
                                                 + Beli Sekarang
                                             </a>
-                                            <a href="{{ $itemAiUrl }}"
-                                               class="btn-item-cart-icon"
-                                               title="Tanya Asisten AI tentang komponen ini">
-                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                                    <circle cx="9" cy="21" r="1"></circle>
-                                                    <circle cx="20" cy="21" r="1"></circle>
-                                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                                                </svg>
-                                            </a>
+                                            <form method="POST" action="{{ route('cart.store') }}" data-cart-add data-no-loading>
+                                                @csrf
+                                                <input type="hidden" name="type" value="{{ $item->item_type }}">
+                                                <input type="hidden" name="id" value="{{ $item->id }}">
+                                                <button type="submit" class="btn-item-cart-icon" title="Tambah ke keranjang" aria-label="Tambah {{ $item->name }} ke keranjang">
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                                                </button>
+                                            </form>
                                         @else
                                             <button type="button" class="btn-item-disabled" disabled>Stok Habis</button>
                                         @endif
@@ -2039,4 +2044,5 @@
 </div>
 
 {{-- Custom dropdown ditangani tunggal oleh partials/ui-dialog.blade.php agar tidak double --}}
+<script src="{{ asset('js/cart.js') }}?v=1" defer></script>
 @endsection
