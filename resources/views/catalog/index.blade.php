@@ -1919,14 +1919,20 @@
                                     @auth
                                         @if($item->stock > 0 && $item->price > 0)
                                             <a href="{{ $itemCheckoutUrl }}" class="btn-item-buy">
-                                                + Beli Sekarang
+                                                Beli Sekarang
                                             </a>
                                             <form method="POST" action="{{ route('cart.store') }}" data-cart-add data-no-loading>
                                                 @csrf
                                                 <input type="hidden" name="type" value="{{ $item->item_type }}">
                                                 <input type="hidden" name="id" value="{{ $item->id }}">
                                                 <button type="submit" class="btn-item-cart-icon" title="Tambah ke keranjang" aria-label="Tambah {{ $item->name }} ke keranjang">
-                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                        <circle cx="9" cy="20" r="1.5"></circle>
+                                                        <circle cx="18" cy="20" r="1.5"></circle>
+                                                        <path d="M2 3h3l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.5L22 8h-3"></path>
+                                                        <path d="M14 4v6"></path>
+                                                        <path d="M11 7h6"></path>
+                                                    </svg>
                                                 </button>
                                             </form>
                                         @else
@@ -1934,13 +1940,15 @@
                                         @endif
                                     @else
                                         <a href="{{ $loginUrl }}" class="btn-item-buy">
-                                            + Beli Sekarang
+                                            Beli Sekarang
                                         </a>
-                                        <a href="{{ $loginUrl }}" class="btn-item-cart-icon" title="Masuk untuk checkout">
-                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                                <circle cx="9" cy="21" r="1"></circle>
-                                                <circle cx="20" cy="21" r="1"></circle>
-                                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                        <a href="{{ $loginUrl }}" class="btn-item-cart-icon" title="Masuk untuk tambah ke keranjang" aria-label="Masuk untuk tambah ke keranjang">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <circle cx="9" cy="20" r="1.5"></circle>
+                                                <circle cx="18" cy="20" r="1.5"></circle>
+                                                <path d="M2 3h3l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.5L22 8h-3"></path>
+                                                <path d="M14 4v6"></path>
+                                                <path d="M11 7h6"></path>
                                             </svg>
                                         </a>
                                     @endauth

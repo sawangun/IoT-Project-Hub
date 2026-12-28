@@ -1479,7 +1479,6 @@
         .la-duration-presets,
         .pdt-dur-grid,
         .hp-metrics-grid,
-        .up-stats-grid,
         .hm-stats,
         .ab-metrics-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
