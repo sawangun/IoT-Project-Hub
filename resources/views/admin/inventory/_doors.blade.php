@@ -24,7 +24,7 @@
             <form method="POST" action="{{ route('admin.lockers.door', $doorItem->id) }}">
                 @csrf
                 <input type="hidden" name="door" value="{{ $value }}">
-                <button class="inv-btn secondary" type="submit" @disabled(! $doorActive)>{{ $label }}</button>
+                <button class="inv-btn secondary" type="submit" @disabled(! $doorActive && ! config('locker.admin_free_control'))>{{ $label }}</button>
             </form>
         @endforeach
     </div>
