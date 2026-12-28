@@ -822,6 +822,7 @@
                                 $telat = $loan->status === 'overdue'
                                     || ($loan->status === 'active' && $loan->due_date && \Illuminate\Support\Carbon::parse($loan->due_date)->lt(today()));
                                 [$lbl, $cls] = $telat ? ['Terlambat', 'is-late'] : ($labelStatus[$loan->status] ?? [$loan->status, '']);
+                                if (in_array($loan->status, ['active', 'overdue']) && ! empty($loan->return_photo_path)) [$lbl, $cls] = ['Sedang ditinjau', ''];
                             @endphp
                             <a class="dbm-row" href="{{ route('borrow.ticket', $loan->id) }}">
                                 <span class="dbm-row-ico">{!! $svg('box') !!}</span>

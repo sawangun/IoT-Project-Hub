@@ -2,6 +2,7 @@
 namespace App\Support;
 
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * Perawatan berkala siklus peminjaman. Dijalankan scheduler lewat `peminjaman:rapikan`.
@@ -73,6 +74,8 @@ class LoanMaintenance
         // due_date berupa tanggal kalender; hitung "hari ini" menurut WIB, bukan UTC.
         // Notifikasi "melewati batas pengembalian" dikirim oleh trigger Supabase.
         return DB::table('borrowings')->where('status', 'active')
+            // Bukti pengembalian sudah dikirim: tinggal menunggu admin, bukan terlambat.
+            ->when(Schema::hasColumn('borrowings', 'return_photo_path'), fn ($q) => $q->whereNull('return_photo_path'))
             ->where('due_date', '<', now('Asia/Jakarta')->toDateString())
             ->update(['status' => 'overdue', 'updated_at' => now()]);
     }

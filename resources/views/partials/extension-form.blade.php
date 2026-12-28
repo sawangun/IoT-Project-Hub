@@ -18,7 +18,7 @@
         <div class="sw-privacy-note">
             <span>Perpanjangan sampai <strong>{{ \Illuminate\Support\Carbon::parse($last->new_due_date)->format('d M Y') }}</strong> menunggu persetujuan admin.</span>
         </div>
-    @elseif($loan->status === 'active' && $due->copy()->startOfDay()->gte(today()))
+    @elseif($loan->status === 'active' && empty($loan->return_photo_path) && $due->copy()->startOfDay()->gte(today()))
         @if($last)
             <div class="sw-privacy-note">
                 <span>Permintaan perpanjangan terakhir <strong>{{ $last->status === 'approved' ? 'disetujui' : 'ditolak' }}</strong>.</span>

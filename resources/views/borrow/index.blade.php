@@ -964,7 +964,7 @@
 
                             <div class="bp-loan-right">
                                 <span class="bp-status-pill bp-status-{{ $loan->status }}">
-                                    ● {{ ucfirst(str_replace('_',' ',$loan->status)) }}
+                                    ● {{ in_array($loan->status, ['active', 'overdue']) && ! empty($loan->return_photo_path) ? 'Sedang ditinjau' : ucfirst(str_replace('_',' ',$loan->status)) }}
                                 </span>
 
                                 @if($loan->status === 'pending')
@@ -973,6 +973,8 @@
                                     <a class="bp-btn bp-btn-primary" href="{{ route('borrow.ticket', $loan->id) }}">
                                         Lihat Tiket & Kode Loker
                                     </a>
+                                @elseif(in_array($loan->status, ['active', 'overdue']) && ! empty($loan->return_photo_path))
+                                    <a class="bp-link" href="{{ route('borrow.ticket', $loan->id) }}">Lihat status pengembalian</a>
                                 @elseif(in_array($loan->status, ['active', 'overdue']))
                                     <a class="bp-link" href="{{ route('borrow.ticket', $loan->id) }}">Detail &amp; perpanjang</a>
                                     <a class="bp-btn bp-btn-emerald" href="{{ route('borrow.return.form', $loan->id) }}">

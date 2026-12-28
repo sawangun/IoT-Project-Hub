@@ -63,7 +63,7 @@ class UserPortalController extends Controller
                 ->leftJoin('projects as p', 'p.id', '=', 'hu.project_id')
                 ->leftJoin('lockers as l', 'l.id', '=', 'b.locker_id')
                 ->where('b.user_id', $profileId)
-                ->select('b.id', 'b.status', 'b.due_date', 'b.created_at', 'p.title as project_title', 'hu.serial_code', 'l.code as locker_code')
+                ->select('b.*', 'p.title as project_title', 'hu.serial_code', 'l.code as locker_code')
                 ->orderByDesc('b.created_at')->limit(3)->get();
         }
         if ($profileId && Schema::hasTable('notifications')) {
@@ -279,7 +279,7 @@ class UserPortalController extends Controller
         return back()->with('success','Dokumen diterima.');
     }
 
-    public function returnForm(int $borrowing): View
+    public function returnForm(int $borrowing): View|RedirectResponse
     {
         $profileId = $this->profileId();
         abort_unless($profileId && Schema::hasTable('borrowings'), 403);
@@ -295,6 +295,10 @@ class UserPortalController extends Controller
 
         abort_unless($loan, 404);
         abort_unless(in_array($loan->status, ['active', 'overdue'], true), 403, 'Form pengembalian hanya tersedia untuk peminjaman yang sedang aktif.');
+
+        if (! empty($loan->return_photo_path)) {
+            return redirect()->route('borrow.ticket', $borrowing);
+        }
 
         return view('borrow.return', compact('loan'));
     }
@@ -380,7 +384,7 @@ class UserPortalController extends Controller
                 ->leftJoin('projects as p', 'p.id', '=', 'hu.project_id')
                 ->leftJoin('lockers as l', 'l.id', '=', 'b.locker_id')
                 ->where('b.user_id', $profileId)
-                ->select('b.id', 'b.status', 'b.created_at', 'b.start_date', 'b.due_date',
+                ->select('b.*',
                     'hu.serial_code', 'p.title as project_title', 'l.code as locker_code')
                 ->orderByDesc('b.created_at')->get();
         }

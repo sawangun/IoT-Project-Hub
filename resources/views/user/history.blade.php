@@ -811,7 +811,7 @@
                         <div class="hp-card-right">
                             <small>Status peminjaman</small>
                             <span class="hp-status-pill hp-status-{{ $loan->status }}">
-                                ● {{ ucfirst(str_replace('_',' ',$loan->status)) }}
+                                ● {{ in_array($loan->status, ['active', 'overdue']) && ! empty($loan->return_photo_path) ? 'Sedang ditinjau' : ucfirst(str_replace('_',' ',$loan->status)) }}
                             </span>
                             <a class="hp-action-link sw-ico-link" href="{{ route('borrow.index') }}"><svg class="sw-ico-inline" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Detail peminjaman</span></a>
                         </div>

@@ -7,6 +7,7 @@
 <div class="br-page">
     <div class="br-breadcrumb"><span>Admin Panel</span><b>/</b><strong>Borrowings</strong></div>
     @if(session('success'))<div class="br-alert">✓ {{ session('success') }}</div>@endif
+    @if($errors->any())<div class="br-alert" role="alert">{{ $errors->first() }}</div>@endif
     <section class="br-heading">
         <div><p class="br-eyebrow">OPERASIONAL LAB / ADMIN</p><h1>Manajemen Peminjaman Hardware &amp; Smart Locker</h1><p>Pantau pengajuan peminjaman hardware, cek jadwal pengembalian, dan bantu setiap kit kembali ke tempatnya.</p></div>
         <div class="br-heading-actions"><a class="br-secondary" href="#borrowing-list">↓ Lihat daftar</a><a class="br-primary" href="{{ route('admin.borrowings.create') }}">＋ Formulir Pinjam Baru</a></div>
@@ -41,19 +42,23 @@
             <td><b class="br-project-name">{{ $row['project'] }}</b><small>{{ $row['items'] }}</small></td>
             <td><span class="br-locker">{{ $row['locker'] }}</span><small>Smart Locker</small></td>
             <td><b>{{ $row['duration'] }} hari</b><small>Jatuh tempo {{ \Carbon\Carbon::parse($row['due'])->format('d M Y') }}</small></td>
-            <td><span class="br-state {{ $row['status'] }}">{{ ['pending'=>'Menunggu','approved'=>'Siap diambil','active'=>'Sedang dipinjam','overdue'=>'Terlambat','returned'=>'Dikembalikan','rejected'=>'Ditolak'][$row['status']] ?? ucfirst($row['status']) }}</span></td>
+            <td><span class="br-state {{ $row['status'] }}">{{ ['pending'=>'Menunggu','approved'=>'Siap diambil','active'=>'Sedang dipinjam','overdue'=>'Terlambat','returned'=>'Dikembalikan','rejected'=>'Ditolak'][$row['status']] ?? ucfirst($row['status']) }}</span>@if(in_array($row['status'], ['active','overdue']) && !empty($row['return_photo_path']))<small>Perlu verifikasi pengembalian</small>@endif</td>
             <td><div class="br-actions">
                 @if($row['status'] === 'pending')
                     <form method="POST" action="{{ route('admin.approvals.borrowings.approve',$row['id']) }}">@csrf<button class="br-action-approve" type="submit">Setujui & terbitkan QR</button></form>
                     <form method="POST" action="{{ route('admin.approvals.borrowings.reject',$row['id']) }}">@csrf<button class="br-action-reject" type="submit" title="Tolak">Tolak</button></form>
                 @elseif($row['status'] === 'approved')
-                    <form method="POST" action="{{ route('admin.borrowings.status',$row['id']) }}">@csrf @method('PATCH')<input type="hidden" name="status" value="active"><button class="br-action-approve" type="submit">Tandai dipinjam</button></form>
+                    <small>Menunggu pengambilan di loker</small>
                 @elseif(in_array($row['status'], ['active','overdue']))
                     @if(!empty($row['return_photo_path']))
                         @php $proofUrl = \App\Support\MediaStorage::isPrivate($row['return_photo_path']) ? route('admin.borrowings.proof', $row['id']) : (\Illuminate\Support\Str::startsWith($row['return_photo_path'], ['http://', 'https://']) ? $row['return_photo_path'] : asset('storage/'.ltrim($row['return_photo_path'], '/'))); @endphp
                         <button type="button" class="br-action-approve" data-proof-url="{{ $proofUrl }}" data-proof-title="Bukti Pengembalian {{ $row['code'] }}" data-proof-time="{{ $row['return_photo_taken_at'] ? \Carbon\Carbon::parse($row['return_photo_taken_at'])->format('d M Y H:i:s') : 'Waktu tidak tersedia' }}">Lihat foto bukti</button>
                     @endif
-                    <form method="POST" action="{{ route('admin.borrowings.status',$row['id']) }}">@csrf @method('PATCH')<input type="hidden" name="status" value="returned"><button class="br-action-return" type="submit">Konfirmasi kembali</button></form>
+                    @if(!empty($row['return_photo_path']))
+                    <form method="POST" action="{{ route('admin.borrowings.status',$row['id']) }}">@csrf @method('PATCH')<input type="hidden" name="status" value="returned"><select name="condition" required aria-label="Kondisi hasil pemeriksaan"><option value="">Kondisi…</option>@foreach(['baik'=>'Baik','perlu_perbaikan'=>'Perlu perbaikan','rusak'=>'Rusak'] as $value=>$label)<option value="{{ $value }}">{{ $label }}</option>@endforeach</select><button class="br-action-return" type="submit">Verifikasi & selesaikan</button></form>
+                    @else
+                    <small>Menunggu peminjam mengirim bukti</small>
+                    @endif
                 @elseif($row['status'] === 'returned' && !empty($row['return_photo_path']))
                     @php $proofUrl = \App\Support\MediaStorage::isPrivate($row['return_photo_path']) ? route('admin.borrowings.proof', $row['id']) : (\Illuminate\Support\Str::startsWith($row['return_photo_path'], ['http://', 'https://']) ? $row['return_photo_path'] : asset('storage/'.ltrim($row['return_photo_path'], '/'))); @endphp
                     <button type="button" class="br-action-approve" data-proof-url="{{ $proofUrl }}" data-proof-title="Bukti Pengembalian {{ $row['code'] }}" data-proof-time="{{ $row['return_photo_taken_at'] ? \Carbon\Carbon::parse($row['return_photo_taken_at'])->format('d M Y H:i:s') : 'Waktu tidak tersedia' }}">Lihat foto bukti</button>

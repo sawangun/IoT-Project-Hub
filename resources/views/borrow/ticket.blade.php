@@ -800,6 +800,22 @@
                 </div>
             </section>
 
+        {{-- MENUNGGU VERIFIKASI PENGEMBALIAN --}}
+        @elseif(in_array($loan->status, ['active', 'overdue']) && ! empty($loan->return_photo_path))
+            <section class="lst-status-card">
+                <div class="lst-status-header">
+                    <div>
+                        <span class="lst-kicker">SEDANG DITINJAU</span>
+                        <h1>Pengembalian sedang diperiksa</h1>
+                        <p>Bukti foto sudah kami terima. Peminjaman akan selesai setelah admin memverifikasinya.</p>
+                        <div class="lst-meta-strip">
+                            <span class="lst-meta-chip">Proyek: <strong>{{ $loan->project_title }}</strong></span>
+                            <span class="lst-meta-chip">Unit: <strong>{{ $loan->serial_code }}</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
         {{-- 3. STATUS: ACTIVE / OVERDUE --}}
         @elseif(in_array($loan->status, ['active', 'overdue']))
             @php $isOverdue = $loan->status === 'overdue'; @endphp
