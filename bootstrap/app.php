@@ -12,9 +12,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        if (env('RENDER') === true || env('RENDER') === 'true') {
-            $middleware->trustProxies(at: '*', headers: Request::HEADER_X_FORWARDED_PROTO);
-        }
+        $middleware->trustProxies(at: '*', headers: Request::HEADER_X_FORWARDED_PROTO);
         $middleware->web(append: [\App\Http\Middleware\KeepSupabaseSession::class]);
         $middleware->prependToPriorityList(
             before: \Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests::class,
