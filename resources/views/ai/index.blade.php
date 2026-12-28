@@ -3,7 +3,7 @@
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/guest.css') }}">
-<link rel="stylesheet" href="{{ asset('css/ai-chat.css') }}?v=3">
+<link rel="stylesheet" href="{{ asset('css/ai-chat.css') }}?v=4">
 <style>
     /* ================= ORGANIC & MODERN AI WORKSPACE OVERRIDE ================= */
     .portal-page.ai-page {
@@ -331,40 +331,66 @@
 
     /* COMPOSER INPUT BOX */
     .ai-composer-wrap {
-        padding: 0 28px 14px;
+        padding: 8px 24px 14px;
         background: #FFFFFF;
+        border-top: 1px solid #F1F5F9;
     }
 
     .ai-composer {
-        display: flex;
-        align-items: flex-end;
-        gap: 12px;
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px;
+        margin: 0 !important;
         background: #F8FAFC;
         border: 1.5px solid #CBD5E1;
-        border-radius: 20px;
-        padding: 10px 12px 10px 18px;
-        box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.08);
-        transition: all 0.22s ease;
+        border-radius: 18px;
+        padding: 8px 10px 8px 16px;
+        box-shadow: 0 8px 22px -12px rgba(15, 23, 42, 0.08);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        box-sizing: border-box;
     }
 
     .ai-composer:focus-within {
         background: #FFFFFF;
         border-color: var(--ai-primary);
-        box-shadow: 0 14px 32px -12px rgba(37, 99, 235, 0.24), 0 0 0 4px rgba(37, 99, 235, 0.1);
+        box-shadow: 0 10px 26px -12px rgba(37, 99, 235, 0.22), 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
-    .ai-composer textarea {
-        flex: 1;
-        border: none;
-        background: transparent;
-        outline: none;
+    .ai-composer textarea,
+    #aiInput {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+        min-height: 24px;
+        max-height: 140px;
+        margin: 0 !important;
+        padding: 6px 2px !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        outline: none !important;
+        box-shadow: none !important;
+        -webkit-appearance: none;
+        appearance: none;
         resize: none;
         font-family: inherit;
         font-size: 14px;
-        line-height: 1.55;
+        line-height: 1.5;
         color: var(--ai-ink);
-        max-height: 150px;
-        padding: 4px 0;
+        box-sizing: border-box;
+    }
+
+    .ai-composer textarea:focus,
+    .ai-composer textarea:focus-visible,
+    .ai-composer textarea:active,
+    #aiInput:focus,
+    #aiInput:focus-visible,
+    #aiInput:active {
+        outline: none !important;
+        outline-offset: 0 !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        background: transparent !important;
     }
 
     .ai-composer textarea::placeholder {
@@ -457,7 +483,7 @@
         .ai-empty h2 { font-size: clamp(19px, 5.5vw, 24px); line-height: 1.25; }
         .ai-empty > p { font-size: 12.5px; margin-bottom: 16px; }
         .ai-composer-wrap { flex: 0 0 auto; padding-bottom: 4px; }
-        .ai-composer { margin: 0 10px; padding: 7px 8px 7px 12px; gap: 7px; }
+        .ai-composer { margin: 0 !important; padding: 7px 8px 7px 14px !important; gap: 8px; border-radius: 16px; }
         .ai-composer textarea { font-size: 12px; }
         .ai-disclaimer { margin: 6px 10px 9px; font-size: 9.5px; }
         .ai-status { padding: 7px 9px; }

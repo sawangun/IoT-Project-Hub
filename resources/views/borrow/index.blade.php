@@ -719,12 +719,16 @@
     @media (max-width: 640px) {
         .bp-stats-grid { grid-template-columns: 1fr; }
         .bp-panel-head { flex-wrap: wrap; align-items: flex-start; gap: 8px; }
-        .bp-loan-card { flex-direction: column; align-items: stretch; gap: 14px; }
-        .bp-loan-dates { flex-direction: column; gap: 4px; }
-        .bp-loan-dates .bp-date-sep { display: none; }
-        .bp-loan-right { align-items: stretch; width: 100%; }
-        .bp-loan-right .bp-status-pill { align-self: flex-start; }
-        .bp-loan-right .bp-btn { width: 100%; justify-content: center; text-align: center; }
+        .bp-loan-card { flex-direction: column !important; align-items: stretch !important; padding: 16px !important; gap: 14px !important; }
+        .bp-loan-left { flex-direction: column !important; align-items: stretch !important; gap: 10px !important; width: 100% !important; }
+        .bp-loan-left > div:last-child { width: 100% !important; min-width: 0 !important; }
+        .bp-loan-badge-icon { width: 42px !important; height: 42px !important; border-radius: 12px !important; }
+        .bp-loan-dates { flex-direction: column !important; gap: 4px !important; padding: 10px 12px !important; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; }
+        .bp-loan-dates .bp-date-sep { display: none !important; }
+        .bp-loan-right { align-items: stretch !important; width: 100% !important; padding-top: 12px !important; border-top: 1px dashed #E2E8F0 !important; gap: 10px !important; }
+        .bp-loan-right .bp-status-pill { align-self: flex-start !important; }
+        .bp-loan-right .bp-link { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; padding: 9px 14px !important; border-radius: 12px !important; background: #EFF6FF !important; border: 1px solid #BFDBFE !important; box-sizing: border-box !important; }
+        .bp-loan-right .bp-btn { width: 100% !important; justify-content: center !important; text-align: center !important; box-sizing: border-box !important; }
         .bp-unit-footer { flex-direction: column; align-items: stretch; }
         .bp-unit-footer .bp-btn { width: 100%; justify-content: center; text-align: center; }
         .bp-unit-search { width: 100%; }

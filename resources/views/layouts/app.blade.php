@@ -22,14 +22,14 @@
     @if (request()->routeIs('dashboard', 'projects.*', 'catalog.*', 'borrow.*', 'user.history', 'checkout.*', 'about', 'ai.*'))
         <link rel="stylesheet" href="{{ asset('css/user-portal.css') }}?v=4">
     @endif
-    <link rel="stylesheet" href="{{ asset('css/unified.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/unified.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/stats.css') }}?v=2">
     @stack('styles')
     <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/user-responsive.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/user-responsive.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/sawangun.css') }}?v=5">
     @include('partials.sawangun-responsive-ui')
-    <link rel="stylesheet" href="{{ asset('css/sawangun-design-system.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/sawangun-design-system.css') }}?v=3">
 </head>
 <body>
     @unless(request()->routeIs('login', 'register'))

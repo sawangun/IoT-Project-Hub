@@ -593,17 +593,24 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        flex-wrap: wrap;
+        gap: 6px 14px;
         font-size: 12.5px;
         font-weight: 700;
-        margin-bottom: 8px;
+        margin-bottom: 10px;
+        line-height: 1.4;
     }
 
     .up-comp-top span {
         color: #334155;
+        min-width: 0;
     }
 
     .up-comp-top strong {
         color: var(--up-primary);
+        white-space: nowrap;
+        flex-shrink: 0;
+        margin-left: auto;
     }
 
     .up-comp-track {
@@ -694,6 +701,7 @@
 
     .up-input {
         width: 100%;
+        box-sizing: border-box;
         padding: 12px 15px 12px 40px;
         border: 1.5px solid var(--up-border);
         border-radius: 13px;
@@ -856,9 +864,91 @@
     }
 
     /* Sawangun Responsive Polish */
-    @media (max-width: 640px) {
-        .up-actions, .up-form-actions { flex-direction: column !important; align-items: stretch !important; }
-        .up-actions > a, .up-actions > button, .up-form-actions > button { width: 100% !important; justify-content: center !important; }
+    .up-sidebar {
+        overflow: visible !important;
+        height: auto !important;
+        max-height: none !important;
+    }
+
+    .up-stat-info {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .up-stat-info strong,
+    .up-stat-info span {
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
+    }
+
+    @media (max-width: 768px) {
+        .up-wrapper {
+            width: calc(100% - 24px) !important;
+        }
+
+        .up-stats-grid {
+            grid-template-columns: 1fr !important;
+            gap: 12px !important;
+        }
+
+        .up-stat-card {
+            padding: 16px 18px !important;
+        }
+
+        .up-panel {
+            padding: 18px 16px !important;
+        }
+
+        .up-completeness-box {
+            padding: 14px !important;
+        }
+
+        .up-comp-top {
+            gap: 6px 16px !important;
+        }
+
+        .up-info-grid,
+        .up-form-grid {
+            grid-template-columns: 1fr !important;
+            gap: 12px !important;
+        }
+
+        .up-actions,
+        .up-form-actions {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            justify-content: flex-start !important;
+            gap: 10px !important;
+            width: 100% !important;
+            height: auto !important;
+            overflow: visible !important;
+        }
+
+        .up-actions > a,
+        .up-actions > button,
+        .up-form-actions > a,
+        .up-form-actions > button {
+            flex: 0 0 auto !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 44px !important;
+            margin: 0 !important;
+            justify-content: center !important;
+            box-sizing: border-box !important;
+        }
+    }
+
+    @media (max-width: 420px) {
+        .up-comp-top {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 4px !important;
+        }
+
+        .up-comp-top strong {
+            margin-left: 0 !important;
+        }
     }
 
 </style>

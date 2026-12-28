@@ -82,7 +82,7 @@ button, input, select, textarea { font-family: inherit; }
 /* Input & pencarian */
 .portal-search, .catalog-search { border-radius: 12px; border-color: var(--border-light); box-shadow: var(--shadow-sm); }
 .portal-search button { background: var(--primary); border-radius: 10px; font-weight: 600; }
-input:focus-visible, select:focus-visible, textarea:focus-visible,
+input:focus-visible, select:focus-visible, textarea:not(#aiInput):focus-visible,
 .portal-search:focus-within {
     outline: 2px solid var(--primary);
     outline-offset: 1px;

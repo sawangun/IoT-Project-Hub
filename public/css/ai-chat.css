@@ -130,7 +130,8 @@
 
 .ai-backdrop{display:none}
 
-.ai-shell button:focus-visible,.ai-shell a:focus-visible,.ai-shell textarea:focus-visible{outline:3px solid #2563EB42;outline-offset:2px}
+.ai-shell button:focus-visible,.ai-shell a:focus-visible{outline:3px solid #2563EB42;outline-offset:2px}
+.ai-composer textarea:focus,.ai-composer textarea:focus-visible{outline:none!important;border:0!important;box-shadow:none!important}
 
 /* ---------- Responsif ---------- */
 @media(max-width:860px){
