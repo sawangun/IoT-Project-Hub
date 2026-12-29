@@ -742,286 +742,88 @@ html[data-theme="dark"] .sw-theme-toggle .sw-ico-moon {
 }
 
 /* ==========================================================================
-   7. BRIGHT LIGHT MODE — UBAH BAGIAN DESAIN GELAP MENJADI CERAH SELARAS
-   (Hanya menjadi gelap saat html[data-theme="dark"] aktif)
+   7. BRIGHTER ROYAL BLUE IN LIGHT MODE — SELARAS DENGAN TEMA UTAMA
+   Mempertahankan desain asli (teks putih & kartu glass), hanya mencerahkan
+   warna navy gelap (#091126/#0F172A) menjadi biru royal cerah agar menyatu
+   dengan mode terang. Saat mode gelap aktif, kembali ke navy gelap.
    ========================================================================== */
 
-/* 7a. Guest Homepage Hero Card (dulu gelap navy -> sekarang cerah selaras) */
+/* 7a. Guest Homepage Hero Card */
 html:not([data-theme="dark"]) .gh-hero-card {
-    background: linear-gradient(155deg, #FFFFFF 0%, #EFF6FF 62%, #E0F2FE 100%) !important;
-    border: 1.5px solid #BFDBFE !important;
-    color: #0F172A !important;
-    box-shadow: 0 22px 48px -20px rgba(37, 99, 235, 0.22) !important;
-}
-
-html:not([data-theme="dark"]) .gh-hero-card .gh-live-tag {
-    background: #ECFDF5 !important;
-    border-color: #A7F3D0 !important;
-    color: #047857 !important;
-}
-
-html:not([data-theme="dark"]) .gh-hero-card .gh-qr-badge,
-html:not([data-theme="dark"]) .gh-hero-card .gh-loadcell-badge {
-    background: #FFFFFF !important;
-    border: 1px solid #DBEAFE !important;
-    color: #0F172A !important;
-    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.08) !important;
-}
-
-html:not([data-theme="dark"]) .gh-hero-card .gh-qr-badge strong,
-html:not([data-theme="dark"]) .gh-hero-card .gh-loadcell-badge strong {
-    color: #0F172A !important;
-}
-
-html:not([data-theme="dark"]) .gh-hero-card .gh-qr-badge small,
-html:not([data-theme="dark"]) .gh-hero-card .gh-loadcell-badge small {
-    color: #475569 !important;
+    background: linear-gradient(150deg, #1E40AF 0%, #2563EB 55%, #0284C7 100%) !important;
+    border: 1px solid rgba(147, 197, 253, 0.35) !important;
+    box-shadow: 0 24px 50px -18px rgba(37, 99, 235, 0.38) !important;
 }
 
 html:not([data-theme="dark"]) .gh-hero-card .gh-locker-showcase {
-    background: rgba(255, 255, 255, 0.72) !important;
-    border: 1px solid #DBEAFE !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
 }
 
 html:not([data-theme="dark"]) .gh-hero-card .gh-slot-preview {
-    background: #FFFFFF !important;
-    border: 1px solid #E2E8F0 !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 255, 255, 0.20) !important;
 }
 
 html:not([data-theme="dark"]) .gh-hero-card .gh-slot-preview.is-active {
-    background: #EFF6FF !important;
-    border-color: #93C5FD !important;
-}
-
-html:not([data-theme="dark"]) .gh-hero-card .gh-slot-code {
-    color: #1D4ED8 !important;
-}
-
-html:not([data-theme="dark"]) .gh-hero-card .gh-slot-ready {
-    color: #059669 !important;
-}
-
-html:not([data-theme="dark"]) .gh-hero-card .gh-slot-title {
-    color: #0F172A !important;
-}
-
-html:not([data-theme="dark"]) .gh-hero-card .gh-slot-meta {
-    color: #475569 !important;
+    background: rgba(255, 255, 255, 0.20) !important;
+    border-color: rgba(186, 230, 253, 0.55) !important;
 }
 
 html:not([data-theme="dark"]) .gh-hero-card .gh-locker-overlay-text {
-    background: #EFF6FF !important;
-    border: 1px solid #BFDBFE !important;
-    color: #0F172A !important;
+    background: rgba(15, 23, 42, 0.28) !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
 }
 
-html:not([data-theme="dark"]) .gh-hero-card .gh-locker-overlay-text small {
-    color: #2563EB !important;
-}
-
-html:not([data-theme="dark"]) .gh-hero-card .gh-locker-overlay-text span {
-    color: #0F172A !important;
-}
-
-/* 7b. Guest Homepage CTA Banner (dulu gelap navy -> sekarang cerah selaras) */
+/* 7b. Guest Homepage CTA Banner */
 html:not([data-theme="dark"]) .gh-cta-banner {
-    background: linear-gradient(125deg, #EFF6FF 0%, #DBEAFE 55%, #E0F2FE 100%) !important;
-    border: 1.5px solid #BFDBFE !important;
-    color: #0F172A !important;
-    box-shadow: 0 20px 42px -22px rgba(37, 99, 235, 0.24) !important;
+    background: linear-gradient(125deg, #1D4ED8 0%, #2563EB 52%, #0EA5E9 100%) !important;
+    border: 1px solid rgba(147, 197, 253, 0.35) !important;
+    box-shadow: 0 22px 46px -20px rgba(37, 99, 235, 0.42) !important;
 }
 
-html:not([data-theme="dark"]) .gh-cta-banner .gh-cta-pill {
-    background: #FFFFFF !important;
-    border: 1px solid #BFDBFE !important;
-    color: #1D4ED8 !important;
-}
-
-html:not([data-theme="dark"]) .gh-cta-banner h2 {
-    color: #0F172A !important;
-}
-
-html:not([data-theme="dark"]) .gh-cta-banner p {
-    color: #334155 !important;
-}
-
-html:not([data-theme="dark"]) .gh-cta-banner .gh-btn-white {
-    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
-    color: #FFFFFF !important;
-    border: none !important;
-}
-
-html:not([data-theme="dark"]) .gh-cta-banner .gh-btn-glass {
-    background: #FFFFFF !important;
-    color: #1D4ED8 !important;
-    border: 1.5px solid #93C5FD !important;
-}
-
-/* 7c. Dashboard User Hero Card (dulu gelap navy -> sekarang cerah selaras) */
+/* 7c. Dashboard User Hero Card */
 html:not([data-theme="dark"]) .dbm-hero-card {
-    background: linear-gradient(155deg, #FFFFFF 0%, #EFF6FF 65%, #E0F2FE 100%) !important;
-    border: 1.5px solid #BFDBFE !important;
-    color: #0F172A !important;
-    box-shadow: 0 18px 40px -18px rgba(37, 99, 235, 0.20) !important;
+    background: linear-gradient(150deg, #1E40AF 0%, #2563EB 55%, #0284C7 100%) !important;
+    border: 1px solid rgba(147, 197, 253, 0.35) !important;
+    box-shadow: 0 22px 46px -18px rgba(37, 99, 235, 0.36) !important;
 }
 
-html:not([data-theme="dark"]) .dbm-hero-card h2,
-html:not([data-theme="dark"]) .dbm-hero-card h3,
-html:not([data-theme="dark"]) .dbm-hero-card strong,
-html:not([data-theme="dark"]) .dbm-hero-card .dbm-hc-title,
-html:not([data-theme="dark"]) .dbm-hero-card .dbm-hc-val {
-    color: #0F172A !important;
-}
-
-html:not([data-theme="dark"]) .dbm-hero-card p,
-html:not([data-theme="dark"]) .dbm-hero-card small,
-html:not([data-theme="dark"]) .dbm-hero-card .dbm-hc-sub {
-    color: #475569 !important;
-}
-
-html:not([data-theme="dark"]) .dbm-hero-card .dbm-hc-box,
-html:not([data-theme="dark"]) .dbm-hero-card .dbm-hc-item,
-html:not([data-theme="dark"]) .dbm-hero-card .dbm-hc-stat {
-    background: rgba(255, 255, 255, 0.88) !important;
-    border: 1px solid #DBEAFE !important;
-    color: #0F172A !important;
-}
-
-html:not([data-theme="dark"]) .dbm-hero-card .dbm-hc-pill {
-    background: #ECFDF5 !important;
-    color: #047857 !important;
-    border: 1px solid #A7F3D0 !important;
-}
-
-/* 7d. Catalog Featured Kit Banner (dulu gelap navy -> sekarang cerah selaras) */
+/* 7d. Catalog Featured Kit Banner */
 html:not([data-theme="dark"]) .featured-kit-banner {
-    background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 62%, #E0F2FE 100%) !important;
-    border: 1.5px solid #BFDBFE !important;
-    color: #0F172A !important;
-    box-shadow: 0 16px 36px -18px rgba(37, 99, 235, 0.22) !important;
+    background: linear-gradient(130deg, #1D4ED8 0%, #2563EB 54%, #0284C7 100%) !important;
+    border: 1px solid rgba(147, 197, 253, 0.35) !important;
+    box-shadow: 0 20px 42px -18px rgba(37, 99, 235, 0.38) !important;
 }
 
-html:not([data-theme="dark"]) .featured-kit-banner h2,
-html:not([data-theme="dark"]) .featured-kit-banner .price-value {
-    color: #0F172A !important;
-}
-
-html:not([data-theme="dark"]) .featured-kit-banner p,
-html:not([data-theme="dark"]) .featured-kit-banner .featured-kit-meta,
-html:not([data-theme="dark"]) .featured-kit-banner .price-caption {
-    color: #475569 !important;
-}
-
-html:not([data-theme="dark"]) .featured-kit-banner .tag-highlight {
-    background: #DBEAFE !important;
-    color: #1D4ED8 !important;
-}
-
-html:not([data-theme="dark"]) .featured-kit-banner .tag-code {
-    background: #FFFFFF !important;
-    color: #334155 !important;
-    border: 1px solid #CBD5E1 !important;
-}
-
-html:not([data-theme="dark"]) .featured-kit-banner .featured-price-box {
-    background: #FFFFFF !important;
-    border: 1px solid #DBEAFE !important;
-}
-
-html:not([data-theme="dark"]) .featured-kit-banner .btn-banner-primary {
-    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
-    color: #FFFFFF !important;
-}
-
-html:not([data-theme="dark"]) .featured-kit-banner .btn-banner-secondary {
-    background: #FFFFFF !important;
-    color: #1D4ED8 !important;
-    border: 1.5px solid #93C5FD !important;
-}
-
-/* 7e. Auth Pages Left Showcase Panels (login, register, complete-profile, forgot-password) */
+/* 7e. Auth Pages Left Showcase Panels (Login, Register, Complete Profile, Forgot Password) */
 html:not([data-theme="dark"]) .auth-showcase,
 html:not([data-theme="dark"]) .reg-showcase,
 html:not([data-theme="dark"]) .fp-showcase {
-    background: linear-gradient(155deg, #EFF6FF 0%, #DBEAFE 58%, #E0F2FE 100%) !important;
-    color: #0F172A !important;
-    border-right: 1px solid #BFDBFE !important;
+    background: linear-gradient(155deg, #1E40AF 0%, #2563EB 55%, #0284C7 100%) !important;
 }
 
-html:not([data-theme="dark"]) .auth-showcase h1,
-html:not([data-theme="dark"]) .auth-showcase h2,
-html:not([data-theme="dark"]) .auth-showcase strong,
-html:not([data-theme="dark"]) .reg-showcase h1,
-html:not([data-theme="dark"]) .reg-showcase h2,
-html:not([data-theme="dark"]) .reg-showcase strong,
-html:not([data-theme="dark"]) .fp-showcase h1,
-html:not([data-theme="dark"]) .fp-showcase h2,
-html:not([data-theme="dark"]) .fp-showcase strong {
-    color: #0F172A !important;
-}
-
-html:not([data-theme="dark"]) .auth-showcase p,
-html:not([data-theme="dark"]) .auth-showcase small,
-html:not([data-theme="dark"]) .reg-showcase p,
-html:not([data-theme="dark"]) .reg-showcase small,
-html:not([data-theme="dark"]) .fp-showcase p,
-html:not([data-theme="dark"]) .fp-showcase small,
-html:not([data-theme="dark"]) .auth-showcase-foot,
-html:not([data-theme="dark"]) .reg-showcase-foot {
-    color: #334155 !important;
-}
-
+html:not([data-theme="dark"]) .auth-hw-card,
 html:not([data-theme="dark"]) .auth-feat-item,
 html:not([data-theme="dark"]) .reg-feat-item,
-html:not([data-theme="dark"]) .fp-feat-item,
-html:not([data-theme="dark"]) .auth-brand-card,
-html:not([data-theme="dark"]) .reg-perk-card {
-    background: rgba(255, 255, 255, 0.85) !important;
-    border: 1px solid #BFDBFE !important;
-    color: #0F172A !important;
+html:not([data-theme="dark"]) .fp-feat-item {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: rgba(255, 255, 255, 0.24) !important;
 }
 
-html:not([data-theme="dark"]) .auth-feat-ico,
-html:not([data-theme="dark"]) .reg-feat-ico {
-    background: #DBEAFE !important;
-    color: #1D4ED8 !important;
-}
-
-/* 7f. Admin Dark Hero Banners -> Bright Light in Light Mode */
+/* 7f. Admin Dark Banners -> Biru Royal Lebih Cerah di Mode Terang */
 html:not([data-theme="dark"]) .br-overview-copy,
 html:not([data-theme="dark"]) .pm-hero,
 html:not([data-theme="dark"]) .pm-hero-art,
-html:not([data-theme="dark"]) .pm-hero-side,
 html:not([data-theme="dark"]) .policy,
 html:not([data-theme="dark"]) .rfid,
-html:not([data-theme="dark"]) .virtual-pass {
-    background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 60%, #E0F2FE 100%) !important;
-    color: #0F172A !important;
-    border: 1px solid #BFDBFE !important;
+html:not([data-theme="dark"]) .virtual-pass,
+html:not([data-theme="dark"]) .br-summary-id {
+    background: linear-gradient(135deg, #1E40AF 0%, #2563EB 58%, #0284C7 100%) !important;
 }
 
-html:not([data-theme="dark"]) .br-overview-copy h2,
-html:not([data-theme="dark"]) .br-overview-copy p,
-html:not([data-theme="dark"]) .br-overview-foot,
-html:not([data-theme="dark"]) .pm-hero h2,
-html:not([data-theme="dark"]) .pm-hero p,
-html:not([data-theme="dark"]) .pm-hero span,
-html:not([data-theme="dark"]) .pm-hero b,
-html:not([data-theme="dark"]) .pm-hero small,
-html:not([data-theme="dark"]) .policy h2,
-html:not([data-theme="dark"]) .policy p,
-html:not([data-theme="dark"]) .policy small,
-html:not([data-theme="dark"]) .policy span,
-html:not([data-theme="dark"]) .rfid *,
-html:not([data-theme="dark"]) .virtual-pass * {
-    color: #0F172A !important;
-}
-
-html:not([data-theme="dark"]) .br-live,
-html:not([data-theme="dark"]) .pm-live {
-    background: #FFFFFF !important;
-    border-color: #93C5FD !important;
-    color: #1D4ED8 !important;
+html:not([data-theme="dark"]) .pm-hero-side {
+    background: linear-gradient(145deg, #1D4ED8 0%, #1E40AF 100%) !important;
 }
 
 /* ==========================================================================
