@@ -1,1 +1,0 @@
-@include('partials.admin.topbar')
