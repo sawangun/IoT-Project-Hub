@@ -7,9 +7,9 @@
 <div class="sw-split"><form method="POST" action="{{ route('admin.users.store') }}" class="panel" style="padding:24px;max-width:760px">@csrf
 <h2>Identitas dan akses pengguna</h2><div class="fields">
 <label>Nama lengkap *<input name="name" value="{{ old('name') }}" required maxlength="120"></label>
-<label>NIM / NIP<input name="identity" value="{{ old('identity') }}" maxlength="50"></label>
-<label>Email *<input type="email" name="email" value="{{ old('email') }}" required maxlength="160"></label>
-<label>Nomor HP<input name="phone" value="{{ old('phone') }}" maxlength="30"></label>
+<label>NPM / NIM / NIP<input id="adminUserIdentity" name="identity" value="{{ old('identity') }}" maxlength="50" placeholder="Otomatis dari email @student.unsap.ac.id"></label>
+<label>Email *<input id="adminUserEmail" type="email" name="email" value="{{ old('email') }}" required maxlength="160" placeholder="240160121063@student.unsap.ac.id"></label>
+<label>Nomor HP<div class="sw-phone-group" style="margin-top:6px"><span class="sw-phone-prefix">+62</span><input type="tel" inputmode="numeric" name="phone" value="{{ old('phone') }}" maxlength="20" placeholder="81234567890" data-phone-62></div></label>
 <label>Role *<select name="role" required><option value="mahasiswa" @selected(old('role','mahasiswa')==='mahasiswa')>Mahasiswa</option><option value="dosen" @selected(old('role')==='dosen')>Dosen</option><option value="umum" @selected(old('role')==='umum')>Umum</option></select></label>
 <label>Password awal *<input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
 </div>
@@ -22,4 +22,17 @@
     <h3>Dosen</h3><p>Periksa nama, NIP dan alamat email kampus sebelum membuat akun.</p>
     <h3>Umum</h3><p>Pengunjung dapat menjelajahi proyek dan membeli komponen.</p>
 </aside></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const emailEl = document.getElementById('adminUserEmail');
+    const idEl = document.getElementById('adminUserIdentity');
+    if (!emailEl || !idEl) return;
+    emailEl.addEventListener('input', function () {
+        const m = String(emailEl.value || '').trim().match(/^(\d+)@student\.unsap\.ac\.id$/i);
+        if (m) {
+            idEl.value = m[1];
+        }
+    });
+});
+</script>
 @endsection

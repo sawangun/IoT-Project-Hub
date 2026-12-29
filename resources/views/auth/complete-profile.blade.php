@@ -750,12 +750,8 @@
                             <span class="auth-hw-proto">ESP32 / LoRaWAN</span>
                         </div>
                         <div class="auth-hw-chip-row">
-                            <div class="auth-mcu-icon">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-                                    <rect x="4" y="4" width="16" height="16" rx="3"/>
-                                    <rect x="9" y="9" width="6" height="6" rx="1"/>
-                                    <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
-                                </svg>
+                            <div class="auth-mcu-icon" style="background:transparent;padding:0;border:none;overflow:hidden;">
+                                <img src="{{ asset('logo/logo-iot-hub-loker.svg') }}" alt="Logo IoT Hub" width="36" height="36" style="width:100%;height:100%;object-fit:contain;display:block;border-radius:9px;">
                             </div>
                             <div>
                                 <strong>IoT Project Hub — Gedung FTI</strong>
@@ -822,18 +818,29 @@
                             <input id="name" name="name" type="text" maxlength="255" value="{{ old('name', $user->name) }}" required style="padding-left:14px">
                         </div>
                     </div>
+                    @php
+                        $autoNpm = '';
+                        if (preg_match('/^(\d+)@student\.unsap\.ac\.id$/i', (string) ($user->email ?? ''), $npmMatch)) {
+                            $autoNpm = $npmMatch[1];
+                        }
+                        $resolvedNpm = old('nim', $user->nim ?: $autoNpm);
+                    @endphp
                     @if ($user->role === 'mahasiswa')
                     <div class="auth-field">
-                        <label for="nim">NIM <span>*</span></label>
+                        <label for="nim">NPM / NIM <span>*</span></label>
                         <div class="auth-input-group">
-                            <input id="nim" name="nim" type="text" inputmode="numeric" maxlength="50" value="{{ old('nim', $user->nim) }}" required style="padding-left:14px">
+                            <input id="nim" name="nim" type="text" inputmode="numeric" maxlength="50" value="{{ $resolvedNpm }}" {{ $autoNpm !== '' ? 'readonly' : '' }} placeholder="Diambil otomatis dari email UNSAP" required style="padding-left:14px">
                         </div>
+                        @if ($autoNpm !== '')
+                            <span class="sw-npm-badge">✓ NPM otomatis diambil dari email {{ $user->email }}</span>
+                        @endif
                     </div>
                     @endif
                     <div class="auth-field">
                         <label for="phone">Nomor WhatsApp <span>*</span></label>
-                        <div class="auth-input-group">
-                            <input id="phone" name="phone" type="tel" maxlength="30" value="{{ old('phone', $user->phone) }}" required style="padding-left:14px">
+                        <div class="sw-phone-group">
+                            <span class="sw-phone-prefix">+62</span>
+                            <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="20" value="{{ old('phone', $user->phone) }}" placeholder="81234567890" data-phone-62 required>
                         </div>
                     </div>
                     <button class="auth-submit-btn" type="submit"><span>Simpan dan lanjutkan</span></button>

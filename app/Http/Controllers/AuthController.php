@@ -239,6 +239,9 @@ class AuthController extends Controller
     public function completeProfile(Request $request): RedirectResponse
     {
         $user = Auth::user();
+        if ($user->role === 'mahasiswa' && preg_match('/^(\d+)@student\.unsap\.ac\.id$/i', (string) ($user->email ?? ''), $npmMatch)) {
+            $request->merge(['nim' => $npmMatch[1]]);
+        }
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'nim' => [$user->role === 'mahasiswa' ? 'required' : 'nullable', 'string', 'max:50'],

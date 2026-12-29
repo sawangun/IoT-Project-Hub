@@ -886,12 +886,13 @@
 
         @media (max-width: 640px) {
             .projects-search-box {
-                flex-wrap: wrap;
-                padding: 12px;
+                flex-wrap: nowrap;
+                padding: 6px 6px 6px 12px;
             }
 
             .projects-search-submit {
-                width: 100%;
+                width: auto;
+                flex-shrink: 0;
             }
 
             .filter-dropdowns-grid,

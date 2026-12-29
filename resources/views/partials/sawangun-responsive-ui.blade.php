@@ -1493,24 +1493,33 @@
             white-space: normal !important;
         }
 
-        /* Search box halaman proyek & katalog tidak melebar keluar */
+        /* Search box halaman proyek & katalog: tombol Cari tetap di samping input */
         .projects-search-box,
         .catalog-search-box {
-            flex-wrap: wrap !important;
-            padding: 8px !important;
-            gap: 8px !important;
-            border-radius: 16px !important;
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            padding: 5px 5px 5px 11px !important;
+            gap: 6px !important;
+            border-radius: 14px !important;
         }
 
         .projects-search-input,
         .catalog-search-box input {
             min-width: 0 !important;
-            flex: 1 1 180px !important;
-            width: 100% !important;
+            flex: 1 1 auto !important;
+            width: auto !important;
         }
 
         .projects-search-submit,
-        .catalog-search-box button[type="submit"],
+        .catalog-search-box button[type="submit"] {
+            width: auto !important;
+            flex: 0 0 auto !important;
+            white-space: nowrap !important;
+            justify-content: center !important;
+            text-align: center !important;
+        }
+
         .btn-apply-filter-pill {
             width: 100% !important;
             justify-content: center !important;

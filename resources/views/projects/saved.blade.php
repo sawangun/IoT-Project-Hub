@@ -635,10 +635,11 @@
                     <button type="button" class="sp-pill-btn" data-level="mahir">Mahir</button>
                 </div>
 
-                <label class="sp-search-box">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <div class="sp-search-inline" style="max-width:340px;">
+                    <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                     <input type="text" id="spSearchInput" placeholder="Cari proyek simpananmu...">
-                </label>
+                    <button type="button" class="sp-search-btn" onclick="document.getElementById('spSearchInput').dispatchEvent(new Event('input'))">Cari</button>
+                </div>
             </div>
 
             {{-- GRID KARTU PROYEK --}}

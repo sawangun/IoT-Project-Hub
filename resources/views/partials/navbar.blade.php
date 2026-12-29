@@ -3,11 +3,7 @@
     <div class="gh-container gh-nav-inner">
         <a href="{{ auth()->check() && Route::has('dashboard') ? route('dashboard') : url('/') }}" class="gh-brand">
             <span class="gh-brand-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <rect x="4" y="4" width="16" height="16" rx="3"/>
-                    <rect x="9" y="9" width="6" height="6" rx="1"/>
-                    <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
-                </svg>
+                <img src="{{ asset('logo/logo-iot-hub-loker.svg') }}" alt="Logo IoT Hub" width="36" height="36" style="width:100%;height:100%;object-fit:contain;display:block;">
             </span>
             <span class="gh-brand-text">
                 <strong>IoT Hub</strong>
@@ -106,6 +102,11 @@
                     <kbd>Ctrl K</kbd>
                 </form>
 
+                <button type="button" class="sw-theme-toggle" data-theme-toggle aria-label="Ganti ke Mode Gelap" title="Ganti ke Mode Gelap" aria-pressed="false">
+                    <svg class="sw-ico-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="sw-ico-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </button>
+
                 <a href="{{ route('cart.index') }}"
                    class="gh-icon-btn nav-saved-link {{ request()->routeIs('cart.*') ? 'active' : '' }}"
                    title="Keranjang" aria-label="Keranjang">
@@ -193,6 +194,10 @@
             </nav>
 
             <div class="gh-nav-actions">
+                <button type="button" class="sw-theme-toggle" data-theme-toggle aria-label="Ganti ke Mode Gelap" title="Ganti ke Mode Gelap" aria-pressed="false">
+                    <svg class="sw-ico-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="sw-ico-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </button>
                 <a href="{{ Route::has('login') ? route('login') : url('/login') }}" class="gh-btn-ghost">Masuk</a>
                 <a href="{{ Route::has('register') ? route('register') : url('/register') }}" class="gh-btn-primary">Daftar Akun</a>
             </div>

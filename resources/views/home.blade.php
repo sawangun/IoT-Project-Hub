@@ -998,7 +998,7 @@
             @foreach ($features as $f)
                 <div class="hm-feat-card">
                     <div class="hm-feat-ico" aria-hidden="true">
-                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+                        <img src="{{ asset('logo/logo-iot-hub-loker.svg') }}" alt="Logo IoT Hub" width="36" height="36" style="width:100%;height:100%;object-fit:contain;display:block;border-radius:9px;">
                     </div>
                     <h3>{{ $f['title'] }}</h3>
                     <p>{{ $f['desc'] }}</p>

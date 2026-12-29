@@ -1,0 +1,1385 @@
+/* ==========================================================================
+   Sawangun IoT Hub — Unified Theme System (Light & Dark Mode),
+   Inline Search+Button, +62 Phone Input, 2-Col Home Stats,
+   and Erafone-Style Collapsible Filter Sidebar
+   ========================================================================== */
+
+:root {
+    --sw-bg: #F8FAFC;
+    --sw-surface: #FFFFFF;
+    --sw-surface-alt: #F1F5F9;
+    --sw-surface-soft: #EFF6FF;
+    --sw-border: #E2E8F0;
+    --sw-border-strong: #CBD5E1;
+    --sw-ink: #0F172A;
+    --sw-ink-2: #334155;
+    --sw-muted: #64748B;
+    --sw-primary: #2563EB;
+    --sw-primary-dark: #1D4ED8;
+    --sw-primary-soft: #EFF6FF;
+    --sw-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+    --sw-shadow-md: 0 12px 28px -10px rgba(15, 23, 42, 0.10);
+}
+
+/* ==========================================================================
+   1. LOGO IOT HUB LOKER SVG (CLEAN RENDERING)
+   ========================================================================== */
+.gh-brand-icon,
+.gh-footer-brand .gh-brand-icon {
+    background: transparent !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.gh-brand-icon img,
+.gh-footer-brand .gh-brand-icon img,
+.admin-brand .brand-symbol img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 9px;
+}
+
+.admin-brand .brand-symbol {
+    background: transparent !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    width: 38px !important;
+    height: 38px !important;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+/* ==========================================================================
+   2. THEME TOGGLE BUTTON (LIGHT / DARK)
+   ========================================================================== */
+.sw-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #334155;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+    padding: 0;
+}
+
+.sw-theme-toggle:hover {
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+    color: #2563EB;
+    transform: translateY(-1px);
+}
+
+.sw-theme-toggle .sw-ico-sun {
+    display: none;
+}
+
+.sw-theme-toggle .sw-ico-moon {
+    display: block;
+}
+
+html[data-theme="dark"] .sw-theme-toggle {
+    background: #1E293B;
+    border-color: #334155;
+    color: #FBBF24;
+}
+
+html[data-theme="dark"] .sw-theme-toggle:hover {
+    background: #334155;
+    border-color: #475569;
+    color: #FDE68A;
+}
+
+html[data-theme="dark"] .sw-theme-toggle .sw-ico-sun {
+    display: block;
+}
+
+html[data-theme="dark"] .sw-theme-toggle .sw-ico-moon {
+    display: none;
+}
+
+/* Auth floating theme toggle */
+.sw-auth-theme-float {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 60;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+
+/* ==========================================================================
+   3. BERANDA STATS — 2 KOLOM RAPI DI MOBILE (HAPUS SPACE KOSONG)
+   ========================================================================== */
+.gh-hero-stats {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    width: 100%;
+}
+
+.gh-hero-stats .gh-stat-item {
+    min-width: 0;
+    padding: 14px 16px !important;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+}
+
+.gh-hero-stats .gh-stat-item strong {
+    font-size: 1.3rem;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #1D4ED8;
+}
+
+.gh-hero-stats .gh-stat-item span {
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: #475569;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .gh-hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .gh-hero-stats .gh-stat-item {
+        padding: 13px 14px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .dbm-stats-grid,
+    .bp-stats-grid,
+    .catalog-features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .gh-hero-stats .gh-stat-item strong {
+        font-size: 1.15rem;
+    }
+
+    .gh-hero-stats .gh-stat-item span {
+        font-size: 12px;
+    }
+}
+
+/* ==========================================================================
+   4. SEMUA FILTER INPUT + TOMBOL CARI -> TOMBOL DI PINGGIR INPUT (INLINE)
+   ========================================================================== */
+.projects-search-box,
+.catalog-search-box,
+.ef-search-box,
+.bp-unit-search-inline,
+.sp-search-inline,
+.hp-search-inline {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    background: #FFFFFF;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 14px !important;
+    padding: 6px 6px 6px 14px !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.projects-search-box:focus-within,
+.catalog-search-box:focus-within,
+.ef-search-box:focus-within,
+.bp-unit-search-inline:focus-within,
+.sp-search-inline:focus-within,
+.hp-search-inline:focus-within {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.projects-search-box .search-icon,
+.catalog-search-box .search-icon,
+.ef-search-box .search-icon,
+.bp-unit-search-inline .search-icon,
+.sp-search-inline .search-icon,
+.hp-search-inline .search-icon {
+    flex: 0 0 auto;
+    color: #64748B;
+}
+
+.projects-search-box input,
+.projects-search-input,
+.catalog-search-box input,
+.catalog-search-input,
+.ef-search-box input,
+.bp-unit-search-inline input,
+.sp-search-inline input,
+.hp-search-inline input {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    font-size: 14px !important;
+    color: #0F172A;
+    padding: 8px 4px !important;
+    box-shadow: none !important;
+}
+
+.projects-search-submit,
+.catalog-search-submit,
+.catalog-search-box button[type="submit"],
+.ef-search-btn,
+.bp-unit-search-btn,
+.sp-search-btn,
+.hp-search-btn {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    white-space: nowrap !important;
+    padding: 10px 18px !important;
+    border-radius: 10px !important;
+    border: none !important;
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    font-size: 13.5px !important;
+    cursor: pointer;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: filter 0.16s ease, transform 0.14s ease;
+}
+
+.projects-search-submit:hover,
+.catalog-search-submit:hover,
+.ef-search-btn:hover,
+.bp-unit-search-btn:hover,
+.sp-search-btn:hover,
+.hp-search-btn:hover {
+    filter: brightness(1.06);
+}
+
+@media (max-width: 640px) {
+    .projects-search-box,
+    .catalog-search-box,
+    .ef-search-box,
+    .bp-unit-search-inline,
+    .sp-search-inline,
+    .hp-search-inline {
+        flex-wrap: nowrap !important;
+        padding: 5px 5px 5px 11px !important;
+        gap: 6px !important;
+    }
+
+    .projects-search-submit,
+    .catalog-search-submit,
+    .catalog-search-box button[type="submit"],
+    .ef-search-btn,
+    .bp-unit-search-btn,
+    .sp-search-btn,
+    .hp-search-btn {
+        width: auto !important;
+        padding: 9px 13px !important;
+        font-size: 13px !important;
+    }
+}
+
+/* Navbar mobile search inline */
+.gh-mobile-search {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+.gh-mobile-search input {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+.gh-mobile-search button[type="submit"] {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    white-space: nowrap !important;
+}
+
+/* Admin filter search + button inline on mobile too */
+@media (max-width: 760px) {
+    .br-filters,
+    .inv-filters,
+    .pm-filter-panel {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+
+    .br-filters .br-filter-search,
+    .inv-filters > input[name="q"],
+    .pm-filter-panel .pm-filter-search {
+        flex: 1 1 180px !important;
+        min-width: 0 !important;
+    }
+
+    .br-filters .br-filter-button,
+    .inv-filters > button,
+    .pm-filter-panel .pm-filter-submit {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        white-space: nowrap !important;
+    }
+}
+
+/* ==========================================================================
+   5. KOLOM INPUT NOMOR HP DENGAN PREFIX +62
+   ========================================================================== */
+.sw-phone-group {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 12px;
+    background: #FFFFFF;
+    overflow: hidden;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sw-phone-group:focus-within {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.sw-phone-prefix {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0 13px;
+    background: #F1F5F9;
+    border-right: 1px solid #E2E8F0;
+    color: #0F172A;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.sw-phone-group input[type="tel"],
+.sw-phone-group input {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 11px 13px !important;
+    font-size: 14px !important;
+    color: #0F172A;
+    margin: 0 !important;
+}
+
+.sw-npm-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    color: #047857;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   6. ERAFONE-STYLE COLLAPSIBLE FILTER SIDEBAR (PEMBELIAN & PEMINJAMAN)
+   ========================================================================== */
+.ef-toolbar-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding: 12px 16px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    box-shadow: var(--sw-shadow-sm);
+}
+
+.ef-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ef-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ef-filter-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #0F172A;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+}
+
+.ef-filter-toggle-btn:hover {
+    border-color: #2563EB;
+    color: #2563EB;
+    background: #EFF6FF;
+}
+
+.ef-filter-toggle-btn .ef-badge-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #2563EB;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.ef-layout {
+    display: grid;
+    grid-template-columns: 272px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+    transition: grid-template-columns 0.22s ease;
+}
+
+.ef-layout.is-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.ef-layout.is-collapsed .ef-sidebar {
+    display: none;
+}
+
+.ef-sidebar {
+    position: sticky;
+    top: 86px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    box-shadow: var(--sw-shadow-sm);
+    overflow: hidden;
+}
+
+.ef-sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 15px 18px;
+    border-bottom: 1px solid #E2E8F0;
+    background: #F8FAFC;
+}
+
+.ef-sidebar-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 0;
+}
+
+.ef-sidebar-head-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ef-reset-link {
+    font-size: 12px;
+    font-weight: 700;
+    color: #2563EB;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 6px;
+}
+
+.ef-reset-link:hover {
+    background: #EFF6FF;
+}
+
+.ef-sidebar-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #475569;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.ef-sidebar-close:hover {
+    background: #F1F5F9;
+    color: #0F172A;
+}
+
+/* Erafone Accordion Groups */
+.ef-group {
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.ef-group:last-of-type {
+    border-bottom: none;
+}
+
+.ef-group-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 18px;
+    background: transparent;
+    border: none;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0F172A;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.ef-group-trigger:hover {
+    background: #F8FAFC;
+}
+
+.ef-group-chevron {
+    width: 16px;
+    height: 16px;
+    color: #64748B;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.ef-group.is-open .ef-group-chevron {
+    transform: rotate(180deg);
+}
+
+.ef-group-body {
+    display: none;
+    padding: 2px 18px 14px;
+}
+
+.ef-group.is-open .ef-group-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ef-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #334155;
+    transition: background 0.14s ease, color 0.14s ease;
+    text-decoration: none;
+}
+
+.ef-option:hover {
+    background: #F1F5F9;
+    color: #0F172A;
+}
+
+.ef-option.is-active,
+.ef-option:has(input:checked) {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    font-weight: 700;
+}
+
+.ef-option-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.ef-option input[type="radio"],
+.ef-option input[type="checkbox"] {
+    accent-color: #2563EB;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.ef-option-count {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #64748B;
+    background: #F1F5F9;
+    padding: 2px 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.ef-option.is-active .ef-option-count,
+.ef-option:has(input:checked) .ef-option-count {
+    background: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.ef-sidebar-foot {
+    padding: 12px 18px 16px;
+    border-top: 1px solid #E2E8F0;
+    background: #F8FAFC;
+}
+
+.ef-apply-btn {
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ef-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 980;
+}
+
+.ef-backdrop.is-open {
+    display: block;
+}
+
+/* Mobile slide-over drawer for Erafone filter sidebar */
+@media (max-width: 992px) {
+    .ef-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .ef-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(320px, 86vw);
+        max-height: 100vh;
+        overflow-y: auto;
+        border-radius: 0 18px 18px 0;
+        z-index: 990;
+        transform: translateX(-105%);
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        display: block !important;
+    }
+
+    .ef-sidebar.is-drawer-open {
+        transform: translateX(0);
+    }
+}
+
+/* ==========================================================================
+   7. BRIGHT LIGHT MODE — UBAH BAGIAN DESAIN GELAP MENJADI CERAH SELARAS
+   (Hanya menjadi gelap saat html[data-theme="dark"] aktif)
+   ========================================================================== */
+
+/* 7a. Guest Homepage Hero Card (dulu gelap navy -> sekarang cerah selaras) */
+html:not([data-theme="dark"]) .gh-hero-card {
+    background: linear-gradient(155deg, #FFFFFF 0%, #EFF6FF 62%, #E0F2FE 100%) !important;
+    border: 1.5px solid #BFDBFE !important;
+    color: #0F172A !important;
+    box-shadow: 0 22px 48px -20px rgba(37, 99, 235, 0.22) !important;
+}
+
+html:not([data-theme="dark"]) .gh-hero-card .gh-live-tag {
+    background: #ECFDF5 !important;
+    border-color: #A7F3D0 !important;
+    color: #047857 !important;
+}
+
+html:not([data-theme="dark"]) .gh-hero-card .gh-qr-badge,
+html:not([data-theme="dark"]) .gh-hero-card .gh-loadcell-badge {
+    background: #FFFFFF !important;
+    border: 1px solid #DBEAFE !important;
+    color: #0F172A !important;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.08) !important;
+}
+
+html:not([data-theme="dark"]) .gh-hero-card .gh-qr-badge strong,
+html:not([data-theme="dark"]) .gh-hero-card .gh-loadcell-badge strong {
+    color: #0F172A !important;
+}
+
+html:not([data-theme="dark"]) .gh-hero-card .gh-qr-badge small,
+html:not([data-theme="dark"]) .gh-hero-card .gh-loadcell-badge small {
+    color: #475569 !important;
+}
+
+html:not([data-theme="dark"]) .gh-hero-card .gh-locker-showcase {
+    background: rgba(255, 255, 255, 0.72) !important;
+    border: 1px solid #DBEAFE !important;
+}
+
+html:not([data-theme="dark"]) .gh-hero-card .gh-slot-preview {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+}
+
+html:not([data-theme="dark"]) .gh-hero-card .gh-slot-preview.is-active {
+    background: #EFF6FF !important;
+    border-color: #93C5FD !important;
+}
+
+html:not([data-theme="dark"]) .gh-hero-card .gh-slot-code {
+    color: #1D4ED8 !important;
+}
+
+html:not([data-theme="dark"]) .gh-hero-card .gh-slot-ready {
+    color: #059669 !important;
+}
+
+html:not([data-theme="dark"]) .gh-hero-card .gh-slot-title {
+    color: #0F172A !important;
+}
+
+html:not([data-theme="dark"]) .gh-hero-card .gh-slot-meta {
+    color: #475569 !important;
+}
+
+html:not([data-theme="dark"]) .gh-hero-card .gh-locker-overlay-text {
+    background: #EFF6FF !important;
+    border: 1px solid #BFDBFE !important;
+    color: #0F172A !important;
+}
+
+html:not([data-theme="dark"]) .gh-hero-card .gh-locker-overlay-text small {
+    color: #2563EB !important;
+}
+
+html:not([data-theme="dark"]) .gh-hero-card .gh-locker-overlay-text span {
+    color: #0F172A !important;
+}
+
+/* 7b. Guest Homepage CTA Banner (dulu gelap navy -> sekarang cerah selaras) */
+html:not([data-theme="dark"]) .gh-cta-banner {
+    background: linear-gradient(125deg, #EFF6FF 0%, #DBEAFE 55%, #E0F2FE 100%) !important;
+    border: 1.5px solid #BFDBFE !important;
+    color: #0F172A !important;
+    box-shadow: 0 20px 42px -22px rgba(37, 99, 235, 0.24) !important;
+}
+
+html:not([data-theme="dark"]) .gh-cta-banner .gh-cta-pill {
+    background: #FFFFFF !important;
+    border: 1px solid #BFDBFE !important;
+    color: #1D4ED8 !important;
+}
+
+html:not([data-theme="dark"]) .gh-cta-banner h2 {
+    color: #0F172A !important;
+}
+
+html:not([data-theme="dark"]) .gh-cta-banner p {
+    color: #334155 !important;
+}
+
+html:not([data-theme="dark"]) .gh-cta-banner .gh-btn-white {
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+}
+
+html:not([data-theme="dark"]) .gh-cta-banner .gh-btn-glass {
+    background: #FFFFFF !important;
+    color: #1D4ED8 !important;
+    border: 1.5px solid #93C5FD !important;
+}
+
+/* 7c. Dashboard User Hero Card (dulu gelap navy -> sekarang cerah selaras) */
+html:not([data-theme="dark"]) .dbm-hero-card {
+    background: linear-gradient(155deg, #FFFFFF 0%, #EFF6FF 65%, #E0F2FE 100%) !important;
+    border: 1.5px solid #BFDBFE !important;
+    color: #0F172A !important;
+    box-shadow: 0 18px 40px -18px rgba(37, 99, 235, 0.20) !important;
+}
+
+html:not([data-theme="dark"]) .dbm-hero-card h2,
+html:not([data-theme="dark"]) .dbm-hero-card h3,
+html:not([data-theme="dark"]) .dbm-hero-card strong,
+html:not([data-theme="dark"]) .dbm-hero-card .dbm-hc-title,
+html:not([data-theme="dark"]) .dbm-hero-card .dbm-hc-val {
+    color: #0F172A !important;
+}
+
+html:not([data-theme="dark"]) .dbm-hero-card p,
+html:not([data-theme="dark"]) .dbm-hero-card small,
+html:not([data-theme="dark"]) .dbm-hero-card .dbm-hc-sub {
+    color: #475569 !important;
+}
+
+html:not([data-theme="dark"]) .dbm-hero-card .dbm-hc-box,
+html:not([data-theme="dark"]) .dbm-hero-card .dbm-hc-item,
+html:not([data-theme="dark"]) .dbm-hero-card .dbm-hc-stat {
+    background: rgba(255, 255, 255, 0.88) !important;
+    border: 1px solid #DBEAFE !important;
+    color: #0F172A !important;
+}
+
+html:not([data-theme="dark"]) .dbm-hero-card .dbm-hc-pill {
+    background: #ECFDF5 !important;
+    color: #047857 !important;
+    border: 1px solid #A7F3D0 !important;
+}
+
+/* 7d. Catalog Featured Kit Banner (dulu gelap navy -> sekarang cerah selaras) */
+html:not([data-theme="dark"]) .featured-kit-banner {
+    background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 62%, #E0F2FE 100%) !important;
+    border: 1.5px solid #BFDBFE !important;
+    color: #0F172A !important;
+    box-shadow: 0 16px 36px -18px rgba(37, 99, 235, 0.22) !important;
+}
+
+html:not([data-theme="dark"]) .featured-kit-banner h2,
+html:not([data-theme="dark"]) .featured-kit-banner .price-value {
+    color: #0F172A !important;
+}
+
+html:not([data-theme="dark"]) .featured-kit-banner p,
+html:not([data-theme="dark"]) .featured-kit-banner .featured-kit-meta,
+html:not([data-theme="dark"]) .featured-kit-banner .price-caption {
+    color: #475569 !important;
+}
+
+html:not([data-theme="dark"]) .featured-kit-banner .tag-highlight {
+    background: #DBEAFE !important;
+    color: #1D4ED8 !important;
+}
+
+html:not([data-theme="dark"]) .featured-kit-banner .tag-code {
+    background: #FFFFFF !important;
+    color: #334155 !important;
+    border: 1px solid #CBD5E1 !important;
+}
+
+html:not([data-theme="dark"]) .featured-kit-banner .featured-price-box {
+    background: #FFFFFF !important;
+    border: 1px solid #DBEAFE !important;
+}
+
+html:not([data-theme="dark"]) .featured-kit-banner .btn-banner-primary {
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+    color: #FFFFFF !important;
+}
+
+html:not([data-theme="dark"]) .featured-kit-banner .btn-banner-secondary {
+    background: #FFFFFF !important;
+    color: #1D4ED8 !important;
+    border: 1.5px solid #93C5FD !important;
+}
+
+/* 7e. Auth Pages Left Showcase Panels (login, register, complete-profile, forgot-password) */
+html:not([data-theme="dark"]) .auth-showcase,
+html:not([data-theme="dark"]) .reg-showcase,
+html:not([data-theme="dark"]) .fp-showcase {
+    background: linear-gradient(155deg, #EFF6FF 0%, #DBEAFE 58%, #E0F2FE 100%) !important;
+    color: #0F172A !important;
+    border-right: 1px solid #BFDBFE !important;
+}
+
+html:not([data-theme="dark"]) .auth-showcase h1,
+html:not([data-theme="dark"]) .auth-showcase h2,
+html:not([data-theme="dark"]) .auth-showcase strong,
+html:not([data-theme="dark"]) .reg-showcase h1,
+html:not([data-theme="dark"]) .reg-showcase h2,
+html:not([data-theme="dark"]) .reg-showcase strong,
+html:not([data-theme="dark"]) .fp-showcase h1,
+html:not([data-theme="dark"]) .fp-showcase h2,
+html:not([data-theme="dark"]) .fp-showcase strong {
+    color: #0F172A !important;
+}
+
+html:not([data-theme="dark"]) .auth-showcase p,
+html:not([data-theme="dark"]) .auth-showcase small,
+html:not([data-theme="dark"]) .reg-showcase p,
+html:not([data-theme="dark"]) .reg-showcase small,
+html:not([data-theme="dark"]) .fp-showcase p,
+html:not([data-theme="dark"]) .fp-showcase small,
+html:not([data-theme="dark"]) .auth-showcase-foot,
+html:not([data-theme="dark"]) .reg-showcase-foot {
+    color: #334155 !important;
+}
+
+html:not([data-theme="dark"]) .auth-feat-item,
+html:not([data-theme="dark"]) .reg-feat-item,
+html:not([data-theme="dark"]) .fp-feat-item,
+html:not([data-theme="dark"]) .auth-brand-card,
+html:not([data-theme="dark"]) .reg-perk-card {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border: 1px solid #BFDBFE !important;
+    color: #0F172A !important;
+}
+
+html:not([data-theme="dark"]) .auth-feat-ico,
+html:not([data-theme="dark"]) .reg-feat-ico {
+    background: #DBEAFE !important;
+    color: #1D4ED8 !important;
+}
+
+/* 7f. Admin Dark Hero Banners -> Bright Light in Light Mode */
+html:not([data-theme="dark"]) .br-overview-copy,
+html:not([data-theme="dark"]) .pm-hero,
+html:not([data-theme="dark"]) .pm-hero-art,
+html:not([data-theme="dark"]) .pm-hero-side,
+html:not([data-theme="dark"]) .policy,
+html:not([data-theme="dark"]) .rfid,
+html:not([data-theme="dark"]) .virtual-pass {
+    background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 60%, #E0F2FE 100%) !important;
+    color: #0F172A !important;
+    border: 1px solid #BFDBFE !important;
+}
+
+html:not([data-theme="dark"]) .br-overview-copy h2,
+html:not([data-theme="dark"]) .br-overview-copy p,
+html:not([data-theme="dark"]) .br-overview-foot,
+html:not([data-theme="dark"]) .pm-hero h2,
+html:not([data-theme="dark"]) .pm-hero p,
+html:not([data-theme="dark"]) .pm-hero span,
+html:not([data-theme="dark"]) .pm-hero b,
+html:not([data-theme="dark"]) .pm-hero small,
+html:not([data-theme="dark"]) .policy h2,
+html:not([data-theme="dark"]) .policy p,
+html:not([data-theme="dark"]) .policy small,
+html:not([data-theme="dark"]) .policy span,
+html:not([data-theme="dark"]) .rfid *,
+html:not([data-theme="dark"]) .virtual-pass * {
+    color: #0F172A !important;
+}
+
+html:not([data-theme="dark"]) .br-live,
+html:not([data-theme="dark"]) .pm-live {
+    background: #FFFFFF !important;
+    border-color: #93C5FD !important;
+    color: #1D4ED8 !important;
+}
+
+/* ==========================================================================
+   8. FULL DARK MODE (html[data-theme="dark"])
+   ========================================================================== */
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --sw-bg: #0B1120;
+    --sw-surface: #111827;
+    --sw-surface-alt: #1E293B;
+    --sw-surface-soft: #172554;
+    --sw-border: #1E293B;
+    --sw-border-strong: #334155;
+    --sw-ink: #F1F5F9;
+    --sw-ink-2: #CBD5E1;
+    --sw-muted: #94A3B8;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] main,
+html[data-theme="dark"] .admin-body,
+html[data-theme="dark"] .admin-main,
+html[data-theme="dark"] .admin-content {
+    background-color: #0B1120 !important;
+    color: #F1F5F9 !important;
+}
+
+/* Navbar & Footer */
+html[data-theme="dark"] .gh-navbar {
+    background: rgba(15, 23, 42, 0.94) !important;
+    border-bottom-color: #1E293B !important;
+}
+
+html[data-theme="dark"] .gh-brand-text strong,
+html[data-theme="dark"] .gh-nav-links a,
+html[data-theme="dark"] .gh-dropdown-trigger,
+html[data-theme="dark"] .gh-btn-ghost,
+html[data-theme="dark"] .gh-nav-toggle {
+    color: #E2E8F0 !important;
+}
+
+html[data-theme="dark"] .gh-brand-text small,
+html[data-theme="dark"] .gh-profile-info small {
+    color: #94A3B8 !important;
+}
+
+html[data-theme="dark"] .gh-nav-links a:hover,
+html[data-theme="dark"] .gh-nav-links a.active,
+html[data-theme="dark"] .gh-dropdown-trigger.active {
+    background: #1E293B !important;
+    color: #60A5FA !important;
+}
+
+html[data-theme="dark"] .gh-search-box,
+html[data-theme="dark"] .gh-icon-btn,
+html[data-theme="dark"] .gh-profile-trigger,
+html[data-theme="dark"] .gh-btn-ghost {
+    background: #1E293B !important;
+    border-color: #334155 !important;
+    color: #E2E8F0 !important;
+}
+
+html[data-theme="dark"] .gh-search-box input {
+    color: #F1F5F9 !important;
+}
+
+html[data-theme="dark"] .gh-dropdown-menu,
+html[data-theme="dark"] .gh-profile-menu {
+    background: #111827 !important;
+    border-color: #334155 !important;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55) !important;
+}
+
+html[data-theme="dark"] .gh-dropdown-item strong,
+html[data-theme="dark"] .gh-pm-header strong,
+html[data-theme="dark"] .gh-pm-link {
+    color: #F1F5F9 !important;
+}
+
+html[data-theme="dark"] .gh-dropdown-item small,
+html[data-theme="dark"] .gh-pm-header small {
+    color: #94A3B8 !important;
+}
+
+html[data-theme="dark"] .gh-dropdown-item:hover,
+html[data-theme="dark"] .gh-pm-link:hover {
+    background: #1E293B !important;
+}
+
+html[data-theme="dark"] .gh-pm-divider {
+    background: #1E293B !important;
+}
+
+html[data-theme="dark"] .gh-footer {
+    background: #0F172A !important;
+    border-top-color: #1E293B !important;
+    color: #E2E8F0 !important;
+}
+
+html[data-theme="dark"] .gh-footer-brand .gh-brand-text strong,
+html[data-theme="dark"] .gh-footer-col h4,
+html[data-theme="dark"] .gh-footer-loc strong {
+    color: #F1F5F9 !important;
+}
+
+html[data-theme="dark"] .gh-footer-brand > p,
+html[data-theme="dark"] .gh-footer-col a,
+html[data-theme="dark"] .gh-footer-loc small,
+html[data-theme="dark"] .gh-footer-bottom,
+html[data-theme="dark"] .gh-footer-bottom-links a {
+    color: #94A3B8 !important;
+}
+
+html[data-theme="dark"] .gh-footer-loc {
+    background: #1E293B !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .gh-footer-bottom {
+    border-top-color: #1E293B !important;
+}
+
+/* Sections & Hero backgrounds in Dark Mode */
+html[data-theme="dark"] .gh-hero,
+html[data-theme="dark"] .gh-section,
+html[data-theme="dark"] .gh-section-alt,
+html[data-theme="dark"] .gh-ai-section,
+html[data-theme="dark"] .dbm-hero-wrap,
+html[data-theme="dark"] .catalog-hero,
+html[data-theme="dark"] .projects-hero,
+html[data-theme="dark"] .catalog-main-content,
+html[data-theme="dark"] .projects-main-content {
+    background: #0B1120 !important;
+    border-color: #1E293B !important;
+    color: #F1F5F9 !important;
+}
+
+html[data-theme="dark"] .gh-section-alt,
+html[data-theme="dark"] .gh-ai-section {
+    background: #0F172A !important;
+}
+
+/* Cards & Panels in Dark Mode */
+html[data-theme="dark"] .gh-stat-item,
+html[data-theme="dark"] .gh-feature-card,
+html[data-theme="dark"] .gh-project-card,
+html[data-theme="dark"] .gh-step-card,
+html[data-theme="dark"] .gh-steps-wrapper,
+html[data-theme="dark"] .gh-testi-card,
+html[data-theme="dark"] .gh-ai-list li,
+html[data-theme="dark"] .gh-ai-chat,
+html[data-theme="dark"] .gh-ai-chat-foot,
+html[data-theme="dark"] .gh-ai-msg.bot,
+html[data-theme="dark"] .dbm-card,
+html[data-theme="dark"] .dbm-stat-card,
+html[data-theme="dark"] .dbm-panel,
+html[data-theme="dark"] .catalog-item-card,
+html[data-theme="dark"] .project-card,
+html[data-theme="dark"] .feature-mini-card,
+html[data-theme="dark"] .locker-status-card,
+html[data-theme="dark"] .horizontal-filter-card,
+html[data-theme="dark"] .bp-panel,
+html[data-theme="dark"] .bp-stat-card,
+html[data-theme="dark"] .bp-unit-card,
+html[data-theme="dark"] .bp-loan-card,
+html[data-theme="dark"] .bp-guide-box,
+html[data-theme="dark"] .bp-guide-step,
+html[data-theme="dark"] .up-panel,
+html[data-theme="dark"] .up-card,
+html[data-theme="dark"] .up-stat-card,
+html[data-theme="dark"] .chk-card,
+html[data-theme="dark"] .ef-sidebar,
+html[data-theme="dark"] .ef-toolbar-bar,
+html[data-theme="dark"] .auth-card,
+html[data-theme="dark"] .auth-form-panel,
+html[data-theme="dark"] .reg-card,
+html[data-theme="dark"] .reg-form-panel,
+html[data-theme="dark"] .fp-card,
+html[data-theme="dark"] .rst-card,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .inv-panel,
+html[data-theme="dark"] .br-table-section,
+html[data-theme="dark"] .br-workflow,
+html[data-theme="dark"] .br-overview-status,
+html[data-theme="dark"] .br-metrics article,
+html[data-theme="dark"] .pm-project-card,
+html[data-theme="dark"] .pm-metrics article,
+html[data-theme="dark"] .pm-filter-panel,
+html[data-theme="dark"] .filterbar,
+html[data-theme="dark"] .u-stats article,
+html[data-theme="dark"] .inv-stats article,
+html[data-theme="dark"] .locker-card {
+    background: #111827 !important;
+    border-color: #1E293B !important;
+    color: #F1F5F9 !important;
+}
+
+html[data-theme="dark"] .gh-ai-chat-body,
+html[data-theme="dark"] .ef-sidebar-head,
+html[data-theme="dark"] .ef-sidebar-foot,
+html[data-theme="dark"] .sw-phone-prefix {
+    background: #0F172A !important;
+    border-color: #1E293B !important;
+    color: #E2E8F0 !important;
+}
+
+/* Dark Hero Cards & Banners stay rich dark navy in Dark Mode */
+html[data-theme="dark"] .gh-hero-card,
+html[data-theme="dark"] .gh-cta-banner,
+html[data-theme="dark"] .dbm-hero-card,
+html[data-theme="dark"] .featured-kit-banner,
+html[data-theme="dark"] .auth-showcase,
+html[data-theme="dark"] .reg-showcase,
+html[data-theme="dark"] .fp-showcase,
+html[data-theme="dark"] .br-overview-copy,
+html[data-theme="dark"] .pm-hero {
+    background: linear-gradient(150deg, #0F172A 0%, #172554 58%, #1E293B 100%) !important;
+    border-color: #334155 !important;
+    color: #F8FAFC !important;
+}
+
+/* Text & Headings in Dark Mode */
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] .gh-hero h1,
+html[data-theme="dark"] .gh-ai-copy h2,
+html[data-theme="dark"] .gh-ai-list strong,
+html[data-theme="dark"] .dbm-hero-title,
+html[data-theme="dark"] .catalog-hero-title,
+html[data-theme="dark"] .projects-hero-title,
+html[data-theme="dark"] .ef-sidebar-title,
+html[data-theme="dark"] .ef-group-trigger {
+    color: #F8FAFC !important;
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] .gh-hero-desc,
+html[data-theme="dark"] .gh-ai-copy > p,
+html[data-theme="dark"] .gh-ai-list span.gh-ai-desc,
+html[data-theme="dark"] .dbm-hero-desc,
+html[data-theme="dark"] .catalog-hero-subtitle,
+html[data-theme="dark"] .projects-hero-subtitle,
+html[data-theme="dark"] .ef-option,
+html[data-theme="dark"] .results-counter-text {
+    color: #CBD5E1 !important;
+}
+
+html[data-theme="dark"] .gh-stat-item strong {
+    color: #60A5FA !important;
+}
+
+html[data-theme="dark"] .gh-stat-item span {
+    color: #94A3B8 !important;
+}
+
+/* Inputs, Search Boxes, Selects, Pills in Dark Mode */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .projects-search-box,
+html[data-theme="dark"] .catalog-search-box,
+html[data-theme="dark"] .ef-search-box,
+html[data-theme="dark"] .bp-unit-search-inline,
+html[data-theme="dark"] .sp-search-inline,
+html[data-theme="dark"] .hp-search-inline,
+html[data-theme="dark"] .sw-phone-group,
+html[data-theme="dark"] .ef-filter-toggle-btn,
+html[data-theme="dark"] .ef-sidebar-close,
+html[data-theme="dark"] .cat-pill,
+html[data-theme="dark"] .gh-btn-outline,
+html[data-theme="dark"] .dbm-btn--secondary {
+    background-color: #1E293B !important;
+    border-color: #334155 !important;
+    color: #F1F5F9 !important;
+}
+
+html[data-theme="dark"] .projects-search-box input,
+html[data-theme="dark"] .catalog-search-box input,
+html[data-theme="dark"] .ef-search-box input,
+html[data-theme="dark"] .bp-unit-search-inline input,
+html[data-theme="dark"] .sw-phone-group input {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    color: #F1F5F9 !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: #64748B !important;
+}
+
+html[data-theme="dark"] .ef-option:hover {
+    background: #1E293B !important;
+    color: #F8FAFC !important;
+}
+
+html[data-theme="dark"] .ef-option.is-active,
+html[data-theme="dark"] .ef-option:has(input:checked) {
+    background: rgba(37, 99, 235, 0.22) !important;
+    color: #93C5FD !important;
+}
+
+html[data-theme="dark"] .ef-option-count {
+    background: #1E293B !important;
+    color: #94A3B8 !important;
+}
+
+html[data-theme="dark"] .ef-group,
+html[data-theme="dark"] .ef-sidebar-head,
+html[data-theme="dark"] .ef-sidebar-foot {
+    border-color: #1E293B !important;
+}
+
+html[data-theme="dark"] .cat-pill.active {
+    background: #2563EB !important;
+    border-color: #2563EB !important;
+    color: #FFFFFF !important;
+}
+
+/* Admin Sidebar & Topbar in Dark Mode */
+html[data-theme="dark"] .admin-sidebar,
+html[data-theme="dark"] .admin-topbar,
+html[data-theme="dark"] .admin-profile-dropdown {
+    background: #0F172A !important;
+    border-color: #1E293B !important;
+    color: #F1F5F9 !important;
+}
+
+html[data-theme="dark"] .admin-nav a,
+html[data-theme="dark"] .sidebar-bottom a {
+    color: #CBD5E1 !important;
+}
+
+html[data-theme="dark"] .admin-nav a:hover,
+html[data-theme="dark"] .admin-nav a.active {
+    background: #1E293B !important;
+    color: #60A5FA !important;
+}
+
+html[data-theme="dark"] table th {
+    background: #0F172A !important;
+    color: #94A3B8 !important;
+    border-color: #1E293B !important;
+}
+
+html[data-theme="dark"] table td {
+    border-color: #1E293B !important;
+    color: #E2E8F0 !important;
+}
+
+html[data-theme="dark"] table tbody tr:hover {
+    background: #1E293B !important;
+}
+
+html[data-theme="dark"] .sw-npm-badge {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.35);
+    color: #6EE7B7;
+}

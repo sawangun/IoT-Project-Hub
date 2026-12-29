@@ -1217,26 +1217,34 @@
                         <small>Email dikelola melalui autentikasi akun.</small>
                     </label>
 
+                    @php
+                        $autoNpmProfile = '';
+                        if (preg_match('/^(\d+)@student\.unsap\.ac\.id$/i', (string) ($user->email ?? ''), $npmProfMatch)) {
+                            $autoNpmProfile = $npmProfMatch[1];
+                        }
+                        $resolvedProfNpm = old('nim', $user->nim ?: $autoNpmProfile);
+                    @endphp
                     @if($user->role !== 'umum')
                     <label class="up-field">
-                        <span class="up-field-label">NIM / Identitas</span>
+                        <span class="up-field-label">NPM / NIM</span>
                         <div class="up-input-wrap">
                             <span class="up-input-ico">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="14" x2="13" y2="14"/></svg>
                             </span>
-                            <input class="up-input" name="nim" value="{{ old('nim', $user->nim) }}" maxlength="50" placeholder="Masukkan NIM jika ada">
+                            <input class="up-input" name="nim" value="{{ $resolvedProfNpm }}" {{ $autoNpmProfile !== '' ? 'readonly' : '' }} maxlength="50" placeholder="Otomatis dari email UNSAP">
                         </div>
+                        @if($autoNpmProfile !== '')
+                            <span class="sw-npm-badge">✓ NPM otomatis diambil dari email UNSAP</span>
+                        @endif
                         @error('nim')<small class="field-error">{{ $message }}</small>@enderror
                     </label>
                     @endif
 
                     <label class="up-field">
-                        <span class="up-field-label">Nomor telepon</span>
-                        <div class="up-input-wrap">
-                            <span class="up-input-ico">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                            </span>
-                            <input class="up-input" name="phone" type="tel" value="{{ old('phone', $user->phone) }}" maxlength="30" placeholder="Contoh: 08xxxxxxxxxx" required>
+                        <span class="up-field-label">Nomor telepon / WhatsApp</span>
+                        <div class="sw-phone-group">
+                            <span class="sw-phone-prefix">+62</span>
+                            <input name="phone" type="tel" inputmode="numeric" value="{{ old('phone', $user->phone) }}" maxlength="20" placeholder="81234567890" data-phone-62 required>
                         </div>
                         @error('phone')<small class="field-error">{{ $message }}</small>@enderror
                     </label>

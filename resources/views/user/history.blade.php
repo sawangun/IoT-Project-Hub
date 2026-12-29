@@ -715,10 +715,11 @@
         </div>
 
         <div class="hp-search-wrap">
-            <label class="hp-search-input">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <div class="hp-search-inline" style="max-width:320px;">
+                <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                 <input type="text" id="hpSearchInput" placeholder="Cari invoice atau nama kit...">
-            </label>
+                <button type="button" class="hp-search-btn" onclick="document.getElementById('hpSearchInput').dispatchEvent(new Event('input'))">Cari</button>
+            </div>
 
             <a class="hp-catalog-link" href="{{ route('catalog.index') }}">
                 <span>Belanja katalog</span>

@@ -1,7 +1,7 @@
 <aside class="admin-sidebar" id="adminSidebar">
     <button class="sidebar-close" type="button" aria-label="Tutup menu">&times;</button>
     <a href="{{ route('admin.dashboard') }}" class="admin-brand">
-        <span class="brand-symbol">S</span>
+        <span class="brand-symbol"><img src="{{ asset('logo/logo-iot-hub-loker.svg') }}" alt="Logo IoT Hub" width="38" height="38" style="width:100%;height:100%;object-fit:contain;display:block;"></span>
         <span><strong>Sawangun Digital</strong><small>IoT PROJECT HUB</small></span>
     </a>
 

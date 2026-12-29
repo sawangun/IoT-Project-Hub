@@ -1,7 +1,10 @@
 /* Sawangun IoT Hub — Lightweight UX Micro-Interactions (Backend-Safe)
  * 1. Sticky navbar glassmorphism state (.is-scrolled)
  * 2. Anti double-submit loading spinner on standard POST forms
- * 3. Smooth floating Scroll-to-Top button on long pages
+ * 3. Floating Scroll-to-Top button on long pages
+ * 4. Global Light / Dark Mode Switcher ([data-theme-toggle])
+ * 5. Smart +62 Phone Input Normalizer ([data-phone-62])
+ * 6. Erafone-Style Collapsible Filter Sidebar ([data-ef-layout])
  */
 (function () {
     'use strict';
@@ -51,7 +54,6 @@
             var submitter = e.submitter || form.querySelector('button[type="submit"]:not([disabled]), input[type="submit"]:not([disabled])');
             if (!submitter || submitter.tagName === 'INPUT') return;
 
-            // Tunda satu tick agar browser tetap mengirim nilai name/value dari tombol submit yang diklik
             window.setTimeout(function () {
                 if (e.defaultPrevented) return;
                 submitter.classList.add('sw-btn-loading');
@@ -60,7 +62,6 @@
             }, 0);
         });
 
-        // Reset tombol saat user kembali memakai tombol Back browser (bfcache)
         window.addEventListener('pageshow', function (ev) {
             if (ev.persisted) resetSubmitButtons();
         });
@@ -102,10 +103,176 @@
         sync();
     }
 
+    /* 4. Global Light / Dark Mode Switcher */
+    function initThemeToggle() {
+        var root = document.documentElement;
+        var saved = null;
+        try { saved = localStorage.getItem('sawangunTheme'); } catch (e) {}
+        var current = saved === 'dark' ? 'dark' : 'light';
+        root.setAttribute('data-theme', current);
+
+        function syncButtons(theme) {
+            var isDark = theme === 'dark';
+            document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+                btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+                btn.setAttribute('title', isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap');
+                btn.setAttribute('aria-label', isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap');
+            });
+        }
+
+        syncButtons(current);
+
+        document.addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-theme-toggle]');
+            if (!btn) return;
+            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('sawangunTheme', next); } catch (err) {}
+            syncButtons(next);
+        });
+    }
+
+    /* 5. Smart +62 Phone Input Normalizer */
+    function stripIdPhonePrefix(raw) {
+        var digits = String(raw || '').replace(/[^\d]/g, '');
+        if (digits.indexOf('62') === 0) {
+            digits = digits.slice(2);
+        }
+        while (digits.indexOf('0') === 0) {
+            digits = digits.slice(1);
+        }
+        return digits;
+    }
+
+    function initPhone62Inputs() {
+        var inputs = document.querySelectorAll('input[data-phone-62]');
+        if (!inputs.length) return;
+
+        inputs.forEach(function (input) {
+            if (input.value) {
+                input.value = stripIdPhonePrefix(input.value);
+            }
+
+            input.addEventListener('input', function () {
+                var cleaned = stripIdPhonePrefix(input.value);
+                if (input.value !== cleaned) {
+                    input.value = cleaned;
+                }
+            });
+
+            input.addEventListener('paste', function () {
+                window.setTimeout(function () {
+                    input.value = stripIdPhonePrefix(input.value);
+                }, 0);
+            });
+
+            var form = input.closest('form');
+            if (form && !form.dataset.phone62Bound) {
+                form.dataset.phone62Bound = '1';
+                form.addEventListener('submit', function () {
+                    form.querySelectorAll('input[data-phone-62]').forEach(function (el) {
+                        var digits = stripIdPhonePrefix(el.value);
+                        if (digits) {
+                            el.value = '+62' + digits;
+                        }
+                    });
+                });
+            }
+        });
+    }
+
+    /* 6. Erafone-Style Collapsible Filter Sidebar */
+    function initErafoneFilterSidebars() {
+        document.querySelectorAll('[data-ef-layout]').forEach(function (layout) {
+            var sidebar = layout.querySelector('.ef-sidebar');
+            var backdrop = layout.querySelector('.ef-backdrop');
+            var toggles = document.querySelectorAll('[data-ef-toggle="' + layout.id + '"]');
+            var closes = layout.querySelectorAll('[data-ef-close]');
+            var mobileQuery = window.matchMedia('(max-width: 992px)');
+
+            if (!sidebar) return;
+
+            // Accordion group toggles
+            sidebar.querySelectorAll('.ef-group-trigger').forEach(function (trigger) {
+                trigger.addEventListener('click', function () {
+                    var group = trigger.closest('.ef-group');
+                    if (!group) return;
+                    var isOpen = group.classList.toggle('is-open');
+                    trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                });
+            });
+
+            function setMobileDrawer(open) {
+                sidebar.classList.toggle('is-drawer-open', open);
+                if (backdrop) backdrop.classList.toggle('is-open', open);
+                document.body.style.overflow = open ? 'hidden' : '';
+            }
+
+            function syncToggleLabels() {
+                var collapsed = layout.classList.contains('is-collapsed');
+                toggles.forEach(function (btn) {
+                    var lbl = btn.querySelector('[data-ef-toggle-label]');
+                    if (lbl && !mobileQuery.matches) {
+                        lbl.textContent = collapsed ? 'Tampilkan Filter' : 'Sembunyikan Filter';
+                    } else if (lbl) {
+                        lbl.textContent = 'Filter';
+                    }
+                    btn.setAttribute('aria-expanded', mobileQuery.matches ? String(sidebar.classList.contains('is-drawer-open')) : String(!collapsed));
+                });
+            }
+
+            toggles.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    if (mobileQuery.matches) {
+                        setMobileDrawer(!sidebar.classList.contains('is-drawer-open'));
+                    } else {
+                        layout.classList.toggle('is-collapsed');
+                    }
+                    syncToggleLabels();
+                });
+            });
+
+            closes.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    if (mobileQuery.matches) {
+                        setMobileDrawer(false);
+                    } else {
+                        layout.classList.add('is-collapsed');
+                    }
+                    syncToggleLabels();
+                });
+            });
+
+            if (backdrop) {
+                backdrop.addEventListener('click', function () {
+                    setMobileDrawer(false);
+                    syncToggleLabels();
+                });
+            }
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && sidebar.classList.contains('is-drawer-open')) {
+                    setMobileDrawer(false);
+                    syncToggleLabels();
+                }
+            });
+
+            mobileQuery.addEventListener('change', function () {
+                setMobileDrawer(false);
+                syncToggleLabels();
+            });
+
+            syncToggleLabels();
+        });
+    }
+
     function init() {
         initStickyHeader();
         initFormLoading();
         initScrollTop();
+        initThemeToggle();
+        initPhone62Inputs();
+        initErafoneFilterSidebars();
     }
 
     if (document.readyState === 'loading') {

@@ -136,9 +136,12 @@
                                 </div>
                                 <div class="chk-field">
                                     <label for="addrPhone">No. Telepon / WhatsApp Penerima <b>*</b></label>
-                                    <input type="tel" id="addrPhone" value="{{ old('address.phone') }}"
-                                           maxlength="16" inputmode="tel" pattern="\+?[0-9]{8,15}"
-                                           placeholder="Contoh: 081234567890" data-address-field required>
+                                    <div class="sw-phone-group">
+                                        <span class="sw-phone-prefix">+62</span>
+                                        <input type="tel" id="addrPhone" value="{{ old('address.phone') }}"
+                                               maxlength="15" inputmode="numeric" pattern="[0-9]{8,15}"
+                                               placeholder="81234567890" data-address-field data-phone-62 required>
+                                    </div>
                                 </div>
                                 <div class="chk-field">
                                     <label for="addrPostal">Kode Pos <b>*</b></label>
@@ -648,7 +651,7 @@
         const payload = {
             label: value('addrLabel'),
             recipient: value('addrRecipient'),
-            phone: value('addrPhone'),
+            phone: (function(v){ v = String(v || '').replace(/[^\d]/g, '').replace(/^62/, '').replace(/^0+/, ''); return v ? '+62' + v : ''; })(value('addrPhone')),
             postal: value('addrPostal'),
             street: value('addrFull'),
             province: value('addrProvince'),

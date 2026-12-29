@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ auth()->check() ? 'Dashboard' : 'Beranda' }} — IoT Project Hub</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('logo/logo-iot-hub-loker.svg') }}">
+    <script>
+        try { if (localStorage.getItem('sawangunTheme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,6 +19,7 @@
     <link rel="stylesheet" href="{{ asset('css/sawangun.css') }}?v=4">
     @include('partials.sawangun-responsive-ui')
     <link rel="stylesheet" href="{{ asset('css/sawangun-design-system.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/sawangun-theme.css') }}?v=1">
 </head>
 <body>
 
@@ -268,7 +273,6 @@
 
                     <div class="gh-ai-actions">
                         <a href="{{ route('login') }}" class="gh-btn-primary gh-btn-lg">Masuk untuk Memakai Asisten AI</a>
-                        <a href="{{ route('register') }}" class="gh-btn-outline gh-btn-lg">Daftar Akun</a>
                     </div>
                     <p class="gh-ai-note">Jawaban AI berupa saran awal. Periksa kembali sebelum merangkai atau membeli komponen.</p>
                 </div>
@@ -561,11 +565,8 @@
                     <h2>Punya Ide Riset IoT atau Butuh Hardware untuk Tugas Akhir?</h2>
                     <p>Mahasiswa dan dosen UNSAP cukup masuk dengan Google memakai email kampus untuk mengakses lab, smart locker, dan Asisten AI tanpa biaya tambahan. Masyarakat umum juga bisa mendaftar untuk melihat proyek dan membeli komponen.</p>
                     <div class="gh-cta-actions">
-                        <a href="{{ Route::has('register') ? route('register') : url('/register') }}" class="gh-btn-white">
-                            Daftar Akun Gratis
-                        </a>
-                        <a href="{{ Route::has('login') ? route('login') : url('/login') }}" class="gh-btn-glass">
-                            Sudah Punya Akun? Masuk
+                        <a href="{{ Route::has('login') ? route('login') : url('/login') }}" class="gh-btn-white">
+                            Masuk ke Akun
                         </a>
                     </div>
                 @endauth
@@ -577,7 +578,7 @@
 {{-- FOOTER SERAGAM --}}
 @include('partials.footer')
 
-<script src="{{ asset('js/ui-polish.js') }}?v=2" defer></script>
+<script src="{{ asset('js/ui-polish.js') }}?v=3" defer></script>
 @include('partials.ui-dialog')
 </body>
 </html>
