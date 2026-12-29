@@ -16,7 +16,10 @@
     .cart-qty{display:flex;align-items:center;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden}
     .cart-qty button{width:34px;height:36px;border:0;background:#f8fafc;cursor:pointer;font-size:17px}
     .cart-qty button:disabled{opacity:.35;cursor:default}.cart-qty b{min-width:34px;text-align:center}
-    .cart-del{border:0;background:none;color:#b91c1c;cursor:pointer;font-weight:700;padding:8px}
+    .cart-del{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid #e2e8f0;border-radius:10px;background:#fff;color:#64748b;cursor:pointer;transition:background .16s ease,border-color .16s ease,color .16s ease}
+    .cart-del:hover{background:#fef2f2;border-color:#fecaca;color:#dc2626}
+    .cart-del:focus-visible{outline:2px solid #dc2626;outline-offset:2px}
+    .cart-del svg{width:17px;height:17px;display:block;pointer-events:none}
     .cart-sum{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;position:sticky;top:90px}
     .cart-sum div{display:flex;justify-content:space-between;margin-bottom:12px}.cart-sum div strong{font-size:1.2rem}
     .cart-go{display:block;width:100%;padding:13px;border:0;border-radius:11px;background:#1d4ed8;color:#fff;font-weight:700;cursor:pointer;text-align:center}
@@ -69,7 +72,7 @@
                         @endif
                         <form method="POST" action="{{ route('cart.destroy', [$item->type, $item->id]) }}">
                             @csrf @method('DELETE')
-                            <button class="cart-del">Hapus</button>
+                            <button type="submit" class="cart-del" title="Hapus" aria-label="Hapus {{ $item->name }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
                         </form>
                     </div>
                 </article>

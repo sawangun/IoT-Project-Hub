@@ -24,11 +24,24 @@
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/checkout-sawangun.css') }}?v=1">
     <style>
-        .chk-addr-item{display:flex;flex-direction:column;gap:4px;min-width:0}
-        .chk-addr-item .chk-addr-card{flex:1;width:100%}
-        .chk-addr-tools{display:flex;justify-content:flex-end;gap:6px}
-        .chk-addr-tools button{border:0;background:none;color:#1d4ed8;font-weight:700;font-size:13px;cursor:pointer;padding:6px 10px}
-        .chk-addr-tools button.danger{color:#b91c1c}
+        .chk-addr-item{position:relative;display:block;min-width:0}
+        .chk-addr-item .chk-addr-card{width:100%;padding-right:92px}
+        .chk-addr-tools{position:absolute;top:12px;right:12px;z-index:2;display:inline-flex;align-items:center;gap:6px}
+        .chk-addr-tools button{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid #e2e8f0;border-radius:9px;background:rgba(255,255,255,.92);color:#475569;cursor:pointer;transition:background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease}
+        .chk-addr-tools button:hover{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;box-shadow:0 2px 6px rgba(37,99,235,.1)}
+        .chk-addr-tools button.danger:hover{background:#fef2f2;border-color:#fecaca;color:#dc2626;box-shadow:0 2px 6px rgba(220,38,38,.1)}
+        .chk-addr-tools button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+        .chk-addr-tools button.danger:focus-visible{outline-color:#dc2626}
+        .chk-addr-tools svg{width:15px;height:15px;display:block;pointer-events:none}
+        .chk-remove-btn{width:30px;height:30px;border-radius:8px;transition:background .16s ease,border-color .16s ease,color .16s ease}
+        .chk-remove-btn:hover{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
+        .chk-remove-btn:focus-visible{outline:2px solid #dc2626;outline-offset:2px}
+        .chk-remove-btn svg{width:15px;height:15px;display:block;pointer-events:none}
+        @media(max-width:480px){
+            .chk-addr-item .chk-addr-card{padding-right:84px}
+            .chk-addr-tools{top:10px;right:10px;gap:4px}
+            .chk-addr-tools button{width:30px;height:30px}
+        }
         .chk-field select:disabled{opacity:.55;cursor:not-allowed}
         .chk-field .sw-select-trigger:disabled{opacity:.55;cursor:not-allowed}
     </style>
@@ -257,7 +270,7 @@
                                                 <span class="chk-qty-val">{{ $itemQty }}</span>
                                                 <button type="button" class="chk-step-btn" data-qty-step="1" aria-label="Tambah jumlah">+</button>
                                             </div>
-                                            <button type="button" class="chk-remove-btn" data-remove-item aria-label="Hapus item">×</button>
+                                            <button type="button" class="chk-remove-btn" data-remove-item title="Hapus item" aria-label="Hapus item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
                                         </div>
                                         <strong class="chk-line-total">Rp {{ number_format((float) $product->price * $itemQty, 0, ',', '.') }}</strong>
                                     </div>
@@ -415,7 +428,7 @@
                     <span class="chk-qty-val">1</span>
                     <button type="button" class="chk-step-btn" data-qty-step="1" aria-label="Tambah jumlah">+</button>
                 </div>
-                <button type="button" class="chk-remove-btn" data-remove-item aria-label="Hapus item">×</button>
+                <button type="button" class="chk-remove-btn" data-remove-item title="Hapus item" aria-label="Hapus item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
             </div>
             <strong class="chk-line-total">Rp 0</strong>
         </div>
@@ -516,13 +529,38 @@
                 el('small', '', [address.street, address.village, address.district, address.city, address.province, address.postal].filter(Boolean).join(', ')));
             card.append(dot, info);
 
+            const makeIcon = paths => {
+                const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                svg.setAttribute('viewBox', '0 0 24 24');
+                svg.setAttribute('fill', 'none');
+                svg.setAttribute('stroke', 'currentColor');
+                svg.setAttribute('stroke-width', '2');
+                svg.setAttribute('stroke-linecap', 'round');
+                svg.setAttribute('stroke-linejoin', 'round');
+                svg.setAttribute('aria-hidden', 'true');
+                paths.forEach(d => {
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    path.setAttribute('d', d);
+                    svg.append(path);
+                });
+                return svg;
+            };
+
             const actions = el('div', 'chk-addr-tools');
-            const edit = el('button', '', 'Ubah');
+            const edit = el('button', '');
             edit.type = 'button';
             edit.dataset.editAddress = address.id;
-            const remove = el('button', 'danger', 'Hapus');
+            edit.title = 'Ubah alamat';
+            edit.setAttribute('aria-label', 'Ubah alamat');
+            edit.append(makeIcon(['M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z', 'm15 5 4 4']));
+
+            const remove = el('button', 'danger');
             remove.type = 'button';
             remove.dataset.deleteAddress = address.id;
+            remove.title = 'Hapus alamat';
+            remove.setAttribute('aria-label', 'Hapus alamat');
+            remove.append(makeIcon(['M3 6h18', 'M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2', 'M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6', 'M10 11v6', 'M14 11v6']));
+
             actions.append(edit, remove);
             item.append(card, actions);
             return item;

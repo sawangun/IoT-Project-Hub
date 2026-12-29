@@ -128,12 +128,27 @@
                 @php
                     $userName = auth()->user()->name ?? 'Pengguna';
                     $userInitial = strtoupper(substr($userName, 0, 1));
+                    $navDisplayName = trim((string) preg_replace('/\s+/', ' ', $userName));
+                    $navMaxChars = 16;
+                    if (mb_strlen($navDisplayName) > $navMaxChars) {
+                        $navWords = explode(' ', $navDisplayName);
+                        $navFitted = '';
+                        foreach ($navWords as $navWord) {
+                            $navCandidate = $navFitted === '' ? $navWord : $navFitted . ' ' . $navWord;
+                            if (mb_strlen($navCandidate) <= $navMaxChars) {
+                                $navFitted = $navCandidate;
+                            } else {
+                                break;
+                            }
+                        }
+                        $navDisplayName = $navFitted !== '' ? $navFitted : $navWords[0];
+                    }
                 @endphp
                 <div class="gh-profile-wrap" id="globalUserProfileDropdown">
                     <button type="button" class="gh-profile-trigger" onclick="toggleGlobalProfileMenu(event)">
                         <span class="gh-profile-avatar">{{ $userInitial }}</span>
                         <span class="gh-profile-info">
-                            <strong>{{ \Illuminate\Support\Str::limit($userName, 16) }}</strong>
+                            <strong data-fit-name data-full-name="{{ $userName }}" title="{{ $userName }}">{{ $navDisplayName }}</strong>
                             <small>Pengguna IoT Hub</small>
                         </span>
                     </button>
@@ -252,4 +267,38 @@
             }
         }
     });
+
+    (function () {
+        const el = document.querySelector('[data-fit-name]');
+        if (!el) return;
+        const fullName = (el.dataset.fullName || el.textContent || '').trim().replace(/\s+/g, ' ');
+        if (!fullName) return;
+        const words = fullName.split(' ');
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        function fit() {
+            const style = window.getComputedStyle(el);
+            const maxWidth = parseFloat(style.maxWidth);
+            if (!maxWidth || !isFinite(maxWidth) || !ctx) {
+                el.textContent = fullName;
+                return;
+            }
+            ctx.font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
+            let fitted = '';
+            for (const word of words) {
+                const candidate = fitted ? fitted + ' ' + word : word;
+                if (ctx.measureText(candidate).width <= maxWidth) {
+                    fitted = candidate;
+                } else {
+                    break;
+                }
+            }
+            el.textContent = fitted || words[0];
+        }
+        fit();
+        window.addEventListener('resize', fit);
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(fit);
+        }
+    })();
 </script>

@@ -9,7 +9,7 @@
 .gh-navbar .gh-profile-info strong {
     max-width:112px;
     overflow:hidden;
-    text-overflow:ellipsis;
+    text-overflow:clip;
     white-space:nowrap;
 }
 .gh-footer .gh-footer-bottom nav { display:flex; flex-wrap:wrap; gap:12px 22px }

@@ -476,22 +476,46 @@
 
     .qrs-expiry-pill {
         display: inline-flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: center;
-        gap: 7px;
-        padding: 7px 14px;
+        gap: 4px 7px;
+        max-width: 100%;
+        padding: 8px 16px;
         border-radius: 999px;
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
         font-size: 12.5px;
-        font-weight: 700;
+        line-height: 1.45;
+        text-align: center;
         color: #334155;
         margin: 0;
+        box-sizing: border-box;
     }
 
     .qrs-expiry-pill svg {
         color: var(--qr-primary);
         flex-shrink: 0;
+    }
+
+    .qrs-expiry-text {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 2px 5px;
+        min-width: 0;
+    }
+
+    .qrs-expiry-label {
+        font-weight: 600;
+        color: #64748B;
+    }
+
+    .qrs-expiry-value {
+        font-weight: 700;
+        color: #0F172A;
+        white-space: nowrap;
     }
 
     .qrs-wallets {
@@ -699,6 +723,14 @@
             padding: 18px 14px;
         }
 
+        .qrs-expiry-pill {
+            width: 100%;
+            max-width: 300px;
+            padding: 9px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
         .qrs-sum-total {
             flex-direction: column;
             align-items: flex-start;
@@ -717,6 +749,16 @@
         'ready_pickup' => 'Siap diambil',
     ];
     $statusLabel = $statusLabels[$purchase->status] ?? ucfirst(str_replace('_', ' ', $purchase->status));
+    $expiryDisplay = (string) ($purchase->meldapay_expiry ?? '');
+    if ($expiryDisplay !== '') {
+        try {
+            $idMonths = [1 => 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            $expAt = \Carbon\Carbon::parse($expiryDisplay)->timezone('Asia/Jakarta');
+            $expiryDisplay = $expAt->format('d') . ' ' . $idMonths[(int) $expAt->format('n')] . ' ' . $expAt->format('Y, H:i') . ' WIB';
+        } catch (\Throwable $e) {
+            // Gunakan nilai asli jika format tanggal tidak dikenali
+        }
+    }
 @endphp
 
 <section class="qrs-shell">
@@ -870,7 +912,10 @@
 
                         <p class="qrs-expiry-pill">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                            <span>Berlaku sampai {{ $purchase->meldapay_expiry }}</span>
+                            <span class="qrs-expiry-text">
+                                <span class="qrs-expiry-label">Berlaku sampai</span>
+                                <strong class="qrs-expiry-value">{{ $expiryDisplay }}</strong>
+                            </span>
                         </p>
                     </div>
 
