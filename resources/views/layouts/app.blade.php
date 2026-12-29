@@ -7,7 +7,6 @@
     <meta name="description" content="Jelajahi proyek IoT dan perangkat riset kampus.">
     <title>@yield('title', 'IoT Project Hub')</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('logo/logo-iot-hub-loker.svg') }}">
-    <script>document.documentElement.setAttribute('data-theme', 'dark');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -32,7 +31,7 @@
     <link rel="stylesheet" href="{{ asset('css/sawangun.css') }}?v=5">
     @include('partials.sawangun-responsive-ui')
     <link rel="stylesheet" href="{{ asset('css/sawangun-design-system.css') }}?v=3">
-    <link rel="stylesheet" href="{{ asset('css/sawangun-theme.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/sawangun-theme.css') }}?v=3">
 </head>
 <body>
     @unless(request()->routeIs('login', 'register'))
