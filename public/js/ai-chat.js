@@ -680,6 +680,13 @@
         renderEmpty();
         renderHistory();
         loadConversations();
+
+        // Draf dari tab Pengajuan. Pengguna melengkapi dan mengirim sendiri.
+        if (new URLSearchParams(window.location.search).get('draft') === 'komponen' && !el.input.value) {
+            el.input.value = 'Bantu susun pengajuan komponen ke admin lab.\nNama komponen: \nSpesifikasi: \nJumlah: \nTujuan penggunaan: ';
+            autosize();
+            syncSend();
+        }
     }
 
     return { markdownToHtml: markdownToHtml, escapeHtml: escapeHtml, boot: boot };

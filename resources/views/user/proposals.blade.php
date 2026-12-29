@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title','Pengajuan Proyek | IoT Hub')
 @section('content')
-<div class="hub-page">
+<div class="hub-page proposal-page">
     <section class="hub-hero">
         <div>
             <span class="hub-hero-eyebrow">PUBLIKASI PROYEK KAMPUS</span>
@@ -19,7 +19,7 @@
 
             <label class="hub-field">
                 <span>Judul proyek</span>
-                <input name="title" maxlength="120" value="{{ old('title') }}" placeholder="Contoh: Smart Greenhouse Monitoring berbasis ESP32" required>
+                <input name="title" maxlength="120" value="{{ old('title') }}" placeholder="Contoh: Smart Greenhouse ESP32" required>
             </label>
 
             <div class="hub-field-row">
@@ -40,12 +40,12 @@
 
             <label class="hub-field">
                 <span>Deskripsi</span>
-                <textarea name="description" maxlength="700" required rows="5" placeholder="Jelaskan cara kerja proyek, masalah yang diselesaikan, dan fitur utamanya...">{{ old('description') }}</textarea>
+                <textarea name="description" maxlength="700" required rows="3" placeholder="Jelaskan masalah, cara kerja, dan fitur utama.">{{ old('description') }}</textarea>
             </label>
 
             <label class="hub-field">
                 <span>Perangkat yang digunakan</span>
-                <input name="hardware" maxlength="240" value="{{ old('hardware') }}" placeholder="Contoh: ESP32, DHT22, Sensor Kelembapan Tanah, Relay">
+                <input name="hardware" maxlength="240" value="{{ old('hardware') }}" placeholder="Contoh: ESP32, DHT22, relay">
             </label>
 
             <label class="hub-field">

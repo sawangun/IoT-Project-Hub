@@ -75,7 +75,7 @@
 
         .catalog-hero-grid {
             display: grid;
-            grid-template-columns: 1.35fr 0.75fr;
+            grid-template-columns: minmax(0, 1fr);
             gap: 28px;
             align-items: center;
             margin-bottom: 28px;
@@ -145,74 +145,6 @@
             line-height: 1.65;
             color: var(--ct-muted);
             margin: 0;
-        }
-
-        /* LOCKER STATUS CARD */
-        .locker-status-card {
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(12px);
-            border: 1px solid #DBEAFE;
-            border-radius: 24px;
-            padding: 20px 22px;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            box-shadow: 0 16px 34px -14px rgba(37, 99, 235, 0.16);
-            transition: transform 0.25s ease;
-        }
-
-        .locker-status-card:hover {
-            transform: translateY(-3px);
-        }
-
-        .locker-status-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 15px;
-            background: #EFF6FF;
-            color: var(--ct-primary);
-            display: grid;
-            place-items: center;
-            flex-shrink: 0;
-        }
-
-        .locker-status-info {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .locker-status-info .status-label {
-            display: block;
-            font-size: 10.5px;
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--ct-muted);
-            margin-bottom: 2px;
-        }
-
-        .locker-status-info strong {
-            display: block;
-            font-size: 14.5px;
-            font-weight: 800;
-            color: var(--ct-ink);
-        }
-
-        .btn-status-action {
-            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
-            color: #FFFFFF;
-            padding: 10px 16px;
-            border-radius: 13px;
-            font-size: 12.5px;
-            font-weight: 700;
-            white-space: nowrap;
-            box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.45);
-            transition: all 0.2s ease;
-        }
-
-        .btn-status-action:hover {
-            background: linear-gradient(135deg, #1D4ED8 0%, #0EA5E9 100%);
-            transform: translateY(-1px);
         }
 
         /* SEARCH BAR */
@@ -631,162 +563,11 @@
             flex-shrink: 0;
         }
 
-        /* 2. FEATURED BUNDLE KIT BANNER */
+        /* 2. Katalog */
         .catalog-main-content {
             position: relative;
             z-index: 1;
             padding: 36px 0 64px;
-        }
-
-        .featured-kit-banner {
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #1D4ED8 100%);
-            border-radius: 28px;
-            padding: 34px 38px;
-            margin-bottom: 32px;
-            color: #FFFFFF;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 28px;
-            box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.34);
-        }
-
-        .featured-kit-banner::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image: radial-gradient(rgba(96, 165, 250, 0.2) 1.2px, transparent 1.2px);
-            background-size: 18px 18px;
-            pointer-events: none;
-        }
-
-        .featured-kit-left {
-            position: relative;
-            z-index: 2;
-            max-width: 640px;
-        }
-
-        .featured-kit-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        .tag-highlight {
-            background: rgba(16, 185, 129, 0.2);
-            border: 1px solid rgba(16, 185, 129, 0.45);
-            color: #6EE7B7;
-            font-size: 10.5px;
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            padding: 4px 12px;
-            border-radius: 999px;
-        }
-
-        .tag-code {
-            background: rgba(255, 255, 255, 0.12);
-            color: #93C5FD;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 11px;
-            border-radius: 999px;
-        }
-
-        .featured-kit-left h2 {
-            font-size: clamp(1.4rem, 2.3vw, 1.85rem);
-            font-weight: 800;
-            margin: 0 0 8px;
-            color: #FFFFFF;
-        }
-
-        .featured-kit-left p {
-            font-size: 13.8px;
-            line-height: 1.6;
-            color: #CBD5E1;
-            margin: 0 0 14px;
-        }
-
-        .featured-kit-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-size: 12.5px;
-            color: #E2E8F0;
-        }
-
-        .featured-kit-right {
-            position: relative;
-            z-index: 2;
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 22px;
-            padding: 22px 24px;
-            min-width: 260px;
-        }
-
-        .featured-price-box {
-            margin-bottom: 14px;
-        }
-
-        .featured-price-box .price-caption {
-            display: block;
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #93C5FD;
-        }
-
-        .featured-price-box .price-value {
-            font-size: 1.65rem;
-            font-weight: 800;
-            color: #FFFFFF;
-        }
-
-        .featured-kit-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .btn-banner-primary {
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            background: #FFFFFF;
-            color: var(--ct-ink);
-            font-size: 13px;
-            font-weight: 800;
-            padding: 11px 18px;
-            border-radius: 13px;
-            transition: all 0.2s ease;
-        }
-
-        .btn-banner-primary:hover {
-            background: #F1F5F9;
-            transform: translateY(-2px);
-        }
-
-        .btn-banner-secondary {
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.24);
-            color: #FFFFFF;
-            font-size: 12.5px;
-            font-weight: 700;
-            padding: 9px 16px;
-            border-radius: 12px;
-            transition: all 0.2s ease;
-        }
-
-        .btn-banner-secondary:hover {
-            background: rgba(255, 255, 255, 0.2);
         }
 
         /* 3. CATALOG CARDS GRID (3x3 ORGANIC) */
@@ -1101,7 +882,7 @@
             pointer-events: none;
         }
 
-        /* 4. LOCKER STEPS & BOTTOM CTA */
+        /* Panduan pemesanan */
         .locker-steps-section {
             padding: 56px 0 84px;
             background: #FFFFFF;
@@ -1196,7 +977,7 @@
             color: #059669;
         }
 
-        /* ================= HIGH-CONTRAST BOTTOM REQUEST BANNER ================= */
+        /* Pengajuan komponen */
         .catalog-page-wrapper .request-component-banner {
             position: relative;
             overflow: hidden;
@@ -1242,7 +1023,7 @@
             margin-bottom: 12px;
         }
 
-        .catalog-page-wrapper .req-banner-text h3 {
+        .catalog-page-wrapper .req-banner-text h1 {
             color: #FFFFFF !important;
             font-size: clamp(1.4rem, 2.3vw, 1.8rem);
             font-weight: 800;
@@ -1325,7 +1106,6 @@
         /* RESPONSIVE */
         @media (max-width: 1024px) {
             .catalog-hero-grid,
-            .featured-kit-banner,
             .catalog-page-wrapper .request-component-banner {
                 grid-template-columns: 1fr;
                 flex-direction: column;
@@ -1371,10 +1151,6 @@
             .catalog-hero { padding: 24px 0 26px; }
             .catalog-hero-title { font-size: clamp(1.65rem,7vw,2.15rem); line-height: 1.13; }
             .catalog-hero-subtitle { font-size: 13px; line-height: 1.65; }
-            .locker-status-card { width: 100%; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 10px; padding: 14px; border-radius: 16px; }
-            .locker-status-info { min-width: 0; }
-            .locker-status-info strong { overflow-wrap: anywhere; }
-            .btn-status-action { grid-column: 1/-1; width: 100%; min-height: 43px; display: flex; align-items: center; justify-content: center; }
             .catalog-search-box { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; padding: 6px 6px 6px 12px; border-radius: 14px; }
             .catalog-search-input { width: 100%; min-width: 0; min-height: 42px; font-size: 13px; }
             .catalog-search-submit { grid-column: 1/-1; width: 100%; min-height: 46px; border-radius: 12px; }
@@ -1398,15 +1174,19 @@
 @php
     use Illuminate\Support\Facades\Route;
 
+    $catalogSections = ['katalog' => 'Katalog', 'cara-pesan' => 'Cara Pesan', 'pengajuan' => 'Pengajuan'];
+    $sectionKey = request('bagian');
+    $catalogSection = in_array($sectionKey, array_keys($catalogSections), true) ? $sectionKey : 'katalog';
+
     $kitsCollection = collect($kits ?? []);
     $componentsCollection = collect($components ?? []);
 
-    $activeTab = request('type', 'all');
-    $activeCategory = request('category', '');
-    $searchQuery = request('q', '');
-    $activeStock = request('stock', '');
-    $activePriceRange = request('price_range', '');
-    $activeSort = request('sort', 'popular');
+    $activeTab = request('type') ?? 'all';
+    $activeCategory = request('category') ?? '';
+    $searchQuery = request('q') ?? '';
+    $activeStock = request('stock') ?? '';
+    $activePriceRange = request('price_range') ?? '';
+    $activeSort = request('sort') ?? 'popular';
 
     $lockersUrl = Route::has('lockers.index') ? route('lockers.index') : url('/lockers');
     $checkoutBaseUrl = Route::has('user.checkout') ? route('user.checkout') : url('/checkout');
@@ -1459,8 +1239,6 @@
 
     // Diambil dari item yang sudah punya kategori bawaan, supaya daftar kategori tidak kosong.
     $categoriesFromDb = $allItems->pluck('category')->filter()->unique()->sort()->values();
-
-    $featuredKit = $allItems->first(fn($i) => $i->item_type === 'kit' && $i->stock > 0 && $i->price > 0);
 
     $filteredItems = $allItems->filter(function ($item) use ($activeTab, $activeCategory, $searchQuery, $activeStock, $activePriceRange) {
         if ($activeTab === 'kit' && $item->item_type !== 'kit') return false;
@@ -1536,6 +1314,14 @@
 @endphp
 
 <div class="catalog-page-wrapper">
+    <nav class="catalog-switch" aria-label="Kit dan komponen">
+        @foreach($catalogSections as $key => $label)
+            <a href="{{ $key === 'katalog' ? request()->fullUrlWithoutQuery(['bagian']) : request()->fullUrlWithQuery(['bagian' => $key]) }}"
+               @if($catalogSection === $key) aria-current="page" @endif>{{ $label }}</a>
+        @endforeach
+    </nav>
+
+    @if($catalogSection === 'katalog')
     {{-- SUB-NAVBAR FILTER ALA OLSHOP (HILANG SAAT SCROLL TURUN, MUNCUL SAAT SCROLL NAIK) --}}
     <div class="sw-filter-subnav" data-sw-filter-subnav>
         <div class="sw-subnav-inner">
@@ -1590,24 +1376,6 @@
                         Dapatkan modul mikrokontroler, sensor presisi, aktuator, hingga paket kit proyek siap rakit.
                         Pilih kit atau komponen untuk proyekmu. CNC mengirim langsung ke alamat penerima.
                     </p>
-                </div>
-
-                <div class="catalog-hero-right">
-                    <div class="locker-status-card">
-                        <div class="locker-status-icon">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-                                <path d="M9 3v18M15 9h.01M15 15h.01"></path>
-                            </svg>
-                        </div>
-                        <div class="locker-status-info">
-                            Pembayaran
-                            <strong>QRIS Meldapay</strong>
-                        </div>
-                        <a href="{{ route('user.history') }}" class="btn-status-action">
-                            Riwayat pesanan
-                        </a>
-                    </div>
                 </div>
             </div>
 
@@ -1726,17 +1494,16 @@
         </div>
     </section>
 
-    {{-- 3. SIDEBAR FILTER FULL + FEATURED KIT BANNER + GRID KATALOG --}}
+    {{-- 3. SIDEBAR FILTER DAN GRID KATALOG --}}
     <section class="catalog-main-content">
         <div class="container">
-            <form action="{{ url()->current() }}" method="GET" id="catalogFilterForm">
-                <input type="hidden" name="q" value="{{ $searchQuery }}">
-
                 <div class="ef-layout" id="efCatalogLayout" data-ef-layout>
                     <div class="ef-backdrop" aria-hidden="true"></div>
 
                     {{-- SIDEBAR FILTER KIRI (BISA BUKA-TUTUP ALA ERAFONE) --}}
                     <aside class="ef-sidebar" aria-label="Filter katalog pembelian">
+                        <form action="{{ url()->current() }}" method="GET" id="catalogFilterForm">
+                        <input type="hidden" name="q" value="{{ $searchQuery }}">
                         <div class="ef-sidebar-head">
                             <h3 class="ef-sidebar-title">
                                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -1916,54 +1683,10 @@
                         <div class="ef-sidebar-foot">
                             <button type="submit" class="ef-apply-btn">Terapkan Filter ({{ $filteredCount }} Item)</button>
                         </div>
+                        </form>
                     </aside>
 
                     <div class="ef-main">
-            @if($featuredKit && $activeTab !== 'component' && $searchQuery === '' && $activeCategory === '' && $currentPage === 1)
-                <div class="featured-kit-banner">
-                    <div class="featured-kit-left">
-                        <div class="featured-kit-tags">
-                            <span class="tag-highlight">PAKET KIT</span>
-                            <span class="tag-code">{{ $featuredKit->sku }}</span>
-                        </div>
-                        <h2>{{ $featuredKit->name }}</h2>
-                        <p>{{ \Illuminate\Support\Str::limit($featuredKit->description, 165) }}</p>
-                        <div class="featured-kit-meta">
-                            <span>📦 Stok tersedia: <strong>{{ $featuredKit->stock }} paket</strong></span>
-                            <span>•</span>
-                            <span>Dikirim oleh CNC</span>
-                        </div>
-                    </div>
-
-                    <div class="featured-kit-right">
-                        <div class="featured-price-box">
-                            <span class="price-caption">Harga Paket</span>
-                            <div class="price-value">Rp {{ number_format($featuredKit->price, 0, ',', '.') }}</div>
-                        </div>
-                        <div class="featured-kit-actions">
-                            @auth
-                                <a href="{{ $checkoutBaseUrl . '?kit_id=' . $featuredKit->id }}" class="btn-banner-primary">
-                                    Beli Paket Lengkap
-                                </a>
-                                <form method="POST" action="{{ route('cart.store') }}" data-cart-add data-no-loading>
-                                    @csrf
-                                    <input type="hidden" name="type" value="kit">
-                                    <input type="hidden" name="id" value="{{ $featuredKit->id }}">
-                                    <button type="submit" class="btn-banner-secondary" style="width:100%;cursor:pointer">Tambah ke keranjang</button>
-                                </form>
-                            @else
-                                <a href="{{ $loginUrl }}" class="btn-banner-primary">
-                                    Beli Paket Lengkap
-                                </a>
-                            @endauth
-                            <a href="{{ url('/projects') }}" class="btn-banner-secondary">
-                                Lihat Proyek Terkait
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            @endif
-
             {{-- GRID KARTU KIT & KOMPONEN --}}
             @if($paginatedItems->count() > 0)
                 <div class="catalog-cards-grid">
@@ -2130,15 +1853,15 @@
             @endif
                     </div>{{-- /.ef-main --}}
                 </div>{{-- /.ef-layout --}}
-            </form>
         </div>
     </section>
 
-    <section class="locker-steps-section">
+    @elseif($catalogSection === 'cara-pesan')
+    <section class="locker-steps-section catalog-guide">
         <div class="container">
             <div class="section-center-header">
                 <span class="section-eyebrow">PEMBELIAN</span>
-                <h2>Cara memesan kit dan komponen</h2>
+                <h1>Cara memesan kit dan komponen</h1>
                 <p>Gunakan akun terverifikasi dan nomor penerima yang aktif.</p>
             </div>
 
@@ -2153,7 +1876,7 @@
                 <div class="step-guide-card">
                     <div class="step-num">02</div>
                     <h3>Bayar dengan QRIS</h3>
-                    <p>Periksa nominal invoice Meldapay dan bayar sebelum waktu kedaluwarsa.</p>
+                    <p>Cek nominal pada tagihan dan bayar sebelum batas waktu.</p>
 
                 </div>
 
@@ -2165,30 +1888,29 @@
                 </div>
             </div>
 
-            {{-- CTA BANNER BAWAH --}}
+            <a class="catalog-return" href="{{ request()->fullUrlWithoutQuery(['bagian']) }}">Pilih barang di katalog</a>
+        </div>
+    </section>
+    @else
+    <section class="catalog-request">
+        <div class="container">
             <div class="request-component-banner">
                 <div class="req-banner-text">
                     <span class="req-eyebrow">LAYANAN PENGADAAN LAB IOT</span>
-                    <h3>Butuh Komponen Spesifik yang Belum Ada di Katalog?</h3>
-                    <p>Konsultasikan kebutuhan sensor atau modul proyek tugas akhirmu dengan Asisten AI atau ajukan pengadaan ke admin lab.</p>
+                    <h1>Komponen yang kamu cari belum tersedia?</h1>
+                    <p>Siapkan nama komponen, spesifikasi, jumlah, dan tujuan penggunaan. Asisten AI bisa membantumu menyusun permintaan untuk disampaikan ke admin lab.</p>
                 </div>
                 <div class="req-banner-actions">
                     @auth
-                        <a href="{{ $aiBaseUrl . '?prompt=' . urlencode('Rekomendasikan komponen IoT untuk proyek saya') }}" class="btn-req-primary">
-                            + Ajukan Request Komponen
-                        </a>
-                        <a href="{{ $aiBaseUrl }}" class="btn-req-secondary">
-                            Buka Asisten AI
-                        </a>
+                        <a href="{{ $aiBaseUrl }}?draft=komponen" class="btn-req-primary">Susun pengajuan dengan AI</a>
                     @else
-                        <a href="{{ $loginUrl }}" class="btn-req-primary">
-                            + Ajukan Request Komponen
-                        </a>
+                        <a href="{{ $loginUrl }}" class="btn-req-primary">Masuk untuk melanjutkan</a>
                     @endauth
                 </div>
             </div>
         </div>
     </section>
+    @endif
 </div>
 
 {{-- Custom dropdown ditangani tunggal oleh partials/ui-dialog.blade.php agar tidak double --}}

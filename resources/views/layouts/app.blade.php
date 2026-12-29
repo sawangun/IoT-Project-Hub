@@ -68,6 +68,6 @@
          ditangani satu kali di partials/navbar.blade.php. --}}
     <script src="{{ asset('js/ui-polish.js') }}?v=5" defer></script>
     @include('partials.ui-dialog')
-    <link rel="stylesheet" href="{{ asset('css/sawangun-mobile-compact.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/sawangun-mobile-compact.css') }}?v=5">
 </body>
 </html>
