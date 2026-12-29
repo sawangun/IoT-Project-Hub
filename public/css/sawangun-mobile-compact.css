@@ -454,3 +454,401 @@
         border-radius: 12px !important;
     }
 }
+
+
+/* MOBILE MEDIUM SCALE — consistent spacing and readable controls */
+@media (max-width: 768px) {
+    /* Use one readable baseline instead of shrinking the whole interface. */
+    html {
+        font-size: 14px !important;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    html body {
+        font-size: 13px !important;
+        line-height: 1.5 !important;
+    }
+
+    html body p {
+        font-size: 12.75px !important;
+        line-height: 1.5 !important;
+    }
+
+    html body h1 {
+        font-size: clamp(20px, 5.4vw, 23px) !important;
+        line-height: 1.22 !important;
+    }
+
+    html body h2 {
+        font-size: 17px !important;
+        line-height: 1.3 !important;
+    }
+
+    html body h3 {
+        font-size: 14.5px !important;
+        line-height: 1.35 !important;
+    }
+
+    /* Make navigation compact, but not cramped. */
+    html body .gh-navbar,
+    html body .gh-navbar .gh-nav-inner {
+        min-height: 58px !important;
+    }
+
+    html body .gh-navbar .gh-nav-inner {
+        padding-top: 7px !important;
+        padding-bottom: 7px !important;
+        gap: 8px !important;
+    }
+
+    html body .gh-brand-icon {
+        width: 32px !important;
+        height: 32px !important;
+    }
+
+    html body .gh-brand-text strong {
+        font-size: 14px !important;
+    }
+
+    html body .gh-icon-btn,
+    html body .gh-nav-toggle,
+    html body .gh-profile-avatar {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        min-height: 34px !important;
+    }
+
+    html body .gh-navbar.gh-nav-open .gh-nav-links > a,
+    html body .gh-navbar.gh-nav-open .gh-dropdown-trigger {
+        min-height: 39px !important;
+        padding: 8px 11px !important;
+        font-size: 13px !important;
+    }
+
+    /* Shared control rhythm: inputs and actions should feel related. */
+    html body button:not(.sw-pill-search-btn):not(.auth-eye-btn):not(.reg-eye-btn):not(.ef-sidebar-close):not(.ef-group-trigger):not(.gh-nav-toggle):not(.gh-profile-trigger):not(.gh-dropdown-trigger):not(.sw-subnav-filter-btn):not(.sw-subnav-pill):not(.sw-subnav-reset):not(.btn-item-cart-icon),
+    html body a[class*="btn"]:not(.btn-item-cart-icon):not(.gh-icon-btn):not(.auth-back-btn):not(.reg-back-btn),
+    html body input[type="submit"],
+    html body input[type="button"] {
+        min-height: 36px !important;
+        padding: 7px 12px !important;
+        font-size: 12.5px !important;
+        line-height: 1.3 !important;
+        border-radius: 9px !important;
+    }
+
+    html body input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),
+    html body select {
+        min-height: 38px !important;
+        padding-top: 7px !important;
+        padding-bottom: 7px !important;
+        font-size: 13px !important;
+        border-radius: 9px !important;
+    }
+
+    html body textarea {
+        min-height: 82px;
+        font-size: 13px !important;
+        line-height: 1.5 !important;
+    }
+
+    html body .sw-pill-search {
+        min-height: 42px !important;
+        padding: 4px 5px 4px 14px !important;
+    }
+
+    html body .sw-pill-search input[type="text"],
+    html body .sw-pill-search input[type="search"] {
+        min-height: 34px !important;
+        height: 34px !important;
+        font-size: 13px !important;
+    }
+
+    html body .sw-pill-search .sw-pill-search-btn {
+        flex-basis: 34px !important;
+        width: 34px !important;
+        min-width: 34px !important;
+        height: 34px !important;
+        min-height: 34px !important;
+    }
+
+    /* Bring oversized section gaps and uneven card padding into one range. */
+    html body .gh-section,
+    html body .catalog-hero,
+    html body .catalog-main-content,
+    html body .projects-hero,
+    html body .projects-main-content,
+    html body .ab-section {
+        padding-top: 18px !important;
+        padding-bottom: 20px !important;
+    }
+
+    html body .bp-wrapper {
+        padding: 18px 13px 42px !important;
+    }
+
+    html body .bp-hero-card {
+        padding: 19px 18px !important;
+        margin-bottom: 16px !important;
+        gap: 13px !important;
+        border-radius: 16px !important;
+    }
+
+    html body .bp-panel,
+    html body .bp-guide-box {
+        padding: 16px 15px !important;
+        margin-bottom: 16px !important;
+        border-radius: 15px !important;
+    }
+
+    html body .bp-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 9px !important;
+        margin-bottom: 16px !important;
+    }
+
+    html body .bp-stat-card {
+        min-width: 0;
+        padding: 11px 10px !important;
+        gap: 9px !important;
+        border-radius: 13px !important;
+    }
+
+    html body .bp-stat-icon {
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 10px !important;
+    }
+
+    html body .bp-stat-info strong {
+        font-size: 18px !important;
+    }
+
+    html body .bp-stat-info small {
+        font-size: 10.5px !important;
+        line-height: 1.35 !important;
+    }
+
+    html body .bp-units-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    html body .bp-unit-card {
+        min-width: 0;
+        padding: 12px 10px !important;
+        gap: 10px !important;
+        border-radius: 13px !important;
+    }
+
+    html body .bp-unit-top {
+        gap: 9px !important;
+    }
+
+    html body .bp-unit-icon-box {
+        width: 36px !important;
+        height: 36px !important;
+        border-radius: 10px !important;
+    }
+
+    html body .bp-unit-icon-box svg {
+        width: 18px !important;
+        height: 18px !important;
+    }
+
+    html body .bp-unit-copy h3 {
+        font-size: 12.5px !important;
+        line-height: 1.35 !important;
+        overflow-wrap: anywhere;
+    }
+
+    html body .bp-serial-chip,
+    html body .bp-level-chip {
+        font-size: 9px !important;
+        padding: 2px 6px !important;
+    }
+
+    html body .bp-condition-badge {
+        font-size: 10px !important;
+        padding: 4px 7px !important;
+    }
+
+    html body .bp-unit-footer {
+        align-items: stretch !important;
+        gap: 8px !important;
+        padding-top: 10px !important;
+    }
+
+    html body .bp-unit-footer .bp-btn {
+        width: 100% !important;
+        min-height: 34px !important;
+        padding: 7px 8px !important;
+        font-size: 11px !important;
+        white-space: normal !important;
+        text-align: center;
+    }
+
+    html body .bp-loan-card {
+        padding: 14px !important;
+        gap: 12px !important;
+        border-radius: 14px !important;
+    }
+
+    /* Keep the catalog compact, but restore comfortable text and tap sizes. */
+    html body .catalog-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    html body .catalog-item-card {
+        min-width: 0;
+        border-radius: 13px !important;
+    }
+
+    html body .item-card-media {
+        height: 116px !important;
+        min-height: 116px !important;
+        max-height: 116px !important;
+    }
+
+    html body .item-card-badges .badge-stock,
+    html body .item-card-badges .badge-category-pill {
+        font-size: 9px !important;
+        padding: 3px 6px !important;
+    }
+
+    html body .item-card-body {
+        padding: 9px 9px 5px !important;
+        gap: 4px !important;
+    }
+
+    html body .item-title {
+        font-size: 12px !important;
+        line-height: 1.35 !important;
+    }
+
+    html body .item-card-footer {
+        padding: 5px 9px 9px !important;
+        gap: 6px !important;
+    }
+
+    html body .item-price-box-grey .price-amt {
+        font-size: 12px !important;
+    }
+
+    html body .btn-item-buy,
+    html body .btn-item-disabled {
+        min-height: 32px !important;
+        padding: 6px 7px !important;
+        font-size: 10.75px !important;
+    }
+
+    html body .btn-item-cart-icon {
+        width: 32px !important;
+        min-width: 32px !important;
+        height: 32px !important;
+        min-height: 32px !important;
+    }
+
+    /* Sidebar uses the same drawer pattern as the kit/component catalog. */
+    html body .ef-sidebar {
+        width: min(300px, 86vw) !important;
+        max-height: 100dvh !important;
+        border-radius: 0 16px 16px 0 !important;
+    }
+
+    html body .ef-sidebar-head {
+        padding: 13px 15px !important;
+    }
+
+    html body .ef-sidebar-title {
+        font-size: 15px !important;
+    }
+
+    html body .ef-group-trigger {
+        padding: 12px 15px !important;
+        font-size: 13px !important;
+    }
+
+    html body .ef-group-body {
+        padding: 2px 13px 11px !important;
+        gap: 5px !important;
+    }
+
+    html body .ef-option {
+        padding: 8px 8px !important;
+        font-size: 12.5px !important;
+        line-height: 1.35 !important;
+    }
+
+    html body .ef-option-count {
+        font-size: 10.5px !important;
+    }
+
+    html body .ef-sidebar-foot {
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+        padding: 10px 13px 12px !important;
+        background: #F8FAFC !important;
+    }
+
+    html body .ef-apply-btn {
+        min-height: 39px !important;
+        padding: 8px 12px !important;
+        font-size: 12.5px !important;
+    }
+
+    html body .sw-subnav-inner {
+        padding: 7px 11px !important;
+        gap: 7px !important;
+    }
+
+    html body .sw-subnav-filter-btn {
+        min-height: 32px !important;
+        padding: 5px 10px !important;
+        font-size: 11.5px !important;
+    }
+
+    html body .sw-subnav-pill,
+    html body .sw-subnav-reset {
+        min-height: 30px !important;
+        padding: 5px 9px !important;
+        font-size: 11px !important;
+    }
+}
+
+@media (max-width: 420px) {
+    html body .bp-wrapper {
+        padding-right: 11px !important;
+        padding-left: 11px !important;
+    }
+
+    html body .bp-units-grid,
+    html body .catalog-cards-grid {
+        gap: 8px !important;
+    }
+
+    html body .bp-unit-card {
+        padding: 10px 8px !important;
+    }
+
+    html body .bp-unit-top {
+        gap: 7px !important;
+    }
+
+    html body .bp-unit-copy h3 {
+        font-size: 11.75px !important;
+    }
+
+    html body .item-card-media {
+        height: 108px !important;
+        min-height: 108px !important;
+        max-height: 108px !important;
+    }
+
+    html body .item-title {
+        font-size: 11.5px !important;
+    }
+}
