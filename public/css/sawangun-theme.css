@@ -1100,3 +1100,35 @@ html[data-theme="dark"] .sw-npm-badge {
     border-color: rgba(16, 185, 129, 0.35);
     color: #6EE7B7;
 }
+
+
+/* Auth pages: keep the complete login/register/recovery canvas dark as well. */
+html[data-theme="dark"] .auth-shell,
+html[data-theme="dark"] .reg-shell,
+html[data-theme="dark"] .fp-shell,
+html[data-theme="dark"] .rst-shell {
+    background: #0B1120 !important;
+    color: #F1F5F9 !important;
+}
+
+html[data-theme="dark"] .auth-topbar,
+html[data-theme="dark"] .reg-topbar {
+    color: #E2E8F0 !important;
+}
+
+html[data-theme="dark"] .auth-back-btn,
+html[data-theme="dark"] .reg-back-btn,
+html[data-theme="dark"] .auth-pill,
+html[data-theme="dark"] .reg-pill {
+    background: #1E293B !important;
+    border-color: #334155 !important;
+    color: #E2E8F0 !important;
+}
+
+html[data-theme="dark"] .auth-form-panel,
+html[data-theme="dark"] .reg-form-panel,
+html[data-theme="dark"] .fp-form-panel,
+html[data-theme="dark"] .rst-form-panel {
+    background: #111827 !important;
+    color: #F1F5F9 !important;
+}
