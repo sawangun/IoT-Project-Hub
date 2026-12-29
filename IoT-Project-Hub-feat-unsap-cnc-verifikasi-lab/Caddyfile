@@ -1,0 +1,15 @@
+{
+    auto_https off
+    admin off
+    frankenphp
+}
+
+:{$PORT:10000} {
+    root * /app/public
+    encode gzip
+    @hidden path_regexp hidden (^|/)\.
+    respond @hidden 404
+    @uploadScript path_regexp script (?i)^/storage/.*\.php(/|$)
+    respond @uploadScript 404
+    php_server
+}

@@ -1,0 +1,341 @@
+/* Sawangun / Tampilan / Pengguna. Keep the original mobile breakpoints. */
+.gh-navbar .gh-nav-links .sw-mobile-login { display:none }
+@media (min-width:641px) { .gh-navbar.gh-nav-open .gh-nav-links .sw-mobile-login { display:none } }
+.gh-navbar .gh-dropdown-trigger.active {
+    color:white;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    box-shadow:0 4px 12px #2563eb47;
+}
+.gh-navbar .gh-profile-info strong {
+    max-width:112px;
+    overflow:hidden;
+    text-overflow:clip;
+    white-space:nowrap;
+}
+.gh-footer .gh-footer-bottom nav { display:flex; flex-wrap:wrap; gap:12px 22px }
+.gh-footer .gh-footer-bottom a:hover { color:#2563eb }
+.gh-footer .gh-footer-grid.gh-container { padding-bottom:36px }
+.gh-footer .gh-footer-bottom.gh-container { padding-top:22px }
+@media (min-width:1025px) {
+    .gh-navbar .gh-nav-inner, .gh-hero .gh-container, .gh-section .gh-container,
+    .projects-page-wrapper .container {
+        width:100%; max-width:1200px; margin-inline:auto; padding-inline:24px;
+    }
+    .gh-navbar .gh-nav-inner { gap:10px; height:70px }
+    .gh-navbar .gh-nav-links { gap:4px }
+    .gh-navbar .gh-nav-links > a, .gh-navbar .gh-dropdown-trigger {
+        font-size:13px; padding:8px 14px; line-height:1.6;
+    }
+    .gh-navbar .gh-nav-actions { gap:8px }
+    .gh-navbar:has(.gh-profile-wrap) .gh-nav-links > a, .gh-navbar:has(.gh-profile-wrap) .gh-dropdown-trigger { padding-inline:9px }
+    .gh-navbar .gh-nav-actions .gh-search-box { min-width:0 }
+    .gh-navbar .gh-search-box input { min-width:0; width:clamp(52px,6.7vw,95px) }
+    .gh-hero .gh-hero-grid { grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); gap:46px }
+    .gh-hero .gh-hero-left h1, .projects-page-wrapper .projects-hero-title {
+        font-size:44px; letter-spacing:-.025em; line-height:1.15;
+    }
+    .gh-section .gh-features-grid, .gh-section .gh-projects-grid {
+        grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px;
+    }
+    .projects-page-wrapper .projects-cards-grid {
+        grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px;
+    }
+    .projects-page-wrapper .filter-dropdowns-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px }
+    .ab-page .ab-container { max-width:1180px; padding-inline:24px; width:100% }
+    .ab-page .ab-hero-top { grid-template-columns:minmax(0,650fr) minmax(0,442fr); gap:40px }
+    .ab-page .ab-hero-copy h1 { font-size:46.4px; line-height:1.15; letter-spacing:-.025em }
+    .ab-page .ab-three-grid { gap:22px }
+    .ab-page .ab-metrics-grid { gap:18px }
+    .gh-footer .gh-footer-grid.gh-container {
+        grid-template-columns:1.5fr 1fr 1.1fr 1fr; gap:36px;
+    }
+}
+@media (min-width:1025px) and (max-width:1199px) {
+    .gh-navbar .gh-nav-links > a, .gh-navbar .gh-dropdown-trigger { padding-inline:8px; font-size:12px }
+    .gh-navbar .gh-nav-inner, .gh-navbar .gh-nav-actions { gap:6px }
+    .gh-navbar .gh-profile-info, .gh-navbar .gh-search-box kbd { display:none }
+}
+@media (max-width:640px) {
+    .gh-navbar.gh-nav-open .gh-nav-links .sw-mobile-login { display:flex }
+    .gh-navbar .gh-nav-inner { width:100%; padding-inline:12px }
+    .gh-navbar .gh-nav-actions .gh-btn-primary { font-size:12px; padding-inline:10px }
+}
+@media (max-width:380px) {
+    .gh-navbar .gh-brand-text small { display:none }
+    .gh-navbar .gh-brand-icon { width:32px; height:32px; flex-basis:32px }
+}
+
+/* Keep all working identity providers alongside campus SSO. */
+.sw-providers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+.sw-providers .auth-social { margin:0; padding:10px; gap:8px; min-width:0 }
+.sw-providers img, .sw-providers .auth-sso-logo { width:24px; height:24px }
+.sw-providers .auth-social strong { line-height:1.4; font-size:12px }
+.sw-providers .auth-social small { font-size:11px; line-height:1.4 }
+@media (max-width:520px) { .sw-providers { grid-template-columns:1fr } }
+@media (min-width:1025px) {
+    .auth-shell .auth-wrapper { max-width:1140px }
+    .reg-shell .reg-wrapper { max-width:1220px }
+    .fp-shell .fp-wrapper { max-width:1060px }
+    .auth-shell .auth-card { grid-template-columns:minmax(0,1.02fr) minmax(0,1fr) }
+    .reg-shell .reg-card { grid-template-columns:minmax(0,1fr) minmax(0,1.341fr) }
+    .fp-shell .fp-card { grid-template-columns:minmax(0,1fr) minmax(0,1.0833fr) }
+    .auth-shell .auth-card, .reg-shell .reg-card, .fp-shell .fp-card {
+        border:1px solid #e2e8f0; border-radius:30px; box-shadow:0 24px 60px -18px #0f172a24;
+    }
+}
+@media (min-width:901px) {
+    .portal-page.ai-page { min-height:0; padding:24px 0 56px }
+    .portal-page.ai-page .portal-container { width:100%; max-width:1180px; padding-inline:24px }
+    .ai-page .ai-shell {
+        grid-template-columns:290px minmax(0,1fr);
+        grid-template-rows:minmax(0,1fr);
+        min-height:0; height:clamp(500px,76vh,720px); max-height:none;
+    }
+    .ai-page .ai-main, .ai-page .ai-sidebar, .ai-page .ai-messages { min-height:0 }
+    .ai-page .ai-messages { overflow-y:auto }
+    .ai-page .ai-suggestions { max-width:722px; margin-inline:auto }
+}
+
+/* Tampilan pengguna, ekspor Sawangun 1422 px. */
+:is(.bp-wrapper,.hp-wrapper,.up-wrapper,.sp-wrapper,.chk-wrap,.pdt-wrap,.catalog-page-wrapper) :is(article,aside,section,form) {
+    min-width:0;
+}
+:is(.bp-wrapper,.hp-wrapper,.up-wrapper,.sp-wrapper,.chk-wrap,.pdt-wrap,.catalog-page-wrapper) :is(h1,h2,h3,strong,td) {
+    overflow-wrap:anywhere;
+}
+:is(.bp-wrapper,.hp-wrapper,.up-wrapper,.sp-wrapper) :is(.bp-panel,.hp-panel,.up-panel,.sp-panel,.bp-guide-box),
+.chk-wrap .chk-card,.pdt-wrap .pdt-card,.catalog-page-wrapper .catalog-item-card {
+    border:1px solid #e2e8f0;
+    background-color:#fff;
+    border-radius:22px;
+    box-shadow:0 8px 24px -12px #0f172a14;
+}
+.bp-wrapper .bp-hero-card,.hp-wrapper .hp-hero-card {
+    background:radial-gradient(ellipse at 95% 8%,#2563eb1c,transparent 48%),
+        radial-gradient(ellipse at 6% 92%,#0ea5e914,transparent 40%),white;
+}
+.sp-wrapper .sp-hero-card,.up-wrapper .up-cover-card,.chk-wrap .chk-hero,.pdt-wrap .pdt-hero-card,
+.catalog-page-wrapper .featured-kit-banner {
+    background:radial-gradient(ellipse at 90% 98%,#2563eb75,transparent 56%),
+        linear-gradient(115deg,#0f172a,#172554 85%,#1e3a8a);
+    border-radius:24px;
+    color:white;
+}
+.catalog-page-wrapper .item-card-media,.sp-wrapper .sp-card-art { overflow:hidden }
+.catalog-page-wrapper .item-card-media img,.sp-wrapper .sp-card-img { object-fit:cover }
+:is(.hp-wrapper,.bp-wrapper,.up-wrapper) :is(.hp-metric-card,.bp-stat-card,.up-stat-card) {
+    border:1px solid #e2e8f0;
+    border-radius:18px;
+    background-color:white;
+    box-shadow:0 6px 16px -10px #0f172a1a;
+}
+.pdt-wrap :is(.pdt-table-wrap,pre),.chk-wrap .chk-items-list { max-width:100%; overflow-x:auto }
+@media (min-width:1025px) {
+    .catalog-page-wrapper .container,.pdt-shell .pdt-wrap,.chk-shell .chk-wrap {
+        width:100%; max-width:1200px; margin-inline:auto; padding-inline:24px;
+    }
+    main :is(.bp-wrapper,.hp-wrapper,.up-wrapper,.sp-wrapper) {
+        width:100%; max-width:1180px; margin-inline:auto; padding-inline:24px;
+    }
+    .catalog-page-wrapper .catalog-cards-grid,.sp-wrapper .sp-grid,.bp-wrapper .bp-guide-steps,
+    .up-wrapper .up-stats-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px }
+    .catalog-page-wrapper .catalog-cards-grid { gap:24px }
+    .catalog-page-wrapper .featured-kit-banner { min-height:292px; padding:36px }
+    .catalog-page-wrapper .item-card-media { height:192px }
+    .bp-wrapper .bp-stats-grid,.catalog-page-wrapper .catalog-features-grid {
+        grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px;
+    }
+    .bp-wrapper .bp-hero-copy h1,.hp-wrapper .hp-hero-copy h1,.sp-wrapper .sp-hero-copy h1 {
+        font-size:36px; line-height:1.16; letter-spacing:-.025em;
+    }
+    .hp-wrapper .hp-hero-card { grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:28px }
+    .hp-wrapper .hp-metrics-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+    .chk-shell .chk-grid { grid-template-columns:minmax(0,1fr) 390px; gap:26px }
+    .pdt-shell .pdt-grid { grid-template-columns:minmax(0,1fr) 365px; gap:28px }
+    .pdt-shell .pdt-stage img { height:390px }
+    .up-wrapper .up-columns { grid-template-columns:275px minmax(0,1fr); gap:24px }
+    .up-wrapper .up-cover-card { min-height:193px }
+    .sp-wrapper .sp-hero-card { min-height:211px }
+    .sp-wrapper .sp-card-art { height:176px }
+}
+@media (max-width:640px) {
+    main :is(.bp-wrapper,.hp-wrapper,.sp-wrapper,.up-wrapper,.pdt-wrap,.chk-wrap) {
+        width:100%; padding-inline:16px;
+    }
+    :is(.hp-wrapper,.bp-wrapper,.up-wrapper,.sp-wrapper,.chk-wrap,.pdt-wrap) :is(.hp-card,.bp-loan-card,.up-saved-row,.sp-toolbar,.chk-sum-row,.pdt-title-row) { flex-wrap:wrap; gap:12px }
+    .chk-wrap .chk-grid,.pdt-shell .pdt-grid,.sp-wrapper .sp-grid { grid-template-columns:minmax(0,1fr) }
+}
+
+/* ==========================================================================
+   Sawangun User UI/UX Polish — Navbar Badges, Hero Mobile, Buttons & Scroll
+   ========================================================================== */
+
+/* 1. Consistent Navbar Icon Buttons & Compact Notification/Saved Badges */
+.gh-icon-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #334155;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+.gh-icon-btn:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+}
+.gh-icon-btn .nav-saved-badge,
+.nav-saved-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+    pointer-events: none;
+}
+
+/* 2. Projects Catalog — Smooth Hidden-Scrollbar Category Pills */
+.category-pills-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.category-pills-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+/* 3. Smooth Touch Scrolling for Tables & Code Blocks */
+.pdt-wrap :is(.pdt-table-wrap, pre),
+.chk-wrap .chk-items-list,
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 4. Mobile Responsive Refinements (Guest Home, Navbar, Buttons, AI Chat) */
+@media (max-width: 640px) {
+    .gh-icon-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+    }
+    .gh-icon-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* Guest Hero Locker Card — stop squished badges & top/bottom clipping */
+    .gh-hero-card {
+        overflow: visible;
+        padding: 18px 16px;
+        border-radius: 22px;
+    }
+    .gh-hero-card-top {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+    .gh-live-tag {
+        align-self: flex-start;
+    }
+    .gh-qr-badge,
+    .gh-loadcell-badge {
+        position: static !important;
+        margin: 0 !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 14px;
+    }
+    .gh-loadcell-badge {
+        margin-top: 12px !important;
+    }
+
+    /* Uniform full-width centered CTA buttons on mobile */
+    .gh-hero-actions,
+    .gh-ai-actions,
+    .gh-cta-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        width: 100%;
+    }
+    .gh-hero-actions > a,
+    .gh-hero-actions > button,
+    .gh-ai-actions > a,
+    .gh-ai-actions > button,
+    .gh-cta-actions > a,
+    .gh-cta-actions > button {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    /* Clean mobile heading scale */
+    .gh-hero-title,
+    .bp-hero-copy h1,
+    .hp-hero-copy h1,
+    .sp-hero-copy h1 {
+        font-size: clamp(1.55rem, 6.5vw, 2.05rem);
+        line-height: 1.18;
+    }
+
+    /* Notifications page mobile header & button balance */
+    .nt-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .nt-head button,
+    .nt-head a {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 900px) {
+    /* Ensure AI Chat never locks page scroll on mobile */
+    .ai-page .ai-shell {
+        height: auto;
+        min-height: 520px;
+        max-height: none;
+        overflow: visible;
+    }
+    .ai-page .ai-messages {
+        max-height: 58vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+.gh-icon-btn .nav-saved-badge[hidden], .nav-saved-badge[hidden] { display: none !important; }

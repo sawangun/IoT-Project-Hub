@@ -1,0 +1,1072 @@
+/* =========================================================
+   CATALOG KIT & KOMPONEN - IOT PROJECT HUB
+   ========================================================= */
+
+.catalog-page-wrapper {
+    background-color: #f8fafc;
+    color: #0f172a;
+    padding-bottom: 4rem;
+}
+
+.catalog-page-wrapper .container {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    box-sizing: border-box;
+}
+
+/* 1. HERO SECTION */
+.catalog-hero {
+    background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+    padding: 2.25rem 0 1.5rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.catalog-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 1.25rem;
+}
+
+.catalog-breadcrumb a {
+    color: #475569;
+    text-decoration: none;
+}
+
+.catalog-breadcrumb a:hover {
+    color: #1d4ed8;
+}
+
+.catalog-breadcrumb .current {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.catalog-hero-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    margin-bottom: 1.75rem;
+    flex-wrap: wrap;
+}
+
+.catalog-hero-left {
+    max-width: 680px;
+}
+
+.catalog-badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+}
+
+.hero-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.hero-pill-badge.blue {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+}
+
+.dot-green {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #10b981;
+}
+
+.catalog-hero-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #0f172a;
+    margin: 0 0 0.75rem;
+    letter-spacing: -0.02em;
+}
+
+.catalog-hero-title .text-gradient {
+    color: #1d4ed8;
+}
+
+.catalog-hero-subtitle {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: #475569;
+    margin: 0;
+}
+
+/* Status Locker Card */
+.locker-status-card {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 0.85rem 1.1rem;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.locker-status-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.locker-status-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.locker-status-info .status-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.locker-status-info strong {
+    font-size: 0.9rem;
+    color: #0f172a;
+}
+
+.btn-status-action {
+    padding: 0.45rem 0.9rem;
+    background: #1d4ed8;
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.btn-status-action:hover {
+    background: #1e40af;
+}
+
+/* SEARCH BOX */
+.catalog-search-box {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 0.45rem 0.5rem 0.45rem 1.1rem;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    margin-bottom: 1.1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.catalog-search-box:focus-within {
+    border-color: #1d4ed8;
+    box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.1);
+}
+
+.catalog-search-box .search-icon {
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.catalog-search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.95rem;
+    color: #0f172a;
+    background: transparent;
+}
+
+.search-clear-btn {
+    color: #94a3b8;
+    text-decoration: none;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.9rem;
+}
+
+.catalog-search-submit {
+    background: #1d4ed8;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.65rem 1.3rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.catalog-search-submit:hover {
+    background: #1e40af;
+}
+
+/* CATEGORY PILLS */
+.category-pills-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.4rem;
+}
+
+.cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.48rem 1rem;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #1e293b;
+    font-size: 0.84rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.cat-pill:hover {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+}
+
+.cat-pill .pill-count {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.1rem 0.48rem;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.cat-pill.active {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.cat-pill.active .pill-count {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+/* 4 TRUST MINI CARDS */
+.catalog-features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+}
+
+.feature-mini-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.feature-mini-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.feature-mini-icon.blue { background: #eff6ff; color: #1d4ed8; }
+.feature-mini-icon.indigo { background: #eef2ff; color: #4338ca; }
+.feature-mini-icon.emerald { background: #ecfdf5; color: #059669; }
+.feature-mini-icon.amber { background: #fffbeb; color: #d97706; }
+
+.feature-mini-card h4 {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 0.2rem;
+}
+
+.feature-mini-card p {
+    font-size: 0.78rem;
+    color: #64748b;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* 2. HORIZONTAL FILTER SECTION (GAYA EKSPLORASI PROYEK) */
+.sort-and-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+}
+
+.sort-control-inline {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    color: #334155;
+    font-weight: 500;
+}
+
+.sort-dropdown-inline {
+    padding: 0.5rem 0.95rem;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #0f172a;
+    cursor: pointer;
+    outline: none;
+}
+
+.results-counter-text {
+    font-size: 0.88rem;
+    color: #475569;
+}
+
+.horizontal-filter-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 1.35rem 1.5rem;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+.filter-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.filter-card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.reset-filter-link {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #1d4ed8;
+    text-decoration: none;
+    margin-left: 0.5rem;
+}
+
+.reset-filter-link:hover {
+    text-decoration: underline;
+}
+
+.btn-apply-filter-pill {
+    background: #1d4ed8;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    padding: 0.62rem 1.35rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+    transition: background 0.2s, transform 0.15s;
+}
+
+.btn-apply-filter-pill:hover {
+    background: #1e40af;
+    transform: translateY(-1px);
+}
+
+.filter-dropdowns-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.9rem;
+}
+
+.filter-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+}
+
+.filter-field-group label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    text-transform: uppercase;
+}
+
+.filter-select-box {
+    width: 100%;
+    padding: 0.62rem 0.85rem;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #0f172a;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.filter-select-box:focus {
+    border-color: #1d4ed8;
+}
+
+/* 3. FEATURED BANNER & CATALOG GRID */
+.catalog-main-content {
+    padding-top: 2rem;
+}
+
+.featured-kit-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+    border-radius: 18px;
+    padding: 1.85rem 2.2rem;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 12px 28px rgba(30, 58, 138, 0.18);
+    flex-wrap: wrap;
+}
+
+.featured-kit-left {
+    max-width: 650px;
+}
+
+.featured-kit-tags {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+}
+
+.tag-highlight {
+    background: #38bdf8;
+    color: #0f172a;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    letter-spacing: 0.04em;
+}
+
+.tag-code {
+    background: rgba(255, 255, 255, 0.15);
+    color: #e2e8f0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+}
+
+.featured-kit-left h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin: 0 0 0.55rem;
+    color: #ffffff;
+}
+
+.featured-kit-left p {
+    font-size: 0.92rem;
+    color: #cbd5e1;
+    line-height: 1.55;
+    margin: 0 0 0.9rem;
+}
+
+.featured-kit-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-size: 0.84rem;
+    color: #e2e8f0;
+}
+
+.featured-kit-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.9rem;
+}
+
+.featured-price-box {
+    text-align: right;
+}
+
+.featured-price-box .price-caption {
+    display: block;
+    font-size: 0.78rem;
+    color: #93c5fd;
+}
+
+.featured-price-box .price-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.featured-kit-actions {
+    display: flex;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+
+.btn-banner-primary {
+    background: #ffffff;
+    color: #1d4ed8;
+    padding: 0.65rem 1.2rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.btn-banner-secondary {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.65rem 1.1rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* GRID KARTU PRODUK */
+.catalog-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.35rem;
+}
+
+.catalog-item-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.catalog-item-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.07);
+}
+
+.item-card-media {
+    position: relative;
+    height: 175px;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: 0.75rem 0.75rem 0;
+    border-radius: 12px;
+}
+
+.item-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.item-placeholder-art {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    color: #94a3b8;
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.item-card-badges {
+    position: absolute;
+    top: 0.65rem;
+    left: 0.65rem;
+    right: 0.65rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    z-index: 2;
+}
+
+.badge-stock {
+    padding: 0.24rem 0.62rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.badge-stock.ready {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.badge-stock.empty {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.badge-category-pill {
+    padding: 0.24rem 0.62rem;
+    border-radius: 999px;
+    font-size: 0.71rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.92);
+    color: #334155;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.item-card-body {
+    padding: 1rem 1.15rem 0.75rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.item-meta-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+}
+
+.item-sku {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #1d4ed8;
+    font-family: monospace;
+}
+
+.item-locker-tag {
+    font-size: 0.72rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.item-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 0.42rem;
+    line-height: 1.35;
+}
+
+.item-desc {
+    font-size: 0.82rem;
+    color: #64748b;
+    line-height: 1.5;
+    margin: 0 0 0.85rem;
+    flex: 1;
+}
+
+/* Rating & Stok di dalam Kartu */
+.item-rating-stock-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: #475569;
+    padding-top: 0.55rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.item-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.star-icon {
+    color: #f59e0b;
+    font-size: 0.85rem;
+}
+
+.review-count {
+    font-weight: 400;
+    color: #64748b;
+}
+
+.item-stock-dot {
+    color: #059669;
+}
+
+/* Footer Kartu + Kotak Harga Abu-abu Muda */
+.item-card-footer {
+    padding: 0 1.15rem 1.15rem;
+}
+
+.item-price-box-grey {
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    border-radius: 10px;
+    padding: 0.6rem 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.65rem;
+}
+
+.item-price-box-grey .price-lbl {
+    font-size: 0.74rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.item-price-box-grey .price-amt {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.item-action-row {
+    display: flex;
+    gap: 0.45rem;
+}
+
+.btn-item-buy {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #1d4ed8;
+    color: #ffffff;
+    padding: 0.58rem 0.85rem;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.btn-item-buy:hover {
+    background: #1e40af;
+}
+
+.btn-item-cart-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+
+.btn-item-cart-icon:hover {
+    border-color: #1d4ed8;
+    color: #1d4ed8;
+    background: #eff6ff;
+}
+
+.btn-item-disabled {
+    flex: 1;
+    background: #cbd5e1;
+    color: #475569;
+    border: none;
+    padding: 0.58rem 0.9rem;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: not-allowed;
+}
+
+/* PAGINATION BAR */
+.catalog-pagination-bar {
+    margin-top: 2.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.page-nav-btn {
+    padding: 0.52rem 1rem;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.page-nav-btn:hover:not(.disabled) {
+    border-color: #1d4ed8;
+    color: #1d4ed8;
+}
+
+.page-nav-btn.disabled {
+    color: #94a3b8;
+    background: #f8fafc;
+    cursor: not-allowed;
+}
+
+.page-numbers-list {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.page-num-pill {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.84rem;
+    font-weight: 600;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    text-decoration: none;
+}
+
+.page-num-pill.active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+}
+
+/* EMPTY STATE */
+.empty-catalog-state {
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 3.5rem 1.5rem;
+}
+
+.empty-catalog-state .empty-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.btn-reset-empty {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.65rem 1.35rem;
+    background: #1d4ed8;
+    color: #ffffff;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* 4. LOCKER STEPS & BOTTOM CTA BANNER */
+.locker-steps-section {
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.section-center-header {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 2.25rem;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #1d4ed8;
+    margin-bottom: 0.5rem;
+}
+
+.section-center-header h2 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 0.6rem;
+}
+
+.section-center-header p {
+    font-size: 0.94rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.steps-three-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+}
+
+.step-guide-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 1.5rem;
+}
+
+.step-num {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #dbeafe;
+    margin-bottom: 0.5rem;
+}
+
+.step-guide-card h3 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 0.5rem;
+}
+
+.step-guide-card p {
+    font-size: 0.86rem;
+    color: #475569;
+    line-height: 1.55;
+    margin: 0 0 1rem;
+}
+
+.step-foot-note {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #059669;
+}
+
+.request-component-banner {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 1.85rem 2.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.req-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #1d4ed8;
+}
+
+.req-banner-text h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0.3rem 0 0.4rem;
+}
+
+.req-banner-text p {
+    font-size: 0.88rem;
+    color: #64748b;
+    margin: 0;
+    max-width: 560px;
+}
+
+.req-banner-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.btn-req-primary {
+    background: #1d4ed8;
+    color: #ffffff;
+    padding: 0.68rem 1.25rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-req-secondary {
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 0.68rem 1.25rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+@media (max-width: 1024px) {
+    .catalog-features-grid { grid-template-columns: repeat(2, 1fr); }
+    .filter-dropdowns-grid { grid-template-columns: repeat(3, 1fr); }
+    .catalog-cards-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .catalog-page-wrapper .container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .catalog-hero-title { font-size: 1.65rem; }
+    .catalog-features-grid,
+    .filter-dropdowns-grid,
+    .catalog-cards-grid,
+    .steps-three-grid { grid-template-columns: 1fr; }
+    .featured-kit-right { align-items: flex-start; }
+    .featured-price-box { text-align: left; }
+}

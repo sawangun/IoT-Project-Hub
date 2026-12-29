@@ -1,0 +1,76 @@
+/* Penyegaran tampilan admin, dimuat paling akhir */
+.admin-body .admin-sidebar{width:256px;padding:22px 14px 16px;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
+.admin-body .admin-main{margin-left:256px}
+.admin-body .admin-content{padding:0 32px 32px;max-width:1440px}
+.admin-body .admin-label{display:none}
+.admin-body .sidebar-caption{margin:0 0 6px 12px;opacity:.75;letter-spacing:.2px}
+.admin-body .admin-nav{gap:2px;margin-bottom:18px;flex-shrink:0}
+.admin-body .admin-nav a,.admin-body .sidebar-bottom a{min-height:40px;padding:0 12px;box-shadow:none}
+.admin-body .admin-nav a span,.admin-body .sidebar-bottom a span{display:grid;place-items:center;width:18px;flex:none}
+.admin-body svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.admin-body .admin-content h1{font-size:26px;margin:0 0 4px}
+.admin-body .admin-content h2{font-size:16px}
+.admin-body .admin-content :is(.eyebrow,.inv-eyebrow,.br-eyebrow,.sys-kicker){display:none}
+.admin-body .admin-content :is(.welcome-subtitle,.section-heading p){font-size:13px}
+.admin-body .admin-content .welcome-row{align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.admin-body :is(.date-chip,.period-chip,.info-chip,.live-chip){font-size:12px}
+.admin-body .stats-grid{gap:16px;margin-bottom:20px}
+.admin-body .stat-card{padding:18px 20px}
+.admin-body .stat-head{font-size:13px;font-weight:600}
+.admin-body .stat-icon{width:38px;height:38px;border-radius:11px}
+.admin-body .stat-card>strong{font-size:32px;line-height:1.2;margin:6px 0 2px}
+.admin-body .stat-note{font-size:12px}
+.admin-body .panel{padding:22px}
+.admin-body .process-panel,.admin-body .overview-grid{margin-bottom:20px}
+.admin-body .overview-grid{gap:20px}
+.admin-body .process-steps{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.admin-body .process-step{padding:14px;background:var(--page);border:1px solid var(--line);border-radius:12px}
+.admin-body .process-step:after{display:none}
+.admin-body .step-number{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;margin-bottom:10px}
+.admin-body .process-step strong{font-size:13px}
+.admin-body .process-step small{font-size:12px}
+.admin-body :is(.chart-column small,.chart-column b,.chart-summary small,.locker-legend,.locker-slot small,.activity-item small,.activity-item time,.small-link){font-size:12px}
+.admin-body .activity-item strong{font-size:13px}
+.admin-body .locker-legend{flex-wrap:wrap;gap:8px 16px}
+.admin-body .locker-grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+/* Tabel dan tombol di halaman lain */
+.admin-body .admin-content table{background:#fff}
+.admin-body .admin-content tbody tr:last-child td{border-bottom:0}
+.admin-body .admin-content td :is(a,button){white-space:nowrap}
+.admin-body :is(.inv-stats,.br-stats,.metric-grid){gap:16px}
+@media(max-width:1100px){.admin-body .overview-grid{grid-template-columns:1fr}.admin-body .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.admin-body .admin-main{margin-left:0}.admin-body .admin-content{padding:0 16px 24px}}
+@media(max-width:520px){.admin-body .stats-grid{grid-template-columns:1fr}}
+/* Topbar */
+.admin-body .admin-content{max-width:none}
+.admin-body .admin-topbar-unified{height:76px;margin:0 -32px 24px;padding:0 32px;gap:16px}
+.admin-body .admin-topbar .topbar-search{display:flex;width:min(440px,100%);height:44px;margin:0;padding:0 8px 0 14px;gap:10px;background:var(--page);border:1px solid var(--line);border-radius:12px}
+.admin-body .admin-topbar .topbar-search:focus-within{background:#fff;border-color:var(--blue);box-shadow:0 0 0 3px #2157d929}
+.admin-body .admin-content .topbar-search input{min-height:0;height:100%;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;outline:0;font-size:13px}
+.admin-body .topbar-search svg.ico{color:var(--muted);flex:none}
+.admin-body .topbar-search kbd{font-size:11px;color:var(--muted);white-space:nowrap}
+.admin-body .admin-header-actions{margin-left:auto}
+.admin-body .admin-profile-chevron svg.ico{width:16px;height:16px;display:block}
+/* Scan QR */
+.admin-body .scan-page{max-width:1040px}
+.admin-body .scan-page>p{margin:0 0 20px}
+.admin-body .scan-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:start}
+.admin-body .scan-grid .panel{display:flex;flex-direction:column;gap:14px;margin:0}
+.admin-body .scan-grid h2{margin:0}
+.admin-body .scan-grid p{margin:0;font-size:13px}
+.admin-body #camera{position:relative;width:100%;min-height:300px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#0f1b33;color:#c9d4ea}
+.admin-body #camera video{width:100%;display:block}
+.admin-body .scan-frame{width:190px;height:190px;display:grid;place-items:center;text-align:center;font-size:13px;padding:20px;--c:#6d9bff;background:linear-gradient(var(--c) 0 0) 0 0,linear-gradient(var(--c) 0 0) 100% 0,linear-gradient(var(--c) 0 0) 0 100%,linear-gradient(var(--c) 0 0) 100% 100%;background-size:34px 4px;background-repeat:no-repeat;border-inline:2px solid #6d9bff40}
+.admin-body .scan-btn{min-height:44px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:700 13px inherit;font-family:inherit;cursor:pointer}
+.admin-body .scan-btn.alt{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.admin-body .scan-grid input{width:100%;font-family:monospace}
+.admin-body .scan-msg{padding:13px 16px;border-radius:12px;margin-bottom:16px;background:#e6f8f0;color:#0b6b47;border:1px solid #b5e8d3}
+.admin-body .scan-msg.err{background:#fdecec;color:#a32626;border-color:#f6c4c4}
+@media(max-width:1000px){.admin-body .scan-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.admin-body .admin-topbar-unified{margin:0 -16px 20px;padding:0 16px}.admin-body .admin-topbar .topbar-search{display:none}}
+/* Navbar mentok ke kanan */
+.admin-body .admin-content{width:100%;margin:0}
+.admin-body .admin-topbar-unified{padding-right:20px}
+@media(max-width:900px){.admin-body .admin-topbar-unified{padding-right:16px}}
+/* Lepas batas max-width:100% dari admin-responsive.css */
+.admin-body .admin-content>.admin-topbar.admin-topbar-unified{width:auto;max-width:none;align-self:stretch}

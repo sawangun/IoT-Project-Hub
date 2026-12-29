@@ -1,0 +1,47 @@
+/* Statistik proyek/kit (disimpan, dilihat, dibeli), badge navbar, dan toast.
+   Dipakai bersama di beranda, katalog proyek, detail proyek, proyek disimpan, dan kit & komponen. */
+
+.hs-stat{display:inline-flex;align-items:center;gap:5px;padding:0;font:500 12.5px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap;color:#64748B}
+.hs-stat b{font-weight:700;color:#334155;font-variant-numeric:tabular-nums}
+.hs-stat span{font-weight:500}
+.hs-stat svg{flex:0 0 auto}
+.hs-stat--save,.hs-stat--view,.hs-stat--buy{background:none;border:0}
+.hs-stat svg{color:#94A3B8}
+.hs-stat-row{display:flex;flex-wrap:wrap;gap:4px 14px}
+
+/* Animasi angka saat bertambah/berkurang */
+@keyframes hs-bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.hs-bump{display:inline-block;animation:hs-bump .35s ease}
+
+/* Tombol simpan: satu gaya untuk semua tempat */
+[data-save-btn]{transition:transform .15s ease,background .15s ease,color .15s ease,border-color .15s ease}
+[data-save-btn]:active{transform:scale(.92)}
+[data-save-btn].is-saved svg path{fill:currentColor}
+[data-save-btn].is-busy{opacity:.6;pointer-events:none}
+
+/* Badge total simpan di ikon hati navbar */
+.nav-saved-link{position:relative}
+.nav-saved-badge{position:absolute;top:-5px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#E11D48;color:#fff;font:800 10px/18px 'Plus Jakarta Sans',sans-serif;text-align:center;border:2px solid #fff;box-sizing:content-box;box-shadow:0 2px 6px rgba(225,29,72,.35)}
+.nav-saved-badge[hidden]{display:none}
+
+/* Toast kecil */
+.hs-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;z-index:9999;display:flex;align-items:center;gap:9px;padding:11px 16px;border-radius:12px;background:#0F172A;color:#fff;font:600 13px 'Plus Jakarta Sans',sans-serif;box-shadow:0 12px 30px rgba(15,23,42,.28);transition:.25s ease;pointer-events:none;max-width:calc(100% - 32px)}
+.hs-toast.is-show{opacity:1;transform:translate(-50%,0)}
+.hs-toast i{width:8px;height:8px;border-radius:50%;background:#34D399;flex:0 0 auto}
+.hs-toast.is-off i{background:#FB7185}
+
+/* Kartu hilang halus saat dibatalkan simpan (halaman proyek disimpan) */
+.hs-leaving{opacity:0;transform:scale(.96);transition:.28s ease}
+
+@media (prefers-reduced-motion:reduce){.hs-bump{animation:none}.hs-toast,.hs-leaving{transition:none}}
+
+/* Penyesuaian di tempat lain yang sebelumnya menampilkan rating */
+.gh-proj-meta,.iot-pcard-meta{display:flex;flex-wrap:wrap;gap:6px;color:inherit}
+.gh-proj-meta .hs-stat span,.iot-pcard-meta .hs-stat span{color:inherit}
+.hs-stat--new{color:#94A3B8}
+
+/* Footer kartu proyek: chip statistik di baris sendiri, tombol tidak terpotong */
+.project-card-footer{flex-wrap:wrap;row-gap:12px}
+.project-card-footer>.hs-stat-row{flex:1 1 100%}
+.project-card-footer .project-actions-group{margin-left:auto}
+.btn-borrow-project{white-space:nowrap}

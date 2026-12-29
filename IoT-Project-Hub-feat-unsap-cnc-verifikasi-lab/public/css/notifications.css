@@ -1,0 +1,55 @@
+.nt{max-width:720px;margin:0 auto;padding:32px 16px 64px;font-family:'Plus Jakarta Sans',sans-serif;color:#0F172A}
+.nt *{box-sizing:border-box}
+.nt h1,.nt p{margin:0}
+.nt-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nt-head h1{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.nt-head p,.nt small{font-size:12.5px;color:#64748B}
+.nt h2{font-size:13px;font-weight:700;color:#64748B;margin:24px 0 8px}
+.nt-clear{font:700 13px 'Plus Jakarta Sans',sans-serif;color:#B91C1C;background:#fff;border:1px solid #FECACA;border-radius:10px;padding:9px 14px;cursor:pointer}
+.nt-clear:hover{background:#FEF2F2}
+.nt-flash{margin-top:16px!important;padding:10px 14px;border-radius:10px;background:#E6F8EF;color:#047857;font-size:13px}
+.nt-list{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden}
+.nt-list li{display:flex;align-items:center;gap:14px;padding:15px 16px}
+.nt-list li+li{border-top:1px solid #F1F5F9}
+.nt-list li.is-new{background:#F5F8FF}
+.nt-ico{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#F1F5F9;color:#475569}
+.nt-ico.ok{background:#E6F8EF;color:#047857}.nt-ico.bad{background:#FFEDED;color:#B91C1C}.nt-ico.info{background:#EAF1FF;color:#2563EB}
+.nt-body{flex:1;min-width:0}
+.nt-body p{font-size:14px;line-height:1.5;margin-bottom:3px;overflow-wrap:anywhere}
+.nt-body b{color:#1D4ED8;margin-left:6px}
+.nt-list form{margin:0}
+.nt-del{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:#94A3B8;cursor:pointer}
+.nt-del:hover{background:#FFEDED;color:#B91C1C}
+.nt-empty{margin-top:24px;text-align:center;padding:44px 20px;background:#fff;border:1px dashed #CBD5E1;border-radius:16px}
+.nt-empty p{font-size:13px;color:#64748B;margin:6px 0 14px}
+.nt-empty a{font-weight:700;color:#2563EB}
+
+.nt [hidden]{display:none!important}
+.nt-toasts{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
+.nt-toast{position:relative;overflow:hidden;pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-radius:12px;background:#0F172A;color:#fff;font-size:13.5px;box-shadow:0 10px 30px rgba(15,23,42,.28);animation:nt-in .18s ease-out}
+.nt-toast button{font:700 13px 'Plus Jakarta Sans',sans-serif;color:#93C5FD;background:transparent;border:0;border-radius:8px;padding:8px 10px;margin:-6px -6px -6px 0;cursor:pointer}
+.nt-toast button:hover{background:rgba(255,255,255,.1)}
+.nt-toast button:focus-visible{outline:2px solid #93C5FD;outline-offset:1px}
+.nt-toast i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#60A5FA;transform-origin:left;animation:nt-bar linear forwards}
+@keyframes nt-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes nt-bar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.nt-toast{animation:none}}
+
+/* Dialog konfirmasi hapus semua */
+.nt-dialog{position:fixed;inset:0;margin:auto;height:fit-content;max-height:calc(100vh - 32px);border:0;padding:28px 24px 22px;border-radius:20px;width:min(92vw,400px);background:#fff;color:#0F172A;text-align:center;box-shadow:0 24px 60px rgba(15,23,42,.3);font-family:'Plus Jakarta Sans',sans-serif}
+.nt-dialog[open]{animation:nt-pop .18s ease-out}
+.nt-dialog::backdrop{background:rgba(15,23,42,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.nt-dialog-ico{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:#FFEDED;color:#B91C1C}
+.nt-dialog h3{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.nt-dialog p{margin:0;font-size:13.5px;line-height:1.55;color:#64748B}
+.nt-dialog-actions{display:flex;gap:10px;margin-top:22px}
+.nt-btn{flex:1;font:700 14px 'Plus Jakarta Sans',sans-serif;padding:12px 14px;border-radius:12px;border:1px solid #E2E8F0;background:#fff;color:#334155;cursor:pointer;transition:background .15s}
+.nt-btn:hover{background:#F1F5F9}
+.nt-btn-danger{background:#DC2626;border-color:#DC2626;color:#fff}
+.nt-btn-danger:hover{background:#B91C1C}
+.nt-btn:disabled{opacity:.7;cursor:progress}
+.nt-btn:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+.nt-btn-danger:focus-visible{outline-color:#DC2626}
+@keyframes nt-pop{from{opacity:0;transform:scale(.96) translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.nt-dialog[open]{animation:none}}
+@media (max-width:380px){.nt-dialog-actions{flex-direction:column-reverse}}
