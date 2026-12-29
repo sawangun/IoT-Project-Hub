@@ -6,9 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ auth()->check() ? 'Dashboard' : 'Beranda' }} — IoT Project Hub</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('logo/logo-iot-hub-loker.svg') }}">
-    <script>
-        try { if (localStorage.getItem('sawangunTheme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
-    </script>
+    <script>document.documentElement.setAttribute('data-theme', 'dark');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
