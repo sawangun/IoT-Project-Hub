@@ -686,26 +686,36 @@
 
     /* Responsive */
     @media (max-width: 920px) {
+        .auth-shell {
+            justify-content: flex-start;
+            padding: 16px 14px 32px;
+        }
+
+        .auth-topbar {
+            margin-bottom: 14px;
+        }
+
         .auth-card {
             grid-template-columns: 1fr;
+            border-radius: 22px;
         }
 
         .auth-showcase {
-            padding: 32px 28px;
+            display: none !important;
         }
 
         .auth-form-panel {
-            padding: 34px 28px;
+            padding: 26px 22px;
         }
     }
 
     @media (max-width: 520px) {
         .auth-shell {
-            padding: 20px 16px 36px;
+            padding: 12px 12px 28px;
         }
 
         .auth-form-panel {
-            padding: 28px 20px;
+            padding: 22px 18px;
         }
     }
 </style>
@@ -718,44 +728,25 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
                 <span>Kembali ke Beranda</span>
             </a>
-
-            <div class="auth-top-badges">
-                <span class="auth-pill">
-                    <span class="auth-pill-dot"></span>
-                    <span>PORTAL RISET &amp; EKOSISTEM IoT</span>
-                </span>
-                <span class="auth-pill" style="color:#475569; border-color:#E2E8F0;">
-                    FTI UNSAP · Smart Locker Online
-                </span>
-            </div>
         </div>
 
         {{-- MAIN AUTH CARD --}}
         <div class="auth-card">
-            {{-- LEFT PANEL: IOT SHOWCASE --}}
+            {{-- LEFT PANEL: IOT SHOWCASE (Desktop Only) --}}
             <aside class="auth-showcase">
                 <div class="auth-showcase-inner">
-                    <div class="auth-node-meta">
-                        <span class="auth-node-chip">NEXUS NODE · UNSAP</span>
-                        <span class="auth-node-id">SEC-ID: AUTH-{{ date('Y') }}</span>
-                    </div>
-
                     <h1>Eksplorasi IoT <span>dimulai dari sini.</span></h1>
-                    <p class="auth-showcase-desc">Masuk ke ruang kolaborasi riset, ajukan peminjaman perangkat di Smart Locker, dan kelola portofolio open-hardware kampus dalam satu portal.</p>
+                    <p class="auth-showcase-desc">Akses Smart Locker, kolaborasi riset, dan portofolio IoT kampus dalam satu portal.</p>
 
                     {{-- Hardware Status Visual --}}
                     <div class="auth-hw-box">
-                        <div class="auth-hw-top">
-                            <span class="auth-hw-badge">● SMART LAB NETWORK</span>
-                            <span class="auth-hw-proto">ESP32 / LoRaWAN</span>
-                        </div>
                         <div class="auth-hw-chip-row">
                             <div class="auth-mcu-icon" style="background:transparent;padding:0;border:none;overflow:hidden;">
                                 <img src="{{ asset('logo/logo-iot-hub-loker.svg') }}" alt="Logo IoT Hub" width="36" height="36" style="width:100%;height:100%;object-fit:contain;display:block;border-radius:9px;">
                             </div>
                             <div>
                                 <strong>IoT Project Hub — Gedung FTI</strong>
-                                <small>Tiket QR terintegrasi • 3 Bank Loker Aktif</small>
+                                <small>Tiket QR • 3 Bank Loker Aktif</small>
                             </div>
                         </div>
                     </div>
@@ -768,7 +759,7 @@
                             </div>
                             <div>
                                 <strong>Akses Smart Locker</strong>
-                                <small>Kelola peminjaman instrumen dan modul praktikum via QR.</small>
+                                <small>Peminjaman modul praktikum via QR.</small>
                             </div>
                         </div>
 
@@ -777,8 +768,8 @@
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                             </div>
                             <div>
-                                <strong>Kolaborasi Riset &amp; Asisten AI</strong>
-                                <small>Rancang skematik, cek komponen, dan kolaborasi lintas prodi.</small>
+                                <strong>Kolaborasi &amp; Asisten AI</strong>
+                                <small>Rancang skematik dan cek komponen.</small>
                             </div>
                         </div>
 
@@ -787,28 +778,18 @@
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
                             </div>
                             <div>
-                                <strong>Portofolio Terintegrasi</strong>
-                                <small>Dokumentasikan eksperimen dan publikasi proyek open-hardware.</small>
+                                <strong>Portofolio Proyek</strong>
+                                <small>Dokumentasi proyek open-hardware.</small>
                             </div>
                         </div>
                     </div>
-                </div>
-
-                <div class="auth-showcase-foot">
-                    <span>BUILT FOR CAMPUS INNOVATORS</span>
-                    <span>UNSAP · v2.8.4</span>
                 </div>
             </aside>
 
             {{-- RIGHT PANEL: LOGIN FORM --}}
             <section class="auth-form-panel">
-                <span class="auth-eyebrow"><i></i> AUTENTIKASI PENGGUNA</span>
-                <h2>Selamat datang kembali</h2>
-                <p class="auth-subtitle">Masuk ke akun IoT Project Hub untuk melanjutkan aktivitas riset Anda.</p>
-
-
-
-
+                <h2>Masuk</h2>
+                <p class="auth-subtitle">Masuk ke akun IoT Project Hub Anda.</p>
 
                 @if (session('status'))
                     <div class="auth-alert-success" role="status">{{ session('status') }}</div>
@@ -822,35 +803,36 @@
                     </div>
                 @endif
 
-                <a class="auth-sso-box auth-social" href="{{ route('sso.redirect') }}">
+                <a class="auth-sso-box auth-social" href="{{ route('sso.redirect') }}" style="text-decoration:none;color:inherit">
                     <span class="auth-sso-logo">U</span>
-                    <div><strong>Masuk cepat via SSO Universitas</strong>
-                        <small>Gunakan akun kampus UNSAP untuk akses praktis.</small>
+                    <div>
+                        <strong>Masuk via SSO Universitas</strong>
+                        <small>Akun kampus UNSAP</small>
                     </div>
                 </a>
                 <div class="sw-providers">
-                <a class="auth-sso-box auth-social" href="{{ route('google.redirect') }}" style="text-decoration:none;color:inherit">
-                    @if (file_exists(public_path('logo/google.png')))<img src="{{ asset('logo/google.png') }}" alt="Logo Google" width="38" height="38" style="flex:none;object-fit:contain">@else <div class="auth-sso-logo">G</div> @endif
-                    <div>
-                        <strong>Masuk dengan Google</strong>
-                        <small>Mahasiswa UNSAP gunakan email kampus.</small>
-                    </div>
-                </a>
-                <a class="auth-sso-box auth-social" href="{{ route('github.redirect') }}" style="text-decoration:none;color:inherit">
-                    @if (file_exists(public_path('logo/github.png')))<img src="{{ asset('logo/github.png') }}" alt="Logo GitHub" width="38" height="38" style="flex:none;object-fit:contain">@else <div class="auth-sso-logo">GH</div> @endif
-                    <div>
-                        <strong>Masyarakat umum: masuk dengan GitHub</strong>
-                        <small>Untuk melihat proyek dan membeli komponen.</small>
-                    </div>
-                </a>
+                    <a class="auth-sso-box auth-social" href="{{ route('google.redirect') }}" style="text-decoration:none;color:inherit">
+                        @if (file_exists(public_path('logo/google.png')))<img src="{{ asset('logo/google.png') }}" alt="Logo Google" width="38" height="38" style="flex:none;object-fit:contain">@else <div class="auth-sso-logo">G</div> @endif
+                        <div>
+                            <strong>Masuk dengan Google</strong>
+                            <small>Email kampus UNSAP</small>
+                        </div>
+                    </a>
+                    <a class="auth-sso-box auth-social" href="{{ route('github.redirect') }}" style="text-decoration:none;color:inherit">
+                        @if (file_exists(public_path('logo/github.png')))<img src="{{ asset('logo/github.png') }}" alt="Logo GitHub" width="38" height="38" style="flex:none;object-fit:contain">@else <div class="auth-sso-logo">GH</div> @endif
+                        <div>
+                            <strong>Masuk dengan GitHub</strong>
+                            <small>Masyarakat umum</small>
+                        </div>
+                    </a>
                 </div>
 
-                <div class="auth-divider"><span>ATAU MASUK DENGAN EMAIL</span></div>
+                <div class="auth-divider"><span>ATAU DENGAN EMAIL</span></div>
                 <form method="POST" action="{{ route('login.store') }}">
                     @csrf
 
                     <div class="auth-field">
-                        <label for="email">Email kampus <span>*</span></label>
+                        <label for="email">Email <span>*</span></label>
                         <div class="auth-input-group">
                             <span class="auth-input-ico" aria-hidden="true">
                                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -877,32 +859,20 @@
 
                     <label class="auth-remember">
                         <input type="checkbox" name="remember" id="remember" value="1" @checked(old('remember'))>
-                        <span>Ingat saya di perangkat ini</span>
+                        <span>Ingat saya</span>
                     </label>
 
                     <button class="auth-submit-btn" type="submit">
-                        <span>Masuk ke Akun</span>
+                        <span>Masuk</span>
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </button>
                 </form>
 
                 <p class="auth-register-line">
-                    Belum memiliki akun? <a href="{{ route('register') }}">Daftar akun baru</a>
+                    Belum punya akun? <a href="{{ route('register') }}">Daftar akun baru</a>
                 </p>
-
-                <div class="auth-security-note">
-                    <div class="auth-security-ico" aria-hidden="true">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    </div>
-                    <div>
-                        <strong>Akses aman untuk komunitas kampus</strong>
-                        <small>Jangan bagikan kata sandi Anda kepada siapa pun.</small>
-                    </div>
-                </div>
             </section>
         </div>
-
-        <p class="auth-bottom-copy">© {{ date('Y') }} IoT Project Hub — Sawangun Digital · Platform Kolaborasi Riset Kampus</p>
     </div>
 </section>
 
