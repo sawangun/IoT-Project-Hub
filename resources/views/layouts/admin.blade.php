@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="{{ asset('css/sawangun-admin.css') }}?v=5">
     @include('partials.admin.responsive-ui')
     <link rel="stylesheet" href="{{ asset('css/sawangun-design-system.css') }}?v=3">
-    <link rel="stylesheet" href="{{ asset('css/sawangun-theme.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/sawangun-theme.css') }}?v=2">
 </head>
 <body class="admin-body">
     <div class="admin-shell">
