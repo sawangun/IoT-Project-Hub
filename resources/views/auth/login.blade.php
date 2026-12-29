@@ -718,6 +718,260 @@
             padding: 22px 18px;
         }
     }
+
+    /* Mobile Auth Layout (Clean Card + IoT Hub Brand, Hide Blue Showcase) */
+    .auth-mobile-brand,
+    .auth-mobile-tabs,
+    .auth-mobile-quick-wrap,
+    .auth-mobile-sec-foot {
+        display: none;
+    }
+
+    @media (max-width: 900px) {
+        .auth-shell {
+            padding: 14px 14px 28px !important;
+            min-height: 100dvh;
+            align-items: flex-start !important;
+            background: #f4f8ff !important;
+        }
+
+        .auth-wrapper {
+            max-width: 420px !important;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .auth-topbar {
+            margin-bottom: 18px !important;
+        }
+
+        .auth-back-btn {
+            padding: 8px 14px !important;
+            font-size: 13px !important;
+            border-radius: 12px !important;
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+        }
+
+        .auth-mobile-brand {
+            display: flex !important;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .auth-mobile-brand-row {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .auth-mobile-brand-row img {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            object-fit: contain;
+            display: block;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.16);
+        }
+
+        .auth-mobile-brand-row strong {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+            line-height: 1.15;
+        }
+
+        .auth-mobile-brand p {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 500;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        /* Hide blue showcase panel on mobile */
+        .auth-showcase {
+            display: none !important;
+        }
+
+        .auth-card {
+            display: block !important;
+            grid-template-columns: 1fr !important;
+            border-radius: 20px !important;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08) !important;
+            border: 1px solid #e2e8f0 !important;
+            overflow: hidden;
+            background: #ffffff !important;
+        }
+
+        .auth-form-panel {
+            padding: 18px 16px 20px !important;
+        }
+
+        .auth-form-panel > h2,
+        .auth-form-panel > .auth-subtitle,
+        .auth-desktop-sso {
+            display: none !important;
+        }
+
+        .auth-mobile-tabs {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            padding: 4px;
+            background: #f1f5f9;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+
+        .auth-mtab {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 12px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #64748b;
+            text-decoration: none;
+            transition: all 0.18s ease;
+        }
+
+        .auth-mtab.is-active {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+        }
+
+        .auth-mobile-quick-wrap {
+            display: block !important;
+            margin-bottom: 14px;
+        }
+
+        .auth-mobile-quick-label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 9px;
+        }
+
+        .auth-mobile-quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .auth-mquick-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 6px;
+            border-radius: 11px;
+            border: 1px solid #dbe4f0;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: border-color 0.16s ease, background 0.16s ease;
+        }
+
+        .auth-mquick-btn:hover {
+            border-color: #2563eb;
+            background: #f8fafc;
+        }
+
+        .auth-mquick-u {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .auth-mquick-btn img {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .auth-divider {
+            margin: 14px 0 !important;
+        }
+
+        .auth-divider span {
+            font-size: 11.5px !important;
+            text-transform: none !important;
+            letter-spacing: 0 !important;
+            color: #94a3b8 !important;
+            font-weight: 600 !important;
+        }
+
+        .auth-field {
+            margin-bottom: 13px !important;
+        }
+
+        .auth-field label {
+            font-size: 12.5px !important;
+            margin-bottom: 5px !important;
+        }
+
+        .auth-input-group input {
+            height: 44px !important;
+            font-size: 13.5px !important;
+            border-radius: 11px !important;
+            background: #f8fafc !important;
+        }
+
+        .auth-forgot {
+            font-size: 12px !important;
+        }
+
+        .auth-remember {
+            margin: 6px 0 14px !important;
+            font-size: 12.5px !important;
+        }
+
+        .auth-submit-btn {
+            height: 44px !important;
+            font-size: 14px !important;
+            border-radius: 12px !important;
+        }
+
+        .auth-register-line {
+            margin-top: 14px !important;
+            font-size: 12.5px !important;
+        }
+
+        .auth-mobile-sec-foot {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #f1f5f9;
+            font-size: 11px;
+            font-weight: 600;
+            color: #94a3b8;
+        }
+    }
 </style>
 
 <section class="auth-shell">
@@ -728,6 +982,15 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
                 <span>Kembali ke Beranda</span>
             </a>
+        </div>
+
+        {{-- MOBILE BRAND HEADER --}}
+        <div class="auth-mobile-brand">
+            <div class="auth-mobile-brand-row">
+                <img src="{{ asset('logo/logo-iot-hub-loker.svg') }}" alt="Logo IoT Hub" width="36" height="36">
+                <strong>IoT Hub</strong>
+            </div>
+            <p>Platform IoT Universitas Sebelas April</p>
         </div>
 
         {{-- MAIN AUTH CARD --}}
@@ -803,6 +1066,32 @@
                     </div>
                 @endif
 
+                {{-- MOBILE SEGMENTED TABS --}}
+                <div class="auth-mobile-tabs" role="tablist" aria-label="Pilih Masuk atau Daftar">
+                    <a href="{{ route('login') }}" class="auth-mtab is-active" aria-current="page">Masuk</a>
+                    <a href="{{ route('register') }}" class="auth-mtab">Daftar</a>
+                </div>
+
+                {{-- MOBILE QUICK LOGIN ROW --}}
+                <div class="auth-mobile-quick-wrap">
+                    <span class="auth-mobile-quick-label">Masuk cepat dengan:</span>
+                    <div class="auth-mobile-quick-grid">
+                        <a class="auth-mquick-btn auth-social" href="{{ route('sso.redirect') }}">
+                            <span class="auth-mquick-u">U</span>
+                            <span>SSO UNSAP</span>
+                        </a>
+                        <a class="auth-mquick-btn auth-social" href="{{ route('google.redirect') }}">
+                            @if (file_exists(public_path('logo/google.png')))<img src="{{ asset('logo/google.png') }}" alt="Google" width="18" height="18">@else <span class="auth-mquick-u">G</span> @endif
+                            <span>Google</span>
+                        </a>
+                        <a class="auth-mquick-btn auth-social" href="{{ route('github.redirect') }}">
+                            @if (file_exists(public_path('logo/github.png')))<img src="{{ asset('logo/github.png') }}" alt="GitHub" width="18" height="18">@else <span class="auth-mquick-u">GH</span> @endif
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="auth-desktop-sso">
                 <a class="auth-sso-box auth-social" href="{{ route('sso.redirect') }}" style="text-decoration:none;color:inherit">
                     <span class="auth-sso-logo">U</span>
                     <div>
@@ -826,8 +1115,9 @@
                         </div>
                     </a>
                 </div>
+                </div>
 
-                <div class="auth-divider"><span>ATAU DENGAN EMAIL</span></div>
+                <div class="auth-divider"><span>atau gunakan email</span></div>
                 <form method="POST" action="{{ route('login.store') }}">
                     @csrf
 
@@ -837,7 +1127,7 @@
                             <span class="auth-input-ico" aria-hidden="true">
                                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                             </span>
-                            <input id="email" name="email" type="email" autocomplete="username" placeholder="nama@student.unsap.ac.id" value="{{ old('email') }}" required>
+                            <input id="email" name="email" type="email" autocomplete="username" placeholder="Masukkan email" value="{{ old('email') }}" required>
                         </div>
                     </div>
 
@@ -871,6 +1161,11 @@
                 <p class="auth-register-line">
                     Belum punya akun? <a href="{{ route('register') }}">Daftar akun baru</a>
                 </p>
+
+                <div class="auth-mobile-sec-foot">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span>TLS 1.3 &bull; Smart Locker API: Ready</span>
+                </div>
             </section>
         </div>
     </div>

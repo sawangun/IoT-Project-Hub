@@ -638,7 +638,7 @@
                             <span class="fp-input-ico" aria-hidden="true">
                                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                             </span>
-                            <input id="email" name="email" type="email" autocomplete="email" placeholder="nama@mahasiswa.unsap.ac.id" value="{{ old('email') }}" required maxlength="255">
+                            <input id="email" name="email" type="email" autocomplete="email" placeholder="Masukkan email" value="{{ old('email') }}" required maxlength="255">
                         </div>
                     </div>
 

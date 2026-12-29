@@ -1096,22 +1096,18 @@
                 <input type="hidden" name="category" value="{{ $activeCategory }}">
 
                 {{-- SEARCH BAR --}}
-                <div class="projects-search-box">
-                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
+                <div class="projects-search-box sw-pill-search">
                     <input
                         type="text"
                         name="q"
                         value="{{ $searchQuery }}"
-                        placeholder="Cari judul proyek, topik riset, mikrokontroler (misal: ESP32, Smart Farming, MQTT, Banjir)..."
+                        placeholder="Cari judul proyek, topik riset, mikrokontroler..."
                         class="projects-search-input"
                     >
                     @if($searchQuery !== '')
                         <a href="{{ url()->current() }}" class="search-clear-btn" title="Hapus pencarian">✕</a>
                     @endif
-                    <button type="submit" class="projects-search-submit">Cari Project</button>
+                    <button type="submit" class="projects-search-submit sw-pill-search-btn" aria-label="Cari Project"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
                 </div>
 
                 {{-- CATEGORY PILLS BAR --}}

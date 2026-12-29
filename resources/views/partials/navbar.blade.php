@@ -86,10 +86,9 @@
                     Asisten AI
                 </a>
                 <a href="{{ Route::has('about') ? route('about') : url('/tentang-kami') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">Tentang Kami</a>
-                <form action="{{ request()->routeIs('catalog.*') ? route('catalog.index') : route('projects.index') }}" method="GET" class="gh-search-box gh-mobile-search" role="search">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <form action="{{ request()->routeIs('catalog.*') ? route('catalog.index') : route('projects.index') }}" method="GET" class="gh-search-box gh-mobile-search sw-pill-search" role="search">
                     <input type="search" id="navSearchInputMobile" name="q" placeholder="Cari proyek, kit, atau komponen..." value="{{ request('q') }}" aria-label="Cari proyek, kit, atau komponen">
-                    <button type="submit" aria-label="Cari">Cari</button>
+                    <button type="submit" class="sw-pill-search-btn" aria-label="Cari"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
                 </form>
             </nav>
 

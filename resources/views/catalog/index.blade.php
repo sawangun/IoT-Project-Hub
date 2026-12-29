@@ -1526,7 +1526,42 @@
     );
 @endphp
 
+@php
+    $activeCatalogFilters = 0;
+    if ($activeTab !== 'all') $activeCatalogFilters++;
+    if ($activeCategory !== '') $activeCatalogFilters++;
+    if ($activeStock !== '') $activeCatalogFilters++;
+    if ($activePriceRange !== '') $activeCatalogFilters++;
+    if ($activeSort !== 'popular') $activeCatalogFilters++;
+@endphp
+
 <div class="catalog-page-wrapper">
+    {{-- SUB-NAVBAR FILTER ALA OLSHOP (HILANG SAAT SCROLL TURUN, MUNCUL SAAT SCROLL NAIK) --}}
+    <div class="sw-filter-subnav" data-sw-filter-subnav>
+        <div class="sw-subnav-inner">
+            <button type="button" class="sw-subnav-filter-btn" data-ef-toggle="efCatalogLayout" aria-expanded="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/>
+                </svg>
+                <span data-ef-toggle-label>Filter</span>
+                @if($activeCatalogFilters > 0)
+                    <span class="ef-badge-count">{{ $activeCatalogFilters }}</span>
+                @endif
+            </button>
+            <div class="sw-subnav-pills">
+                <a href="{{ request()->fullUrlWithQuery(['category' => '', 'type' => 'all', 'page' => 1]) }}"
+                   class="sw-subnav-pill {{ ($activeCategory === '' && $activeTab === 'all') ? 'is-active' : '' }}">Semua</a>
+                <a href="{{ request()->fullUrlWithQuery(['type' => 'kit', 'category' => '', 'page' => 1]) }}"
+                   class="sw-subnav-pill {{ ($activeTab === 'kit' && $activeCategory === '') ? 'is-active' : '' }}">Bundle Kit</a>
+                <a href="{{ request()->fullUrlWithQuery(['type' => 'component', 'category' => '', 'page' => 1]) }}"
+                   class="sw-subnav-pill {{ ($activeTab === 'component' && $activeCategory === '') ? 'is-active' : '' }}">Komponen</a>
+                @if($activeCatalogFilters > 0 || $searchQuery !== '')
+                    <a href="{{ url()->current() }}" class="sw-subnav-reset">Reset</a>
+                @endif
+            </div>
+        </div>
+    </div>
+
     {{-- 1. HERO HEADER SECTION --}}
     <section class="catalog-hero">
         <div class="container">
@@ -1584,23 +1619,19 @@
                 <input type="hidden" name="price_range" value="{{ $activePriceRange }}">
                 <input type="hidden" name="sort" value="{{ $activeSort }}">
 
-                {{-- SEARCH BAR BESAR DENGAN TOMBOL CARI DI PINGGIR --}}
-                <div class="catalog-search-box">
-                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
+                {-- SEARCH BAR PILL DENGAN TOMBOL IKON BULAT --}
+                <div class="catalog-search-box sw-pill-search">
                     <input
                         type="text"
                         name="q"
                         value="{{ $searchQuery }}"
-                        placeholder="Cari nama komponen, SKU, atau modul (misal: ESP32-S3, DHT22, Relay, Kit Smart Home)..."
+                        placeholder="Cari nama komponen, SKU, atau modul..."
                         class="catalog-search-input"
                     >
                     @if($searchQuery !== '')
                         <a href="{{ request()->fullUrlWithQuery(['q' => '', 'page' => 1]) }}" class="search-clear-btn" title="Hapus pencarian">✕</a>
                     @endif
-                    <button type="submit" class="catalog-search-submit">Cari</button>
+                    <button type="submit" class="catalog-search-submit sw-pill-search-btn" aria-label="Cari"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
                 </div>
 
                 {{-- CATEGORY PILLS TEPAT DI BAWAH SEARCH BAR --}}
@@ -1695,48 +1726,11 @@
         </div>
     </section>
 
-    @php
-        $activeCatalogFilters = 0;
-        if ($activeTab !== 'all') $activeCatalogFilters++;
-        if ($activeCategory !== '') $activeCatalogFilters++;
-        if ($activeStock !== '') $activeCatalogFilters++;
-        if ($activePriceRange !== '') $activeCatalogFilters++;
-    @endphp
-    {{-- 3. SIDEBAR FILTER ALA ERAFONE + FEATURED KIT BANNER + GRID KATALOG --}}
+    {{-- 3. SIDEBAR FILTER FULL + FEATURED KIT BANNER + GRID KATALOG --}}
     <section class="catalog-main-content">
         <div class="container">
             <form action="{{ url()->current() }}" method="GET" id="catalogFilterForm">
                 <input type="hidden" name="q" value="{{ $searchQuery }}">
-
-                {{-- TOOLBAR ATAS ALA ERAFONE: TOGGLE SIDEBAR + COUNTER + URUTKAN --}}
-                <div class="ef-toolbar-bar">
-                    <div class="ef-toolbar-left">
-                        <button type="button" class="ef-filter-toggle-btn" data-ef-toggle="efCatalogLayout" aria-expanded="true">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                                <line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/>
-                            </svg>
-                            <span data-ef-toggle-label>Sembunyikan Filter</span>
-                            @if($activeCatalogFilters > 0)
-                                <span class="ef-badge-count">{{ $activeCatalogFilters }}</span>
-                            @endif
-                        </button>
-                        <div class="results-counter-text">
-                            Menampilkan <strong>{{ $paginatedItems->count() }}</strong> dari <strong>{{ $filteredCount }}</strong> kit &amp; komponen IoT
-                        </div>
-                    </div>
-                    <div class="ef-toolbar-right">
-                        <div class="sort-control-inline">
-                            <label for="sortSelect">Urutkan:</label>
-                            <select name="sort" id="sortSelect" class="sort-dropdown-inline" data-inline-select="true" onchange="document.getElementById('catalogFilterForm').submit()">
-                                <option value="popular" {{ $activeSort === 'popular' ? 'selected' : '' }}>Paling Sering Dibeli</option>
-                                <option value="newest" {{ $activeSort === 'newest' ? 'selected' : '' }}>Terbaru Ditambahkan</option>
-                                <option value="price_asc" {{ $activeSort === 'price_asc' ? 'selected' : '' }}>Harga Terendah</option>
-                                <option value="price_desc" {{ $activeSort === 'price_desc' ? 'selected' : '' }}>Harga Tertinggi</option>
-                                <option value="stock_desc" {{ $activeSort === 'stock_desc' ? 'selected' : '' }}>Stok Terbanyak</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
 
                 <div class="ef-layout" id="efCatalogLayout" data-ef-layout>
                     <div class="ef-backdrop" aria-hidden="true"></div>
@@ -1755,6 +1749,46 @@
                                     <a href="{{ url()->current() }}" class="ef-reset-link">Reset</a>
                                 @endif
                                 <button type="button" class="ef-sidebar-close" data-ef-close aria-label="Tutup panel filter" title="Tutup filter">&times;</button>
+                            </div>
+                        </div>
+
+                        {{-- GROUP 0: URUTKAN --}}
+                        <div class="ef-group is-open">
+                            <button type="button" class="ef-group-trigger" aria-expanded="true">
+                                <span>Urutkan</span>
+                                <svg class="ef-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="ef-group-body">
+                                <label class="ef-option {{ $activeSort === 'popular' ? 'is-active' : '' }}">
+                                    <span class="ef-option-left">
+                                        <input type="radio" name="sort" value="popular" {{ $activeSort === 'popular' ? 'checked' : '' }} onchange="this.form.submit()">
+                                        <span>Paling Sering Dibeli</span>
+                                    </span>
+                                </label>
+                                <label class="ef-option {{ $activeSort === 'newest' ? 'is-active' : '' }}">
+                                    <span class="ef-option-left">
+                                        <input type="radio" name="sort" value="newest" {{ $activeSort === 'newest' ? 'checked' : '' }} onchange="this.form.submit()">
+                                        <span>Terbaru Ditambahkan</span>
+                                    </span>
+                                </label>
+                                <label class="ef-option {{ $activeSort === 'price_asc' ? 'is-active' : '' }}">
+                                    <span class="ef-option-left">
+                                        <input type="radio" name="sort" value="price_asc" {{ $activeSort === 'price_asc' ? 'checked' : '' }} onchange="this.form.submit()">
+                                        <span>Harga Terendah</span>
+                                    </span>
+                                </label>
+                                <label class="ef-option {{ $activeSort === 'price_desc' ? 'is-active' : '' }}">
+                                    <span class="ef-option-left">
+                                        <input type="radio" name="sort" value="price_desc" {{ $activeSort === 'price_desc' ? 'checked' : '' }} onchange="this.form.submit()">
+                                        <span>Harga Tertinggi</span>
+                                    </span>
+                                </label>
+                                <label class="ef-option {{ $activeSort === 'stock_desc' ? 'is-active' : '' }}">
+                                    <span class="ef-option-left">
+                                        <input type="radio" name="sort" value="stock_desc" {{ $activeSort === 'stock_desc' ? 'checked' : '' }} onchange="this.form.submit()">
+                                        <span>Stok Terbanyak</span>
+                                    </span>
+                                </label>
                             </div>
                         </div>
 

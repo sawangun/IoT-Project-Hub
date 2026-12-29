@@ -707,6 +707,247 @@
             grid-template-columns: 1fr;
         }
     }
+
+    /* Mobile Register Layout (Clean Card + IoT Hub Brand, Hide Blue Showcase) */
+    .reg-mobile-brand,
+    .reg-mobile-tabs,
+    .reg-mobile-quick-wrap {
+        display: none;
+    }
+
+    @media (max-width: 900px) {
+        .reg-shell {
+            padding: 14px 14px 28px !important;
+            background: #f4f8ff !important;
+        }
+
+        .reg-wrapper {
+            max-width: 420px !important;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .reg-topbar {
+            margin-bottom: 18px !important;
+        }
+
+        .reg-top-badges,
+        .reg-showcase,
+        .reg-bottom-footer,
+        .reg-eyebrow,
+        .reg-form-panel > h1,
+        .reg-form-panel > .reg-subtitle,
+        .reg-campus-box,
+        .reg-social-divider,
+        .reg-social-grid {
+            display: none !important;
+        }
+
+        .reg-back-btn {
+            padding: 8px 14px !important;
+            font-size: 13px !important;
+            border-radius: 12px !important;
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+        }
+
+        .reg-mobile-brand {
+            display: flex !important;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .reg-mobile-brand-row {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .reg-mobile-brand-row img {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            object-fit: contain;
+            display: block;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.16);
+        }
+
+        .reg-mobile-brand-row strong {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+            line-height: 1.15;
+        }
+
+        .reg-mobile-brand p {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 500;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        .reg-card {
+            display: block !important;
+            grid-template-columns: 1fr !important;
+            border-radius: 20px !important;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08) !important;
+            border: 1px solid #e2e8f0 !important;
+            overflow: hidden;
+            background: #ffffff !important;
+        }
+
+        .reg-form-panel {
+            padding: 18px 16px 20px !important;
+        }
+
+        .reg-mobile-tabs {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            padding: 4px;
+            background: #f1f5f9;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+
+        .reg-mtab {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 12px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #64748b;
+            text-decoration: none;
+            transition: all 0.18s ease;
+        }
+
+        .reg-mtab.is-active {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+        }
+
+        .reg-mobile-quick-wrap {
+            display: block !important;
+            margin-bottom: 14px;
+        }
+
+        .reg-mobile-quick-label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 9px;
+        }
+
+        .reg-mobile-quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .reg-mquick-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 6px;
+            border-radius: 11px;
+            border: 1px solid #dbe4f0;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .reg-mquick-u {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .reg-mquick-btn img {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .reg-divider {
+            margin: 14px 0 !important;
+        }
+
+        .reg-divider span {
+            font-size: 11.5px !important;
+            text-transform: none !important;
+            letter-spacing: 0 !important;
+            color: #94a3b8 !important;
+            font-weight: 600 !important;
+        }
+
+        .reg-grid {
+            gap: 12px !important;
+        }
+
+        .reg-field label {
+            font-size: 12.5px !important;
+            margin-bottom: 5px !important;
+        }
+
+        .reg-input-wrap input {
+            height: 44px !important;
+            font-size: 13.5px !important;
+            border-radius: 11px !important;
+            background: #f8fafc !important;
+        }
+
+        .reg-hint {
+            font-size: 11.5px !important;
+        }
+
+        .reg-terms {
+            font-size: 12px !important;
+            margin: 12px 0 14px !important;
+        }
+
+        .reg-submit-btn {
+            height: 44px !important;
+            font-size: 14px !important;
+            border-radius: 12px !important;
+        }
+
+        .reg-login-line {
+            margin-top: 14px !important;
+            font-size: 12.5px !important;
+        }
+
+        .reg-card-foot {
+            margin-top: 14px !important;
+            padding-top: 12px !important;
+            font-size: 10.5px !important;
+            justify-content: center !important;
+            gap: 10px !important;
+        }
+    }
 </style>
 
 <section class="reg-shell">
@@ -727,6 +968,15 @@
                     FTI UNSAP · Node Online (v2.8.4)
                 </span>
             </div>
+        </div>
+
+        {{-- MOBILE BRAND HEADER --}}
+        <div class="reg-mobile-brand">
+            <div class="reg-mobile-brand-row">
+                <img src="{{ asset('logo/logo-iot-hub-loker.svg') }}" alt="Logo IoT Hub" width="36" height="36">
+                <strong>IoT Hub</strong>
+            </div>
+            <p>Platform IoT Universitas Sebelas April</p>
         </div>
 
         {{-- MAIN REGISTER CARD --}}
@@ -791,6 +1041,31 @@
 
             {{-- RIGHT PANEL: REGISTRATION FORM --}}
             <div class="reg-form-panel">
+                {{-- MOBILE SEGMENTED TABS --}}
+                <div class="reg-mobile-tabs" role="tablist" aria-label="Pilih Masuk atau Daftar">
+                    <a href="{{ route('login') }}" class="reg-mtab">Masuk</a>
+                    <a href="{{ route('register') }}" class="reg-mtab is-active" aria-current="page">Daftar</a>
+                </div>
+
+                {{-- MOBILE QUICK REGISTER ROW --}}
+                <div class="reg-mobile-quick-wrap">
+                    <span class="reg-mobile-quick-label">Daftar cepat dengan:</span>
+                    <div class="reg-mobile-quick-grid">
+                        <a class="reg-mquick-btn" href="{{ route('sso.redirect') }}">
+                            <span class="reg-mquick-u">U</span>
+                            <span>SSO UNSAP</span>
+                        </a>
+                        <a class="reg-mquick-btn" href="{{ route('google.redirect') }}">
+                            @if (file_exists(public_path('logo/google.png')))<img src="{{ asset('logo/google.png') }}" alt="Google" width="18" height="18">@else <span class="reg-mquick-u">G</span> @endif
+                            <span>Google</span>
+                        </a>
+                        <a class="reg-mquick-btn" href="{{ route('github.redirect') }}">
+                            @if (file_exists(public_path('logo/github.png')))<img src="{{ asset('logo/github.png') }}" alt="GitHub" width="18" height="18">@else <span class="reg-mquick-u">GH</span> @endif
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+                </div>
+
                 <span class="reg-eyebrow"><i></i> PENDAFTARAN PENGGUNA UMUM</span>
                 <h1>Buat Akun Pengguna Umum</h1>
                 <p class="reg-subtitle">Akun umum bisa melihat proyek, memakai Asisten AI, dan membeli komponen. Peminjaman Smart Locker khusus civitas UNSAP.</p>
@@ -834,7 +1109,7 @@
                                 <span class="reg-input-ico" aria-hidden="true">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                                 </span>
-                                <input id="email" name="email" type="email" value="{{ old('email') }}" placeholder="nama@email.com" required autocomplete="email">
+                                <input id="email" name="email" type="email" value="{{ old('email') }}" placeholder="Masukkan email" required autocomplete="email">
                             </div>
                             @error('email')<small class="reg-error">{{ $message }}</small>@enderror
                         </div>

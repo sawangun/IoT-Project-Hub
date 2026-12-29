@@ -1055,17 +1055,13 @@
 
                     <div class="ab-hero-actions">
                         <a class="ab-btn ab-btn-primary" href="{{ auth()->check() ? route('projects.index') : route('register') }}">
-                            <span>{{ auth()->check() ? 'Jelajahi Ekosistem' : 'Daftar & Mulai Gratis' }}</span>
+                            <span>{{ auth()->check() ? 'Jelajahi Ekosistem' : 'Mulai Gratis' }}</span>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                         </a>
-                        <a class="ab-btn ab-btn-outline" href="#lokasi-kampus">Peta &amp; Alamat Kampus</a>
+                        <a class="ab-btn ab-btn-outline" href="#lokasi-kampus">Alamat Kampus</a>
                         <a class="ab-btn ab-btn-outline" href="#team">Tim Pengembang</a>
                     </div>
-                    @guest
-                        <p style="margin:16px 0 0;font-size:13px;line-height:1.6;opacity:.85;">
-                            ✨ Setelah masuk, Anda juga bisa memakai <strong>Asisten AI</strong> untuk merancang rangkaian dan mengecek komponen. <a href="{{ route('login') }}" style="font-weight:700;text-decoration:underline;color:inherit;">Masuk sekarang</a>
-                        </p>
-                    @endguest
+
                 </div>
 
                 <div class="ab-status-card">

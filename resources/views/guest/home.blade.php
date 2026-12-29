@@ -270,7 +270,7 @@
                     </ul>
 
                     <div class="gh-ai-actions">
-                        <a href="{{ route('login') }}" class="gh-btn-primary gh-btn-lg">Masuk untuk Memakai Asisten AI</a>
+                        <a href="{{ route('login') }}" class="gh-btn-primary gh-btn-lg">Gunakan Asisten AI</a>
                     </div>
                     <p class="gh-ai-note">Jawaban AI berupa saran awal. Periksa kembali sebelum merangkai atau membeli komponen.</p>
                 </div>
@@ -406,7 +406,7 @@
                                 @endif
 
                                 <a href="{{ auth()->check() ? (Route::has('projects.show') ? route('projects.show', $project->id) : url('/projects')) : route('login') }}" class="gh-btn-primary gh-btn-block">
-                                    {{ auth()->check() ? 'Pinjam Kit Proyek' : 'Masuk untuk Lihat Detail' }}
+                                    {{ auth()->check() ? 'Pinjam Kit Proyek' : 'Lihat Detail' }}
                                 </a>
                             </div>
                         </article>

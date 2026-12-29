@@ -242,24 +242,25 @@
     }
 }
 
-/* Navbar mobile search inline */
+/* Navbar mobile search: strictly hidden on desktop, visible only inside opened mobile nav */
 .gh-mobile-search {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    gap: 6px !important;
+    display: none !important;
 }
 
-.gh-mobile-search input {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-}
+@media (max-width: 1024px) {
+    .gh-navbar.gh-nav-open .gh-mobile-search {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 6px !important;
+        width: 100% !important;
+    }
 
-.gh-mobile-search button[type="submit"] {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    white-space: nowrap !important;
+    .gh-navbar.gh-nav-open .gh-mobile-search input {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+    }
 }
 
 /* Admin filter search + button inline on mobile too */
@@ -675,5 +676,806 @@
 
     .ef-sidebar.is-drawer-open {
         transform: translateX(0);
+    }
+}
+
+/* ==========================================================================
+   7. PILL FILTER SEARCH BAR (ICON-ONLY CIRCULAR BLUE BUTTON)
+   ========================================================================== */
+.sw-pill-search,
+.catalog-search-box.sw-pill-search,
+.projects-search-box.sw-pill-search,
+.bp-unit-search-inline.sw-pill-search,
+.sp-search-inline.sw-pill-search,
+.hp-search-inline.sw-pill-search {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100%;
+    padding: 5px 5px 5px 18px !important;
+    border-radius: 9999px !important;
+    background: #FFFFFF !important;
+    border: 1.5px solid #DCE5F2 !important;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06) !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sw-pill-search:focus-within {
+    border-color: #2563EB !important;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.14) !important;
+}
+
+.sw-pill-search .search-icon {
+    display: none !important;
+}
+
+.sw-pill-search input[type="text"],
+.sw-pill-search input[type="search"],
+.sw-pill-search .catalog-search-input,
+.sw-pill-search .projects-search-input {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 4px !important;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 14px !important;
+    color: #0F172A !important;
+}
+
+.sw-pill-search input::placeholder {
+    color: #94A3B8 !important;
+}
+
+.sw-pill-search .search-clear-btn {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748B;
+    background: #F1F5F9;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.sw-pill-search .sw-pill-search-btn,
+.sw-pill-search button[type="submit"].sw-pill-search-btn,
+.sw-pill-search button[type="button"].sw-pill-search-btn {
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: none !important;
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+    color: #FFFFFF !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28) !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.sw-pill-search .sw-pill-search-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.36) !important;
+}
+
+.sw-pill-search .sw-pill-search-btn svg {
+    width: 17px;
+    height: 17px;
+    stroke: #FFFFFF;
+}
+
+.bp-search-bar-wrap {
+    margin-bottom: 16px;
+    max-width: 520px;
+}
+
+/* ==========================================================================
+   8. OLSHOP-STYLE STICKY FILTER SUB-NAVBAR (HIDE ON SCROLL DOWN, SHOW ON UP)
+   ========================================================================== */
+.sw-filter-subnav {
+    position: sticky;
+    top: var(--gh-nav-height, 64px);
+    z-index: 84;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid #E2E8F0;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    transform: translateY(0);
+    opacity: 1;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    will-change: transform, opacity;
+}
+
+.sw-filter-subnav.is-hidden {
+    transform: translateY(-105%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sw-subnav-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.sw-subnav-inner::-webkit-scrollbar {
+    display: none;
+}
+
+.sw-subnav-filter-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1.5px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #0F172A;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.16s ease;
+}
+
+.sw-subnav-filter-btn:hover,
+.sw-subnav-filter-btn.is-active {
+    border-color: #2563EB;
+    color: #1D4ED8;
+    background: #EFF6FF;
+}
+
+.sw-subnav-filter-btn .ef-badge-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #2563EB;
+    color: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 800;
+}
+
+.sw-subnav-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.sw-subnav-pill {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    color: #475569;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.sw-subnav-pill:hover {
+    border-color: #BFDBFE;
+    color: #1D4ED8;
+    background: #EFF6FF;
+}
+
+.sw-subnav-pill.is-active {
+    background: #1D4ED8;
+    border-color: #1D4ED8;
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.sw-subnav-reset {
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: none;
+    background: #FEE2E2;
+    color: #DC2626;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   9. COMPREHENSIVE MOBILE SIZING & 2-COLUMN CATALOG GRIDS (ALL PAGES)
+   ========================================================================== */
+@media (max-width: 768px) {
+    /* Global compact spacing & typography on mobile */
+    .gh-navbar {
+        min-height: 56px !important;
+    }
+
+    .gh-nav-inner {
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+    }
+
+    .gh-brand-icon {
+        width: 30px !important;
+        height: 30px !important;
+    }
+
+    .gh-brand-text strong {
+        font-size: 15px !important;
+    }
+
+    .gh-brand-text small {
+        font-size: 9px !important;
+    }
+
+    .sw-subnav-inner {
+        padding: 7px 12px;
+        gap: 7px;
+    }
+
+    .sw-subnav-filter-btn {
+        padding: 6px 11px;
+        font-size: 12px;
+    }
+
+    .sw-subnav-pill {
+        padding: 5px 10px;
+        font-size: 11.5px;
+    }
+
+    /* Compact pill search on mobile */
+    .sw-pill-search,
+    .catalog-search-box.sw-pill-search,
+    .projects-search-box.sw-pill-search,
+    .bp-unit-search-inline.sw-pill-search,
+    .sp-search-inline.sw-pill-search,
+    .hp-search-inline.sw-pill-search {
+        padding: 4px 4px 4px 14px !important;
+    }
+
+    .sw-pill-search input[type="text"],
+    .sw-pill-search input[type="search"],
+    .sw-pill-search .catalog-search-input,
+    .sw-pill-search .projects-search-input {
+        height: 34px !important;
+        min-height: 34px !important;
+        font-size: 13px !important;
+    }
+
+    .sw-pill-search .sw-pill-search-btn,
+    .sw-pill-search button[type="submit"].sw-pill-search-btn,
+    .sw-pill-search button[type="button"].sw-pill-search-btn {
+        flex: 0 0 34px !important;
+        width: 34px !important;
+        min-width: 34px !important;
+        height: 34px !important;
+        min-height: 34px !important;
+    }
+
+    .sw-pill-search .sw-pill-search-btn svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    /* Container & Section rhythm across all pages */
+    .gh-container,
+    .container,
+    .ab-container,
+    .bp-wrapper,
+    .hp-wrapper,
+    .sp-wrapper,
+    .up-wrapper,
+    .np-wrapper,
+    .ud-wrapper {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .gh-section,
+    .catalog-hero,
+    .catalog-main-content,
+    .projects-hero,
+    .projects-main-content,
+    .ab-hero,
+    .ab-section,
+    .locker-steps-section {
+        padding-top: 20px !important;
+        padding-bottom: 22px !important;
+    }
+
+    /* Hero titles & section headings proportional to mobile */
+    .gh-hero h1,
+    .catalog-hero-title,
+    .projects-hero-title,
+    .ab-hero h1,
+    .bp-hero-card h1,
+    .ud-hero h1 {
+        font-size: 22px !important;
+        line-height: 1.24 !important;
+        letter-spacing: -0.02em !important;
+    }
+
+    .gh-section h2,
+    .ab-section h2,
+    .bp-panel-head h2,
+    .locker-steps-section h2 {
+        font-size: 18px !important;
+        line-height: 1.28 !important;
+    }
+
+    .gh-hero p,
+    .catalog-hero-subtitle,
+    .projects-hero-subtitle,
+    .ab-hero p,
+    .bp-hero-card p {
+        font-size: 13px !important;
+        line-height: 1.5 !important;
+    }
+
+    .hero-pill-badge,
+    .gh-eyebrow,
+    .bp-kicker,
+    .ab-kicker {
+        font-size: 10.5px !important;
+        padding: 4px 9px !important;
+    }
+
+    /* Fix 4 Trust Feature Cards on Catalog (prevent word-breaking like "Kompa-tibilitas") */
+    .catalog-features-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        margin-top: 14px !important;
+    }
+
+    .feature-mini-card {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+        padding: 12px !important;
+        border-radius: 14px !important;
+    }
+
+    .feature-mini-icon {
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 10px !important;
+    }
+
+    .feature-mini-icon svg {
+        width: 16px !important;
+        height: 16px !important;
+    }
+
+    .feature-mini-card h4 {
+        font-size: 12.5px !important;
+        line-height: 1.3 !important;
+        margin: 0 0 3px !important;
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
+    }
+
+    .feature-mini-card p {
+        font-size: 11px !important;
+        line-height: 1.42 !important;
+        margin: 0 !important;
+        word-break: normal !important;
+    }
+
+    /* Compact category pills on mobile */
+    .category-pills-wrapper {
+        gap: 6px !important;
+        margin-top: 10px !important;
+    }
+
+    .cat-pill {
+        padding: 6px 10px !important;
+        font-size: 11.5px !important;
+    }
+
+    /* ============================================================
+       2-COLUMN PRODUCT GRID ON MOBILE: KATALOG PEMBELIAN (CATALOG)
+       ============================================================ */
+    .catalog-cards-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .catalog-item-card {
+        border-radius: 14px !important;
+        overflow: hidden !important;
+    }
+
+    .item-media-wrap {
+        height: 120px !important;
+        min-height: 120px !important;
+    }
+
+    .item-badges-overlay {
+        top: 6px !important;
+        left: 6px !important;
+        right: 6px !important;
+        gap: 4px !important;
+    }
+
+    .badge-type-pill,
+    .badge-category-pill {
+        font-size: 9.5px !important;
+        padding: 3px 6px !important;
+        border-radius: 6px !important;
+    }
+
+    .item-card-body {
+        padding: 9px 9px 6px !important;
+        gap: 4px !important;
+    }
+
+    .item-meta-top {
+        gap: 4px !important;
+        margin-bottom: 2px !important;
+    }
+
+    .item-sku,
+    .item-locker-tag {
+        font-size: 9.5px !important;
+        padding: 2px 5px !important;
+    }
+
+    .item-title {
+        font-size: 12.5px !important;
+        line-height: 1.3 !important;
+        display: -webkit-box !important;
+        -webkit-line-clamp: 2 !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+        margin: 0 !important;
+    }
+
+    .item-desc {
+        display: none !important;
+    }
+
+    .item-rating-stock-row {
+        font-size: 10px !important;
+        gap: 4px !important;
+        flex-wrap: wrap !important;
+        margin-top: 2px !important;
+    }
+
+    .item-rating-stock-row svg {
+        width: 11px !important;
+        height: 11px !important;
+    }
+
+    .item-card-footer {
+        padding: 6px 9px 9px !important;
+        gap: 7px !important;
+    }
+
+    .item-price-box-grey {
+        padding: 6px 8px !important;
+        border-radius: 9px !important;
+    }
+
+    .item-price-box-grey .price-lbl {
+        font-size: 9.5px !important;
+    }
+
+    .item-price-box-grey .price-amt {
+        font-size: 12.5px !important;
+    }
+
+    .item-action-row {
+        gap: 5px !important;
+    }
+
+    .btn-item-buy,
+    .btn-item-disabled {
+        padding: 7px 6px !important;
+        font-size: 11px !important;
+        min-height: 32px !important;
+        border-radius: 9px !important;
+    }
+
+    .btn-item-cart-icon {
+        width: 32px !important;
+        min-width: 32px !important;
+        height: 32px !important;
+        border-radius: 9px !important;
+        padding: 0 !important;
+    }
+
+    .btn-item-cart-icon svg {
+        width: 15px !important;
+        height: 15px !important;
+    }
+
+    /* Featured Kit Banner compact on mobile */
+    .featured-kit-banner {
+        padding: 14px !important;
+        border-radius: 16px !important;
+        gap: 12px !important;
+    }
+
+    .featured-kit-banner h3 {
+        font-size: 16px !important;
+    }
+
+    .featured-kit-banner p {
+        font-size: 12px !important;
+    }
+
+    /* ============================================================
+       2-COLUMN PRODUCT GRID ON MOBILE: KATALOG PEMINJAMAN (BORROW)
+       ============================================================ */
+    .bp-hero-card {
+        padding: 16px 14px !important;
+        border-radius: 16px !important;
+        gap: 12px !important;
+    }
+
+    .bp-panel {
+        padding: 14px 12px !important;
+        border-radius: 16px !important;
+    }
+
+    .bp-units-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .bp-unit-card {
+        padding: 11px 10px !important;
+        border-radius: 14px !important;
+        gap: 8px !important;
+    }
+
+    .bp-unit-top {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 7px !important;
+    }
+
+    .bp-unit-icon-box {
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 10px !important;
+    }
+
+    .bp-unit-icon-box svg {
+        width: 17px !important;
+        height: 17px !important;
+    }
+
+    .bp-unit-meta-top {
+        gap: 4px !important;
+        flex-wrap: wrap !important;
+    }
+
+    .bp-serial-chip,
+    .bp-level-chip {
+        font-size: 9.5px !important;
+        padding: 2px 6px !important;
+    }
+
+    .bp-unit-copy h3 {
+        font-size: 12.5px !important;
+        line-height: 1.3 !important;
+        display: -webkit-box !important;
+        -webkit-line-clamp: 2 !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+    }
+
+    .bp-unit-footer {
+        padding-top: 8px !important;
+        gap: 7px !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .bp-condition-badge {
+        font-size: 10px !important;
+    }
+
+    .bp-unit-footer .bp-btn {
+        padding: 7px 8px !important;
+        font-size: 11px !important;
+        min-height: 32px !important;
+        border-radius: 9px !important;
+        gap: 4px !important;
+    }
+
+    .bp-unit-footer .bp-btn svg {
+        width: 13px !important;
+        height: 13px !important;
+    }
+
+    /* Borrow stats 2-column compact on mobile */
+    .bp-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .bp-stat-card {
+        padding: 12px !important;
+        border-radius: 14px !important;
+        gap: 9px !important;
+    }
+
+    .bp-stat-icon {
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 10px !important;
+    }
+
+    .bp-stat-info strong {
+        font-size: 18px !important;
+    }
+
+    .bp-stat-info small {
+        font-size: 11px !important;
+    }
+
+    /* ============================================================
+       COMPACT MOBILE CARDS: BERANDA, DASHBOARD, PROYEK, ABOUT, DLL
+       ============================================================ */
+    .gh-projects-grid,
+    .projects-cards-grid,
+    .sp-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .gh-project-card,
+    .project-card-v2,
+    .sp-card {
+        border-radius: 14px !important;
+    }
+
+    .gh-proj-thumb {
+        height: 112px !important;
+    }
+
+    .gh-proj-body {
+        padding: 10px !important;
+    }
+
+    .gh-proj-body h3 {
+        font-size: 12.5px !important;
+        line-height: 1.3 !important;
+        margin-bottom: 4px !important;
+    }
+
+    .gh-proj-body p {
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+        display: -webkit-box !important;
+        -webkit-line-clamp: 2 !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+        margin-bottom: 8px !important;
+    }
+
+    .gh-proj-body .gh-btn-block {
+        padding: 7px 8px !important;
+        font-size: 11px !important;
+        border-radius: 9px !important;
+    }
+
+    .gh-locker-chip,
+    .gh-cat-tag {
+        font-size: 9.5px !important;
+        padding: 3px 6px !important;
+    }
+
+    /* Compact buttons, cards & panels across About, Dashboard, History, Cart, Profile */
+    .gh-btn-lg,
+    .ab-btn,
+    .bp-btn,
+    .ud-btn {
+        padding: 9px 14px !important;
+        font-size: 12.5px !important;
+        border-radius: 10px !important;
+    }
+
+    .ab-metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .ab-metric-box,
+    .ab-status-card,
+    .ab-card,
+    .hp-card,
+    .up-card,
+    .ud-card {
+        padding: 13px !important;
+        border-radius: 14px !important;
+    }
+
+    .ab-metric-box strong {
+        font-size: 20px !important;
+    }
+
+    .ab-metric-box p,
+    .ab-status-card p {
+        font-size: 11.5px !important;
+    }
+
+    /* Sidebar drawer compact on mobile */
+    .ef-sidebar-head {
+        padding: 12px 14px !important;
+    }
+
+    .ef-sidebar-title {
+        font-size: 14.5px !important;
+    }
+
+    .ef-group-trigger {
+        padding: 11px 14px !important;
+        font-size: 13px !important;
+    }
+
+    .ef-group-body {
+        padding: 2px 14px 11px !important;
+    }
+
+    .ef-option {
+        padding: 6px 8px !important;
+        font-size: 12.5px !important;
+    }
+}
+
+/* Extra-small phones (<= 360px): slightly tighter gaps so 2-col never overflows */
+@media (max-width: 360px) {
+    .catalog-cards-grid,
+    .bp-units-grid,
+    .gh-projects-grid,
+    .projects-cards-grid,
+    .catalog-features-grid {
+        gap: 8px !important;
+    }
+
+    .item-media-wrap {
+        height: 102px !important;
+        min-height: 102px !important;
     }
 }

@@ -182,11 +182,10 @@
                 var collapsed = layout.classList.contains('is-collapsed');
                 toggles.forEach(function (btn) {
                     var lbl = btn.querySelector('[data-ef-toggle-label]');
-                    if (lbl && !mobileQuery.matches) {
-                        lbl.textContent = collapsed ? 'Tampilkan Filter' : 'Sembunyikan Filter';
-                    } else if (lbl) {
+                    if (lbl) {
                         lbl.textContent = 'Filter';
                     }
+                    btn.classList.toggle('is-active', mobileQuery.matches ? sidebar.classList.contains('is-drawer-open') : !collapsed);
                     btn.setAttribute('aria-expanded', mobileQuery.matches ? String(sidebar.classList.contains('is-drawer-open')) : String(!collapsed));
                 });
             }
@@ -236,12 +235,64 @@
         });
     }
 
+    /* 7. Olshop-Style Sticky Filter Sub-Navbar (Hide on Scroll Down, Show on Scroll Up) */
+    function initOlshopFilterSubnav() {
+        var subnavs = document.querySelectorAll('[data-sw-filter-subnav]');
+        var navbar = document.querySelector('.gh-navbar');
+
+        function syncNavHeight() {
+            var h = navbar ? Math.round(navbar.getBoundingClientRect().height) : 64;
+            if (h > 0) {
+                document.documentElement.style.setProperty('--gh-nav-height', h + 'px');
+            }
+        }
+        syncNavHeight();
+        window.addEventListener('resize', syncNavHeight, { passive: true });
+
+        if (!subnavs.length) return;
+
+        var lastY = window.scrollY || window.pageYOffset || 0;
+        var ticking = false;
+        var threshold = 6;
+
+        function onScroll() {
+            var y = window.scrollY || window.pageYOffset || 0;
+            var drawerOpen = !!document.querySelector('.ef-sidebar.is-drawer-open');
+
+            if (drawerOpen || y <= 72) {
+                subnavs.forEach(function (el) { el.classList.remove('is-hidden'); });
+                lastY = y;
+                ticking = false;
+                return;
+            }
+
+            var diff = y - lastY;
+            if (Math.abs(diff) >= threshold) {
+                if (diff > 0) {
+                    subnavs.forEach(function (el) { el.classList.add('is-hidden'); });
+                } else {
+                    subnavs.forEach(function (el) { el.classList.remove('is-hidden'); });
+                }
+                lastY = y;
+            }
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                window.requestAnimationFrame(onScroll);
+                ticking = true;
+            }
+        }, { passive: true });
+    }
+
     function init() {
         initStickyHeader();
         initFormLoading();
         initScrollTop();
         initPhone62Inputs();
         initErafoneFilterSidebars();
+        initOlshopFilterSubnav();
     }
 
     if (document.readyState === 'loading') {

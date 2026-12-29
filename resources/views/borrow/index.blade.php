@@ -736,6 +736,28 @@
     }
 </style>
 
+@if($showAvailableUnits && $availableUnits->isNotEmpty())
+{{-- SUB-NAVBAR FILTER ALA OLSHOP (HILANG SAAT SCROLL TURUN, MUNCUL SAAT SCROLL NAIK) --}}
+<div class="sw-filter-subnav" data-sw-filter-subnav>
+    <div class="sw-subnav-inner">
+        <button type="button" class="sw-subnav-filter-btn" data-ef-toggle="efBorrowLayout" aria-expanded="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/>
+            </svg>
+            <span data-ef-toggle-label>Filter</span>
+            <span class="ef-badge-count" id="bpActiveFilterBadge" hidden>0</span>
+        </button>
+        <div class="sw-subnav-pills">
+            <button type="button" class="sw-subnav-pill is-active" data-bp-quick-level="all">Semua</button>
+            <button type="button" class="sw-subnav-pill" data-bp-quick-level="pemula">Pemula</button>
+            <button type="button" class="sw-subnav-pill" data-bp-quick-level="menengah">Menengah</button>
+            <button type="button" class="sw-subnav-pill" data-bp-quick-level="mahir">Mahir</button>
+            <button type="button" class="sw-subnav-reset" id="bpSubnavResetBtn" hidden>Reset</button>
+        </div>
+    </div>
+</div>
+@endif
+
 <div class="bp-wrapper">
     {{-- HERO SECTION --}}
     <section class="bp-hero-card">
@@ -817,25 +839,11 @@
                     $bpConditions = $availableUnits->pluck('condition')->filter()->map(fn($c) => strtolower(trim($c)))->unique()->values();
                 @endphp
 
-                {{-- TOOLBAR ATAS ALA ERAFONE: TOGGLE SIDEBAR + COUNTER + SEARCH INLINE --}}
-                <div class="ef-toolbar-bar">
-                    <div class="ef-toolbar-left">
-                        <button type="button" class="ef-filter-toggle-btn" data-ef-toggle="efBorrowLayout" aria-expanded="true">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                                <line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/>
-                            </svg>
-                            <span data-ef-toggle-label>Sembunyikan Filter</span>
-                        </button>
-                        <div class="results-counter-text" id="bpVisibleCount">
-                            Menampilkan <strong>{{ $availableUnits->count() }}</strong> dari <strong>{{ $availableUnits->count() }}</strong> kit tersedia
-                        </div>
-                    </div>
-                    <div class="ef-toolbar-right" style="flex:1;max-width:420px;">
-                        <div class="bp-unit-search-inline">
-                            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                            <input type="text" id="bpUnitSearchInput" placeholder="Cari nama kit atau kode DEMO...">
-                            <button type="button" id="bpUnitSearchBtn" class="bp-unit-search-btn">Cari</button>
-                        </div>
+                {-- SEARCH BAR PILL DENGAN TOMBOL IKON BULAT --}
+                <div class="bp-search-bar-wrap">
+                    <div class="bp-unit-search-inline sw-pill-search">
+                        <input type="text" id="bpUnitSearchInput" placeholder="Cari nama kit atau kode seri...">
+                        <button type="button" id="bpUnitSearchBtn" class="bp-unit-search-btn sw-pill-search-btn" aria-label="Cari kit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
                     </div>
                 </div>
 
@@ -854,6 +862,39 @@
                             <div class="ef-sidebar-head-actions">
                                 <button type="button" class="ef-reset-link" id="bpFilterResetBtn">Reset</button>
                                 <button type="button" class="ef-sidebar-close" data-ef-close aria-label="Tutup panel filter" title="Tutup filter">&times;</button>
+                            </div>
+                        </div>
+
+                        <div class="ef-group is-open">
+                            <button type="button" class="ef-group-trigger" aria-expanded="true">
+                                <span>Urutkan</span>
+                                <svg class="ef-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="ef-group-body">
+                                <label class="ef-option is-active">
+                                    <span class="ef-option-left">
+                                        <input type="radio" name="bp_sort" value="default" checked>
+                                        <span>Rekomendasi</span>
+                                    </span>
+                                </label>
+                                <label class="ef-option">
+                                    <span class="ef-option-left">
+                                        <input type="radio" name="bp_sort" value="title_asc">
+                                        <span>Nama Kit (A–Z)</span>
+                                    </span>
+                                </label>
+                                <label class="ef-option">
+                                    <span class="ef-option-left">
+                                        <input type="radio" name="bp_sort" value="level_asc">
+                                        <span>Level: Pemula &rarr; Mahir</span>
+                                    </span>
+                                </label>
+                                <label class="ef-option">
+                                    <span class="ef-option-left">
+                                        <input type="radio" name="bp_sort" value="level_desc">
+                                        <span>Level: Mahir &rarr; Pemula</span>
+                                    </span>
+                                </label>
                             </div>
                         </div>
 
@@ -933,6 +974,8 @@
                         <article class="bp-unit-card"
                                  data-level="{{ $diffSlug }}"
                                  data-condition="{{ $condSlugCard }}"
+                                 data-title="{{ strtolower($unit->title) }}"
+                                 data-order="{{ $loop->index }}"
                                  data-search="{{ strtolower($unit->title . ' ' . $unit->serial_code . ' ' . $diffSlug . ' ' . $condSlugCard) }}">
                             <div class="bp-unit-top">
                                 <div class="bp-unit-icon-box">
@@ -1148,16 +1191,22 @@
 document.addEventListener('DOMContentLoaded', function () {
     const levelRadios = document.querySelectorAll('input[name="bp_level"]');
     const condRadios = document.querySelectorAll('input[name="bp_condition"]');
+    const sortRadios = document.querySelectorAll('input[name="bp_sort"]');
+    const quickLevelBtns = document.querySelectorAll('[data-bp-quick-level]');
     const searchInput = document.getElementById('bpUnitSearchInput');
     const searchBtn = document.getElementById('bpUnitSearchBtn');
     const resetBtn = document.getElementById('bpFilterResetBtn');
-    const unitCards = document.querySelectorAll('#bpUnitsGrid .bp-unit-card');
-    const countEl = document.getElementById('bpVisibleCount');
+    const subnavResetBtn = document.getElementById('bpSubnavResetBtn');
+    const activeBadge = document.getElementById('bpActiveFilterBadge');
+    const grid = document.getElementById('bpUnitsGrid');
+    const unitCards = Array.from(document.querySelectorAll('#bpUnitsGrid .bp-unit-card'));
     const emptyEl = document.getElementById('bpFilterEmpty');
 
-    if (unitCards.length > 0) {
+    if (unitCards.length > 0 && grid) {
         let activeLevel = 'all';
         let activeCond = 'all';
+        let activeSort = 'default';
+        const levelWeight = { pemula: 1, menengah: 2, mahir: 3 };
 
         function syncOptionStates(radios) {
             radios.forEach(r => {
@@ -1166,9 +1215,32 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }
 
+        function syncQuickPills() {
+            quickLevelBtns.forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.bpQuickLevel === activeLevel);
+            });
+        }
+
+        function sortCards() {
+            const sorted = unitCards.slice().sort((a, b) => {
+                if (activeSort === 'title_asc') {
+                    return (a.dataset.title || '').localeCompare(b.dataset.title || '');
+                }
+                if (activeSort === 'level_asc') {
+                    return (levelWeight[a.dataset.level] || 9) - (levelWeight[b.dataset.level] || 9);
+                }
+                if (activeSort === 'level_desc') {
+                    return (levelWeight[b.dataset.level] || 0) - (levelWeight[a.dataset.level] || 0);
+                }
+                return Number(a.dataset.order || 0) - Number(b.dataset.order || 0);
+            });
+            sorted.forEach(card => grid.appendChild(card));
+        }
+
         function applyUnitFilter() {
             const keyword = searchInput ? searchInput.value.trim().toLowerCase() : '';
             let shown = 0;
+            sortCards();
             unitCards.forEach(card => {
                 const level = card.dataset.level || '';
                 const cond = card.dataset.condition || '';
@@ -1180,18 +1252,53 @@ document.addEventListener('DOMContentLoaded', function () {
                 card.style.display = visible ? 'flex' : 'none';
                 if (visible) shown++;
             });
-            if (countEl) {
-                countEl.innerHTML = 'Menampilkan <strong>' + shown + '</strong> dari <strong>' + unitCards.length + '</strong> kit tersedia';
+
+            let activeCount = 0;
+            if (activeLevel !== 'all') activeCount++;
+            if (activeCond !== 'all') activeCount++;
+            if (activeSort !== 'default') activeCount++;
+            if (activeBadge) {
+                activeBadge.textContent = String(activeCount);
+                activeBadge.hidden = activeCount === 0;
+            }
+            if (subnavResetBtn) {
+                subnavResetBtn.hidden = activeCount === 0 && !keyword;
             }
             if (emptyEl) {
                 emptyEl.style.display = shown === 0 ? 'block' : 'none';
             }
         }
 
+        function resetAllFilters() {
+            activeLevel = 'all';
+            activeCond = 'all';
+            activeSort = 'default';
+            if (searchInput) searchInput.value = '';
+            levelRadios.forEach(r => { r.checked = (r.value === 'all'); });
+            condRadios.forEach(r => { r.checked = (r.value === 'all'); });
+            sortRadios.forEach(r => { r.checked = (r.value === 'default'); });
+            syncOptionStates(levelRadios);
+            syncOptionStates(condRadios);
+            syncOptionStates(sortRadios);
+            syncQuickPills();
+            applyUnitFilter();
+        }
+
         levelRadios.forEach(radio => {
             radio.addEventListener('change', () => {
                 activeLevel = radio.value;
                 syncOptionStates(levelRadios);
+                syncQuickPills();
+                applyUnitFilter();
+            });
+        });
+
+        quickLevelBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeLevel = btn.dataset.bpQuickLevel || 'all';
+                levelRadios.forEach(r => { r.checked = (r.value === activeLevel); });
+                syncOptionStates(levelRadios);
+                syncQuickPills();
                 applyUnitFilter();
             });
         });
@@ -1200,6 +1307,14 @@ document.addEventListener('DOMContentLoaded', function () {
             radio.addEventListener('change', () => {
                 activeCond = radio.value;
                 syncOptionStates(condRadios);
+                applyUnitFilter();
+            });
+        });
+
+        sortRadios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                activeSort = radio.value;
+                syncOptionStates(sortRadios);
                 applyUnitFilter();
             });
         });
@@ -1213,21 +1328,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             });
         }
-        if (searchBtn) {
-            searchBtn.addEventListener('click', applyUnitFilter);
-        }
-        if (resetBtn) {
-            resetBtn.addEventListener('click', () => {
-                activeLevel = 'all';
-                activeCond = 'all';
-                if (searchInput) searchInput.value = '';
-                levelRadios.forEach(r => { r.checked = (r.value === 'all'); });
-                condRadios.forEach(r => { r.checked = (r.value === 'all'); });
-                syncOptionStates(levelRadios);
-                syncOptionStates(condRadios);
-                applyUnitFilter();
-            });
-        }
+        if (searchBtn) searchBtn.addEventListener('click', applyUnitFilter);
+        if (resetBtn) resetBtn.addEventListener('click', resetAllFilters);
+        if (subnavResetBtn) subnavResetBtn.addEventListener('click', resetAllFilters);
     }
 });
 </script>
