@@ -839,7 +839,7 @@
                     $bpConditions = $availableUnits->pluck('condition')->filter()->map(fn($c) => strtolower(trim($c)))->unique()->values();
                 @endphp
 
-                {-- SEARCH BAR PILL DENGAN TOMBOL IKON BULAT --}
+                {{-- SEARCH BAR PILL DENGAN TOMBOL IKON BULAT --}}
                 <div class="bp-search-bar-wrap">
                     <div class="bp-unit-search-inline sw-pill-search">
                         <input type="text" id="bpUnitSearchInput" placeholder="Cari nama kit atau kode seri...">

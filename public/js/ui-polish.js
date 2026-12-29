@@ -175,6 +175,7 @@
             function setMobileDrawer(open) {
                 sidebar.classList.toggle('is-drawer-open', open);
                 if (backdrop) backdrop.classList.toggle('is-open', open);
+                document.body.classList.toggle('ef-drawer-active', open);
                 document.body.style.overflow = open ? 'hidden' : '';
             }
 

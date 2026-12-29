@@ -1619,7 +1619,7 @@
                 <input type="hidden" name="price_range" value="{{ $activePriceRange }}">
                 <input type="hidden" name="sort" value="{{ $activeSort }}">
 
-                {-- SEARCH BAR PILL DENGAN TOMBOL IKON BULAT --}
+                {{-- SEARCH BAR PILL DENGAN TOMBOL IKON BULAT --}}
                 <div class="catalog-search-box sw-pill-search">
                     <input
                         type="text"
