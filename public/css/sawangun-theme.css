@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sawangun IoT Hub — Unified Theme System (Light & Dark Mode),
+   Sawangun IoT Hub — Unified Light Visual Theme,
    Inline Search+Button, +62 Phone Input, 2-Col Home Stats,
    and Erafone-Style Collapsible Filter Sidebar
    ========================================================================== */
@@ -52,69 +52,6 @@
     height: 38px !important;
     overflow: hidden;
     border-radius: 10px;
-}
-
-/* ==========================================================================
-   2. THEME TOGGLE BUTTON (LIGHT / DARK)
-   ========================================================================== */
-.sw-theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-    border: 1px solid #E2E8F0;
-    background: #FFFFFF;
-    color: #334155;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
-    padding: 0;
-}
-
-.sw-theme-toggle:hover {
-    background: #EFF6FF;
-    border-color: #BFDBFE;
-    color: #2563EB;
-    transform: translateY(-1px);
-}
-
-.sw-theme-toggle .sw-ico-sun {
-    display: none;
-}
-
-.sw-theme-toggle .sw-ico-moon {
-    display: block;
-}
-
-html[data-theme="dark"] .sw-theme-toggle {
-    background: #1E293B;
-    border-color: #334155;
-    color: #FBBF24;
-}
-
-html[data-theme="dark"] .sw-theme-toggle:hover {
-    background: #334155;
-    border-color: #475569;
-    color: #FDE68A;
-}
-
-html[data-theme="dark"] .sw-theme-toggle .sw-ico-sun {
-    display: block;
-}
-
-html[data-theme="dark"] .sw-theme-toggle .sw-ico-moon {
-    display: none;
-}
-
-/* Auth floating theme toggle */
-.sw-auth-theme-float {
-    position: fixed;
-    top: 16px;
-    right: 16px;
-    z-index: 60;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
 }
 
 /* ==========================================================================
