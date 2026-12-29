@@ -842,7 +842,7 @@
                 {{-- SEARCH BAR PILL DENGAN TOMBOL IKON BULAT --}}
                 <div class="bp-search-bar-wrap">
                     <div class="bp-unit-search-inline sw-pill-search">
-                        <input type="text" id="bpUnitSearchInput" placeholder="Cari nama kit atau kode seri...">
+                        <input type="text" id="bpUnitSearchInput" placeholder="Cari nama proyek atau kode seri...">
                         <button type="button" id="bpUnitSearchBtn" class="bp-unit-search-btn sw-pill-search-btn" aria-label="Cari kit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
                     </div>
                 </div>
@@ -852,6 +852,7 @@
 
                     {{-- SIDEBAR FILTER PEMINJAMAN (BISA BUKA-TUTUP ALA ERAFONE) --}}
                     <aside class="ef-sidebar" aria-label="Filter perangkat peminjaman">
+                        <form id="bpFilterForm" class="ef-sidebar-form" autocomplete="off">
                         <div class="ef-sidebar-head">
                             <h3 class="ef-sidebar-title">
                                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -880,7 +881,7 @@
                                 <label class="ef-option">
                                     <span class="ef-option-left">
                                         <input type="radio" name="bp_sort" value="title_asc">
-                                        <span>Nama Kit (A–Z)</span>
+                                        <span>Nama Proyek (A–Z)</span>
                                     </span>
                                 </label>
                                 <label class="ef-option">
@@ -962,6 +963,12 @@
                                 @endforeach
                             </div>
                         </div>
+                            <div class="ef-sidebar-foot">
+                                <button type="submit" class="ef-apply-btn" id="bpApplyFiltersBtn">
+                                    Terapkan Filter (<span id="bpFilteredCount">{{ $availableUnits->count() }}</span> Perangkat)
+                                </button>
+                            </div>
+                        </form>
                     </aside>
 
                     <div class="ef-main">
@@ -1013,8 +1020,8 @@
                     @endforeach
                 </div>
                 <div class="bp-empty" id="bpFilterEmpty" style="display:none;margin-top:14px;">
-                    <h3>Tidak ada kit yang cocok dengan filter</h3>
-                    <p>Coba ubah kata kunci pencarian atau tekan tombol Reset pada panel filter.</p>
+                    <h3>Tidak ada proyek atau perangkat yang cocok dengan filter</h3>
+                    <p>Coba ubah kata kunci atau pilihan filter, lalu terapkan kembali.</p>
                 </div>
                     </div>{{-- /.ef-main --}}
                 </div>{{-- /.ef-layout --}}
@@ -1198,6 +1205,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const resetBtn = document.getElementById('bpFilterResetBtn');
     const subnavResetBtn = document.getElementById('bpSubnavResetBtn');
     const activeBadge = document.getElementById('bpActiveFilterBadge');
+    const filterForm = document.getElementById('bpFilterForm');
+    const filteredCountEl = document.getElementById('bpFilteredCount');
     const grid = document.getElementById('bpUnitsGrid');
     const unitCards = Array.from(document.querySelectorAll('#bpUnitsGrid .bp-unit-card'));
     const emptyEl = document.getElementById('bpFilterEmpty');
@@ -1257,6 +1266,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (activeLevel !== 'all') activeCount++;
             if (activeCond !== 'all') activeCount++;
             if (activeSort !== 'default') activeCount++;
+            if (keyword) activeCount++;
             if (activeBadge) {
                 activeBadge.textContent = String(activeCount);
                 activeBadge.hidden = activeCount === 0;
@@ -1264,6 +1274,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (subnavResetBtn) {
                 subnavResetBtn.hidden = activeCount === 0 && !keyword;
             }
+            if (filteredCountEl) filteredCountEl.textContent = String(shown);
             if (emptyEl) {
                 emptyEl.style.display = shown === 0 ? 'block' : 'none';
             }
@@ -1329,6 +1340,16 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }
         if (searchBtn) searchBtn.addEventListener('click', applyUnitFilter);
+        if (filterForm) {
+            filterForm.addEventListener('submit', function (event) {
+                event.preventDefault();
+                applyUnitFilter();
+                if (window.matchMedia && window.matchMedia('(max-width: 992px)').matches) {
+                    const closeButton = filterForm.querySelector('[data-ef-close]');
+                    if (closeButton) closeButton.click();
+                }
+            });
+        }
         if (resetBtn) resetBtn.addEventListener('click', resetAllFilters);
         if (subnavResetBtn) subnavResetBtn.addEventListener('click', resetAllFilters);
     }
