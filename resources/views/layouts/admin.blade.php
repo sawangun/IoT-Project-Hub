@@ -20,8 +20,8 @@
     </script>
     <link rel="stylesheet" href="{{ asset('css/sawangun-admin.css') }}?v=5">
     @include('partials.admin.responsive-ui')
-    <link rel="stylesheet" href="{{ asset('css/sawangun-design-system.css') }}?v=3">
-    <link rel="stylesheet" href="{{ asset('css/sawangun-theme.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('css/sawangun-design-system.css') }}?v=5">
+    <link rel="stylesheet" href="{{ asset('css/sawangun-theme.css') }}?v=5">
 </head>
 <body class="admin-body">
     <div class="admin-shell">

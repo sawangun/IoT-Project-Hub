@@ -30,8 +30,8 @@
     <link rel="stylesheet" href="{{ asset('css/user-responsive.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/sawangun.css') }}?v=5">
     @include('partials.sawangun-responsive-ui')
-    <link rel="stylesheet" href="{{ asset('css/sawangun-design-system.css') }}?v=3">
-    <link rel="stylesheet" href="{{ asset('css/sawangun-theme.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/sawangun-design-system.css') }}?v=5">
+    <link rel="stylesheet" href="{{ asset('css/sawangun-theme.css') }}?v=5">
 </head>
 <body>
     @unless(request()->routeIs('login', 'register'))

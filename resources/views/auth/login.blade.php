@@ -719,7 +719,7 @@
         }
     }
 
-    /* Mobile Auth Layout (Clean Card + IoT Hub Brand, Hide Blue Showcase) */
+    /* Mobile Auth Layout (Compact Native-Scale Card + IoT Hub Brand, Hide Blue Showcase) */
     .auth-mobile-brand,
     .auth-mobile-tabs,
     .auth-mobile-quick-wrap,
@@ -729,29 +729,36 @@
 
     @media (max-width: 900px) {
         .auth-shell {
-            padding: 14px 14px 28px !important;
+            padding: 10px 12px 20px !important;
             min-height: 100dvh;
             align-items: flex-start !important;
             background: #f4f8ff !important;
         }
 
         .auth-wrapper {
-            max-width: 420px !important;
+            max-width: 390px !important;
             width: 100%;
             margin: 0 auto;
         }
 
         .auth-topbar {
-            margin-bottom: 18px !important;
+            margin-bottom: 10px !important;
         }
 
         .auth-back-btn {
-            padding: 8px 14px !important;
-            font-size: 13px !important;
-            border-radius: 12px !important;
+            padding: 5px 10px !important;
+            font-size: 11.5px !important;
+            min-height: 28px !important;
+            border-radius: 9px !important;
             background: #ffffff !important;
             border: 1px solid #e2e8f0 !important;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+            gap: 5px !important;
+        }
+
+        .auth-back-btn svg {
+            width: 13px !important;
+            height: 13px !important;
         }
 
         .auth-mobile-brand {
@@ -759,28 +766,28 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
-            gap: 6px;
-            margin-bottom: 18px;
+            gap: 3px;
+            margin-bottom: 12px;
         }
 
         .auth-mobile-brand-row {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 7px;
         }
 
         .auth-mobile-brand-row img {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
             object-fit: contain;
             display: block;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.16);
+            box-shadow: 0 3px 8px rgba(37, 99, 235, 0.16);
         }
 
         .auth-mobile-brand-row strong {
-            font-size: 22px;
+            font-size: 16.5px;
             font-weight: 800;
             letter-spacing: -0.02em;
             color: #0f172a;
@@ -789,13 +796,12 @@
 
         .auth-mobile-brand p {
             margin: 0;
-            font-size: 13px;
+            font-size: 11px;
             font-weight: 500;
             color: #64748b;
-            line-height: 1.4;
+            line-height: 1.35;
         }
 
-        /* Hide blue showcase panel on mobile */
         .auth-showcase {
             display: none !important;
         }
@@ -803,15 +809,15 @@
         .auth-card {
             display: block !important;
             grid-template-columns: 1fr !important;
-            border-radius: 20px !important;
-            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08) !important;
+            border-radius: 15px !important;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07) !important;
             border: 1px solid #e2e8f0 !important;
             overflow: hidden;
             background: #ffffff !important;
         }
 
         .auth-form-panel {
-            padding: 18px 16px 20px !important;
+            padding: 13px 13px 14px !important;
         }
 
         .auth-form-panel > h2,
@@ -823,49 +829,55 @@
         .auth-mobile-tabs {
             display: grid !important;
             grid-template-columns: 1fr 1fr;
-            gap: 4px;
-            padding: 4px;
+            gap: 3px;
+            padding: 3px;
             background: #f1f5f9;
             border-radius: 999px;
-            margin-bottom: 18px;
+            margin-bottom: 12px;
         }
 
         .auth-mtab {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 9px 12px;
+            padding: 6px 10px;
+            min-height: 30px !important;
             border-radius: 999px;
-            font-size: 13.5px;
+            font-size: 12px;
             font-weight: 700;
             color: #64748b;
             text-decoration: none;
-            transition: all 0.18s ease;
         }
 
         .auth-mtab.is-active {
             background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
             color: #ffffff;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+            box-shadow: 0 3px 8px rgba(37, 99, 235, 0.26);
         }
 
         .auth-mobile-quick-wrap {
             display: block !important;
-            margin-bottom: 14px;
+            margin-bottom: 10px;
         }
 
         .auth-mobile-quick-label {
             display: block;
-            font-size: 12.5px;
+            font-size: 11px;
             font-weight: 700;
-            color: #1e293b;
-            margin-bottom: 9px;
+            color: #334155;
+            margin-bottom: 6px;
         }
 
-        .auth-mobile-quick-grid {
+        .auth-mobile-quick-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .auth-mobile-quick-grid-2 {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 8px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
         }
 
         .auth-mquick-btn {
@@ -873,30 +885,32 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            padding: 9px 6px;
-            border-radius: 11px;
+            width: 100%;
+            min-height: 33px !important;
+            padding: 6px 10px !important;
+            border-radius: 9px;
             border: 1px solid #dbe4f0;
             background: #ffffff;
             color: #0f172a;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
             text-decoration: none;
             white-space: nowrap;
-            transition: border-color 0.16s ease, background 0.16s ease;
         }
 
-        .auth-mquick-btn:hover {
-            border-color: #2563eb;
-            background: #f8fafc;
+        .auth-mquick-sso {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            color: #1e3a8a;
         }
 
         .auth-mquick-u {
-            width: 20px;
-            height: 20px;
-            border-radius: 6px;
+            width: 18px;
+            height: 18px;
+            border-radius: 5px;
             background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
             color: #ffffff;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 800;
             display: inline-flex;
             align-items: center;
@@ -905,18 +919,18 @@
         }
 
         .auth-mquick-btn img {
-            width: 18px;
-            height: 18px;
+            width: 15px;
+            height: 15px;
             object-fit: contain;
             flex-shrink: 0;
         }
 
         .auth-divider {
-            margin: 14px 0 !important;
+            margin: 10px 0 !important;
         }
 
         .auth-divider span {
-            font-size: 11.5px !important;
+            font-size: 10.5px !important;
             text-transform: none !important;
             letter-spacing: 0 !important;
             color: #94a3b8 !important;
@@ -924,50 +938,76 @@
         }
 
         .auth-field {
-            margin-bottom: 13px !important;
+            margin-bottom: 9px !important;
         }
 
         .auth-field label {
-            font-size: 12.5px !important;
-            margin-bottom: 5px !important;
+            font-size: 11.5px !important;
+            margin-bottom: 4px !important;
         }
 
         .auth-input-group input {
-            height: 44px !important;
-            font-size: 13.5px !important;
-            border-radius: 11px !important;
+            height: 36px !important;
+            min-height: 36px !important;
+            font-size: 12px !important;
+            padding: 0 34px 0 32px !important;
+            border-radius: 9px !important;
             background: #f8fafc !important;
         }
 
+        .auth-input-ico {
+            left: 10px !important;
+        }
+
+        .auth-input-ico svg,
+        .auth-eye-btn svg {
+            width: 14px !important;
+            height: 14px !important;
+        }
+
+        .auth-eye-btn {
+            min-height: 28px !important;
+            height: 28px !important;
+            width: 28px !important;
+            right: 6px !important;
+        }
+
         .auth-forgot {
-            font-size: 12px !important;
+            font-size: 11px !important;
         }
 
         .auth-remember {
-            margin: 6px 0 14px !important;
-            font-size: 12.5px !important;
+            margin: 4px 0 10px !important;
+            font-size: 11.5px !important;
         }
 
         .auth-submit-btn {
-            height: 44px !important;
-            font-size: 14px !important;
-            border-radius: 12px !important;
+            height: 36px !important;
+            min-height: 36px !important;
+            padding: 0 14px !important;
+            font-size: 12.5px !important;
+            border-radius: 10px !important;
+        }
+
+        .auth-submit-btn svg {
+            width: 14px !important;
+            height: 14px !important;
         }
 
         .auth-register-line {
-            margin-top: 14px !important;
-            font-size: 12.5px !important;
+            margin-top: 10px !important;
+            font-size: 11.5px !important;
         }
 
         .auth-mobile-sec-foot {
             display: flex !important;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            margin-top: 14px;
-            padding-top: 12px;
+            gap: 5px;
+            margin-top: 10px;
+            padding-top: 9px;
             border-top: 1px solid #f1f5f9;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 600;
             color: #94a3b8;
         }
@@ -1075,19 +1115,21 @@
                 {{-- MOBILE QUICK LOGIN ROW --}}
                 <div class="auth-mobile-quick-wrap">
                     <span class="auth-mobile-quick-label">Masuk cepat dengan:</span>
-                    <div class="auth-mobile-quick-grid">
-                        <a class="auth-mquick-btn auth-social" href="{{ route('sso.redirect') }}">
+                    <div class="auth-mobile-quick-stack">
+                        <a class="auth-mquick-btn auth-mquick-sso auth-social" href="{{ route('sso.redirect') }}">
                             <span class="auth-mquick-u">U</span>
-                            <span>SSO UNSAP</span>
+                            <span>SSO Universitas Sebelas April</span>
                         </a>
-                        <a class="auth-mquick-btn auth-social" href="{{ route('google.redirect') }}">
-                            @if (file_exists(public_path('logo/google.png')))<img src="{{ asset('logo/google.png') }}" alt="Google" width="18" height="18">@else <span class="auth-mquick-u">G</span> @endif
-                            <span>Google</span>
-                        </a>
-                        <a class="auth-mquick-btn auth-social" href="{{ route('github.redirect') }}">
-                            @if (file_exists(public_path('logo/github.png')))<img src="{{ asset('logo/github.png') }}" alt="GitHub" width="18" height="18">@else <span class="auth-mquick-u">GH</span> @endif
-                            <span>GitHub</span>
-                        </a>
+                        <div class="auth-mobile-quick-grid-2">
+                            <a class="auth-mquick-btn auth-social" href="{{ route('google.redirect') }}">
+                                @if (file_exists(public_path('logo/google.png')))<img src="{{ asset('logo/google.png') }}" alt="Google" width="15" height="15">@else <span class="auth-mquick-u">G</span> @endif
+                                <span>Google</span>
+                            </a>
+                            <a class="auth-mquick-btn auth-social" href="{{ route('github.redirect') }}">
+                                @if (file_exists(public_path('logo/github.png')))<img src="{{ asset('logo/github.png') }}" alt="GitHub" width="15" height="15">@else <span class="auth-mquick-u">GH</span> @endif
+                                <span>GitHub</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 

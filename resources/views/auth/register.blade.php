@@ -708,7 +708,7 @@
         }
     }
 
-    /* Mobile Register Layout (Clean Card + IoT Hub Brand, Hide Blue Showcase) */
+    /* Mobile Register Layout (Compact Native-Scale Card + IoT Hub Brand, Hide Blue Showcase) */
     .reg-mobile-brand,
     .reg-mobile-tabs,
     .reg-mobile-quick-wrap {
@@ -717,18 +717,18 @@
 
     @media (max-width: 900px) {
         .reg-shell {
-            padding: 14px 14px 28px !important;
+            padding: 10px 12px 20px !important;
             background: #f4f8ff !important;
         }
 
         .reg-wrapper {
-            max-width: 420px !important;
+            max-width: 390px !important;
             width: 100%;
             margin: 0 auto;
         }
 
         .reg-topbar {
-            margin-bottom: 18px !important;
+            margin-bottom: 10px !important;
         }
 
         .reg-top-badges,
@@ -744,12 +744,19 @@
         }
 
         .reg-back-btn {
-            padding: 8px 14px !important;
-            font-size: 13px !important;
-            border-radius: 12px !important;
+            padding: 5px 10px !important;
+            font-size: 11.5px !important;
+            min-height: 28px !important;
+            border-radius: 9px !important;
             background: #ffffff !important;
             border: 1px solid #e2e8f0 !important;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+            gap: 5px !important;
+        }
+
+        .reg-back-btn svg {
+            width: 13px !important;
+            height: 13px !important;
         }
 
         .reg-mobile-brand {
@@ -757,28 +764,28 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
-            gap: 6px;
-            margin-bottom: 18px;
+            gap: 3px;
+            margin-bottom: 12px;
         }
 
         .reg-mobile-brand-row {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 7px;
         }
 
         .reg-mobile-brand-row img {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
             object-fit: contain;
             display: block;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.16);
+            box-shadow: 0 3px 8px rgba(37, 99, 235, 0.16);
         }
 
         .reg-mobile-brand-row strong {
-            font-size: 22px;
+            font-size: 16.5px;
             font-weight: 800;
             letter-spacing: -0.02em;
             color: #0f172a;
@@ -787,72 +794,78 @@
 
         .reg-mobile-brand p {
             margin: 0;
-            font-size: 13px;
+            font-size: 11px;
             font-weight: 500;
             color: #64748b;
-            line-height: 1.4;
+            line-height: 1.35;
         }
 
         .reg-card {
             display: block !important;
             grid-template-columns: 1fr !important;
-            border-radius: 20px !important;
-            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08) !important;
+            border-radius: 15px !important;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07) !important;
             border: 1px solid #e2e8f0 !important;
             overflow: hidden;
             background: #ffffff !important;
         }
 
         .reg-form-panel {
-            padding: 18px 16px 20px !important;
+            padding: 13px 13px 14px !important;
         }
 
         .reg-mobile-tabs {
             display: grid !important;
             grid-template-columns: 1fr 1fr;
-            gap: 4px;
-            padding: 4px;
+            gap: 3px;
+            padding: 3px;
             background: #f1f5f9;
             border-radius: 999px;
-            margin-bottom: 18px;
+            margin-bottom: 12px;
         }
 
         .reg-mtab {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 9px 12px;
+            padding: 6px 10px;
+            min-height: 30px !important;
             border-radius: 999px;
-            font-size: 13.5px;
+            font-size: 12px;
             font-weight: 700;
             color: #64748b;
             text-decoration: none;
-            transition: all 0.18s ease;
         }
 
         .reg-mtab.is-active {
             background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
             color: #ffffff;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+            box-shadow: 0 3px 8px rgba(37, 99, 235, 0.26);
         }
 
         .reg-mobile-quick-wrap {
             display: block !important;
-            margin-bottom: 14px;
+            margin-bottom: 10px;
         }
 
         .reg-mobile-quick-label {
             display: block;
-            font-size: 12.5px;
+            font-size: 11px;
             font-weight: 700;
-            color: #1e293b;
-            margin-bottom: 9px;
+            color: #334155;
+            margin-bottom: 6px;
         }
 
-        .reg-mobile-quick-grid {
+        .reg-mobile-quick-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .reg-mobile-quick-grid-2 {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 8px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
         }
 
         .reg-mquick-btn {
@@ -860,24 +873,32 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            padding: 9px 6px;
-            border-radius: 11px;
+            width: 100%;
+            min-height: 33px !important;
+            padding: 6px 10px !important;
+            border-radius: 9px;
             border: 1px solid #dbe4f0;
             background: #ffffff;
             color: #0f172a;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
             text-decoration: none;
             white-space: nowrap;
         }
 
+        .reg-mquick-sso {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            color: #1e3a8a;
+        }
+
         .reg-mquick-u {
-            width: 20px;
-            height: 20px;
-            border-radius: 6px;
+            width: 18px;
+            height: 18px;
+            border-radius: 5px;
             background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
             color: #ffffff;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 800;
             display: inline-flex;
             align-items: center;
@@ -886,66 +907,111 @@
         }
 
         .reg-mquick-btn img {
-            width: 18px;
-            height: 18px;
+            width: 15px;
+            height: 15px;
             object-fit: contain;
             flex-shrink: 0;
         }
 
         .reg-divider {
-            margin: 14px 0 !important;
+            margin: 10px 0 !important;
         }
 
         .reg-divider span {
-            font-size: 11.5px !important;
-            text-transform: none !important;
-            letter-spacing: 0 !important;
+            font-size: 10px !important;
+            letter-spacing: 0.02em !important;
             color: #94a3b8 !important;
             font-weight: 600 !important;
         }
 
         .reg-grid {
-            gap: 12px !important;
+            gap: 8px !important;
         }
 
         .reg-field label {
-            font-size: 12.5px !important;
-            margin-bottom: 5px !important;
+            font-size: 11.5px !important;
+            margin-bottom: 4px !important;
         }
 
         .reg-input-wrap input {
-            height: 44px !important;
-            font-size: 13.5px !important;
-            border-radius: 11px !important;
+            height: 36px !important;
+            min-height: 36px !important;
+            font-size: 12px !important;
+            padding: 0 34px 0 32px !important;
+            border-radius: 9px !important;
             background: #f8fafc !important;
         }
 
+        .reg-input-ico {
+            left: 10px !important;
+        }
+
+        .reg-input-ico svg,
+        .reg-eye-btn svg {
+            width: 14px !important;
+            height: 14px !important;
+        }
+
+        .reg-eye-btn {
+            min-height: 28px !important;
+            height: 28px !important;
+            width: 28px !important;
+            right: 6px !important;
+        }
+
+        .sw-phone-group {
+            border-radius: 9px !important;
+            height: 36px !important;
+        }
+
+        .sw-phone-prefix {
+            padding: 0 10px !important;
+            font-size: 12px !important;
+        }
+
+        .sw-phone-group input[type="tel"],
+        .sw-phone-group input {
+            height: 34px !important;
+            min-height: 34px !important;
+            padding: 0 10px !important;
+            font-size: 12px !important;
+        }
+
         .reg-hint {
-            font-size: 11.5px !important;
+            font-size: 10px !important;
+            margin-top: 3px !important;
         }
 
         .reg-terms {
-            font-size: 12px !important;
-            margin: 12px 0 14px !important;
+            font-size: 10.5px !important;
+            line-height: 1.4 !important;
+            margin: 9px 0 11px !important;
         }
 
         .reg-submit-btn {
-            height: 44px !important;
-            font-size: 14px !important;
-            border-radius: 12px !important;
+            height: 36px !important;
+            min-height: 36px !important;
+            padding: 0 14px !important;
+            font-size: 12.5px !important;
+            border-radius: 10px !important;
+        }
+
+        .reg-submit-btn svg {
+            width: 14px !important;
+            height: 14px !important;
         }
 
         .reg-login-line {
-            margin-top: 14px !important;
-            font-size: 12.5px !important;
+            margin-top: 10px !important;
+            font-size: 11.5px !important;
         }
 
         .reg-card-foot {
-            margin-top: 14px !important;
-            padding-top: 12px !important;
-            font-size: 10.5px !important;
+            margin-top: 10px !important;
+            padding-top: 9px !important;
+            font-size: 9.5px !important;
             justify-content: center !important;
-            gap: 10px !important;
+            gap: 8px !important;
         }
     }
 </style>
@@ -1050,19 +1116,21 @@
                 {{-- MOBILE QUICK REGISTER ROW --}}
                 <div class="reg-mobile-quick-wrap">
                     <span class="reg-mobile-quick-label">Daftar cepat dengan:</span>
-                    <div class="reg-mobile-quick-grid">
-                        <a class="reg-mquick-btn" href="{{ route('sso.redirect') }}">
+                    <div class="reg-mobile-quick-stack">
+                        <a class="reg-mquick-btn reg-mquick-sso" href="{{ route('sso.redirect') }}">
                             <span class="reg-mquick-u">U</span>
-                            <span>SSO UNSAP</span>
+                            <span>SSO Universitas Sebelas April</span>
                         </a>
-                        <a class="reg-mquick-btn" href="{{ route('google.redirect') }}">
-                            @if (file_exists(public_path('logo/google.png')))<img src="{{ asset('logo/google.png') }}" alt="Google" width="18" height="18">@else <span class="reg-mquick-u">G</span> @endif
-                            <span>Google</span>
-                        </a>
-                        <a class="reg-mquick-btn" href="{{ route('github.redirect') }}">
-                            @if (file_exists(public_path('logo/github.png')))<img src="{{ asset('logo/github.png') }}" alt="GitHub" width="18" height="18">@else <span class="reg-mquick-u">GH</span> @endif
-                            <span>GitHub</span>
-                        </a>
+                        <div class="reg-mobile-quick-grid-2">
+                            <a class="reg-mquick-btn" href="{{ route('google.redirect') }}">
+                                @if (file_exists(public_path('logo/google.png')))<img src="{{ asset('logo/google.png') }}" alt="Google" width="15" height="15">@else <span class="reg-mquick-u">G</span> @endif
+                                <span>Google</span>
+                            </a>
+                            <a class="reg-mquick-btn" href="{{ route('github.redirect') }}">
+                                @if (file_exists(public_path('logo/github.png')))<img src="{{ asset('logo/github.png') }}" alt="GitHub" width="15" height="15">@else <span class="reg-mquick-u">GH</span> @endif
+                                <span>GitHub</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 

@@ -916,82 +916,170 @@
 }
 
 /* ==========================================================================
-   9. COMPREHENSIVE MOBILE SIZING & 2-COLUMN CATALOG GRIDS (ALL PAGES)
+   9. TRUE COMPACT MOBILE SCALE & 2-COLUMN CATALOG GRIDS (ALL PAGES)
    ========================================================================== */
 @media (max-width: 768px) {
-    /* Global compact spacing & typography on mobile */
-    .gh-navbar {
-        min-height: 56px !important;
+    /* Global root & body downscale so EVERY page feels native-mobile, never giant */
+    html {
+        font-size: 12.5px !important;
     }
 
-    .gh-nav-inner {
-        padding-top: 8px !important;
-        padding-bottom: 8px !important;
+    body {
+        font-size: 12px !important;
+        line-height: 1.45 !important;
+    }
+
+    /* Compact Navbar (48px) */
+    .gh-navbar {
+        min-height: 48px !important;
+    }
+
+    .gh-navbar .gh-nav-inner {
+        min-height: 48px !important;
+        padding-top: 5px !important;
+        padding-bottom: 5px !important;
+        gap: 6px !important;
+    }
+
+    .gh-brand {
+        gap: 7px !important;
     }
 
     .gh-brand-icon {
-        width: 30px !important;
-        height: 30px !important;
+        width: 26px !important;
+        height: 26px !important;
     }
 
     .gh-brand-text strong {
-        font-size: 15px !important;
+        font-size: 13.5px !important;
     }
 
     .gh-brand-text small {
-        font-size: 9px !important;
+        font-size: 8.5px !important;
     }
 
+    .gh-icon-btn,
+    .gh-nav-toggle,
+    .gh-profile-avatar {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        min-height: 32px !important;
+        border-radius: 9px !important;
+    }
+
+    .gh-icon-btn svg,
+    .gh-nav-toggle svg {
+        width: 15px !important;
+        height: 15px !important;
+    }
+
+    .gh-btn-ghost,
+    .gh-btn-primary {
+        padding: 6px 10px !important;
+        font-size: 11.5px !important;
+        min-height: 30px !important;
+        border-radius: 8px !important;
+    }
+
+    /* Compact Olshop Filter Sub-Navbar */
     .sw-subnav-inner {
-        padding: 7px 12px;
-        gap: 7px;
+        padding: 6px 10px !important;
+        gap: 6px !important;
     }
 
     .sw-subnav-filter-btn {
-        padding: 6px 11px;
-        font-size: 12px;
+        padding: 5px 10px !important;
+        min-height: 28px !important;
+        font-size: 11.5px !important;
     }
 
     .sw-subnav-pill {
-        padding: 5px 10px;
-        font-size: 11.5px;
+        padding: 4px 9px !important;
+        min-height: 26px !important;
+        font-size: 11px !important;
     }
 
-    /* Compact pill search on mobile */
+    .sw-subnav-reset {
+        padding: 4px 8px !important;
+        min-height: 26px !important;
+        font-size: 10.5px !important;
+    }
+
+    /* Global Form Controls & Buttons on ALL pages (kill 42-48px & 16px inflation) */
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),
+    select,
+    textarea {
+        font-size: 12px !important;
+        min-height: 34px !important;
+        border-radius: 9px !important;
+    }
+
+    textarea {
+        min-height: 76px !important;
+    }
+
+    :where(.hm-shell,.projects-page-wrapper,.catalog-page-wrapper,.bp-wrapper,.la-wrapper,.chk-shell,.hp-wrapper,.up-wrapper,.auth-shell,.reg-shell,.ab-page,.np-wrapper,.ud-wrapper)
+    :where(button:not(.sw-pill-search-btn):not(.ef-sidebar-close):not(.auth-eye-btn):not(.reg-eye-btn), a.btn, .btn-primary, .btn-secondary, .bp-btn, .la-submit-btn, .chk-pay-submit, .auth-submit-btn, .reg-submit-btn, .ab-btn, .ud-btn) {
+        min-height: 32px !important;
+        padding: 6px 11px !important;
+        font-size: 11.5px !important;
+        border-radius: 9px !important;
+    }
+
+    .sw-phone-group {
+        height: 36px !important;
+        border-radius: 9px !important;
+    }
+
+    .sw-phone-prefix {
+        padding: 0 9px !important;
+        font-size: 12px !important;
+    }
+
+    .sw-phone-group input[type="tel"],
+    .sw-phone-group input {
+        padding: 0 10px !important;
+        font-size: 12px !important;
+        min-height: 34px !important;
+    }
+
+    /* Compact Pill Search Bar on mobile */
     .sw-pill-search,
     .catalog-search-box.sw-pill-search,
     .projects-search-box.sw-pill-search,
     .bp-unit-search-inline.sw-pill-search,
     .sp-search-inline.sw-pill-search,
     .hp-search-inline.sw-pill-search {
-        padding: 4px 4px 4px 14px !important;
+        padding: 3px 3px 3px 12px !important;
+        border-radius: 9999px !important;
     }
 
     .sw-pill-search input[type="text"],
     .sw-pill-search input[type="search"],
     .sw-pill-search .catalog-search-input,
     .sw-pill-search .projects-search-input {
-        height: 34px !important;
-        min-height: 34px !important;
-        font-size: 13px !important;
+        height: 30px !important;
+        min-height: 30px !important;
+        font-size: 12px !important;
     }
 
     .sw-pill-search .sw-pill-search-btn,
     .sw-pill-search button[type="submit"].sw-pill-search-btn,
     .sw-pill-search button[type="button"].sw-pill-search-btn {
-        flex: 0 0 34px !important;
-        width: 34px !important;
-        min-width: 34px !important;
-        height: 34px !important;
-        min-height: 34px !important;
+        flex: 0 0 30px !important;
+        width: 30px !important;
+        min-width: 30px !important;
+        height: 30px !important;
+        min-height: 30px !important;
     }
 
     .sw-pill-search .sw-pill-search-btn svg {
-        width: 15px;
-        height: 15px;
+        width: 13.5px !important;
+        height: 13.5px !important;
     }
 
-    /* Container & Section rhythm across all pages */
+    /* Global Containers & Sections across ALL pages */
     .gh-container,
     .container,
     .ab-container,
@@ -1000,9 +1088,11 @@
     .sp-wrapper,
     .up-wrapper,
     .np-wrapper,
-    .ud-wrapper {
-        padding-left: 12px !important;
-        padding-right: 12px !important;
+    .ud-wrapper,
+    .chk-wrap,
+    .la-wrapper {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
     }
 
     .gh-section,
@@ -1013,152 +1103,142 @@
     .ab-hero,
     .ab-section,
     .locker-steps-section {
-        padding-top: 20px !important;
-        padding-bottom: 22px !important;
+        padding-top: 14px !important;
+        padding-bottom: 16px !important;
     }
 
-    /* Hero titles & section headings proportional to mobile */
-    .gh-hero h1,
-    .catalog-hero-title,
-    .projects-hero-title,
-    .ab-hero h1,
-    .bp-hero-card h1,
-    .ud-hero h1 {
-        font-size: 22px !important;
+    /* Compact Headings & Copy across ALL pages */
+    h1, .gh-hero h1, .catalog-hero-title, .projects-hero-title, .ab-hero h1, .bp-hero-card h1, .ud-hero h1, .chk-hero h1 {
+        font-size: 18.5px !important;
         line-height: 1.24 !important;
         letter-spacing: -0.02em !important;
     }
 
-    .gh-section h2,
-    .ab-section h2,
-    .bp-panel-head h2,
-    .locker-steps-section h2 {
-        font-size: 18px !important;
-        line-height: 1.28 !important;
+    h2, .gh-section h2, .ab-section h2, .bp-panel-head h2, .locker-steps-section h2 {
+        font-size: 15.5px !important;
+        line-height: 1.26 !important;
     }
 
-    .gh-hero p,
-    .catalog-hero-subtitle,
-    .projects-hero-subtitle,
-    .ab-hero p,
-    .bp-hero-card p {
+    h3 {
         font-size: 13px !important;
-        line-height: 1.5 !important;
+        line-height: 1.3 !important;
+    }
+
+    p, .gh-hero p, .catalog-hero-subtitle, .projects-hero-subtitle, .ab-hero p, .bp-hero-card p {
+        font-size: 11.5px !important;
+        line-height: 1.45 !important;
     }
 
     .hero-pill-badge,
     .gh-eyebrow,
     .bp-kicker,
-    .ab-kicker {
-        font-size: 10.5px !important;
-        padding: 4px 9px !important;
+    .ab-kicker,
+    .catalog-breadcrumb,
+    .ab-breadcrumb,
+    .bp-breadcrumb {
+        font-size: 10px !important;
+        padding: 3px 7px !important;
     }
 
-    /* Fix 4 Trust Feature Cards on Catalog (prevent word-breaking like "Kompa-tibilitas") */
+    /* Compact 4 Trust Feature Cards on Catalog (vertical stack, zero word-breaking) */
     .catalog-features-grid {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 10px !important;
-        margin-top: 14px !important;
+        gap: 8px !important;
+        margin-top: 10px !important;
     }
 
     .feature-mini-card {
         flex-direction: column !important;
         align-items: flex-start !important;
-        gap: 8px !important;
-        padding: 12px !important;
-        border-radius: 14px !important;
+        gap: 6px !important;
+        padding: 9px 10px !important;
+        border-radius: 11px !important;
     }
 
     .feature-mini-icon {
-        width: 34px !important;
-        height: 34px !important;
-        border-radius: 10px !important;
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 8px !important;
     }
 
     .feature-mini-icon svg {
-        width: 16px !important;
-        height: 16px !important;
+        width: 14px !important;
+        height: 14px !important;
     }
 
     .feature-mini-card h4 {
-        font-size: 12.5px !important;
-        line-height: 1.3 !important;
-        margin: 0 0 3px !important;
+        font-size: 11.5px !important;
+        line-height: 1.25 !important;
+        margin: 0 0 2px !important;
         word-break: normal !important;
-        overflow-wrap: break-word !important;
     }
 
     .feature-mini-card p {
-        font-size: 11px !important;
-        line-height: 1.42 !important;
+        font-size: 10px !important;
+        line-height: 1.38 !important;
         margin: 0 !important;
         word-break: normal !important;
     }
 
-    /* Compact category pills on mobile */
+    /* Compact Category Pills */
     .category-pills-wrapper {
-        gap: 6px !important;
-        margin-top: 10px !important;
+        gap: 5px !important;
+        margin-top: 8px !important;
     }
 
     .cat-pill {
-        padding: 6px 10px !important;
-        font-size: 11.5px !important;
+        padding: 4px 8px !important;
+        font-size: 10.5px !important;
     }
 
     /* ============================================================
-       2-COLUMN PRODUCT GRID ON MOBILE: KATALOG PEMBELIAN (CATALOG)
+       2-COLUMN COMPACT PRODUCT GRID: KATALOG PEMBELIAN (CATALOG)
        ============================================================ */
     .catalog-cards-grid {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 10px !important;
+        gap: 8px !important;
     }
 
     .catalog-item-card {
-        border-radius: 14px !important;
+        border-radius: 12px !important;
         overflow: hidden !important;
     }
 
     .item-media-wrap {
-        height: 120px !important;
-        min-height: 120px !important;
+        height: 98px !important;
+        min-height: 98px !important;
     }
 
     .item-badges-overlay {
-        top: 6px !important;
-        left: 6px !important;
-        right: 6px !important;
-        gap: 4px !important;
+        top: 5px !important;
+        left: 5px !important;
+        right: 5px !important;
+        gap: 3px !important;
     }
 
     .badge-type-pill,
     .badge-category-pill {
-        font-size: 9.5px !important;
-        padding: 3px 6px !important;
-        border-radius: 6px !important;
+        font-size: 8.5px !important;
+        padding: 2px 5px !important;
+        border-radius: 5px !important;
     }
 
     .item-card-body {
-        padding: 9px 9px 6px !important;
-        gap: 4px !important;
-    }
-
-    .item-meta-top {
-        gap: 4px !important;
-        margin-bottom: 2px !important;
+        padding: 7px 8px 5px !important;
+        gap: 3px !important;
     }
 
     .item-sku,
     .item-locker-tag {
-        font-size: 9.5px !important;
-        padding: 2px 5px !important;
+        font-size: 8.5px !important;
+        padding: 1.5px 4px !important;
     }
 
     .item-title {
-        font-size: 12.5px !important;
-        line-height: 1.3 !important;
+        font-size: 11.5px !important;
+        line-height: 1.28 !important;
         display: -webkit-box !important;
         -webkit-line-clamp: 2 !important;
         -webkit-box-orient: vertical !important;
@@ -1171,132 +1251,118 @@
     }
 
     .item-rating-stock-row {
-        font-size: 10px !important;
-        gap: 4px !important;
+        font-size: 9.5px !important;
+        gap: 3px !important;
         flex-wrap: wrap !important;
-        margin-top: 2px !important;
     }
 
     .item-rating-stock-row svg {
-        width: 11px !important;
-        height: 11px !important;
+        width: 10px !important;
+        height: 10px !important;
     }
 
     .item-card-footer {
-        padding: 6px 9px 9px !important;
-        gap: 7px !important;
+        padding: 5px 8px 8px !important;
+        gap: 5px !important;
     }
 
     .item-price-box-grey {
-        padding: 6px 8px !important;
-        border-radius: 9px !important;
+        padding: 4px 6px !important;
+        border-radius: 7px !important;
     }
 
     .item-price-box-grey .price-lbl {
-        font-size: 9.5px !important;
+        font-size: 8.5px !important;
     }
 
     .item-price-box-grey .price-amt {
-        font-size: 12.5px !important;
+        font-size: 11.5px !important;
     }
 
     .item-action-row {
-        gap: 5px !important;
+        gap: 4px !important;
     }
 
     .btn-item-buy,
     .btn-item-disabled {
-        padding: 7px 6px !important;
-        font-size: 11px !important;
-        min-height: 32px !important;
-        border-radius: 9px !important;
+        padding: 5px 5px !important;
+        font-size: 10.5px !important;
+        min-height: 28px !important;
+        border-radius: 7px !important;
     }
 
     .btn-item-cart-icon {
-        width: 32px !important;
-        min-width: 32px !important;
-        height: 32px !important;
-        border-radius: 9px !important;
+        width: 28px !important;
+        min-width: 28px !important;
+        height: 28px !important;
+        min-height: 28px !important;
+        border-radius: 7px !important;
         padding: 0 !important;
     }
 
     .btn-item-cart-icon svg {
-        width: 15px !important;
-        height: 15px !important;
+        width: 13px !important;
+        height: 13px !important;
     }
 
-    /* Featured Kit Banner compact on mobile */
     .featured-kit-banner {
-        padding: 14px !important;
-        border-radius: 16px !important;
-        gap: 12px !important;
-    }
-
-    .featured-kit-banner h3 {
-        font-size: 16px !important;
-    }
-
-    .featured-kit-banner p {
-        font-size: 12px !important;
+        padding: 11px !important;
+        border-radius: 12px !important;
+        gap: 8px !important;
     }
 
     /* ============================================================
-       2-COLUMN PRODUCT GRID ON MOBILE: KATALOG PEMINJAMAN (BORROW)
+       2-COLUMN COMPACT PRODUCT GRID: KATALOG PEMINJAMAN (BORROW)
        ============================================================ */
     .bp-hero-card {
-        padding: 16px 14px !important;
-        border-radius: 16px !important;
-        gap: 12px !important;
+        padding: 12px 11px !important;
+        border-radius: 13px !important;
+        gap: 8px !important;
     }
 
     .bp-panel {
-        padding: 14px 12px !important;
-        border-radius: 16px !important;
+        padding: 11px 10px !important;
+        border-radius: 13px !important;
     }
 
     .bp-units-grid {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 10px !important;
+        gap: 8px !important;
     }
 
     .bp-unit-card {
-        padding: 11px 10px !important;
-        border-radius: 14px !important;
-        gap: 8px !important;
+        padding: 9px 8px !important;
+        border-radius: 12px !important;
+        gap: 6px !important;
     }
 
     .bp-unit-top {
         flex-direction: column !important;
         align-items: flex-start !important;
-        gap: 7px !important;
+        gap: 5px !important;
     }
 
     .bp-unit-icon-box {
-        width: 34px !important;
-        height: 34px !important;
-        border-radius: 10px !important;
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 8px !important;
     }
 
     .bp-unit-icon-box svg {
-        width: 17px !important;
-        height: 17px !important;
-    }
-
-    .bp-unit-meta-top {
-        gap: 4px !important;
-        flex-wrap: wrap !important;
+        width: 14px !important;
+        height: 14px !important;
     }
 
     .bp-serial-chip,
     .bp-level-chip {
-        font-size: 9.5px !important;
-        padding: 2px 6px !important;
+        font-size: 8.5px !important;
+        padding: 2px 5px !important;
     }
 
     .bp-unit-copy h3 {
-        font-size: 12.5px !important;
-        line-height: 1.3 !important;
+        font-size: 11.5px !important;
+        line-height: 1.28 !important;
         display: -webkit-box !important;
         -webkit-line-clamp: 2 !important;
         -webkit-box-orient: vertical !important;
@@ -1304,121 +1370,118 @@
     }
 
     .bp-unit-footer {
-        padding-top: 8px !important;
-        gap: 7px !important;
+        padding-top: 6px !important;
+        gap: 5px !important;
         flex-direction: column !important;
         align-items: stretch !important;
     }
 
     .bp-condition-badge {
-        font-size: 10px !important;
+        font-size: 9.5px !important;
     }
 
     .bp-unit-footer .bp-btn {
-        padding: 7px 8px !important;
-        font-size: 11px !important;
-        min-height: 32px !important;
-        border-radius: 9px !important;
+        padding: 5px 6px !important;
+        font-size: 10.5px !important;
+        min-height: 28px !important;
+        border-radius: 7px !important;
         gap: 4px !important;
     }
 
-    .bp-unit-footer .bp-btn svg {
-        width: 13px !important;
-        height: 13px !important;
-    }
-
-    /* Borrow stats 2-column compact on mobile */
     .bp-stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 10px !important;
+        gap: 8px !important;
     }
 
     .bp-stat-card {
-        padding: 12px !important;
-        border-radius: 14px !important;
-        gap: 9px !important;
+        padding: 9px 10px !important;
+        border-radius: 11px !important;
+        gap: 7px !important;
     }
 
     .bp-stat-icon {
-        width: 34px !important;
-        height: 34px !important;
-        border-radius: 10px !important;
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 8px !important;
     }
 
     .bp-stat-info strong {
-        font-size: 18px !important;
+        font-size: 15px !important;
     }
 
     .bp-stat-info small {
-        font-size: 11px !important;
+        font-size: 10px !important;
+    }
+
+    .bp-loan-card {
+        padding: 11px !important;
+        gap: 9px !important;
+        border-radius: 12px !important;
+    }
+
+    .bp-loan-badge-icon {
+        width: 32px !important;
+        height: 32px !important;
+        border-radius: 9px !important;
     }
 
     /* ============================================================
-       COMPACT MOBILE CARDS: BERANDA, DASHBOARD, PROYEK, ABOUT, DLL
+       2-COLUMN & COMPACT CARDS: BERANDA, PROYEK, ABOUT, CART, PROFILE, HISTORY, ADMIN
        ============================================================ */
     .gh-projects-grid,
     .projects-cards-grid,
     .sp-grid {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 10px !important;
+        gap: 8px !important;
     }
 
     .gh-project-card,
     .project-card-v2,
     .sp-card {
-        border-radius: 14px !important;
+        border-radius: 12px !important;
     }
 
     .gh-proj-thumb {
-        height: 112px !important;
+        height: 96px !important;
     }
 
     .gh-proj-body {
-        padding: 10px !important;
+        padding: 8px !important;
     }
 
     .gh-proj-body h3 {
-        font-size: 12.5px !important;
-        line-height: 1.3 !important;
-        margin-bottom: 4px !important;
+        font-size: 11.5px !important;
+        line-height: 1.28 !important;
+        margin-bottom: 3px !important;
     }
 
     .gh-proj-body p {
-        font-size: 11px !important;
-        line-height: 1.4 !important;
+        font-size: 10px !important;
+        line-height: 1.38 !important;
         display: -webkit-box !important;
         -webkit-line-clamp: 2 !important;
         -webkit-box-orient: vertical !important;
         overflow: hidden !important;
-        margin-bottom: 8px !important;
+        margin-bottom: 6px !important;
     }
 
     .gh-proj-body .gh-btn-block {
-        padding: 7px 8px !important;
-        font-size: 11px !important;
-        border-radius: 9px !important;
+        padding: 5px 6px !important;
+        font-size: 10.5px !important;
+        min-height: 28px !important;
+        border-radius: 7px !important;
     }
 
     .gh-locker-chip,
     .gh-cat-tag {
-        font-size: 9.5px !important;
-        padding: 3px 6px !important;
-    }
-
-    /* Compact buttons, cards & panels across About, Dashboard, History, Cart, Profile */
-    .gh-btn-lg,
-    .ab-btn,
-    .bp-btn,
-    .ud-btn {
-        padding: 9px 14px !important;
-        font-size: 12.5px !important;
-        border-radius: 10px !important;
+        font-size: 8.5px !important;
+        padding: 2px 5px !important;
     }
 
     .ab-metrics-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 10px !important;
+        gap: 8px !important;
     }
 
     .ab-metric-box,
@@ -1426,56 +1489,75 @@
     .ab-card,
     .hp-card,
     .up-card,
-    .ud-card {
-        padding: 13px !important;
-        border-radius: 14px !important;
+    .up-cover-card,
+    .ud-card,
+    .chk-card,
+    .chk-hero,
+    .panel {
+        padding: 10px 11px !important;
+        border-radius: 12px !important;
     }
 
     .ab-metric-box strong {
-        font-size: 20px !important;
+        font-size: 16.5px !important;
     }
 
-    .ab-metric-box p,
-    .ab-status-card p {
+    .up-side-link {
+        min-height: 34px !important;
+        padding: 6px 10px !important;
         font-size: 11.5px !important;
     }
 
-    /* Sidebar drawer compact on mobile */
+    /* Sidebar Drawer Compact */
+    .ef-sidebar {
+        width: min(270px, 82vw) !important;
+    }
+
     .ef-sidebar-head {
-        padding: 12px 14px !important;
+        padding: 10px 12px !important;
     }
 
     .ef-sidebar-title {
-        font-size: 14.5px !important;
-    }
-
-    .ef-group-trigger {
-        padding: 11px 14px !important;
         font-size: 13px !important;
     }
 
+    .ef-group-trigger {
+        padding: 9px 12px !important;
+        font-size: 12px !important;
+    }
+
     .ef-group-body {
-        padding: 2px 14px 11px !important;
+        padding: 2px 12px 9px !important;
     }
 
     .ef-option {
-        padding: 6px 8px !important;
-        font-size: 12.5px !important;
+        padding: 5px 7px !important;
+        font-size: 11.5px !important;
+    }
+
+    .sw-scroll-top {
+        width: 34px !important;
+        height: 34px !important;
+        right: 12px !important;
+        bottom: 14px !important;
     }
 }
 
-/* Extra-small phones (<= 360px): slightly tighter gaps so 2-col never overflows */
 @media (max-width: 360px) {
+    html {
+        font-size: 11.5px !important;
+    }
+
     .catalog-cards-grid,
     .bp-units-grid,
     .gh-projects-grid,
     .projects-cards-grid,
     .catalog-features-grid {
-        gap: 8px !important;
+        gap: 6px !important;
     }
 
     .item-media-wrap {
-        height: 102px !important;
-        min-height: 102px !important;
+        height: 86px !important;
+        min-height: 86px !important;
     }
 }
