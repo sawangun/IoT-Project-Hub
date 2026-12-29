@@ -648,7 +648,7 @@
 
                 <div class="ai-composer-wrap">
                     <form class="ai-composer" id="aiForm" autocomplete="off">
-                        <textarea id="aiInput" rows="1" maxlength="4000" placeholder="Tanya soal proyek IoT, wiring, kode, atau kebutuhan hardware…" aria-label="Tulis pesan"></textarea>
+                        <textarea id="aiInput" rows="1" maxlength="4000" placeholder="Masukkan text untuk bertanya..." aria-label="Tulis pesan"></textarea>
                         <button type="submit" class="ai-send" id="aiSend" aria-label="Kirim pesan" disabled>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                         </button>

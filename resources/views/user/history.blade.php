@@ -709,19 +709,19 @@
     {{-- FILTER TABS & SEARCH TOOLBAR --}}
     <div class="hp-toolbar">
         <div class="hp-tabs" role="tablist">
-            <button type="button" class="hp-tab-btn active" data-filter="all">Semua Aktivitas ({{ $purchases->count() + $borrowings->count() }})</button>
-            <button type="button" class="hp-tab-btn" data-filter="purchases">Pembelian Komponen ({{ $purchases->count() }})</button>
-            <button type="button" class="hp-tab-btn" data-filter="loans">Peminjaman Prototipe ({{ $borrowings->count() }})</button>
+            <button type="button" class="hp-tab-btn active" data-filter="all">Semua<span class="hp-extra"> Aktivitas</span> ({{ $purchases->count() + $borrowings->count() }})</button>
+            <button type="button" class="hp-tab-btn" data-filter="purchases">Pembelian<span class="hp-extra"> Komponen</span> ({{ $purchases->count() }})</button>
+            <button type="button" class="hp-tab-btn" data-filter="loans">Peminjaman<span class="hp-extra"> Prototipe</span> ({{ $borrowings->count() }})</button>
         </div>
 
         <div class="hp-search-wrap">
             <div class="hp-search-inline sw-pill-search" style="max-width:320px;">
-                <input type="text" id="hpSearchInput" placeholder="Cari invoice atau nama kit...">
+                <input type="text" id="hpSearchInput" placeholder="Cari invoice atau proyek...">
                 <button type="button" class="hp-search-btn sw-pill-search-btn" aria-label="Cari" onclick="document.getElementById('hpSearchInput').dispatchEvent(new Event('input'))"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
             </div>
 
             <a class="hp-catalog-link" href="{{ route('catalog.index') }}">
-                <span>Belanja katalog</span>
+                <span>Belanja<span class="hp-extra"> katalog</span></span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
         </div>

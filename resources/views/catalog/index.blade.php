@@ -2056,7 +2056,7 @@
                                     @auth
                                         @if($item->stock > 0 && $item->price > 0)
                                             <a href="{{ $itemCheckoutUrl }}" class="btn-item-buy">
-                                                Beli Sekarang
+                                                Beli<span class="catalog-buy-extra">&nbsp;Sekarang</span>
                                             </a>
                                             <form method="POST" action="{{ route('cart.store') }}" data-cart-add data-no-loading>
                                                 @csrf
@@ -2077,7 +2077,7 @@
                                         @endif
                                     @else
                                         <a href="{{ $loginUrl }}" class="btn-item-buy">
-                                            Beli Sekarang
+                                            Beli<span class="catalog-buy-extra">&nbsp;Sekarang</span>
                                         </a>
                                         <a href="{{ $loginUrl }}" class="btn-item-cart-icon" title="Masuk untuk tambah ke keranjang" aria-label="Masuk untuk tambah ke keranjang">
                                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

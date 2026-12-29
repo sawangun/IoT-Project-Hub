@@ -770,48 +770,53 @@
                         </div>
                         <h2>Panduan Penataan Loker</h2>
                     </div>
-                    <p class="ret-sub">Ikuti 4 langkah ini agar petugas laboratorium dapat memverifikasi perangkat dengan cepat.</p>
+                    <details class="ret-guide" open>
+                        <summary>4 langkah sebelum memotret</summary>
+                        <div class="ret-steps">
+                            <div class="ret-step">
+                                <span class="ret-step-num">01</span>
+                                <div>
+                                    <strong>Posisikan unit di titik tengah</strong>
+                                    <p>Letakkan hardware pada slot atau alas yang sudah ditentukan di dalam kompartemen loker.</p>
+                                </div>
+                            </div>
 
-                    <div class="ret-steps">
-                        <div class="ret-step">
-                            <span class="ret-step-num">01</span>
-                            <div>
-                                <strong>Posisikan unit di titik tengah</strong>
-                                <p>Letakkan hardware pada slot atau alas yang sudah ditentukan di dalam kompartemen loker.</p>
+                            <div class="ret-step">
+                                <span class="ret-step-num">02</span>
+                                <div>
+                                    <strong>Gulung kabel dengan rapi</strong>
+                                    <p>Pastikan kabel jumper, USB, dan adaptor tidak kusut serta tidak menutupi modul utama.</p>
+                                </div>
+                            </div>
+
+                            <div class="ret-step">
+                                <span class="ret-step-num">03</span>
+                                <div>
+                                    <strong>Pastikan komponen lengkap</strong>
+                                    <p>Periksa kembali mikrokontroler, sensor, aktuator, dan aksesori sesuai paket peminjaman.</p>
+                                </div>
+                            </div>
+
+                            <div class="ret-step">
+                                <span class="ret-step-num">04</span>
+                                <div>
+                                    <strong>Pastikan kondisi aman</strong>
+                                    <p>Putuskan sumber daya (baterai/adaptor) dan pastikan tidak ada kabel terkelupas atau panas.</p>
+                                </div>
                             </div>
                         </div>
-
-                        <div class="ret-step">
-                            <span class="ret-step-num">02</span>
-                            <div>
-                                <strong>Gulung kabel dengan rapi</strong>
-                                <p>Pastikan kabel jumper, USB, dan adaptor tidak kusut serta tidak menutupi modul utama.</p>
-                            </div>
-                        </div>
-
-                        <div class="ret-step">
-                            <span class="ret-step-num">03</span>
-                            <div>
-                                <strong>Pastikan komponen lengkap</strong>
-                                <p>Periksa kembali mikrokontroler, sensor, aktuator, dan aksesori sesuai paket peminjaman.</p>
-                            </div>
-                        </div>
-
-                        <div class="ret-step">
-                            <span class="ret-step-num">04</span>
-                            <div>
-                                <strong>Pastikan kondisi aman</strong>
-                                <p>Putuskan sumber daya (baterai/adaptor) dan pastikan tidak ada kabel terkelupas atau panas.</p>
-                            </div>
-                        </div>
-                    </div>
-
+                    </details>
                     <div class="ret-warning-box">
                         <strong>Perhatian Sebelum Memotret</strong>
-                        Foto wajib memperlihatkan keseluruhan isi kompartemen loker dan perangkat yang sudah ditata. Jangan mengambil foto sebelum penataan selesai.
+                        Putuskan sumber daya dan pastikan kabel aman. Setelah perangkat tertata, foto seluruh isi kompartemen loker.
                     </div>
                 </aside>
 
+                <script>
+                    if (window.matchMedia('(max-width: 768px)').matches) {
+                        document.querySelector('.ret-guide').open = false;
+                    }
+                </script>
                 {{-- RIGHT COLUMN: CAMERA & FORM --}}
                 <div class="ret-stack">
                     {{-- 1. KAMERA BUKTI --}}

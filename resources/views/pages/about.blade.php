@@ -1050,7 +1050,7 @@
             <div class="ab-hero-top">
                 <div class="ab-hero-copy">
                     <span class="ab-kicker">PLATFORM EKOSISTEM PERANGKAT KERAS MAHASISWA</span>
-                    <h1>Menghubungkan Ide,<br>Riset, &amp; <em>Perangkat<br>Fisik Mahasiswa</em></h1>
+                    <h1>Menghubungkan Ide, <br>Riset, &amp; <em>Perangkat <br>Fisik Mahasiswa</em></h1>
                     <p>IoT Project Hub adalah ekosistem terbuka di kampus yang mengintegrasikan repositori open-hardware, katalog komponen teruji, dan akses smart locker untuk mempercepat siklus prototipe mahasiswa tanpa hambatan birokrasi.</p>
 
                     <div class="ab-hero-actions">
