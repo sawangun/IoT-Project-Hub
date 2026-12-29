@@ -1073,15 +1073,7 @@ html[data-theme="dark"] .sw-npm-badge {
 }
 
 
-/* Auth pages: keep the complete login/register/recovery canvas dark as well. */
-html[data-theme="dark"] .auth-shell,
-html[data-theme="dark"] .reg-shell,
-html[data-theme="dark"] .fp-shell,
-html[data-theme="dark"] .rst-shell {
-    background: #0B1120 !important;
-    color: #F1F5F9 !important;
-}
-
+/* Auth page canvas stays light; inner form panels remain dark. */
 html[data-theme="dark"] .auth-topbar,
 html[data-theme="dark"] .reg-topbar {
     color: #E2E8F0 !important;
