@@ -222,306 +222,23 @@
             transform: translateY(-1px);
         }
 
-        /* CATEGORY PILLS */
-        .category-pills-wrapper {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 22px;
+        .project-results { min-width: 0; }
+        .project-results-count { margin: 0 0 14px; color: var(--pj-muted); font-size: 14px; }
+        .projects-hero .projects-search-box { margin-bottom: 0; }
+        #efProjectsLayout .projects-cards-grid {
+            grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+            gap: 16px;
         }
-
-        .cat-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            border-radius: 999px;
-            background: #FFFFFF;
-            border: 1px solid var(--pj-border);
-            font-size: 13px;
-            font-weight: 700;
-            color: #475569;
-            transition: all 0.22s ease;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
+        @media (min-width: 993px) {
+            #efProjectsLayout .ef-sidebar {
+                top: calc(var(--gh-nav-height, 64px) + 62px);
+                max-height: calc(100vh - var(--gh-nav-height, 64px) - 78px);
+                overflow-y: auto;
+            }
+            #efProjectsLayout .projects-cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
-
-        .cat-pill:hover {
-            border-color: #93C5FD;
-            color: var(--pj-primary);
-            transform: translateY(-2px);
-        }
-
-        .cat-pill.active {
-            background: #0F172A;
-            border-color: #0F172A;
-            color: #FFFFFF;
-            box-shadow: 0 10px 20px -8px rgba(15, 23, 42, 0.45);
-        }
-
-        .pill-count {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 22px;
-            height: 20px;
-            padding: 0 6px;
-            border-radius: 999px;
-            background: #F1F5F9;
-            color: #475569;
-            font-size: 11px;
-            font-weight: 800;
-        }
-
-        .cat-pill.active .pill-count {
-            background: rgba(255, 255, 255, 0.18);
-            color: #FFFFFF;
-        }
-
-        /* SORT & SUMMARY ROW */
-        .sort-and-summary-row {
-            position: relative;
-            z-index: 30;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 18px;
-        }
-
-        .sort-control-inline {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--pj-muted);
-        }
-
-        .results-counter-text {
-            font-size: 13px;
-            color: var(--pj-muted);
-        }
-
-        .results-counter-text strong {
-            color: var(--pj-ink);
-            font-weight: 800;
-        }
-
-        /* HORIZONTAL FILTER CARD */
-        .horizontal-filter-card {
-            position: relative;
-            z-index: 20;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--pj-border);
-            border-radius: 24px;
-            padding: 22px 26px;
-            box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.06);
-        }
-
-        .filter-card-header {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 18px;
-            padding-bottom: 14px;
-            border-bottom: 1px dashed #E2E8F0;
-        }
-
-        .filter-card-title {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            font-size: 15px;
-            font-weight: 800;
-            color: var(--pj-ink);
-        }
-
-        .reset-filter-link {
-            font-size: 12.5px;
-            font-weight: 700;
-            color: var(--pj-primary);
-            margin-left: 6px;
-            padding: 3px 9px;
-            border-radius: 999px;
-            background: #EFF6FF;
-            transition: 0.2s;
-        }
-
-        .reset-filter-link:hover {
-            background: #DBEAFE;
-        }
-
-        .btn-apply-filter-pill {
-            background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
-            color: #FFFFFF;
-            border: none;
-            border-radius: 999px;
-            padding: 9px 20px;
-            font-family: inherit;
-            font-size: 12.5px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.48);
-            transition: all 0.22s ease;
-        }
-
-        .btn-apply-filter-pill:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.58);
-        }
-
-        .filter-dropdowns-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 14px;
-        }
-
-        .filter-field-group label {
-            display: block;
-            font-size: 10.5px;
-            font-weight: 800;
-            letter-spacing: 0.05em;
-            color: var(--pj-muted);
-            margin-bottom: 6px;
-        }
-
-        /* ================= MODERN CUSTOM DROPDOWN STYLING ================= */
-        .iot-select-wrapper {
-            position: relative;
-            display: inline-block;
-            width: 100%;
-        }
-
-        .iot-select-wrapper.is-inline {
-            width: auto;
-            min-width: 245px;
-        }
-
-        .iot-select-trigger {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 10px 15px;
-            background: #F8FAFC;
-            border: 1.5px solid #E2E8F0;
-            border-radius: 14px;
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 600;
-            color: #0F172A;
-            cursor: pointer;
-            text-align: left;
-            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .iot-select-wrapper.is-inline .iot-select-trigger {
-            background: #FFFFFF;
-            border-radius: 999px;
-            padding: 8px 16px;
-            font-weight: 700;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-        }
-
-        .iot-select-trigger:hover {
-            background: #FFFFFF;
-            border-color: #93C5FD;
-            box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.16);
-        }
-
-        .iot-select-wrapper.open .iot-select-trigger {
-            background: #FFFFFF;
-            border-color: #2563EB;
-            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
-        }
-
-        .iot-select-label {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .iot-select-chevron {
-            width: 15px;
-            height: 15px;
-            color: #64748B;
-            flex-shrink: 0;
-            transition: transform 0.22s ease, color 0.22s ease;
-        }
-
-        .iot-select-wrapper.open .iot-select-chevron {
-            transform: rotate(180deg);
-            color: #2563EB;
-        }
-
-        .iot-select-menu {
-            position: absolute;
-            top: calc(100% + 8px);
-            left: 0;
-            min-width: 100%;
-            width: max-content;
-            max-width: 280px;
-            max-height: 260px;
-            overflow-y: auto;
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 18px;
-            padding: 6px;
-            box-shadow: 0 20px 38px -10px rgba(15, 23, 42, 0.16), 0 4px 12px -4px rgba(37, 99, 235, 0.08);
-            z-index: 999;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-8px) scale(0.98);
-            transform-origin: top left;
-            transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .iot-select-wrapper.open .iot-select-menu {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0) scale(1);
-        }
-
-        .iot-select-option {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 9px 12px;
-            border: none;
-            background: transparent;
-            border-radius: 12px;
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 500;
-            color: #334155;
-            text-align: left;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .iot-select-option:hover {
-            background: #F1F5F9;
-            color: #2563EB;
-        }
-
-        .iot-select-option.selected {
-            background: #EFF6FF;
-            color: #1D4ED8;
-            font-weight: 700;
-        }
-
-        .iot-select-check {
-            width: 15px;
-            height: 15px;
-            color: #2563EB;
-            flex-shrink: 0;
+        @media (min-width: 993px) and (max-width: 1140px) {
+            #efProjectsLayout:not(.is-collapsed) .projects-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
 
         /* 2. PROJECTS CARDS GRID (3x3 ORGANIC CARDS) */
@@ -873,40 +590,6 @@
             font-weight: 700;
         }
 
-        /* RESPONSIVE */
-        @media (max-width: 1024px) {
-            .filter-dropdowns-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .projects-cards-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 640px) {
-            .projects-search-box {
-                flex-wrap: nowrap;
-                padding: 6px 6px 6px 12px;
-            }
-
-            .projects-search-submit {
-                width: auto;
-                flex-shrink: 0;
-            }
-
-            .filter-dropdowns-grid,
-            .projects-cards-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    
-    /* Sawangun Responsive Polish */
-    @media (max-width: 640px) {
-        .pr-filter-bar, .pr-actions, .pr-hero-actions { flex-wrap: wrap !important; gap: 8px !important; }
-        .pr-hero-actions > a, .pr-hero-actions > button { width: 100% !important; justify-content: center !important; }
-    }
-
 </style>
 @endpush
 
@@ -926,14 +609,14 @@
         return (string) $id;
     })->all();
 
-    $activeCategory = request('category', '');
-    $searchQuery = request('q', '');
-    $activeLockerStatus = request('locker_status', '');
-    $activeMcu = request('mcu', '');
-    $activeProtocol = request('protocol', '');
-    $activeDifficulty = request('difficulty', '');
-    $activeLockerLocation = request('locker', '');
-    $activeSort = request('sort', 'popular');
+    $activeCategory = (string) (request('category') ?? '');
+    $searchQuery = (string) (request('q') ?? '');
+    $activeLockerStatus = (string) (request('locker_status') ?? '');
+    $activeMcu = (string) (request('mcu') ?? '');
+    $activeProtocol = (string) (request('protocol') ?? '');
+    $activeDifficulty = (string) (request('difficulty') ?? '');
+    $activeLockerLocation = (string) (request('locker') ?? '');
+    $activeSort = (string) (request('sort') ?? 'popular');
 
     $loginUrl = Route::has('login') ? route('login') : url('/login');
     $borrowBaseUrl = Route::has('borrow.index') ? route('borrow.index') : url('/peminjaman');
@@ -1047,7 +730,29 @@
             break;
     }
 
-    $totalProjectsCount = $projectsCollection->count();
+    $choices = static fn ($values, $all) => ['' => $all] + $values->mapWithKeys(
+        static fn ($value) => [(string) $value => (string) $value]
+    )->all();
+    $projectFilters = [
+        'sort' => ['Urutkan', $activeSort, [
+            'popular' => 'Terpopuler & sering dipinjam', 'newest' => 'Terbaru ditambahkan',
+            'saved' => 'Paling banyak disimpan', 'viewed' => 'Paling banyak dilihat', 'title_asc' => 'Nama proyek (A–Z)',
+        ]],
+        'locker_status' => ['Status perangkat', $activeLockerStatus, [
+            '' => 'Semua status', 'ready' => 'Siap di Smart Locker', 'borrowed' => 'Unit tidak tersedia',
+        ]],
+        'category' => ['Kategori', $activeCategory, $choices($categoriesFromDb, 'Semua kategori')],
+        'mcu' => ['Mikrokontroler & SBC', $activeMcu, $choices($mcusFromDb, 'Semua board')],
+        'protocol' => ['Protokol jaringan', $activeProtocol, $choices($protocolsFromDb, 'Semua protokol')],
+        'difficulty' => ['Tingkat kerumitan', $activeDifficulty, $choices($difficultiesFromDb, 'Semua tingkat')],
+        'locker' => ['Loker proyek', $activeLockerLocation, $choices($lockerCodes, 'Semua loker')],
+    ];
+    $filterCount = 0;
+    foreach ($projectFilters as [$label, $selected, $options]) {
+        if ($selected !== (string) array_key_first($options)) {
+            $filterCount++;
+        }
+    }
     $filteredCount = $filteredProjects->count();
 
     $perPage = 9;
@@ -1062,7 +767,27 @@
 @endphp
 
 <div class="projects-page-wrapper">
-    {{-- 1. HERO & FILTER HEADER --}}
+    <div class="sw-filter-subnav" data-sw-filter-subnav>
+        <div class="sw-subnav-inner">
+            <button type="button" class="sw-subnav-filter-btn" data-ef-toggle="efProjectsLayout" aria-controls="projectSidebar" aria-expanded="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/>
+                </svg>
+                <span data-ef-toggle-label>Filter</span>
+                @if($filterCount > 0)
+                    <span class="ef-badge-count">{{ $filterCount }}</span>
+                @endif
+            </button>
+            <div class="sw-subnav-pills">
+                <a class="sw-subnav-pill {{ $activeCategory === '' ? 'is-active' : '' }}"
+                   href="{{ request()->fullUrlWithoutQuery(['category', 'page']) }}">Semua</a>
+                @foreach($categoriesFromDb as $category)
+                    <a class="sw-subnav-pill {{ $activeCategory === (string) $category ? 'is-active' : '' }}"
+                       href="{{ request()->fullUrlWithQuery(['category' => $category, 'page' => 1]) }}">{{ $category }}</a>
+                @endforeach
+            </div>
+        </div>
+    </div>
     <section class="projects-hero">
         <div class="container">
             <nav class="projects-breadcrumb" aria-label="Breadcrumb">
@@ -1086,315 +811,228 @@
                     Jelajahi <span class="text-gradient">Project IoT</span> Kampus
                 </h1>
                 <p class="projects-hero-subtitle">
-                    Temukan referensi sistem Internet of Things lengkap dengan skema rangkaian, mikrokontroler,
-                    protokol komunikasi, serta ketersediaan paket hardware yang bisa langsung kamu pinjam di loker lab.
+                    Cari referensi proyek, cek ketersediaan perangkat, dan pinjam langsung dari loker lab.
                 </p>
             </div>
 
-            {{-- FORM PENCARIAN & FILTER --}}
-            <form action="{{ url()->current() }}" method="GET" class="projects-filter-form" id="projectsFilterForm">
-                <input type="hidden" name="category" value="{{ $activeCategory }}">
-
-                {{-- SEARCH BAR --}}
-                <div class="projects-search-box sw-pill-search">
-                    <input
-                        type="text"
-                        name="q"
-                        value="{{ $searchQuery }}"
-                        placeholder="Cari judul proyek, topik riset, mikrokontroler..."
-                        class="projects-search-input"
-                    >
-                    @if($searchQuery !== '')
-                        <a href="{{ url()->current() }}" class="search-clear-btn" title="Hapus pencarian">✕</a>
-                    @endif
-                    <button type="submit" class="projects-search-submit sw-pill-search-btn" aria-label="Cari Project"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
-                </div>
-
-                {{-- CATEGORY PILLS BAR --}}
-                <div class="category-pills-wrapper">
-                    <a href="{{ request()->fullUrlWithQuery(['category' => '', 'page' => 1]) }}"
-                       class="cat-pill {{ $activeCategory === '' ? 'active' : '' }}">
-                        Semua <span class="pill-count">{{ $totalProjectsCount }}</span>
-                    </a>
-
-                    @foreach($categoriesFromDb as $catName)
-                        @php
-                            $catCount = $projectsCollection->filter(function ($p) use ($catName) {
-                                return strtolower((string) ($p->category ?? '')) === strtolower((string) $catName);
-                            })->count();
-                        @endphp
-                        <a href="{{ request()->fullUrlWithQuery(['category' => $catName, 'page' => 1]) }}"
-                           class="cat-pill {{ strtolower($activeCategory) === strtolower((string) $catName) ? 'active' : '' }}">
-                            {{ $catName }} <span class="pill-count">{{ $catCount }}</span>
-                        </a>
-                    @endforeach
-                </div>
-
-                {{-- BARIS URUTKAN (KIRI) & MENAMPILKAN JUMLAH PROYEK (KANAN) --}}
-                <div class="sort-and-summary-row">
-                    <div class="sort-control-inline">
-                        <label for="sortSelect">Urutkan:</label>
-                        <select name="sort" id="sortSelect" class="sort-dropdown-inline" data-inline-select="true" onchange="document.getElementById('projectsFilterForm').submit()">
-                            <option value="popular" {{ $activeSort === 'popular' ? 'selected' : '' }}>Terpopuler &amp; Sering Dipinjam</option>
-                            <option value="newest" {{ $activeSort === 'newest' ? 'selected' : '' }}>Terbaru Ditambahkan</option>
-                            <option value="saved" {{ $activeSort === 'saved' ? 'selected' : '' }}>Paling Banyak Disimpan</option>
-                            <option value="viewed" {{ $activeSort === 'viewed' ? 'selected' : '' }}>Paling Banyak Dilihat</option>
-                            <option value="title_asc" {{ $activeSort === 'title_asc' ? 'selected' : '' }}>Nama Proyek (A–Z)</option>
-                        </select>
-                    </div>
-
-                    <div class="results-counter-text">
-                        Menampilkan <strong>{{ $paginatedProjects->count() }}</strong> dari <strong>{{ $filteredCount }}</strong> proyek IoT kampus
-                    </div>
-                </div>
-
-                {{-- HORIZONTAL FILTER CARD --}}
-                <div class="horizontal-filter-card">
-                    <div class="filter-card-header">
-                        <div class="filter-card-title">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2">
-                                <line x1="4" y1="21" x2="4" y2="14"></line>
-                                <line x1="4" y1="10" x2="4" y2="3"></line>
-                                <line x1="12" y1="21" x2="12" y2="12"></line>
-                                <line x1="12" y1="8" x2="12" y2="3"></line>
-                                <line x1="20" y1="21" x2="20" y2="16"></line>
-                                <line x1="20" y1="12" x2="20" y2="3"></line>
-                                <line x1="1" y1="14" x2="7" y2="14"></line>
-                                <line x1="9" y1="8" x2="15" y2="8"></line>
-                                <line x1="17" y1="16" x2="23" y2="16"></line>
-                            </svg>
-                            <span>Filter Proyek</span>
-                            <a href="{{ url()->current() }}" class="reset-filter-link">Reset Semua</a>
-                        </div>
-
-                        <button type="submit" class="btn-apply-filter-pill">
-                            Terapkan Filter ({{ $filteredCount }} Proyek)
-                        </button>
-                    </div>
-
-                    <div class="filter-dropdowns-grid">
-                        {{-- 1. Status Loker Hardware --}}
-                        <div class="filter-field-group">
-                            <label for="filterLockerStatus">STATUS LOKER HARDWARE</label>
-                            <select name="locker_status" id="filterLockerStatus" class="filter-select-box" onchange="this.form.requestSubmit()">
-                                <option value="" {{ $activeLockerStatus === '' ? 'selected' : '' }}>Semua Status</option>
-                                <option value="ready" {{ $activeLockerStatus === 'ready' ? 'selected' : '' }}>Siap di Smart Locker</option>
-                                <option value="borrowed" {{ $activeLockerStatus === 'borrowed' ? 'selected' : '' }}>Unit tidak tersedia</option>
-                            </select>
-                        </div>
-
-                        {{-- 2. Mikrokontroler & SBC --}}
-                        <div class="filter-field-group">
-                            <label for="filterMcu">MIKROKONTROLER &amp; SBC</label>
-                            <select name="mcu" id="filterMcu" class="filter-select-box" onchange="this.form.requestSubmit()">
-                                <option value="">Semua Board</option>
-                                @foreach($mcusFromDb as $o)
-                                    <option value="{{ $o }}" @selected($activeMcu === (string) $o)>{{ $o }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        {{-- 3. Protokol Jaringan --}}
-                        <div class="filter-field-group">
-                            <label for="filterProtocol">PROTOKOL JARINGAN</label>
-                            <select name="protocol" id="filterProtocol" class="filter-select-box" onchange="this.form.requestSubmit()">
-                                <option value="">Semua Protokol</option>
-                                @foreach($protocolsFromDb as $o)
-                                    <option value="{{ $o }}" @selected($activeProtocol === (string) $o)>{{ $o }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        {{-- 4. Tingkat Kerumitan --}}
-                        <div class="filter-field-group">
-                            <label for="filterDifficulty">TINGKAT KERUMITAN</label>
-                            <select name="difficulty" id="filterDifficulty" class="filter-select-box" onchange="this.form.requestSubmit()">
-                                <option value="">Semua Tingkat</option>
-                                @foreach($difficultiesFromDb as $o)
-                                    <option value="{{ $o }}" @selected($activeDifficulty === (string) $o)>{{ ucfirst($o) }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        {{-- 5. Lokasi Locker Lab --}}
-                        <div class="filter-field-group">
-                            <label for="filterLockerLocation">LOKER PROYEK</label>
-                            <select name="locker" id="filterLockerLocation" class="filter-select-box" onchange="this.form.requestSubmit()">
-                                <option value="">Semua Loker</option>
-                                @foreach($lockerCodes as $o)
-                                    <option value="{{ $o }}" @selected($activeLockerLocation === (string) $o)>{{ $o }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-                </div>
-            </form>
+            <div class="projects-search-box sw-pill-search" role="search">
+                <input form="projectOptions" type="search" name="q" value="{{ $searchQuery }}"
+                       class="projects-search-input" aria-label="Cari proyek" placeholder="Cari proyek, topik, atau board">
+                @if($searchQuery !== '')
+                    <a href="{{ request()->fullUrlWithoutQuery(['q', 'page']) }}" class="search-clear-btn" aria-label="Hapus pencarian">✕</a>
+                @endif
+                <button type="submit" form="projectOptions" class="sw-pill-search-btn" aria-label="Cari proyek">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+                    </svg>
+                </button>
+            </div>
         </div>
     </section>
 
-    {{-- 2. GRID DAFTAR PROYEK --}}
     <section class="projects-main-content">
         <div class="container">
-            @if($paginatedProjects->count() > 0)
-                <div class="projects-cards-grid">
-                    @foreach($paginatedProjects as $project)
-                        @php
-                            $projId = $project->id ?? null;
-                            $projSlug = $project->slug ?? $projId;
-                            $projTitle = $project->title ?? $project->name ?? 'Proyek IoT Kampus';
-                            $projDesc = $project->description ?? $project->summary ?? 'Prototipe sistem Internet of Things terintegrasi sensor dan mikrokontroler.';
-                            $projCategory = strtoupper((string) ($project->category ?? 'IOT SYSTEM'));
-                            $projAuthor = $project->author_name ?? $project->creator ?? 'Mahasiswa Periset UNSAP';
-                            $projSaves = (int) ($project->saves_count ?? 0);
-                            $projViews = (int) ($project->views_count ?? 0);
-                            $projMcu = $project->mcu_tags[0] ?? null;
-                            $projProto = $project->protocol_tags[0] ?? null;
-                            $rawImg = trim((string) ($project->thumbnail_url ?? $project->image_url ?? ''));
-                            if ($rawImg !== '' && !preg_match('/^https?:\/\//i', $rawImg)) {
-                                $projImage = asset(ltrim($rawImg, '/'));
-                            } else {
-                                $projImage = $rawImg;
-                            }
-                            $isReady = (bool) ($project->available_count > 0);
-                            $isSaved = in_array((string) $projId, $savedIds, true);
-
-                            $detailUrl = Route::has('projects.show')
-                                ? route('projects.show', $projSlug)
-                                : url('/projects/' . $projSlug);
-
-                            $borrowProjectUrl = route('borrow.create', $projId);
-                        @endphp
-
-                        <article class="project-item-card">
-                            <a href="{{ $detailUrl }}" class="project-card-media">
-                                <div class="project-card-badges">
-                                    <span class="badge-proj-cat">{{ \Illuminate\Support\Str::limit($projCategory, 18) }}</span>
-                                    @if($isReady)
-                                        <span class="badge-proj-status ready">● Siap di Loker</span>
-                                    @else
-                                        <span class="badge-proj-status busy">Unit tidak tersedia</span>
-                                    @endif
-                                </div>
-
-                                @if($projImage !== '')
-                                    <img src="{{ $projImage }}"
-                                         alt="{{ $projTitle }}"
-                                         loading="lazy"
-                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                @endif
-                                <div class="project-placeholder-art" style="{{ $projImage !== '' ? 'display: none;' : 'display: flex;' }}">
-                                    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.6">
-                                        <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-                                        <rect x="9" y="9" width="6" height="6"></rect>
-                                        <line x1="9" y1="1" x2="9" y2="4"></line>
-                                        <line x1="15" y1="1" x2="15" y2="4"></line>
-                                        <line x1="9" y1="20" x2="9" y2="23"></line>
-                                        <line x1="15" y1="20" x2="15" y2="23"></line>
-                                        <line x1="20" y1="9" x2="23" y2="9"></line>
-                                        <line x1="20" y1="14" x2="23" y2="14"></line>
-                                        <line x1="1" y1="9" x2="4" y2="9"></line>
-                                        <line x1="1" y1="14" x2="4" y2="14"></line>
+            <div class="ef-layout" id="efProjectsLayout" data-ef-layout>
+                <div class="ef-backdrop" aria-hidden="true"></div>
+                <aside class="ef-sidebar" id="projectSidebar" aria-label="Filter proyek">
+                    <form action="{{ url()->current() }}" method="GET" id="projectOptions">
+                        <div class="ef-sidebar-head">
+                            <h3 class="ef-sidebar-title">Filter Proyek</h3>
+                            <div class="ef-sidebar-head-actions">
+                                <a href="{{ url()->current() }}" class="ef-reset-link">Reset</a>
+                                <button type="button" class="ef-sidebar-close" data-ef-close aria-label="Tutup filter">✕</button>
+                            </div>
+                        </div>
+                        @foreach($projectFilters as $field => [$label, $selected, $options])
+                            @php
+                                $expanded = $loop->index < 2 || $selected !== (string) array_key_first($options);
+                            @endphp
+                            <div class="ef-group {{ $expanded ? 'is-open' : '' }}">
+                                <button type="button" class="ef-group-trigger" aria-expanded="{{ $expanded ? 'true' : 'false' }}">
+                                    {{ $label }}
+                                    <svg class="ef-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="m6 9 6 6 6-6"/>
                                     </svg>
-                                    <span>{{ $projCategory }}</span>
-                                </div>
-                            </a>
-
-                            <div class="project-card-body">
-                                <div class="project-author-line">
-                                    <span class="author-dot">●</span>
-                                    <span>{{ $projAuthor }}</span>
-                                </div>
-
-                                <h3 class="project-title">
-                                    <a href="{{ $detailUrl }}">{{ $projTitle }}</a>
-                                </h3>
-
-                                <p class="project-desc">{{ \Illuminate\Support\Str::limit($projDesc, 105) }}</p>
-
-                                <div class="project-specs-chips">
-                                    @if($projMcu)<span class="spec-chip mcu">{{ $projMcu }}</span>@endif
-                                    @if($projProto)<span class="spec-chip">{{ $projProto }}</span>@endif
+                                </button>
+                                <div class="ef-group-body">
+                                    @foreach($options as $value => $option)
+                                        <label class="ef-option">
+                                            <span class="ef-option-left">
+                                                <input type="radio" name="{{ $field }}" value="{{ $value }}" @checked($selected === (string) $value)>
+                                                {{ $field === 'difficulty' ? ucfirst($option) : $option }}
+                                            </span>
+                                        </label>
+                                    @endforeach
                                 </div>
                             </div>
+                        @endforeach
+                        <div class="ef-sidebar-foot">
+                            <button type="submit" class="ef-apply-btn">Terapkan Filter</button>
+                        </div>
+                    </form>
+                </aside>
+                <div class="project-results">
+                    <p class="project-results-count">Menampilkan <strong>{{ $paginatedProjects->count() }}</strong> dari <strong>{{ $filteredCount }}</strong> proyek</p>
+                    @if($paginatedProjects->count() > 0)
+                        <div class="projects-cards-grid">
+                            @foreach($paginatedProjects as $project)
+                                @php
+                                    $projId = $project->id ?? null;
+                                    $projSlug = $project->slug ?? $projId;
+                                    $projTitle = $project->title ?? $project->name ?? 'Proyek IoT Kampus';
+                                    $projDesc = $project->description ?? $project->summary ?? 'Prototipe sistem Internet of Things terintegrasi sensor dan mikrokontroler.';
+                                    $projCategory = strtoupper((string) ($project->category ?? 'IOT SYSTEM'));
+                                    $projAuthor = $project->author_name ?? $project->creator ?? 'Mahasiswa Periset UNSAP';
+                                    $projSaves = (int) ($project->saves_count ?? 0);
+                                    $projViews = (int) ($project->views_count ?? 0);
+                                    $projMcu = $project->mcu_tags[0] ?? null;
+                                    $projProto = $project->protocol_tags[0] ?? null;
+                                    $rawImg = trim((string) ($project->thumbnail_url ?? $project->image_url ?? ''));
+                                    if ($rawImg !== '' && !preg_match('/^https?:\/\//i', $rawImg)) {
+                                        $projImage = asset(ltrim($rawImg, '/'));
+                                    } else {
+                                        $projImage = $rawImg;
+                                    }
+                                    $isReady = (bool) ($project->available_count > 0);
+                                    $isSaved = in_array((string) $projId, $savedIds, true);
 
-                            <div class="project-card-footer">
-                                <div class="hs-stat-row">
-                                    @include('partials.stat-chip', ['type' => 'save', 'value' => $projSaves, 'id' => $projId])
-                                    @include('partials.stat-chip', ['type' => 'view', 'value' => $projViews])
-                                </div>
+                                    $detailUrl = Route::has('projects.show')
+                                        ? route('projects.show', $projSlug)
+                                        : url('/projects/' . $projSlug);
 
-                                <div class="project-actions-group">
-                                    @auth
-                                        <form action="{{ route('projects.like', $projId) }}"
-                                              method="POST"
-                                              class="inline-save-form"
-                                              data-save-form data-project-id="{{ $projId }}">
-                                            @csrf
-                                            <button type="submit"
-                                                    data-save-btn aria-pressed="{{ $isSaved ? 'true' : 'false' }}"
-                                                    class="btn-save-heart {{ $isSaved ? 'saved is-saved' : '' }}"
-                                                    title="{{ $isSaved ? 'Hapus dari simpanan' : 'Simpan proyek' }}">
-                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="{{ $isSaved ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="2">
-                                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                                                </svg>
-                                            </button>
-                                        </form>
+                                    $borrowProjectUrl = route('borrow.create', $projId);
+                                @endphp
 
-                                        <a href="{{ $borrowProjectUrl }}" class="btn-borrow-project">
-                                            Pinjam
-                                        </a>
-                                    @else
-                                        <a href="{{ $loginUrl }}" class="btn-save-heart" title="Login untuk menyimpan">
-                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                <article class="project-item-card">
+                                    <a href="{{ $detailUrl }}" class="project-card-media">
+                                        <div class="project-card-badges">
+                                            <span class="badge-proj-cat">{{ \Illuminate\Support\Str::limit($projCategory, 18) }}</span>
+                                            @if($isReady)
+                                                <span class="badge-proj-status ready">● Siap di Loker</span>
+                                            @else
+                                                <span class="badge-proj-status busy">Unit tidak tersedia</span>
+                                            @endif
+                                        </div>
+
+                                        @if($projImage !== '')
+                                            <img src="{{ $projImage }}"
+                                                 alt="{{ $projTitle }}"
+                                                 loading="lazy"
+                                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                        @endif
+                                        <div class="project-placeholder-art" style="{{ $projImage !== '' ? 'display: none;' : 'display: flex;' }}">
+                                            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.6">
+                                                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                                                <rect x="9" y="9" width="6" height="6"></rect>
+                                                <line x1="9" y1="1" x2="9" y2="4"></line>
+                                                <line x1="15" y1="1" x2="15" y2="4"></line>
+                                                <line x1="9" y1="20" x2="9" y2="23"></line>
+                                                <line x1="15" y1="20" x2="15" y2="23"></line>
+                                                <line x1="20" y1="9" x2="23" y2="9"></line>
+                                                <line x1="20" y1="14" x2="23" y2="14"></line>
+                                                <line x1="1" y1="9" x2="4" y2="9"></line>
+                                                <line x1="1" y1="14" x2="4" y2="14"></line>
                                             </svg>
-                                        </a>
-                                        <a href="{{ $detailUrl }}" class="btn-borrow-project">
-                                            Pinjam
-                                        </a>
-                                    @endauth
-                                </div>
-                            </div>
-                        </article>
-                    @endforeach
-                </div>
+                                            <span>{{ $projCategory }}</span>
+                                        </div>
+                                    </a>
 
-                {{-- 3. PAGINATION BAR --}}
-                @if($paginatedProjects->hasPages())
-                    <nav class="projects-pagination-bar" role="navigation" aria-label="Pagination Navigation">
-                        @if($paginatedProjects->onFirstPage())
-                            <span class="page-nav-btn disabled">Sebelumnya</span>
-                        @else
-                            <a href="{{ $paginatedProjects->previousPageUrl() }}" class="page-nav-btn">Sebelumnya</a>
-                        @endif
+                                    <div class="project-card-body">
+                                        <div class="project-author-line">
+                                            <span class="author-dot">●</span>
+                                            <span>{{ $projAuthor }}</span>
+                                        </div>
 
-                        <div class="page-numbers-list">
-                            @for($page = 1; $page <= $paginatedProjects->lastPage(); $page++)
-                                <a href="{{ $paginatedProjects->url($page) }}"
-                                   class="page-num-pill {{ $page === $paginatedProjects->currentPage() ? 'active' : '' }}">
-                                    {{ $page }}
-                                </a>
-                            @endfor
+                                        <h3 class="project-title">
+                                            <a href="{{ $detailUrl }}">{{ $projTitle }}</a>
+                                        </h3>
+
+                                        <p class="project-desc">{{ \Illuminate\Support\Str::limit($projDesc, 105) }}</p>
+
+                                        <div class="project-specs-chips">
+                                            @if($projMcu)<span class="spec-chip mcu">{{ $projMcu }}</span>@endif
+                                            @if($projProto)<span class="spec-chip">{{ $projProto }}</span>@endif
+                                        </div>
+                                    </div>
+
+                                    <div class="project-card-footer">
+                                        <div class="hs-stat-row">
+                                            @include('partials.stat-chip', ['type' => 'save', 'value' => $projSaves, 'id' => $projId])
+                                            @include('partials.stat-chip', ['type' => 'view', 'value' => $projViews])
+                                        </div>
+
+                                        <div class="project-actions-group">
+                                            @auth
+                                                <form action="{{ route('projects.like', $projId) }}"
+                                                      method="POST"
+                                                      class="inline-save-form"
+                                                      data-save-form data-project-id="{{ $projId }}">
+                                                    @csrf
+                                                    <button type="submit"
+                                                            data-save-btn aria-pressed="{{ $isSaved ? 'true' : 'false' }}"
+                                                            class="btn-save-heart {{ $isSaved ? 'saved is-saved' : '' }}"
+                                                            title="{{ $isSaved ? 'Hapus dari simpanan' : 'Simpan proyek' }}">
+                                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="{{ $isSaved ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="2">
+                                                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                                        </svg>
+                                                    </button>
+                                                </form>
+
+                                                <a href="{{ $borrowProjectUrl }}" class="btn-borrow-project">
+                                                    Pinjam
+                                                </a>
+                                            @else
+                                                <a href="{{ $loginUrl }}" class="btn-save-heart" title="Login untuk menyimpan">
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                                    </svg>
+                                                </a>
+                                                <a href="{{ $detailUrl }}" class="btn-borrow-project">
+                                                    Pinjam
+                                                </a>
+                                            @endauth
+                                        </div>
+                                    </div>
+                                </article>
+                            @endforeach
                         </div>
 
-                        @if($paginatedProjects->hasMorePages())
-                            <a href="{{ $paginatedProjects->nextPageUrl() }}" class="page-nav-btn">Selanjutnya</a>
-                        @else
-                            <span class="page-nav-btn disabled">Selanjutnya</span>
+                        {{-- 3. PAGINATION BAR --}}
+                        @if($paginatedProjects->hasPages())
+                            <nav class="projects-pagination-bar" role="navigation" aria-label="Pagination Navigation">
+                                @if($paginatedProjects->onFirstPage())
+                                    <span class="page-nav-btn disabled">Sebelumnya</span>
+                                @else
+                                    <a href="{{ $paginatedProjects->previousPageUrl() }}" class="page-nav-btn">Sebelumnya</a>
+                                @endif
+
+                                <div class="page-numbers-list">
+                                    @for($page = 1; $page <= $paginatedProjects->lastPage(); $page++)
+                                        <a href="{{ $paginatedProjects->url($page) }}"
+                                           class="page-num-pill {{ $page === $paginatedProjects->currentPage() ? 'active' : '' }}">
+                                            {{ $page }}
+                                        </a>
+                                    @endfor
+                                </div>
+
+                                @if($paginatedProjects->hasMorePages())
+                                    <a href="{{ $paginatedProjects->nextPageUrl() }}" class="page-nav-btn">Selanjutnya</a>
+                                @else
+                                    <span class="page-nav-btn disabled">Selanjutnya</span>
+                                @endif
+                            </nav>
                         @endif
-                    </nav>
-                @endif
-            @else
-                <div class="empty-projects-state">
-                    <div class="empty-icon">🔍</div>
-                    <h3>Proyek IoT Tidak Ditemukan</h3>
-                    <p>Coba ubah kata kunci pencarian atau reset filter untuk melihat seluruh proyek riset kampus.</p>
-                    <a href="{{ url()->current() }}" class="btn-reset-empty">Tampilkan Semua Proyek</a>
+                    @else
+                        <div class="empty-projects-state">
+                            <div class="empty-icon">🔍</div>
+                            <h3>Proyek IoT Tidak Ditemukan</h3>
+                            <p>Coba ubah kata kunci pencarian atau reset filter untuk melihat seluruh proyek riset kampus.</p>
+                            <a href="{{ url()->current() }}" class="btn-reset-empty">Tampilkan Semua Proyek</a>
+                        </div>
+                    @endif
                 </div>
-            @endif
+            </div>
         </div>
     </section>
 </div>
-
-{{-- Custom dropdown ditangani tunggal oleh partials/ui-dialog.blade.php agar tidak double --}}
 @endsection
