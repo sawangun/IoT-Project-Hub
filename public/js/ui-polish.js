@@ -2,9 +2,8 @@
  * 1. Sticky navbar glassmorphism state (.is-scrolled)
  * 2. Anti double-submit loading spinner on standard POST forms
  * 3. Floating Scroll-to-Top button on long pages
- * 4. Global Light / Dark Mode Switcher ([data-theme-toggle])
- * 5. Smart +62 Phone Input Normalizer ([data-phone-62])
- * 6. Erafone-Style Collapsible Filter Sidebar ([data-ef-layout])
+ * 4. Smart +62 Phone Input Normalizer ([data-phone-62])
+ * 5. Erafone-Style Collapsible Filter Sidebar ([data-ef-layout])
  */
 (function () {
     'use strict';
@@ -101,35 +100,6 @@
             }
         }, { passive: true });
         sync();
-    }
-
-    /* 4. Global Light / Dark Mode Switcher */
-    function initThemeToggle() {
-        var root = document.documentElement;
-        var saved = null;
-        try { saved = localStorage.getItem('sawangunTheme'); } catch (e) {}
-        var current = saved === 'dark' ? 'dark' : 'light';
-        root.setAttribute('data-theme', current);
-
-        function syncButtons(theme) {
-            var isDark = theme === 'dark';
-            document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
-                btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-                btn.setAttribute('title', isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap');
-                btn.setAttribute('aria-label', isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap');
-            });
-        }
-
-        syncButtons(current);
-
-        document.addEventListener('click', function (e) {
-            var btn = e.target.closest('[data-theme-toggle]');
-            if (!btn) return;
-            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            root.setAttribute('data-theme', next);
-            try { localStorage.setItem('sawangunTheme', next); } catch (err) {}
-            syncButtons(next);
-        });
     }
 
     /* 5. Smart +62 Phone Input Normalizer */
@@ -270,7 +240,6 @@
         initStickyHeader();
         initFormLoading();
         initScrollTop();
-        initThemeToggle();
         initPhone62Inputs();
         initErafoneFilterSidebars();
     }
