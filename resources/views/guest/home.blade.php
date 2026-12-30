@@ -295,7 +295,7 @@
         <div class="gh-container">
             <div class="gh-section-row">
                 <div>
-                    <span class="gh-eyebrow">PROJECT REPOSITORY & <span class="gh-pill-inline">HARDWARE BUNDLES</span></span>
+                    <span class="hub-kicker">Repositori proyek <span>Bundle Kit</span></span>
                     <h2>Katalog Proyek & Modul Unggulan</h2>
                 </div>
                 @auth
@@ -416,128 +416,90 @@
     </section>
 
     {{-- 4 LANGKAH MUDAH MEMINJAM KIT --}}
-    <section id="cara-kerja" class="gh-section">
+    <section id="cara-kerja" class="hub-band">
         <div class="gh-container">
-            <div class="gh-steps-wrapper">
-                <div class="gh-steps-header">
-                    <div>
-                        <span class="gh-eyebrow">ALUR PEMINJAMAN SMART LOCKER</span>
-                        <h2>4 Langkah Mudah Meminjam Kit</h2>
-                    </div>
-                    <p>Terintegrasi penuh dengan akun mahasiswa. Ajukan kebutuhan perangkat dari dashboard, lalu lakukan validasi QR bersama petugas di lokasi loker.</p>
-                </div>
-
-                <div class="gh-steps-grid">
-                    <div class="gh-step-card">
-                        <div class="gh-step-top">
-                            <span class="gh-step-num">01</span>
-                            <span class="gh-step-ico">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
-                                    <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
-                                </svg>
-                            </span>
-                        </div>
-                        <h3>Pilih Proyek / Kit</h3>
-                        <p>Cek stok kit di katalog proyek.</p>
-                        <div class="gh-step-foot">● Estimasi: 1–2 Menit</div>
-                    </div>
-
-                    <div class="gh-step-card">
-                        <div class="gh-step-top">
-                            <span class="gh-step-num">02</span>
-                            <span class="gh-step-ico">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
-                                </svg>
-                            </span>
-                        </div>
-                        <h3>Ajukan & Tunggu Persetujuan</h3>
-                        <p>Kirim pengajuan dan tunggu tiket di dasbor.</p>
-                        <div class="gh-step-foot">● Notifikasi Dashboard</div>
-                    </div>
-
-                    <div class="gh-step-card">
-                        <div class="gh-step-top">
-                            <span class="gh-step-num">03</span>
-                            <span class="gh-step-ico">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
-                                    <line x1="7" y1="12" x2="17" y2="12"/>
-                                </svg>
-                            </span>
-                        </div>
-                        <h3>Validasi QR oleh Petugas</h3>
-                        <p>Tunjukkan tiket agar petugas membuka loker.</p>
-                        <div class="gh-step-foot">● Verifikasi Akurat</div>
-                    </div>
-
-                    <div class="gh-step-card">
-                        <div class="gh-step-top">
-                            <span class="gh-step-num">04</span>
-                            <span class="gh-step-ico">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-                                </svg>
-                            </span>
-                        </div>
-                        <h3>Ambil Kit & Kembalikan</h3>
-                        <p>Kembalikan kit ke petugas sebelum tenggat.</p>
-                        <div class="gh-step-foot">● Riwayat Tercatat</div>
-                    </div>
-                </div>
+            <div class="loan-panel">
+                <header>
+                    <span class="hub-kicker">Smart Locker</span>
+                    <h2>4 Langkah Mudah Meminjam Kit</h2>
+                </header>
+                <ol class="loan-steps">
+                    @foreach([
+                        ['Pilih kit', 'Cek ketersediaan kit di katalog proyek.', 'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5'],
+                        ['Ajukan pinjaman', 'Kirim pengajuan dan tunggu tiket di dasbor.', 'M6 3h9l4 4v14H5V3zM14 3v5h5M8 12h8M8 16h5'],
+                        ['Ambil di loker', 'Tunjukkan tiket agar petugas memindai QR loker.', 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4h-4M14 20v1M21 14v1'],
+                        ['Kembalikan kit', 'Serahkan kit ke petugas sebelum tenggat.', 'M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9ZM8 12l3 3 5-6'],
+                    ] as [$stepTitle, $stepText, $stepIcon])
+                        <li>
+                            <div><span>0{{ $loop->iteration }}</span>
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="{{ $stepIcon }}"/></svg>
+                            </div>
+                            <h3>{{ $stepTitle }}</h3>
+                            <p>{{ $stepText }}</p>
+                        </li>
+                    @endforeach
+                </ol>
             </div>
         </div>
     </section>
 
-    {{-- KISAH SUKSES MAHASISWA PERISET --}}
-    <section class="gh-section">
+    <section class="hub-band" id="hubStories">
         <div class="gh-container">
-            <div class="gh-section-head center">
-                <span class="gh-eyebrow">TESTIMONI MAHASISWA & RISET</span>
+            <header>
+                <span class="hub-kicker">Testimoni Mahasiswa &amp; Riset</span>
                 <h2>Kisah Sukses Mahasiswa Periset</h2>
-                <p>Bagaimana mahasiswa berbagai angkatan mempercepat penyelesaian tugas akhir dan praktikum menggunakan IoT Project Hub.</p>
+            </header>
+            <div class="story-grid" id="studentStories">
+                <article>
+                    <div class="story-person">
+                        <span aria-hidden="true">R</span>
+                        <strong>Riza Pratama</strong>
+                        <small>Informatika • Semester 7</small>
+                        <span role="img" aria-label="5 dari 5 bintang">★★★★★</span>
+                    </div>
+                    <span class="story-topic">Kit monitoring</span>
+                    <blockquote>“Sangat membantu saat mengerjakan prototipe sistem monitoring untuk mata kuliah IoT. Tidak perlu bingung beli sensor satu per satu karena satu kit sudah lengkap dan siap pakai.”</blockquote>
+                </article>
+                <article>
+                    <div class="story-person">
+                        <span aria-hidden="true">A</span>
+                        <strong>Andika Fauzi</strong>
+                        <small>Teknik Informatika • Semester 5</small>
+                        <span role="img" aria-label="5 dari 5 bintang">★★★★★</span>
+                    </div>
+                    <span class="story-topic">ESP32 & sensor</span>
+                    <blockquote>“Fitur Asisten AI dan repositori skematiknya mempermudah tim kami saat mencari pinout ESP32 dan referensi sensor. Pengajuan online-nya juga praktis sebelum ke lab.”</blockquote>
+                </article>
+                <article>
+                    <div class="story-person">
+                        <span aria-hidden="true">F</span>
+                        <strong>Farhan Maulana</strong>
+                        <small>Sistem Informasi • Semester 6</small>
+                        <span role="img" aria-label="5 dari 5 bintang">★★★★★</span>
+                    </div>
+                    <span class="story-topic">Stok perangkat</span>
+                    <blockquote>“Transparansi stok real-time bikin kami tahu persis modul mana yang tersedia di loker sebelum datang ke kampus. Proses serah terima dan pengembaliannya terdata rapi.”</blockquote>
+                </article>
             </div>
-
-            <div class="gh-testimonials-grid">
-                <div class="gh-testi-card">
-                    <div class="gh-stars">★★★★★</div>
-                    <p>"Sangat membantu saat mengerjakan prototipe sistem monitoring untuk mata kuliah IoT. Tidak perlu bingung beli sensor satu per satu karena satu kit sudah lengkap dan siap pakai."</p>
-                    <div class="gh-author">
-                        <span class="gh-avatar blue">R</span>
-                        <div>
-                            <strong>Riza Pratama</strong>
-                            <small>Informatika • Semester 7</small>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="gh-testi-card">
-                    <div class="gh-stars">★★★★★</div>
-                    <p>"Fitur Asisten AI dan repositori skematiknya mempermudah tim kami saat mencari pinout ESP32 dan referensi sensor. Pengajuan online-nya juga praktis sebelum ke lab."</p>
-                    <div class="gh-author">
-                        <span class="gh-avatar indigo">A</span>
-                        <div>
-                            <strong>Andika Fauzi</strong>
-                            <small>Teknik Informatika • Semester 5</small>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="gh-testi-card">
-                    <div class="gh-stars">★★★★★</div>
-                    <p>"Transparansi stok real-time bikin kami tahu persis modul mana yang tersedia di loker sebelum datang ke kampus. Proses serah terima dan pengembaliannya terdata rapi."</p>
-                    <div class="gh-author">
-                        <span class="gh-avatar cyan">F</span>
-                        <div>
-                            <strong>Farhan Maulana</strong>
-                            <small>Sistem Informasi • Semester 6</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <button type="button" hidden aria-controls="studentStories" aria-expanded="false">Lihat semua cerita</button>
         </div>
     </section>
+    <script>
+    (() => {
+        const grid = document.getElementById('studentStories');
+        const toggle = grid.nextElementSibling;
+        const small = matchMedia('(max-width: 760px)');
+        const render = expanded => {
+            toggle.hidden = !small.matches || grid.children.length <= 2;
+            toggle.setAttribute('aria-expanded', String(expanded));
+            toggle.textContent = expanded ? 'Tampilkan lebih sedikit' : 'Lihat semua ' + grid.children.length + ' cerita →';
+            Array.from(grid.children).forEach((card, i) => card.hidden = small.matches && !expanded && i >= 2);
+        };
+        toggle.onclick = () => render(toggle.getAttribute('aria-expanded') !== 'true');
+        small.addEventListener('change', () => render(false));
+        render(false);
+    })();
+    </script>
 
     {{-- CTA BANNER --}}
     <section class="gh-cta-section">
@@ -577,6 +539,6 @@
 <script src="{{ asset('js/ui-polish.js') }}?v=5" defer></script>
 @include('partials.ui-dialog')
 <link rel="stylesheet" href="{{ asset('css/sawangun-mobile-compact.css') }}?v=5">
-<link rel="stylesheet" href="{{ asset('css/hub-ui.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('css/hub-ui.css') }}?v=2">
 </body>
 </html>

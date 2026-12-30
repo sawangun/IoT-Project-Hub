@@ -1,243 +1,87 @@
-{{-- FOOTER --}}
-<style>
-    /* ================= CLEAN & SIMPLE FOOTER ================= */
-    .gh-footer {
-        background: #FFFFFF;
-        border-top: 1px solid #E2E8F0;
-        padding: 48px 0 28px;
-        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-        color: #0F172A;
-    }
-
-    .gh-footer .gh-container {
-        max-width: 1180px;
-        margin: 0 auto;
-        padding: 0 24px;
-    }
-
-    .gh-footer-grid {
-        display: grid;
-        grid-template-columns: 1.5fr 1fr 1.1fr 1fr;
-        gap: 36px;
-        padding-bottom: 36px;
-    }
-
-    /* Brand & Location */
-    .gh-footer-brand .gh-brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 11px;
-        margin-bottom: 14px;
-        text-decoration: none;
-    }
-
-    .gh-footer-brand .gh-brand-icon {
-        width: 36px;
-        height: 36px;
-        border-radius: 11px;
-        background: #2563EB;
-        color: #FFFFFF;
-        display: grid;
-        place-items: center;
-        flex-shrink: 0;
-    }
-
-    .gh-footer-brand .gh-brand-text strong {
-        font-size: 16.5px;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        color: #0F172A;
-    }
-
-    .gh-footer-brand > p {
-        font-size: 13.5px;
-        line-height: 1.65;
-        color: #64748B;
-        max-width: 330px;
-        margin: 0 0 18px;
-    }
-
-    .gh-footer-loc {
-        display: inline-flex;
-        align-items: center;
-        gap: 11px;
-        background: #F8FAFC;
-        border: 1px solid #E2E8F0;
-        border-radius: 14px;
-        padding: 11px 16px;
-    }
-
-    .gh-loc-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #10B981;
-        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
-        flex-shrink: 0;
-    }
-
-    .gh-footer-loc strong {
-        display: block;
-        font-size: 12.5px;
-        font-weight: 700;
-        color: #0F172A;
-        margin-bottom: 1px;
-    }
-
-    .gh-footer-loc small {
-        display: block;
-        font-size: 11.5px;
-        color: #64748B;
-    }
-
-    .gh-footer-brand .gh-brand-text small {
-        display: block;
-        font-size: 10px;
-        font-weight: 700;
-        color: #64748B;
-    }
-
-    .gh-footer-grid.is-auth {
-        grid-template-columns: 1.6fr 1fr 1fr;
-    }
-
-    /* Link Columns */
-    .gh-footer-col h4 {
-        font-size: 13px;
-        font-weight: 700;
-        color: #0F172A;
-        margin: 0 0 14px;
-    }
-
-    .gh-footer-col a {
-        display: block;
-        font-size: 13.5px;
-        font-weight: 500;
-        color: #64748B;
-        text-decoration: none;
-        padding: 5px 0;
-        transition: color 0.18s ease;
-    }
-
-    .gh-footer-col a:hover {
-        color: #2563EB;
-    }
-
-    /* Bottom Bar */
-    .gh-footer-bottom {
-        padding-top: 22px;
-        border-top: 1px solid #F1F5F9;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 14px;
-        font-size: 12.5px;
-        color: #64748B;
-    }
-
-    .gh-footer-bottom-links {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 20px;
-    }
-
-    .gh-footer-bottom-links a {
-        color: #64748B;
-        font-weight: 500;
-        text-decoration: none;
-        transition: color 0.18s ease;
-    }
-
-    .gh-footer-bottom-links a:hover {
-        color: #2563EB;
-    }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-        .gh-footer-grid,
-        .gh-footer-grid.is-auth {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 28px;
-        }
-    }
-
-    @media (max-width: 560px) {
-        .gh-footer-grid,
-        .gh-footer-grid.is-auth {
-            grid-template-columns: 1fr;
-        }
-
-        .gh-footer-bottom {
-            flex-direction: column;
-            align-items: flex-start;
-        }
-    }
-</style>
-
-<footer class="gh-footer">
-    <div class="gh-container gh-footer-grid {{ auth()->check() ? 'is-auth' : 'is-guest' }}">
-        <div class="gh-footer-brand">
-            <a href="{{ auth()->check() && Route::has('dashboard') ? route('dashboard') : url('/') }}" class="gh-brand">
-                <span class="gh-brand-icon">
-                    <img src="{{ asset('logo/logo-iot-hub-loker.svg') }}" alt="Logo IoT Hub" width="36" height="36" style="width:100%;height:100%;object-fit:contain;display:block;">
-                </span>
-                <span class="gh-brand-text">
-                    <strong>IoT Hub</strong>
-                    <small>KAMPUS UNSAP</small>
-                </span>
+@php
+    $hubHome = auth()->check() ? route('dashboard') : url('/');
+    $hubLinks = [
+        'Navigasi Utama' => [
+            'Beranda Utama' => $hubHome,
+            'Jelajahi Proyek' => route('projects.index'),
+            'Kit & Komponen' => route('catalog.index'),
+            'Asisten AI' => auth()->check() ? route('ai.index') : url('/#asisten-ai'),
+            'Tentang Kami' => url('/tentang-kami'),
+        ],
+        'Layanan Peminjaman' => array_filter([
+            'Peminjaman Berlangsung' => in_array(auth()->user()?->role, ['mahasiswa','dosen','admin'], true) ? route('borrow.index') : null,
+            'Riwayat Peminjaman' => auth()->check() ? route('user.history') : null,
+            'Masuk' => auth()->guest() ? route('login') : null,
+            'Daftar Akun' => auth()->guest() ? route('register') : null,
+            'Lupa Kata Sandi' => auth()->guest() ? route('password.request') : null,
+            'Panduan Peminjaman' => auth()->check() ? route('guide') : url('/#cara-kerja'),
+            'Cari Perangkat' => route('catalog.index'),
+        ]),
+        'Kategori IoT' => [
+            'Semua Kategori Proyek' => route('projects.index'),
+            'Sensor & Modul' => route('catalog.index', ['category' => 'Sensor & Modul']),
+            'Bundle Kit Proyek' => route('catalog.index', ['type' => 'kit']),
+            'Komponen Satuan' => route('catalog.index', ['type' => 'component']),
+        ],
+    ];
+    $hubIcons = [
+        'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z',
+        'M10 11a6 6 0 1 1 4 4L11 18H8v3H3v-4ZM17 7h.01',
+        'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    ];
+@endphp
+<link rel="stylesheet" href="{{ asset('css/hub-footer.css') }}?v=1">
+<footer id="hubFooter">
+    <div class="hf-grid">
+        <div class="hf-status"><strong>IoT Smart Locker System Online</strong><span>Gedung FTI UNSAP · Sumedang, Jawa Barat</span></div>
+        <div class="hf-brand">
+            <a href="{{ $hubHome }}">
+                <img src="{{ asset('logo/logo-iot-hub-loker.svg') }}" alt="" width="36" height="36">
+                <span>IoT Hub<small>KAMPUS UNSAP</small></span>
             </a>
-            <p>Pusat kolaborasi riset, repositori open-hardware, dan peminjaman kit IoT berbasis smart locker untuk mendukung inovasi teknologi mahasiswa dan dosen kampus.</p>
-            <div class="gh-footer-loc">
-                <span class="gh-loc-dot" aria-hidden="true"></span>
-                <div>
-                    <strong>IoT Smart Locker System Online</strong>
-                    <small>Gedung FTI UNSAP • Sumedang, Jawa Barat</small>
-                </div>
-            </div>
+            <p>Temukan proyek riset, pelajari rangkaian, dan pinjam kit IoT lewat Smart Locker di kampus UNSAP.</p>
         </div>
-
-        @auth
-        <div class="gh-footer-col">
-            <h4>Navigasi Utama</h4>
-            <a href="{{ auth()->check() && Route::has('dashboard') ? route('dashboard') : url('/') }}">Beranda Utama</a>
-            <a href="{{ route('projects.index') }}">Jelajahi Project</a>
-            <a href="{{ route('catalog.index') }}">Kit &amp; Komponen</a>
-            <a href="{{ auth()->check() ? route('ai.index') : url('/#asisten-ai') }}">Asisten AI</a>
-            <a href="{{ Route::has('about') ? route('about') : url('/tentang-kami') }}">Tentang Kami</a>
+        @foreach($hubLinks as $group => $links)
+            <details>
+                <summary>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="{{ $hubIcons[$loop->index] }}"/></svg>
+                    {{ $group }}
+                </summary>
+                <nav aria-label="{{ $group }}">
+                    @foreach($links as $label => $href)
+                        <a href="{{ $href }}">{{ $label }}</a>
+                    @endforeach
+                </nav>
+            </details>
+        @endforeach
+        <div class="hf-base">
+            <span>© {{ date('Y') }} IoT Project Hub — Sawangun Digital. Dikembangkan untuk Ekosistem Riset Kampus.</span>
+            <nav aria-label="Informasi layanan">
+                <a href="{{ route('service.info') }}#data">Penggunaan Data</a>
+                <a href="{{ route('service.info') }}#peminjaman">Ketentuan Peminjaman</a>
+            </nav>
         </div>
-
-        <div class="gh-footer-col">
-            <h4>Kategori IoT</h4>
-            @forelse (collect($projects ?? [])->pluck('category')->filter()->unique()->take(5) as $topic)
-                <a href="{{ route('projects.index', ['category' => $topic]) }}">{{ $topic }}</a>
-            @empty
-                <a href="{{ route('projects.index') }}">Semua kategori proyek</a>
-            @endforelse
-        </div>
-        @endauth
-        <div class="gh-footer-col">
-            <h4>Layanan Peminjaman</h4>
-            @if(in_array(auth()->user()?->role,['mahasiswa','dosen','admin'],true))
-                <a href="{{ route('borrow.index') }}">Peminjaman Berlangsung</a>
-            @endif
-            @auth
-                <a href="{{ route('user.history') }}">Riwayat Peminjaman</a>
-            @else
-                <a href="{{ route('login') }}">Masuk</a>
-                <a href="{{ route('register') }}">Daftar Akun</a>
-                <a href="{{ route('password.request') }}">Lupa Kata Sandi</a>
-            @endauth
-            <a href="{{ url('/#cara-kerja') }}">Panduan Peminjaman</a>
-            <a href="{{ route('catalog.index') }}">Cari Perangkat</a>
-        </div>
-    </div>
-    <div class="gh-container gh-footer-bottom">
-        <span>© {{ date('Y') }} IoT Project Hub — Sawangun Digital. Dikembangkan untuk Ekosistem Riset Kampus.</span>
-        <nav class="gh-footer-bottom-links" aria-label="Informasi layanan">
-            <a href="{{ route('service.info') }}#data">Penggunaan Data</a>
-            <a href="{{ route('service.info') }}#peminjaman">Ketentuan Peminjaman</a>
-        </nav>
     </div>
 </footer>
+<script>
+(() => {
+    const desktop = matchMedia('(min-width: 801px)');
+    const cards = document.querySelectorAll('#hubFooter details');
+    const layout = () => cards.forEach(card => {
+        card.open = desktop.matches;
+        card.querySelector('summary').tabIndex = desktop.matches ? -1 : 0;
+    });
+    cards.forEach(card => {
+        card.querySelector('summary').addEventListener('click', event => {
+            if (desktop.matches) event.preventDefault();
+        });
+        card.addEventListener('toggle', () => {
+            if (!desktop.matches && card.open) cards.forEach(other => {
+                if (other !== card) other.open = false;
+            });
+        });
+    });
+    desktop.addEventListener('change', layout);
+    layout();
+})();
+</script>

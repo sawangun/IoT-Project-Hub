@@ -15,16 +15,18 @@
                 @continue($field === 'sort')
                 <fieldset>
                     <legend>{{ $label }}</legend>
-                    @if(count($options) > 6 || in_array($field, ['mcu','protocol','locker','difficulty']))
-                        <select name="{{ $field }}" aria-label="{{ $label }}" data-native-select>
-                            @foreach($options as $value => $option)
-                                <option value="{{ $value }}" @selected((string)$value === $selected)>{{ $option }}</option>
-                            @endforeach
-                        </select>
-                    @else
-                        @foreach($options as $value => $option)
-                            <label><input type="radio" name="{{ $field }}" value="{{ $value }}" @checked((string)$value === $selected)> {{ $option }}</label>
-                        @endforeach
+                    @php
+                        $fold = count($options) > 6 || in_array($field, ['mcu','protocol','locker','difficulty']);
+                    @endphp
+                    @if($fold)
+                        <details class="filter-options">
+                            <summary>{{ $options[$selected] ?? reset($options) }}</summary>
+                    @endif
+                    @foreach($options as $value => $option)
+                        <label><input type="radio" name="{{ $field }}" value="{{ $value }}" @checked((string)$value === $selected)> {{ $option }}</label>
+                    @endforeach
+                    @if($fold)
+                        </details>
                     @endif
                 </fieldset>
             @endforeach
@@ -68,9 +70,9 @@
             <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 6h20M5 12h14M9 18h6"/></svg>
             Filter ({{ $countActive }})
         </button>
-        <select id="quickSort" aria-label="Urutkan" data-native-select>
+        <select id="quickSort" aria-label="Urutkan" data-label="Urutkan berdasarkan">
             @foreach($filters['sort'][2] as $value => $label)
-                <option value="{{ $value }}" @selected($activeSort === $value)>↕ {{ $label }}</option>
+                <option value="{{ $value }}" @selected($activeSort === $value)>{{ $label }}</option>
             @endforeach
         </select>
     </div>
@@ -84,4 +86,4 @@
 <button type="button" id="filterFloat" hidden aria-label="Buka filter" aria-haspopup="dialog">
     <svg width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 6h20M5 12h14M9 18h6"/></svg>
 </button>
-<script src="{{ asset('js/hub-browse.js') }}?v=1" defer></script>
+<script src="{{ asset('js/hub-browse.js') }}?v=2" defer></script>

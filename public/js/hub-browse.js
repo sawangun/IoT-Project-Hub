@@ -18,6 +18,15 @@
         };
         max.oninput = () => { limit.value = max.value || limit.max; };
     }
+    const groups = form.querySelectorAll('.filter-options');
+    groups.forEach(group => {
+        group.addEventListener('change', event => {
+            const summary = group.querySelector('summary');
+            summary.textContent = event.target.closest('label').textContent.trim();
+            group.open = false;
+            summary.focus({preventScroll:true});
+        });
+    });
     const update = () => {
         shortcut.hidden = !mobile.matches || sheet.open ||
             trigger.getBoundingClientRect().bottom > (navbar?.getBoundingClientRect().bottom || 0);
@@ -35,6 +44,11 @@
         side.append(form);
         const typed = query.value;
         form.reset();
+        groups.forEach(group => {
+            group.open = false;
+            const selected = group.querySelector('input:checked') || group.querySelector('input');
+            group.querySelector('summary').textContent = selected.closest('label').textContent.trim();
+        });
         query.value = typed;
         document.documentElement.classList.remove('filter-visible');
         update();

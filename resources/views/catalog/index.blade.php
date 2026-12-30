@@ -1448,7 +1448,6 @@
     <section class="locker-steps-section catalog-guide">
         <div class="container">
             <div class="section-center-header">
-                <span class="section-eyebrow">PEMBELIAN</span>
                 <h1>Cara memesan kit dan komponen</h1>
                 <p>Gunakan akun terverifikasi dan nomor penerima yang aktif.</p>
             </div>
