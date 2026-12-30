@@ -22,8 +22,8 @@
     @include('partials.admin.responsive-ui')
     <link rel="stylesheet" href="{{ asset('css/sawangun-design-system.css') }}?v=5">
     <link rel="stylesheet" href="{{ asset('css/sawangun-theme.css') }}?v=5">
-    <link rel="stylesheet" href="{{ asset('css/hub-motion.css') }}?v=1">
-    <script defer src="{{ asset('js/hub-motion.js') }}?v=1"></script>
+    <link rel="stylesheet" href="{{ asset('css/hub-motion.css') }}?v=2">
+    <script defer src="{{ asset('js/hub-motion.js') }}?v=2"></script>
 </head>
 <body class="admin-body">
     @include('partials.hub-motion')

@@ -44,7 +44,7 @@
 @keyframes hubDim { from { opacity:0 } to { opacity:1 } }
 @keyframes hubSweep { from { translate:-165% 0 } to { translate:165% 0 } }
 @media (prefers-reduced-motion:no-preference) {
-    body main { animation:hubDim .26s ease-out }
+    .hub-ready body main { animation:hubDim .29s ease-out }
     #browse .product-info[open],#browseSheet[open] { animation:hubSheet .32s cubic-bezier(.16,1,.3,1) }
     #browse :is(.product-info,#browseSheet)[open]::backdrop { animation:hubDim .22s ease-out }
     #hubFooter details[open] nav,#browse .filter-options[open] label,
@@ -76,7 +76,7 @@
 }
 @media (prefers-reduced-motion:reduce) {
     #hubTransit,#hubTransit * { animation:none!important; transition:none!important }
-    #hubTransit.is-pending .transit-panel { opacity:0 }
+    #hubTransit.show-board .transit-panel { opacity:1 }
     #hubTransit.is-pending .transit-line { opacity:1 }
 }
 @keyframes hubScan {
@@ -92,10 +92,80 @@
     }
     #landing .gh-hero-card:is(:hover,:active)::after { opacity:1 }
     #landing .gh-iot-photo-card { position:relative; overflow:hidden }
-    #landing .gh-iot-photo-card::after {
+    .hub-ready #landing .gh-iot-photo-card::after {
         content:""; pointer-events:none; position:absolute; left:0; right:0; height:2px;
         background:linear-gradient(90deg,transparent,#76fff0 28%,#dbffff 50%,#76fff0 72%,transparent);
         opacity:0; box-shadow:0 0 15px #34f9ef; animation:hubScan 1.8s .4s ease-in-out 2;
     }
     #landing .gh-hero-card:is(:hover,:active) .gh-iot-photo-card::after { animation:hubScan 1.35s ease-in-out infinite }
+}
+
+#hubTransit.initial-board .transit-panel { transition:none; opacity:1 }
+#hubTransit.show-board { pointer-events:auto!important; cursor:progress }
+.hub-spark { position:fixed; z-index:2147483500; width:7px; height:7px; border-radius:50%; pointer-events:none }
+@keyframes hubAurora {
+    from { background-position:0% 50% }
+    to { background-position:100% 50% }
+}
+@keyframes hubRipple {
+    0% { box-shadow:0 0 0 0 #29ceaa75 }
+    85%,100% { box-shadow:0 0 0 10px #29ceaa00 }
+}
+@keyframes hubOutline {
+    0% { box-shadow:0 0 0 0 #2563eb40 }
+    100% { box-shadow:0 0 0 6px #2563eb00 }
+}
+@keyframes hubPath {
+    from { transform:scaleX(.05); opacity:0 }
+    to { transform:scaleX(1); opacity:1 }
+}
+@media(prefers-reduced-motion:no-preference) {
+    .hub-ready #landing .gh-highlight {
+        background-image:linear-gradient(105deg,#174ad4,#2381ea,#00a497,#4a65ef,#174ad4);
+        background-size:240% 100%; background-clip:text; -webkit-background-clip:text;
+        color:transparent; -webkit-text-fill-color:transparent;
+        animation:hubAurora 4s ease-in-out alternate infinite;
+    }
+    .hub-ready .gh-dot-pulse { animation:hubRipple 2.4s ease-out infinite }
+    .hub-ready #hubFooter .hf-status strong::before { animation:hubRipple 2.4s ease-out infinite }
+    .hub-ready :is(.gh-nav-links>a.active,.hub-tabs [aria-current],.auth-mtab.is-active,.reg-mtab.is-active) {
+        animation:hubOutline .65s .18s ease-out;
+    }
+    .hub-ready #browse .filter-top { position:relative }
+    .hub-ready #browse .filter-top::after {
+        content:""; position:absolute; bottom:-1px; left:0; width:100%; height:2px;
+        background:linear-gradient(90deg,#2364e7,#22c3aa,transparent); transform-origin:left; animation:hubPath .7s ease-out;
+    }
+    .hub-ready #browse .filter-fields input:checked { animation:hubOutline .48s ease-out }
+    .hub-ready :is(.auth-input-ico,.reg-input-ico,.rst-input-ico,.fp-input-ico,.gh-hero-cta svg) { transition:color .2s,scale .2s,translate .22s }
+    .hub-ready :focus-within>:is(.auth-input-ico,.reg-input-ico,.rst-input-ico,.fp-input-ico) { color:#1d4ed8; scale:1.12 }
+    .hub-ready #landing .gh-hero-cta a:hover svg { translate:3px 0 }
+    .hub-ready :is(.pdt-member-foot a,.gh-icon-btn,.gh-slot-preview,.gh-ai-list li,.hub-cart) { transition:translate .2s ease,box-shadow .2s ease }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .hub-ready :is(.gh-slot-preview,.gh-ai-list li):hover { translate:4px 0 }
+    .hub-ready :is(.pdt-member-foot a,.gh-icon-btn,.hub-cart):hover { translate:0 -2px }
+    #browse .hub-product { transition:box-shadow .26s,border-color .26s,translate .26s }
+    #browse .hub-product:hover { translate:0 -4px; box-shadow:0 12px 27px #173d7217; border-color:#bcd5ff }
+}
+.hub-trace-host { position:relative }
+svg.hub-traces {
+    position:absolute; top:0; right:0; width:min(45%,400px)!important; height:auto!important;
+    pointer-events:none; fill:none; stroke:#2684ee; stroke-width:1.5; opacity:.42;
+    mask-image:linear-gradient(to left,black,transparent);
+}
+:is(.pdt-hero-card,.chk-hero) .hub-traces { stroke:#7ce4ff }
+.hub-traces path:nth-child(odd) { opacity:.24 }
+.hub-traces path:nth-child(even) { stroke-width:3; stroke-linecap:round; stroke-dasharray:28 540 }
+@keyframes hubPacket { from { stroke-dashoffset:30 } to { stroke-dashoffset:-538 } }
+@media(prefers-reduced-motion:no-preference) {
+    .hub-traces path:nth-child(even) { animation:hubPacket 4.6s linear infinite }
+    .hub-traces path:nth-child(4) { animation-delay:-1.5s }
+    .hub-traces path:nth-child(6) { animation-delay:-3s }
+}
+@media(max-width:768px) {
+    svg.hub-traces { width:46%!important; opacity:.26 }
+}
+@media(prefers-reduced-motion:reduce) {
+    svg.hub-traces,.hub-spark { display:none!important }
 }

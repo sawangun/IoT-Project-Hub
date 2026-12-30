@@ -1746,9 +1746,7 @@ void setup() {
 
                     {{-- SECTION E: PEMBUAT PROYEK --}}
                     <div class="pdt-card" id="tim-perakit">
-                        <span class="pdt-kicker">PERAKIT &amp; PENELITI PROYEK</span>
-                        <h2>Pembuat / Anggota Perakit Proyek</h2>
-                        <p class="pdt-lead">Prototipe proyek IoT ini dirancang, dirakit, dan diuji oleh:</p>
+                        <h2>Perakit &amp; Peneliti Proyek</h2>
 
                         <div class="pdt-team-grid" style="{{ $teamMembers->count() === 1 ? 'grid-template-columns: 1fr;' : '' }}">
                             @foreach($teamMembers as $member)

@@ -32,8 +32,8 @@
     @include('partials.sawangun-responsive-ui')
     <link rel="stylesheet" href="{{ asset('css/sawangun-design-system.css') }}?v=5">
     <link rel="stylesheet" href="{{ asset('css/sawangun-theme.css') }}?v=5">
-    <link rel="stylesheet" href="{{ asset('css/hub-motion.css') }}?v=1">
-    <script defer src="{{ asset('js/hub-motion.js') }}?v=1"></script>
+    <link rel="stylesheet" href="{{ asset('css/hub-motion.css') }}?v=2">
+    <script defer src="{{ asset('js/hub-motion.js') }}?v=2"></script>
 </head>
 <body>
     @include('partials.hub-motion')
@@ -72,6 +72,6 @@
     <script src="{{ asset('js/ui-polish.js') }}?v=5" defer></script>
     @include('partials.ui-dialog')
     <link rel="stylesheet" href="{{ asset('css/sawangun-mobile-compact.css') }}?v=5">
-<link rel="stylesheet" href="{{ asset('css/hub-ui.css') }}?v=3">
+<link rel="stylesheet" href="{{ asset('css/hub-ui.css') }}?v=4">
 </body>
 </html>

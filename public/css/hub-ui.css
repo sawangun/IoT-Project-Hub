@@ -343,26 +343,33 @@ main:has(> #shop) { min-height:0!important }
 }
 
 /* Product cards and purchase preview */
-#browse .hub-products { gap:24px 16px!important }
-#browse .hub-product { padding:0; gap:9px; border:0; border-radius:0; background:transparent; box-shadow:none }
+#browse .hub-products { gap:18px!important }
+#browse .hub-product {
+    display:flex; flex-direction:column; padding:0 14px 14px; gap:0;
+    border:1px solid #dde5f0; border-radius:16px; overflow:hidden;
+    background:white; box-shadow:0 3px 10px #16356306;
+}
 #browse .product-photo {
-    position:relative; display:grid; place-items:center; aspect-ratio:1.16;
-    background:#edf1f6; border:1px solid #e4eaf1; border-radius:15px; overflow:hidden;
+    position:relative; display:grid; place-items:center; aspect-ratio:4/3;
+    margin:0 -14px 12px; background:#eff3f8; overflow:hidden; border-bottom:1px solid #eef2f7;
 }
 #browse .product-photo::before { content:""; position:absolute; width:23%; aspect-ratio:1; background:center/contain no-repeat url('../logo/logo-iot-hub-loker.svg'); opacity:.2 }
-#browse .product-photo img {
-    position:absolute; inset:0; width:100%; height:100%; background:white; object-fit:contain;
+#browse .product-photo img { position:absolute; inset:0; width:100%; height:100%!important; background:white; object-fit:contain }
+#browse .product-category {
+    color:#406197; font-size:12px; line-height:1.5; font-weight:600;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
-#browse .product-photo span {
-    position:absolute; top:9px; right:9px; max-width:88%; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;
-    font-size:11px; line-height:1.45; font-weight:650; color:#244379; padding:3px 9px;
-    background:#fffffff5; border:1px solid #dfE7f1; border-radius:30px;
+#browse .hub-product>h3 {
+    margin:4px 0 10px; color:#132440; letter-spacing:-.02em; font-size:16px!important;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.36!important;
 }
-#browse .hub-product>h3 { margin:2px 0 0; letter-spacing:-.02em; color:#122039 }
-#browse .product-summary { display:flex; align-items:center; gap:3px 6px; flex-wrap:wrap; justify-content:space-between; margin-top:auto }
-#browse .product-score { color:#52627c; font-size:13px; white-space:nowrap }
-#browse .product-score span { color:#e58b09; font-size:16px }
-#browse .product-summary strong { font-size:16px; font-weight:800; letter-spacing:-.025em }
+#browse .product-summary {
+    display:flex; align-items:center; gap:3px 5px; flex-wrap:wrap; justify-content:space-between;
+    margin-top:auto; margin-bottom:11px; font-variant-numeric:tabular-nums;
+}
+#browse .product-score { display:inline-flex; align-items:center; gap:3px; color:#475973; font-size:13px; white-space:nowrap }
+#browse .product-score span { color:#ce8005; font-size:17px; line-height:1 }
+#browse .product-summary strong { font-size:16px; font-weight:800; letter-spacing:-.025em; color:#174abf }
 #browse .hub-product .hub-buy { flex:0 0 auto; display:flex; gap:8px; margin:0 }
 #browse .hub-product .open-product,#browse .product-info .info-end a {
     flex:1; color:white!important; background:#1d4ed8!important; font-size:14px!important; line-height:1.25;
@@ -370,7 +377,6 @@ main:has(> #shop) { min-height:0!important }
     border:0; min-height:39px!important; border-radius:10px!important; padding:8px!important;
 }
 #browse .open-product:hover,#browse .info-end a:hover { filter:brightness(.93) }
-#browse .rating-note { margin:16px 0 0; font-size:12px!important; color:#586780 }
 html.product-visible,html.product-visible body { overflow:hidden!important }
 #browse dialog.product-info:not([open]) { display:none!important }
 #browse .product-info {
@@ -389,7 +395,7 @@ html.product-visible,html.product-visible body { overflow:hidden!important }
     display:flex; align-items:flex-start; gap:22px; padding:22px; min-height:0;
     overflow-y:auto; overscroll-behavior:contain;
 }
-#browse .info-scroll img { width:40%; aspect-ratio:1; object-fit:contain; border-radius:14px; border:1px solid #e4ebf4 }
+#browse .info-scroll img { width:42%; aspect-ratio:4/3; object-fit:contain; border-radius:14px; border:1px solid #e4ebf4 }
 #browse .info-copy { flex:1; min-width:0; overflow-wrap:anywhere }
 #browse .info-copy h2 { font-size:21px!important; line-height:1.3; margin:5px 0 8px }
 #browse .info-copy>strong { font-size:19px; color:#1d4ed8 }
@@ -404,19 +410,57 @@ html.product-visible,html.product-visible body { overflow:hidden!important }
 #browse .info-end { border:0; border-top:1px solid #e3eaf3; justify-content:flex-end }
 #browse .product-info .info-end a { max-width:300px; min-height:44px!important }
 @media(max-width:690px) {
-    #browse .hub-products { gap:20px 12px!important }
-    #browse .hub-product { gap:6px }
-    #browse .product-photo { aspect-ratio:1; border-radius:12px }
-    #browse .product-photo span { top:6px; right:6px; padding:2px 7px; font-size:10px }
+    #browse .hub-products { gap:12px 10px!important }
+    #browse .hub-product { padding:0 9px 10px; border-radius:13px }
+    #browse .product-photo { margin:0 -9px 9px }
+    #browse .product-category { font-size:11px }
+    #browse .hub-product>h3 { font-size:14px!important; min-height:2.72em; margin:3px 0 8px }
+    #browse .product-summary { margin-bottom:9px }
     #browse .product-summary strong { font-size:14px }
     #browse .product-score { font-size:12px }
     #browse .hub-product .hub-buy { gap:5px }
-    #browse .hub-product .open-product { padding:6px 3px!important; font-size:clamp(12px,3.3vw,14px)!important }
+    #browse .hub-product .open-product { padding:6px 2px!important; font-size:clamp(11.5px,3.18vw,14px)!important; overflow-wrap:normal }
     #browse .product-info { width:100%; margin:auto auto 0; border-radius:19px 19px 0 0 }
     #browse .info-top { padding:9px 16px }
     #browse .info-scroll { display:block; padding:14px 16px }
-    #browse .info-scroll img { display:block; width:100%; height:clamp(110px,23vh,190px); margin-bottom:14px }
+    #browse .info-scroll img { display:block; width:min(100%,32dvh); height:auto!important; aspect-ratio:4/3; margin:0 auto 14px; border:0 }
     #browse .info-copy h2 { font-size:19px!important }
     #browse .info-end { padding:12px 16px calc(12px + env(safe-area-inset-bottom)) }
     #browse .product-info .info-end a { max-width:none }
+}
+@media(max-width:349px) {
+    #browse .hub-products { gap:10px 7px!important }
+    #browse .hub-product .hub-buy { align-items:stretch }
+    #browse .hub-product .open-product { min-height:42px!important; font-size:12px!important }
+    #browse .hub-product .hub-cart { height:100%!important }
+}
+
+/* Keep the full board visible between the upper and lower labels. */
+@media(min-width:769px) {
+    #landing .gh-iot-photo-card { display:grid; align-items:center; isolation:isolate }
+    #landing .gh-iot-photo-card img {
+        position:absolute; inset:0; width:100%!important; height:100%!important;
+        object-fit:contain!important; object-position:center; opacity:1; transform:none!important;
+    }
+    #landing .gh-iot-photo-card::before {
+        content:""; position:absolute; inset:-16px;
+        background:center/cover url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80');
+        filter:blur(10px); opacity:.56;
+    }
+    #landing .gh-iot-photo-overlay { box-sizing:border-box; width:100%; height:100%; min-height:178px; background:linear-gradient(#06172aa8,transparent 31%,transparent 65%,#06172ade) }
+    #landing .gh-board-status { font-size:11px; line-height:1.35 }
+}
+@media(max-width:768px) {
+    #tim-perakit h2 { margin:0 0 12px!important; font-size:17px!important }
+    #tim-perakit .pdt-team-grid { display:grid; grid-template-columns:minmax(0,1fr)!important; gap:10px }
+    #tim-perakit .pdt-member-card { min-width:0; gap:11px; padding:13px!important; background:#f8faff }
+    #tim-perakit .pdt-member-top { display:grid; grid-template-columns:36px minmax(0,1fr); align-items:start; gap:10px; margin-bottom:10px }
+    #tim-perakit .pdt-avatar { width:36px; height:36px; font-size:13px; border-radius:11px }
+    #tim-perakit h4 { margin:0; font-size:14px; line-height:1.4; overflow-wrap:anywhere }
+    #tim-perakit .pdt-member-role { display:block; padding:0; margin-top:4px; background:none; font-size:12px; line-height:1.45; white-space:normal; overflow-wrap:anywhere }
+    #tim-perakit .pdt-member-task { margin:0!important; font-size:13px!important; line-height:1.5!important }
+    #tim-perakit .pdt-member-foot { display:flex; gap:9px; flex-wrap:wrap; padding-top:10px; line-height:1.5 }
+    #tim-perakit .pdt-member-foot>span { flex:1 1 180px; min-width:0; overflow-wrap:anywhere }
+    #tim-perakit .pdt-member-foot a { display:inline-flex; flex:none; white-space:nowrap; gap:6px; padding:7px 11px; background:#e7efff; border-radius:9px; align-items:center }
+    #tim-perakit .pdt-member-foot a span { white-space:nowrap; word-break:normal; overflow-wrap:normal }
 }

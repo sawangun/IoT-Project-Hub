@@ -1355,21 +1355,21 @@
                             $detailId = 'product-'.$item->item_type.'-'.$item->id;
                             $canBuy = $item->stock > 0 && $item->price > 0;
                             $amount = $item->price > 0 ? 'Rp '.number_format($item->price, 0, ',', '.') : 'Harga belum tersedia';
-                            $score = number_format((float) ($item->rating ?? 5), 1, ',', '.');
+                            $score = $item->rating === null ? '0' : number_format((float) $item->rating, 1, ',', '.');
                         @endphp
                         <article class="hub-product">
                             <div class="product-photo">
                                 @if($item->image_url !== '')
                                     <img src="{{ $item->image_url }}" alt="{{ $item->name }}" loading="lazy" onerror="this.hidden=true">
                                 @endif
-                                <span>{{ $item->category }}</span>
                             </div>
-                            <h3>{{ $item->name }}</h3>
+                            <span class="product-category">{{ $item->category }}</span>
+                            <h3 title="{{ $item->name }}">{{ $item->name }}</h3>
                             <div class="product-summary">
-                                <span class="product-score" title="{{ $item->rating === null ? 'Nilai bawaan, belum ada penilaian' : 'Rating produk' }}">
-                                    <span aria-hidden="true">★</span> {{ $score }}{{ $item->rating === null ? '*' : '' }}
-                                </span>
                                 <strong>{{ $amount }}</strong>
+                                <span class="product-score" aria-label="Rating {{ $score }} dari 5">
+                                    <span aria-hidden="true">{{ $item->rating === null ? '☆' : '★' }}</span> {{ $score }}
+                                </span>
                             </div>
                             <div class="hub-buy">
                                 @if($canBuy)
@@ -1415,8 +1415,8 @@
                                             <dl>
                                                 <dt>Kode produk</dt><dd>{{ $item->sku }}</dd>
                                                 <dt>Stok</dt><dd>{{ $item->stock > 0 ? $item->stock.' unit' : 'Habis' }}</dd>
-                                                <dt>Terjual dalam</dt><dd>{{ number_format($item->purchases, 0, ',', '.') }} pesanan</dd>
-                                                <dt>Rating</dt><dd>★ {{ $score }} / 5 @if($item->rating === null) · Nilai bawaan @endif</dd>
+                                                <dt>Terjual</dt><dd>{{ number_format($item->purchases, 0, ',', '.') }} pesanan</dd>
+                                                <dt>Rating</dt><dd>{{ $score }} / 5</dd>
                                             </dl>
                                             <h3>Deskripsi produk</h3>
                                             <p>{{ $item->description }}</p>
@@ -1428,7 +1428,7 @@
                                     </div>
                                     <div class="info-end">
                                         @if($canBuy)
-                                            <a href="{{ auth()->check() ? $itemCheckoutUrl : $loginUrl }}">Lanjutkan Pembelian →</a>
+                                            <a href="{{ auth()->check() ? $itemCheckoutUrl : $loginUrl }}">Lanjutkan Pembelian</a>
                                         @else
                                             <strong>{{ $item->stock <= 0 ? 'Stok habis' : 'Harga belum tersedia' }}</strong>
                                         @endif
@@ -1439,9 +1439,6 @@
                     @endforeach
                 </div>
 
-                @if($paginatedItems->getCollection()->contains(fn ($item) => $item->rating === null))
-                    <p class="rating-note">* Nilai awal 5,0 untuk produk yang belum dinilai.</p>
-                @endif
                 <script src="{{ asset('js/product-info.js') }}?v=1" defer></script>
 
                 {{-- PAGINASI DI BAWAH GRID --}}

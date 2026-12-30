@@ -38,26 +38,75 @@
 <script>
 (() => {
     const loader = document.getElementById('hubTransit');
-    loader.hidden = false;
-    let panelTimer, fallback;
+    const root = document.documentElement;
+    let panelTimer, fallback, frame, changes, revision = 0;
     function finish() {
+        ++revision;
         clearTimeout(panelTimer);
         clearTimeout(fallback);
-        loader.classList.remove('is-pending', 'show-board');
+        cancelAnimationFrame(frame);
+        changes?.disconnect();
+        loader.classList.remove('is-pending', 'show-board', 'initial-board');
+        if (!root.classList.contains('hub-ready')) {
+            root.classList.add('hub-ready');
+            document.dispatchEvent(new Event('hub:ready'));
+        }
     }
-    function start() {
+
+    // Wait for the first viewport, not images in closed dialogs or below the fold.
+    async function settle(ticket) {
+        if (ticket !== revision) return;
+        const visible = Array.from(document.images).filter(image => {
+            const rect = image.getBoundingClientRect();
+            return rect.width && rect.height && rect.bottom > 0 && rect.top < innerHeight;
+        });
+        const images = visible.map(image => {
+            if (image.loading === 'lazy') image.loading = 'eager';
+            return image.decode?.();
+        });
+        await Promise.allSettled([document.fonts?.ready, ...images]);
+        if (ticket !== revision) return;
+
+        let lastChange = performance.now(), lastBox = '', samples = 0;
+        if (window.PerformanceObserver?.supportedEntryTypes?.includes('layout-shift')) {
+            changes = new PerformanceObserver(() => { lastChange = performance.now(); });
+            changes.observe({type:'layout-shift'});
+        }
+        const main = document.querySelector('main') || document.body;
+        function sample(now) {
+            if (ticket !== revision) return;
+            const box = main.getBoundingClientRect();
+            const size = [box.top, box.width, box.height, root.scrollHeight].join('/');
+            if (size !== lastBox || document.fonts?.status === 'loading') {
+                lastBox = size;
+                lastChange = now;
+                samples = 0;
+            }
+            if (++samples >= 3 && now - lastChange >= 160) finish();
+            else frame = requestAnimationFrame(sample);
+        }
+        frame = requestAnimationFrame(sample);
+    }
+
+    loader.hidden = false;
+    loader.classList.add('is-pending', 'show-board', 'initial-board');
+    const initial = revision;
+    window.addEventListener('load', () => settle(initial).catch(() => {
+        if (initial === revision) finish();
+    }), {once:true});
+    // A stalled external asset must not permanently block the interface.
+    fallback = setTimeout(finish, 12000);
+    loader.addEventListener('hub:start', () => {
         finish();
         loader.classList.add('is-pending');
         panelTimer = setTimeout(() => loader.classList.add('show-board'), 260);
-        fallback = setTimeout(finish, 4500);
-    }
-    loader.addEventListener('hub:start', start);
+        fallback = setTimeout(finish, 12000);
+    });
     loader.addEventListener('hub:finish', finish);
-    document.addEventListener('DOMContentLoaded', finish, {once:true});
-    window.addEventListener('pageshow', finish);
+    window.addEventListener('pageshow', event => { if (event.persisted) finish(); });
     window.addEventListener('pagehide', finish);
-    window.addEventListener('pointerdown', finish, {passive:true});
-    window.addEventListener('keydown', finish);
-    start();
+    window.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !loader.classList.contains('initial-board')) finish();
+    });
 })();
 </script>
