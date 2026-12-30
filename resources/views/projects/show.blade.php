@@ -1830,7 +1830,7 @@ void setup() {
                                 </p>
                             </div>
 
-                            <div class="pdt-cta-stack">
+                            <div class="pdt-cta-stack" id="antrean">
                                 @auth
                                     @if(auth()->user()->role === 'umum')
                                         <p>Peminjaman saat ini khusus mahasiswa dan dosen UNSAP.</p>
@@ -1844,9 +1844,9 @@ void setup() {
                                         <button type="button" class="pdt-btn-disabled" disabled>
                                             Belum ada unit tersedia
                                         </button>
-                                        @if(in_array(auth()->user()->role, ['mahasiswa','dosen','admin'], true) && $units->isNotEmpty() && \App\Support\Waitlist::ready() && ! \App\Support\Waitlist::hasAvailableUnit((int) $project->id))
-                                            @include('partials.waitlist-form', ['projectId' => (int) $project->id])
-                                        @endif
+                                    @endif
+                                    @if(in_array(auth()->user()->role, ['mahasiswa','dosen','admin'], true) && $units->isNotEmpty() && \App\Support\Waitlist::canSubscribe())
+                                        @include('partials.waitlist-form', ['projectId' => (int) $project->id])
                                     @endif
                                 @else
                                     <a href="{{ $loginUrl }}" class="pdt-btn-primary">
@@ -1860,7 +1860,7 @@ void setup() {
                                 </a>
 
                                 <a href="{{ $aiBaseUrl }}" class="pdt-btn-ai">
-                                    <span>✨ Tanya Asisten AI tentang Proyek Ini</span>
+                                    <span>Tanya Asisten AI tentang Proyek Ini?</span>
                                 </a>
                             </div>
                         </div>

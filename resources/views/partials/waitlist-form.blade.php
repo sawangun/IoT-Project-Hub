@@ -1,9 +1,11 @@
-{{-- Muncul saat proyek punya unit tetapi semuanya sedang tidak tersedia. --}}
+{{-- Antrean tetap dapat dibatalkan saat unit kembali tersedia. --}}
 @php
     $me = \App\Support\Waitlist::profileId();
     $entry = $me ? \Illuminate\Support\Facades\DB::table('waitlists')->where('user_id', $me)
         ->where('project_id', $projectId)->where('status', 'waiting')->first() : null;
+    $holding = ! $isReady && $me && \App\Support\Waitlist::holding($me, $projectId);
 @endphp
+@if(!$isReady || $entry || session('waitlist_message') || $errors->any())
 <div class="sw-inline-panel">
     @if(session('waitlist_message'))
         <div role="status" class="hub-alert is-success" style="margin-bottom:0">
@@ -29,7 +31,7 @@
     @endif
 
     <div class="sw-inline-actions">
-        @if(! $entry)
+        @if(! $isReady && ! $entry)
             <form method="POST" action="{{ route('waitlist.join', $projectId) }}">
                 @csrf
                 <input type="hidden" name="mode" value="notify">
@@ -37,7 +39,9 @@
             </form>
         @endif
 
-        @if(! $entry || $entry->mode === 'notify')
+        @if($holding && (!$entry || $entry->mode !== 'queue'))
+            <p>Kamu masih meminjam proyek ini. Notifikasi bisa diaktifkan sekarang. Masuk antrean setelah pinjaman selesai.</p>
+        @elseif(! $isReady && (! $entry || $entry->mode === 'notify'))
             <details class="sw-details-card" style="width:100%" @if($errors->any()) open @endif>
                 <summary>
                     <span>Beri tahu saya dan masuk antrean</span>
@@ -65,3 +69,5 @@
         @endif
     </div>
 </div>
+
+@endif

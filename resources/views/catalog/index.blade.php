@@ -1240,7 +1240,14 @@
     // Diambil dari item yang sudah punya kategori bawaan, supaya daftar kategori tidak kosong.
     $categoriesFromDb = $allItems->pluck('category')->filter()->unique()->sort()->values();
 
-    $filteredItems = $allItems->filter(function ($item) use ($activeTab, $activeCategory, $searchQuery, $activeStock, $activePriceRange) {
+    [$defaultMin, $defaultMax] = match ($activePriceRange) {
+        'under_50k' => [null, 49999], '50k_150k' => [50000, 150000],
+        'above_150k' => [150001, null], default => [null, null],
+    };
+    $minPrice = is_numeric(request('min_price')) ? max(0, (int) request('min_price')) : $defaultMin;
+    $maxPrice = is_numeric(request('max_price')) ? max(0, (int) request('max_price')) : $defaultMax;
+    if ($maxPrice !== null && $minPrice > $maxPrice) [$minPrice, $maxPrice] = [$maxPrice, $minPrice];
+    $filteredItems = $allItems->filter(function ($item) use ($activeTab, $activeCategory, $searchQuery, $activeStock, $minPrice, $maxPrice) {
         if ($activeTab === 'kit' && $item->item_type !== 'kit') return false;
         if ($activeTab === 'component' && $item->item_type !== 'component') return false;
         if ($activeCategory !== '' && strtolower($item->category) !== strtolower($activeCategory)) return false;
@@ -1261,10 +1268,9 @@
         if ($activeStock === 'ready' && $item->stock <= 0) return false;
         if ($activeStock === 'low' && ($item->stock <= 0 || $item->stock > 5)) return false;
 
-        if ($activePriceRange === 'under_50k' && $item->price >= 50000) return false;
-        if ($activePriceRange === '50k_150k' && ($item->price < 50000 || $item->price > 150000)) return false;
-        if ($activePriceRange === 'above_150k' && $item->price <= 150000) return false;
-
+        if ($activeStock === 'empty' && $item->stock > 0) return false;
+        if ($minPrice !== null && $item->price < $minPrice) return false;
+        if ($maxPrice !== null && $item->price > $maxPrice) return false;
         return true;
     });
 
@@ -1309,12 +1315,12 @@
     if ($activeTab !== 'all') $activeCatalogFilters++;
     if ($activeCategory !== '') $activeCatalogFilters++;
     if ($activeStock !== '') $activeCatalogFilters++;
-    if ($activePriceRange !== '') $activeCatalogFilters++;
+    if ($minPrice !== null || $maxPrice !== null) $activeCatalogFilters++;
     if ($activeSort !== 'popular') $activeCatalogFilters++;
 @endphp
 
-<div class="catalog-page-wrapper">
-    <nav class="catalog-switch" aria-label="Kit dan komponen">
+<div class="catalog-page-wrapper" id="shop">
+    <nav class="hub-tabs" aria-label="Kit dan komponen">
         @foreach($catalogSections as $key => $label)
             <a href="{{ $key === 'katalog' ? request()->fullUrlWithoutQuery(['bagian']) : request()->fullUrlWithQuery(['bagian' => $key]) }}"
                @if($catalogSection === $key) aria-current="page" @endif>{{ $label }}</a>
@@ -1322,470 +1328,54 @@
     </nav>
 
     @if($catalogSection === 'katalog')
-    {{-- SUB-NAVBAR FILTER ALA OLSHOP (HILANG SAAT SCROLL TURUN, MUNCUL SAAT SCROLL NAIK) --}}
-    <div class="sw-filter-subnav" data-sw-filter-subnav>
-        <div class="sw-subnav-inner">
-            <button type="button" class="sw-subnav-filter-btn" data-ef-toggle="efCatalogLayout" aria-expanded="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                    <line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/>
-                </svg>
-                <span data-ef-toggle-label>Filter</span>
-                @if($activeCatalogFilters > 0)
-                    <span class="ef-badge-count">{{ $activeCatalogFilters }}</span>
-                @endif
-            </button>
-            <div class="sw-subnav-pills">
-                <a href="{{ request()->fullUrlWithQuery(['category' => '', 'type' => 'all', 'page' => 1]) }}"
-                   class="sw-subnav-pill {{ ($activeCategory === '' && $activeTab === 'all') ? 'is-active' : '' }}">Semua</a>
-                <a href="{{ request()->fullUrlWithQuery(['type' => 'kit', 'category' => '', 'page' => 1]) }}"
-                   class="sw-subnav-pill {{ ($activeTab === 'kit' && $activeCategory === '') ? 'is-active' : '' }}">Bundle Kit</a>
-                <a href="{{ request()->fullUrlWithQuery(['type' => 'component', 'category' => '', 'page' => 1]) }}"
-                   class="sw-subnav-pill {{ ($activeTab === 'component' && $activeCategory === '') ? 'is-active' : '' }}">Komponen</a>
-                @if($activeCatalogFilters > 0 || $searchQuery !== '')
-                    <a href="{{ url()->current() }}" class="sw-subnav-reset">Reset</a>
-                @endif
-            </div>
-        </div>
-    </div>
-
-    {{-- 1. HERO HEADER SECTION --}}
-    <section class="catalog-hero">
-        <div class="container">
-            <nav class="catalog-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ url('/') }}">Beranda</a>
-                <span>/</span>
-                <span class="current">Kit &amp; Komponen</span>
-            </nav>
-
-            <div class="catalog-hero-grid">
-                <div class="catalog-hero-left">
-                    <div class="catalog-badges-row">
-                        <span class="hero-pill-badge">
-                            <span class="dot-green"></span>
-                            Pengiriman langsung oleh CNC
-                        </span>
-                        <span class="hero-pill-badge blue">
-                            Gratis ongkir
-                        </span>
-                    </div>
-
-                    <h1 class="catalog-hero-title">
-                        Katalog Kit &amp; Komponen <span class="text-gradient">IoT</span>
-                    </h1>
-                    <p class="catalog-hero-subtitle">
-                        Dapatkan modul mikrokontroler, sensor presisi, aktuator, hingga paket kit proyek siap rakit.
-                        Pilih kit atau komponen untuk proyekmu. CNC mengirim langsung ke alamat penerima.
-                    </p>
-                </div>
-            </div>
-
-            {{-- FORM PENCARIAN INLINE --}}
-            <form action="{{ url()->current() }}" method="GET" class="catalog-search-form" id="catalogSearchTopForm">
-                <input type="hidden" name="type" value="{{ $activeTab }}">
-                <input type="hidden" name="category" value="{{ $activeCategory }}">
-                <input type="hidden" name="stock" value="{{ $activeStock }}">
-                <input type="hidden" name="price_range" value="{{ $activePriceRange }}">
-                <input type="hidden" name="sort" value="{{ $activeSort }}">
-
-                {{-- SEARCH BAR PILL DENGAN TOMBOL IKON BULAT --}}
-                <div class="catalog-search-box sw-pill-search">
-                    <input
-                        type="text"
-                        name="q"
-                        value="{{ $searchQuery }}"
-                        placeholder="Cari nama komponen, SKU, atau modul..."
-                        class="catalog-search-input"
-                    >
-                    @if($searchQuery !== '')
-                        <a href="{{ request()->fullUrlWithQuery(['q' => '', 'page' => 1]) }}" class="search-clear-btn" title="Hapus pencarian">✕</a>
-                    @endif
-                    <button type="submit" class="catalog-search-submit sw-pill-search-btn" aria-label="Cari"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
-                </div>
-
-                {{-- CATEGORY PILLS TEPAT DI BAWAH SEARCH BAR --}}
-                <div class="category-pills-wrapper">
-                    <a href="{{ request()->fullUrlWithQuery(['category' => '', 'type' => 'all', 'page' => 1]) }}"
-                       class="cat-pill {{ ($activeCategory === '' && $activeTab === 'all') ? 'active' : '' }}">
-                        Semua <span class="pill-count">{{ $totalCatalogCount }}</span>
-                    </a>
-
-                    <a href="{{ request()->fullUrlWithQuery(['type' => 'kit', 'category' => '', 'page' => 1]) }}"
-                       class="cat-pill {{ ($activeTab === 'kit' && $activeCategory === '') ? 'active' : '' }}">
-                        Bundle Kit Proyek <span class="pill-count">{{ $kitsCollection->count() }}</span>
-                    </a>
-
-                    <a href="{{ request()->fullUrlWithQuery(['type' => 'component', 'category' => '', 'page' => 1]) }}"
-                       class="cat-pill {{ ($activeTab === 'component' && $activeCategory === '') ? 'active' : '' }}">
-                        Komponen Satuan <span class="pill-count">{{ $componentsCollection->count() }}</span>
-                    </a>
-
-                    @foreach($categoriesFromDb as $catName)
-                        @php
-                            $catCount = $allItems->filter(function ($i) use ($catName) {
-                                return strtolower($i->category) === strtolower($catName);
-                            })->count();
-                        @endphp
-                        <a href="{{ request()->fullUrlWithQuery(['category' => $catName, 'type' => 'all', 'page' => 1]) }}"
-                           class="cat-pill {{ strtolower($activeCategory) === strtolower($catName) ? 'active' : '' }}">
-                            {{ $catName }} <span class="pill-count">{{ $catCount }}</span>
-                        </a>
-                    @endforeach
-                </div>
-
-                {{-- 4 KARTU KEUNGGULAN (TRUST BADGES) --}}
-                <div class="catalog-features-grid">
-                    <div class="feature-mini-card">
-                        <div class="feature-mini-icon blue">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                            </svg>
-                        </div>
-                        <div>
-                            <h4>Kompatibilitas Teruji</h4>
-                            <p>Semua sensor &amp; board telah diuji pada proyek IoT mahasiswa.</p>
-                        </div>
-                    </div>
-
-                    <div class="feature-mini-card">
-                        <div class="feature-mini-icon indigo">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="1" y="3" width="15" height="13" rx="1"></rect>
-                                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-                                <circle cx="5.5" cy="18.5" r="2.5"></circle>
-                                <circle cx="18.5" cy="18.5" r="2.5"></circle>
-                            </svg>
-                        </div>
-                        <div>
-                            <h4>Pengiriman Langsung</h4>
-                            <p>Pesanan dikirim CNC setelah pembayaran dikonfirmasi.</p>
-                        </div>
-                    </div>
-
-                    <div class="feature-mini-card">
-                        <div class="feature-mini-icon emerald">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <line x1="12" y1="1" x2="12" y2="23"></line>
-                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h4>Gratis Ongkir</h4>
-                            <p>Berlaku untuk kit dan komponen.</p>
-                        </div>
-                    </div>
-
-                    <div class="feature-mini-card">
-                        <div class="feature-mini-icon amber">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                <polyline points="14 2 14 8 20 8"></polyline>
-                                <line x1="16" y1="13" x2="8" y2="13"></line>
-                                <line x1="16" y1="17" x2="8" y2="17"></line>
-                            </svg>
-                        </div>
-                        <div>
-                            <h4>Datasheet &amp; Pinout Jelas</h4>
-                            <p>Dilengkapi spesifikasi pin dan panduan koneksi tiap modul.</p>
-                        </div>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </section>
-
-    {{-- 3. SIDEBAR FILTER DAN GRID KATALOG --}}
-    <section class="catalog-main-content">
-        <div class="container">
-                <div class="ef-layout" id="efCatalogLayout" data-ef-layout>
-                    <div class="ef-backdrop" aria-hidden="true"></div>
-
-                    {{-- SIDEBAR FILTER KIRI (BISA BUKA-TUTUP ALA ERAFONE) --}}
-                    <aside class="ef-sidebar" aria-label="Filter katalog pembelian">
-                        <form action="{{ url()->current() }}" method="GET" id="catalogFilterForm">
-                        <input type="hidden" name="q" value="{{ $searchQuery }}">
-                        <div class="ef-sidebar-head">
-                            <h3 class="ef-sidebar-title">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
-                                </svg>
-                                Filter
-                            </h3>
-                            <div class="ef-sidebar-head-actions">
-                                @if($activeCatalogFilters > 0 || $searchQuery !== '')
-                                    <a href="{{ url()->current() }}" class="ef-reset-link">Reset</a>
-                                @endif
-                                <button type="button" class="ef-sidebar-close" data-ef-close aria-label="Tutup panel filter" title="Tutup filter">&times;</button>
-                            </div>
-                        </div>
-
-                        {{-- GROUP 0: URUTKAN --}}
-                        <div class="ef-group is-open">
-                            <button type="button" class="ef-group-trigger" aria-expanded="true">
-                                <span>Urutkan</span>
-                                <svg class="ef-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-                            </button>
-                            <div class="ef-group-body">
-                                <label class="ef-option {{ $activeSort === 'popular' ? 'is-active' : '' }}">
-                                    <span class="ef-option-left">
-                                        <input type="radio" name="sort" value="popular" {{ $activeSort === 'popular' ? 'checked' : '' }} onchange="this.form.submit()">
-                                        <span>Paling Sering Dibeli</span>
-                                    </span>
-                                </label>
-                                <label class="ef-option {{ $activeSort === 'newest' ? 'is-active' : '' }}">
-                                    <span class="ef-option-left">
-                                        <input type="radio" name="sort" value="newest" {{ $activeSort === 'newest' ? 'checked' : '' }} onchange="this.form.submit()">
-                                        <span>Terbaru Ditambahkan</span>
-                                    </span>
-                                </label>
-                                <label class="ef-option {{ $activeSort === 'price_asc' ? 'is-active' : '' }}">
-                                    <span class="ef-option-left">
-                                        <input type="radio" name="sort" value="price_asc" {{ $activeSort === 'price_asc' ? 'checked' : '' }} onchange="this.form.submit()">
-                                        <span>Harga Terendah</span>
-                                    </span>
-                                </label>
-                                <label class="ef-option {{ $activeSort === 'price_desc' ? 'is-active' : '' }}">
-                                    <span class="ef-option-left">
-                                        <input type="radio" name="sort" value="price_desc" {{ $activeSort === 'price_desc' ? 'checked' : '' }} onchange="this.form.submit()">
-                                        <span>Harga Tertinggi</span>
-                                    </span>
-                                </label>
-                                <label class="ef-option {{ $activeSort === 'stock_desc' ? 'is-active' : '' }}">
-                                    <span class="ef-option-left">
-                                        <input type="radio" name="sort" value="stock_desc" {{ $activeSort === 'stock_desc' ? 'checked' : '' }} onchange="this.form.submit()">
-                                        <span>Stok Terbanyak</span>
-                                    </span>
-                                </label>
-                            </div>
-                        </div>
-
-                        {{-- GROUP 1: JENIS KATALOG --}}
-                        <div class="ef-group is-open">
-                            <button type="button" class="ef-group-trigger" aria-expanded="true">
-                                <span>Jenis Katalog</span>
-                                <svg class="ef-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-                            </button>
-                            <div class="ef-group-body">
-                                <label class="ef-option {{ $activeTab === 'all' ? 'is-active' : '' }}">
-                                    <span class="ef-option-left">
-                                        <input type="radio" name="type" value="all" {{ $activeTab === 'all' ? 'checked' : '' }} onchange="this.form.submit()">
-                                        <span>Semua Kit &amp; Komponen</span>
-                                    </span>
-                                    <span class="ef-option-count">{{ $totalCatalogCount }}</span>
-                                </label>
-                                <label class="ef-option {{ $activeTab === 'kit' ? 'is-active' : '' }}">
-                                    <span class="ef-option-left">
-                                        <input type="radio" name="type" value="kit" {{ $activeTab === 'kit' ? 'checked' : '' }} onchange="this.form.submit()">
-                                        <span>Bundle Kit Proyek</span>
-                                    </span>
-                                    <span class="ef-option-count">{{ $kitsCollection->count() }}</span>
-                                </label>
-                                <label class="ef-option {{ $activeTab === 'component' ? 'is-active' : '' }}">
-                                    <span class="ef-option-left">
-                                        <input type="radio" name="type" value="component" {{ $activeTab === 'component' ? 'checked' : '' }} onchange="this.form.submit()">
-                                        <span>Komponen Satuan</span>
-                                    </span>
-                                    <span class="ef-option-count">{{ $componentsCollection->count() }}</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        {{-- GROUP 2: KATEGORI HARDWARE --}}
-                        <div class="ef-group is-open">
-                            <button type="button" class="ef-group-trigger" aria-expanded="true">
-                                <span>Kategori Hardware</span>
-                                <svg class="ef-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-                            </button>
-                            <div class="ef-group-body">
-                                <label class="ef-option {{ $activeCategory === '' ? 'is-active' : '' }}">
-                                    <span class="ef-option-left">
-                                        <input type="radio" name="category" value="" {{ $activeCategory === '' ? 'checked' : '' }} onchange="this.form.submit()">
-                                        <span>Semua Kategori</span>
-                                    </span>
-                                </label>
-                                @foreach($categoriesFromDb as $catName)
-                                    @php
-                                        $catSideCount = $allItems->filter(fn($i) => strtolower($i->category) === strtolower($catName))->count();
-                                    @endphp
-                                    <label class="ef-option {{ strtolower($activeCategory) === strtolower($catName) ? 'is-active' : '' }}">
-                                        <span class="ef-option-left">
-                                            <input type="radio" name="category" value="{{ $catName }}" {{ strtolower($activeCategory) === strtolower($catName) ? 'checked' : '' }} onchange="this.form.submit()">
-                                            <span>{{ $catName }}</span>
-                                        </span>
-                                        <span class="ef-option-count">{{ $catSideCount }}</span>
-                                    </label>
-                                @endforeach
-                            </div>
-                        </div>
-
-                        {{-- GROUP 3: STATUS KETERSEDIAAN --}}
-                        <div class="ef-group is-open">
-                            <button type="button" class="ef-group-trigger" aria-expanded="true">
-                                <span>Status Ketersediaan</span>
-                                <svg class="ef-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-                            </button>
-                            <div class="ef-group-body">
-                                <label class="ef-option {{ $activeStock === '' ? 'is-active' : '' }}">
-                                    <span class="ef-option-left">
-                                        <input type="radio" name="stock" value="" {{ $activeStock === '' ? 'checked' : '' }} onchange="this.form.submit()">
-                                        <span>Semua Status Stok</span>
-                                    </span>
-                                </label>
-                                <label class="ef-option {{ $activeStock === 'ready' ? 'is-active' : '' }}">
-                                    <span class="ef-option-left">
-                                        <input type="radio" name="stock" value="ready" {{ $activeStock === 'ready' ? 'checked' : '' }} onchange="this.form.submit()">
-                                        <span>Tersedia di CNC</span>
-                                    </span>
-                                </label>
-                                <label class="ef-option {{ $activeStock === 'low' ? 'is-active' : '' }}">
-                                    <span class="ef-option-left">
-                                        <input type="radio" name="stock" value="low" {{ $activeStock === 'low' ? 'checked' : '' }} onchange="this.form.submit()">
-                                        <span>Stok Terbatas (&le; 5 Unit)</span>
-                                    </span>
-                                </label>
-                            </div>
-                        </div>
-
-                        {{-- GROUP 4: RENTANG HARGA --}}
-                        <div class="ef-group is-open">
-                            <button type="button" class="ef-group-trigger" aria-expanded="true">
-                                <span>Rentang Harga</span>
-                                <svg class="ef-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-                            </button>
-                            <div class="ef-group-body">
-                                <label class="ef-option {{ $activePriceRange === '' ? 'is-active' : '' }}">
-                                    <span class="ef-option-left">
-                                        <input type="radio" name="price_range" value="" {{ $activePriceRange === '' ? 'checked' : '' }} onchange="this.form.submit()">
-                                        <span>Semua Rentang Harga</span>
-                                    </span>
-                                </label>
-                                <label class="ef-option {{ $activePriceRange === 'under_50k' ? 'is-active' : '' }}">
-                                    <span class="ef-option-left">
-                                        <input type="radio" name="price_range" value="under_50k" {{ $activePriceRange === 'under_50k' ? 'checked' : '' }} onchange="this.form.submit()">
-                                        <span>Di bawah Rp 50.000</span>
-                                    </span>
-                                </label>
-                                <label class="ef-option {{ $activePriceRange === '50k_150k' ? 'is-active' : '' }}">
-                                    <span class="ef-option-left">
-                                        <input type="radio" name="price_range" value="50k_150k" {{ $activePriceRange === '50k_150k' ? 'checked' : '' }} onchange="this.form.submit()">
-                                        <span>Rp 50.000 &ndash; Rp 150.000</span>
-                                    </span>
-                                </label>
-                                <label class="ef-option {{ $activePriceRange === 'above_150k' ? 'is-active' : '' }}">
-                                    <span class="ef-option-left">
-                                        <input type="radio" name="price_range" value="above_150k" {{ $activePriceRange === 'above_150k' ? 'checked' : '' }} onchange="this.form.submit()">
-                                        <span>Di atas Rp 150.000</span>
-                                    </span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <div class="ef-sidebar-foot">
-                            <button type="submit" class="ef-apply-btn">Terapkan Filter ({{ $filteredCount }} Item)</button>
-                        </div>
-                        </form>
-                    </aside>
-
-                    <div class="ef-main">
-            {{-- GRID KARTU KIT & KOMPONEN --}}
+    @php
+        $shopFilters = [
+            'type' => ['Jenis produk', $activeTab, [
+                'all' => "Semua ($totalCatalogCount)",
+                'kit' => 'Bundle Kit ('.$kitsCollection->count().')',
+                'component' => 'Komponen ('.$componentsCollection->count().')',
+            ]],
+            'category' => ['Kategori', $activeCategory, ['' => 'Semua kategori'] + $categoriesFromDb->mapWithKeys(fn($v) => [$v => $v])->all()],
+            'stock' => ['Stok', $activeStock, ['' => 'Semua stok', 'ready' => 'Tersedia', 'low' => 'Sisa 1–5', 'empty' => 'Habis']],
+            'sort' => ['Urutkan', $activeSort, ['popular' => 'Terpopuler', 'newest' => 'Terbaru', 'price_asc' => 'Harga terendah', 'price_desc' => 'Harga tertinggi', 'stock_desc' => 'Stok terbanyak']],
+        ];
+    @endphp
+    <div class="gh-container hub-browse" id="browse">
+        @include('partials.browse', ['shop' => true, 'filters' => $shopFilters, 'countActive' => $activeCatalogFilters])
+        <div class="hub-results">
             @if($paginatedItems->count() > 0)
-                <div class="catalog-cards-grid">
+                <div class="hub-products">
                     @foreach($paginatedItems as $item)
                         @php
                             $itemQueryParam = ($item->item_type === 'kit' ? 'kit_id=' : 'component_id=') . $item->id;
                             $itemCheckoutUrl = $checkoutBaseUrl . '?' . $itemQueryParam;
-                            $itemAiUrl = $aiBaseUrl . '?prompt=' . urlencode('Jelaskan cara pakai dan pinout untuk ' . $item->name);
                         @endphp
-                        <article class="catalog-item-card">
-                            <div class="item-card-media">
-                                <div class="item-card-badges">
-                                    @if($item->stock > 0 && $item->price > 0)
-                                        <span class="badge-stock ready">● Tersedia</span>
-                                    @else
-                                        <span class="badge-stock empty">Habis</span>
-                                    @endif
-
-                                    <span class="badge-category-pill">
-                                        {{ \Illuminate\Support\Str::limit($item->category, 18) }}
-                                    </span>
-                                </div>
-
+                        <article class="hub-product">
+                            <div class="hub-image">
                                 @if($item->image_url !== '')
-                                    <img src="{{ $item->image_url }}"
-                                         alt="{{ $item->name }}"
-                                         loading="lazy"
-                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <img src="{{ $item->image_url }}" alt="{{ $item->name }}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
                                 @endif
-                                <div class="item-placeholder-art" style="{{ $item->image_url !== '' ? 'display: none;' : 'display: flex;' }}">
-                                    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5">
-                                        <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-                                        <rect x="9" y="9" width="6" height="6"></rect>
-                                        <line x1="9" y1="1" x2="9" y2="4"></line>
-                                        <line x1="15" y1="1" x2="15" y2="4"></line>
-                                        <line x1="9" y1="20" x2="9" y2="23"></line>
-                                        <line x1="15" y1="20" x2="15" y2="23"></line>
-                                        <line x1="20" y1="9" x2="23" y2="9"></line>
-                                        <line x1="20" y1="14" x2="23" y2="14"></line>
-                                        <line x1="1" y1="9" x2="4" y2="9"></line>
-                                        <line x1="1" y1="14" x2="4" y2="14"></line>
-                                    </svg>
-                                    <span>{{ $item->sku }}</span>
-                                </div>
+                                <span @if($item->image_url !== '') hidden @endif>{{ $item->sku }}</span>
                             </div>
-
-                            <div class="item-card-body">
-                                <div class="item-meta-top">
-                                    <span class="item-sku">{{ $item->sku }}</span>
-                                    <span class="item-locker-tag">CNC</span>
-                                </div>
-
-                                <h3 class="item-title" title="{{ $item->name }}">{{ $item->name }}</h3>
-                                <p class="item-desc">{{ \Illuminate\Support\Str::limit($item->description, 90) }}</p>
-
-                                {{-- Baris jumlah pembelian & stok --}}
-                                <div class="item-rating-stock-row">
-                                    @if($item->purchases > 0)
-                                        <span class="hs-stat hs-stat--buy" title="{{ number_format($item->purchases, 0, ',', '.') }} kali dibeli">
-                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                                            <b>{{ number_format($item->purchases, 0, ',', '.') }}</b><span>kali dibeli</span>
-                                        </span>
-                                    @else
-                                        <span class="hs-stat hs-stat--buy hs-stat--new">
-                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                                            <span>Belum pernah dibeli</span>
-                                        </span>
-                                    @endif
-                                    <span class="item-stock-dot">
-                                        • Stok: <strong>{{ $item->stock }} {{ $item->item_type === 'kit' ? 'paket' : 'unit' }}</strong>
-                                    </span>
-                                </div>
-                            </div>
-
-                            <div class="item-card-footer">
-                                {{-- Kotak Harga Abu-abu Muda di dalam Kartu --}}
-                                <div class="item-price-box-grey">
-                                    <span class="price-lbl">Harga</span>
-                                    <span class="price-amt">
-                                        @if($item->price > 0)
-                                            Rp {{ number_format($item->price, 0, ',', '.') }}
-                                        @else
-                                            Harga belum tersedia
-                                        @endif
-                                    </span>
-                                </div>
-
-                                {{-- Tombol Utama + Ikon Keranjang --}}
-                                <div class="item-action-row">
+                            <small>{{ $item->category }} · {{ $item->sku }}</small>
+                            <h3>{{ $item->name }}</h3>
+                            <span class="hub-stock" @if($item->stock <= 0) data-empty @endif>
+                                {{ $item->stock > 0 ? '● Stok '.$item->stock : 'Stok habis' }}
+                                @if($item->purchases > 0) · {{ $item->purchases }} terjual @endif
+                            </span>
+                            <div class="hub-price">
+                                <strong>{{ $item->price > 0 ? 'Rp '.number_format($item->price, 0, ',', '.') : 'Harga belum tersedia' }}</strong>
+                                <div class="hub-buy">
                                     @auth
                                         @if($item->stock > 0 && $item->price > 0)
-                                            <a href="{{ $itemCheckoutUrl }}" class="btn-item-buy">
-                                                Beli<span class="catalog-buy-extra">&nbsp;Sekarang</span>
+                                            <a href="{{ $itemCheckoutUrl }}" class="hub-buy-link">
+                                                Beli
                                             </a>
                                             <form method="POST" action="{{ route('cart.store') }}" data-cart-add data-no-loading>
                                                 @csrf
                                                 <input type="hidden" name="type" value="{{ $item->item_type }}">
                                                 <input type="hidden" name="id" value="{{ $item->id }}">
-                                                <button type="submit" class="btn-item-cart-icon" title="Tambah ke keranjang" aria-label="Tambah {{ $item->name }} ke keranjang">
+                                                <button type="submit" class="hub-cart" title="Tambah ke keranjang" aria-label="Tambah {{ $item->name }} ke keranjang">
                                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                         <circle cx="9" cy="20" r="1.5"></circle>
                                                         <circle cx="18" cy="20" r="1.5"></circle>
@@ -1799,10 +1389,10 @@
                                             <button type="button" class="btn-item-disabled" disabled>Stok Habis</button>
                                         @endif
                                     @else
-                                        <a href="{{ $loginUrl }}" class="btn-item-buy">
-                                            Beli<span class="catalog-buy-extra">&nbsp;Sekarang</span>
+                                        <a href="{{ $loginUrl }}" class="hub-buy-link">
+                                            Beli
                                         </a>
-                                        <a href="{{ $loginUrl }}" class="btn-item-cart-icon" title="Masuk untuk tambah ke keranjang" aria-label="Masuk untuk tambah ke keranjang">
+                                        <a href="{{ $loginUrl }}" class="hub-cart" title="Masuk untuk tambah ke keranjang" aria-label="Masuk untuk tambah ke keranjang">
                                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                 <circle cx="9" cy="20" r="1.5"></circle>
                                                 <circle cx="18" cy="20" r="1.5"></circle>
@@ -1851,10 +1441,8 @@
                     <a href="{{ url()->current() }}" class="btn-reset-empty">Tampilkan Semua Katalog</a>
                 </div>
             @endif
-                    </div>{{-- /.ef-main --}}
-                </div>{{-- /.ef-layout --}}
         </div>
-    </section>
+    </div>
 
     @elseif($catalogSection === 'cara-pesan')
     <section class="locker-steps-section catalog-guide">
@@ -1898,14 +1486,25 @@
                 <div class="req-banner-text">
                     <span class="req-eyebrow">LAYANAN PENGADAAN LAB IOT</span>
                     <h1>Komponen yang kamu cari belum tersedia?</h1>
-                    <p>Siapkan nama komponen, spesifikasi, jumlah, dan tujuan penggunaan. Asisten AI bisa membantumu menyusun permintaan untuk disampaikan ke admin lab.</p>
+                    <p>Lengkapi nama komponen, spesifikasi, jumlah, dan tujuan penggunaan di pesan WhatsApp untuk admin lab.</p>
                 </div>
+                @php
+                    $phone = preg_replace('/[\s()+-]/', '', (string) config('services.admin_whatsapp'));
+                    $phone = preg_replace('/^0(?=8)/', '62', $phone);
+                    $template = implode("\n", [
+                        'Halo Admin IoT Hub UNSAP, saya ingin mengajukan pengadaan komponen.',
+                        'Nama: '.(auth()->user()?->name ?? ''), 'Nama komponen: ', 'Spesifikasi: ',
+                        'Jumlah: ', 'Tujuan penggunaan: ', 'Mohon info ketersediaan dan estimasi biaya. Terima kasih.',
+                    ]);
+                @endphp
                 <div class="req-banner-actions">
-                    @auth
-                        <a href="{{ $aiBaseUrl }}?draft=komponen" class="btn-req-primary">Susun pengajuan dengan AI</a>
+                    @if(preg_match('/^[1-9][0-9]{7,14}$/D', $phone))
+                        <a href="https://wa.me/{{ $phone }}?text={{ rawurlencode($template) }}" target="_blank" rel="noopener noreferrer" class="btn-req-primary">Ajukan via WhatsApp</a>
                     @else
-                        <a href="{{ $loginUrl }}" class="btn-req-primary">Masuk untuk melanjutkan</a>
-                    @endauth
+                        <label style="color:white">Nomor admin belum tersedia. Salin format pengajuan
+                            <textarea readonly rows="6" style="width:100%;color:#17243a;background:white" onclick="this.select()">{{ $template }}</textarea>
+                        </label>
+                    @endif
                 </div>
             </div>
         </div>

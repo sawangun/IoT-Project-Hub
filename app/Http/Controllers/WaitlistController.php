@@ -12,9 +12,9 @@ use Illuminate\View\View;
 
 class WaitlistController extends Controller
 {
-    private function profile(): string
+    private function profile(bool $extension = false): string
     {
-        abort_unless(Waitlist::ready(), 503, 'Jalankan database/supabase/10_antrean_perpanjangan.sql terlebih dahulu.');
+        abort_unless($extension ? Waitlist::ready() : Waitlist::canSubscribe(), 503, 'Jalankan database/supabase/10_antrean_perpanjangan.sql terlebih dahulu.');
         $id = Waitlist::profileId();
         abort_unless($id, 403, 'Profil akun kampus belum terhubung.');
 
@@ -36,15 +36,11 @@ class WaitlistController extends Controller
             'purpose.min' => 'Keperluan minimal 10 karakter.',
             'duration_days.required_if' => 'Isi lama pinjam (1–30 hari).',
         ]);
-        if (Waitlist::hasAvailableUnit($project)) {
-            return back()->with('waitlist_message', 'Unit sudah tersedia, kamu bisa langsung mengajukan peminjaman.');
-        }
-        $holding = DB::table('borrowings as b')->join('hardware_units as h', 'h.id', '=', 'b.unit_id')
-            ->where('h.project_id', $project)->where('b.user_id', $me)
-            ->whereIn('b.status', ['approved', 'active', 'overdue'])->exists();
-        abort_if($holding, 422, 'Kamu sedang meminjam proyek ini.');
-
         $queued = $data['mode'] === 'queue';
+        $result = redirect()->to(route('projects.show', $project).'#antrean');
+        if ($queued && Waitlist::holding($me, $project)) {
+            return $result->withErrors(['queue' => 'Selesaikan peminjaman proyek ini sebelum masuk antrean.'])->withInput();
+        }
         $values = [
             'mode' => $data['mode'],
             'activity_type' => $queued ? $data['activity_type'] : null,
@@ -52,19 +48,34 @@ class WaitlistController extends Controller
             'duration_days' => $queued ? $data['duration_days'] : null,
             'updated_at' => now(),
         ];
-        DB::transaction(function () use ($me, $project, $values, $queued) {
+        $status = DB::transaction(function () use ($me, $project, $values, $queued) {
+            // Serialize requests even when the first subscription has no row to lock yet.
+            DB::table('profiles')->where('id', $me)->lockForUpdate()->first();
+            $units = DB::table('hardware_units')->where('project_id', $project)
+                ->orderBy('id')->lockForUpdate()->pluck('status');
+            if ($units->isEmpty()) return 'missing';
+            if ($units->contains('available')) return 'available';
+
             $existing = DB::table('waitlists')->where('user_id', $me)->where('project_id', $project)
                 ->where('status', 'waiting')->lockForUpdate()->first();
             if (! $existing) {
                 DB::table('waitlists')->insert($values + ['user_id' => $me, 'project_id' => $project, 'status' => 'waiting', 'created_at' => now()]);
-                return;
+                return $values['mode'];
             }
+            if ($existing->mode === 'queue') return 'queue';
             // Naik dari "beri tahu" ke antrean: urutan dihitung sejak masuk antrean.
             if ($queued && $existing->mode === 'notify') $values['created_at'] = now();
             DB::table('waitlists')->where('id', $existing->id)->update($values);
+            return $values['mode'];
         });
+        if ($status === 'available') {
+            return $result->with('waitlist_message', 'Unit sudah tersedia. Kamu bisa langsung mengajukan peminjaman.');
+        }
+        if ($status === 'missing') {
+            return $result->withErrors(['queue' => 'Proyek belum memiliki unit untuk dipinjam.']);
+        }
 
-        return back()->with('waitlist_message', $queued
+        return $result->with('waitlist_message', $status === 'queue'
             ? 'Kamu masuk antrean. Kami beri notifikasi saat proyek dikembalikan.'
             : 'Kamu akan diberi notifikasi saat proyek dikembalikan.');
     }
@@ -74,12 +85,12 @@ class WaitlistController extends Controller
         DB::table('waitlists')->where('user_id', $this->profile())->where('project_id', $project)
             ->where('status', 'waiting')->update(['status' => 'cancelled', 'updated_at' => now()]);
 
-        return back()->with('waitlist_message', 'Dibatalkan.');
+        return redirect()->to(route('projects.show', $project).'#antrean')->with('waitlist_message', 'Dibatalkan.');
     }
 
     public function extend(Request $request, int $borrowing): RedirectResponse
     {
-        $me = $this->profile();
+        $me = $this->profile(true);
         $loan = DB::table('borrowings')->where('id', $borrowing)->where('user_id', $me)->first();
         abort_unless($loan, 404);
         abort_unless($loan->status === 'active', 422, 'Hanya peminjaman aktif yang bisa diperpanjang.');

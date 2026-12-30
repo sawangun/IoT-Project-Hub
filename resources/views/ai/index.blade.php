@@ -659,5 +659,5 @@
         </div>
     </div>
 </div>
-<script src="{{ asset('js/ai-chat.js') }}?v=4" defer></script>
+<script src="{{ asset('js/ai-chat.js') }}?v=5" defer></script>
 @endsection

@@ -13,11 +13,21 @@ class Waitlist
         return Schema::hasTable('waitlists') && Schema::hasTable('borrowing_extensions');
     }
 
+    public static function canSubscribe(): bool
+    {
+        return Schema::hasTable('waitlists');
+    }
+
+    public static function holding(string $userId, int $project): bool
+    {
+        return DB::table('borrowings as b')->join('hardware_units as h', 'h.id', '=', 'b.unit_id')
+            ->where('h.project_id', $project)->where('b.user_id', $userId)
+            ->whereIn('b.status', ['approved', 'active', 'overdue'])->exists();
+    }
+
     public static function profileId(): ?string
     {
-        $email = auth()->user()?->email;
-
-        return $email ? DB::table('profiles')->where('email', $email)->value('id') : null;
+        return auth()->id();
     }
 
     public static function hasAvailableUnit(int $project): bool
@@ -40,7 +50,7 @@ class Waitlist
     public static function announce(?int $unitId): void
     {
         try {
-            if (! $unitId || ! self::ready()) return;
+            if (! $unitId || ! self::canSubscribe()) return;
             $unit = DB::table('hardware_units')->where('id', $unitId)->first();
             if (! $unit || $unit->status !== 'available') return;
             $title = DB::table('projects')->where('id', $unit->project_id)->value('title');

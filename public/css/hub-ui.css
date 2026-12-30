@@ -1,0 +1,210 @@
+/* Catalog and project browsing */
+#shop .hub-tabs {
+    display:flex; justify-content:center; gap:clamp(8px,3vw,32px);
+    background:white; border-bottom:1px solid #e2e8f0; margin:0;
+}
+#shop .hub-tabs a {
+    color:#334155; font-size:14px; font-weight:600; padding:14px 10px 12px;
+    border-bottom:3px solid transparent; text-decoration:none;
+}
+#shop .hub-tabs [aria-current] { color:#1d4ed8; border-color:currentColor }
+#shop :is(.catalog-guide,.catalog-request) { margin:0!important; padding-block:20px!important; border:0 }
+#shop .request-component-banner { margin:0 auto!important; box-shadow:0 6px 16px #14264414 }
+#shop .req-banner-actions { min-width:0 }
+#browse {
+    display:grid; grid-template-columns:236px minmax(0,1fr); align-items:start;
+    gap:18px 24px; padding-block:24px 36px; color:#172339; font-size:14px;
+}
+#browse *,#browse *::before,#browse *::after { box-sizing:border-box }
+#browse :is(a,button,select) { cursor:pointer; text-decoration:none }
+#browse :is(button,input,select) { font-family:inherit; margin:0!important; box-shadow:none!important }
+#browseSide { grid-row:1/3; position:sticky; top:84px; min-width:0 }
+#browseForm {
+    background:white; border:1px solid #dee4ed; border-radius:14px; overflow:hidden;
+    display:flex; flex-direction:column; max-height:calc(100dvh - 102px); margin:0; gap:0;
+}
+#browseForm .filter-top { display:flex; align-items:center; padding:14px; gap:12px; border-bottom:1px solid #e2e8f0 }
+#browseForm .filter-top strong { font-size:16px; margin-right:auto }
+#browseForm a { color:#1d4ed8; font-weight:600; font-size:13px }
+#browseForm .filter-fields { overflow:auto; overscroll-behavior:contain; padding:0 15px }
+#browseForm fieldset { min-width:0; margin:0; padding:12px 0; border:0 }
+#browseForm fieldset+fieldset { border-top:1px solid #e2e8f0 }
+#browseForm legend { float:left; width:100%; padding:0 0 7px; font-size:14px; font-weight:700 }
+#browseForm label {
+    clear:both; display:flex; align-items:center; gap:9px; min-height:32px;
+    font-size:13px!important; font-weight:500; cursor:pointer; margin:0; overflow-wrap:anywhere;
+}
+#browseForm input[type=radio] {
+    appearance:auto!important; width:16px!important; height:16px!important; min-height:0!important;
+    padding:0!important; flex:none; accent-color:#2056ce;
+}
+#browse .hub-range { clear:both; display:grid; grid-template-columns:1fr 1fr; gap:6px }
+#browse :is(select,input:is([type=search],[type=number]),.hub-tools>button) {
+    width:100%!important; min-width:0!important; border:1px solid #ced8e5!important;
+    background:white!important; color:#172339!important; padding:0 10px!important;
+    border-radius:9px!important; height:42px!important; min-height:42px!important; font-size:14px!important;
+}
+#browse select { appearance:auto!important; text-overflow:ellipsis }
+#browseForm .filter-end { border-top:1px solid #e2e8f0; padding:12px }
+#browseForm .filter-end button,#browse .hub-buy-link {
+    background:#1d4ed8!important; color:white!important; border:0; border-radius:9px;
+    font-size:14px; width:100%; min-height:40px; font-weight:700;
+}
+#browse :is(.hub-intro,.hub-results) { min-width:0; grid-column:2 }
+#browse small { font-size:12px; color:#52637b; overflow-wrap:anywhere }
+#browse .hub-heading { display:flex; flex-wrap:wrap; gap:6px 10px; margin:14px 0; align-items:center }
+#browse .hub-heading h1 { font-size:clamp(20px,2vw,26px)!important; margin:0!important; line-height:1.25; letter-spacing:-.6px }
+#browse .hub-heading span { padding:4px 8px; background:#e6f6f2; color:#076352; border-radius:20px; font-size:12px }
+#browse .hub-tools { display:grid; grid-template-columns:minmax(0,1fr) 215px; gap:10px }
+#browse .hub-query { position:relative }
+#browse .hub-query input { padding-left:41px!important }
+#browse .hub-query button,#browseForm [data-close] {
+    width:40px!important; height:40px!important; padding:0!important; background:transparent!important;
+    color:#425776!important; border:none; font-size:24px!important;
+}
+#browse .hub-query button { position:absolute; left:0; top:1px; display:grid; place-items:center }
+#browse :is([hidden],[data-filter-open],[data-close],.hub-chips,.filter-order) { display:none!important }
+#browse :is(.hub-products,.projects-cards-grid) {
+    display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important; gap:14px!important; margin:0;
+}
+#browse .hub-product {
+    min-width:0; background:white; border:1px solid #dee4ed; border-radius:13px;
+    padding:13px; display:flex; flex-direction:column; gap:6px; overflow-wrap:anywhere;
+}
+#browse .hub-image { aspect-ratio:1.45; display:grid; place-items:center; overflow:hidden; color:#64748b; background:white }
+#browse .hub-image img { width:100%; height:100%; min-height:0; object-fit:contain }
+#browse .hub-product h3 { font-size:16px!important; line-height:1.35; margin:0 }
+#browse .hub-stock { color:#06745b; font-size:12px; margin-top:auto }
+#browse .hub-stock[data-empty] { color:#a12835 }
+#browse .hub-price,#browse .hub-buy { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px }
+#browse .hub-price strong { font-size:15px }
+#browse .hub-buy { flex-wrap:nowrap; flex:1; justify-content:flex-end }
+#browse .hub-buy form { margin:0 }
+#browse .hub-buy :is(a,button) {
+    display:grid; place-items:center; min-width:38px; min-height:38px!important; padding:0 9px!important;
+    border-radius:9px!important; font-size:13px!important; width:auto; max-width:100%;
+}
+#browse .hub-cart { background:#eff6ff!important; color:#1d4ed8!important; border:0 }
+#browse .hub-buy button:disabled { cursor:default; color:#64748b; background:#f1f5f9; border:none }
+#browse .page-numbers-list { overflow:auto; max-width:100% }
+#browse :is(.catalog-pagination-bar,.projects-pagination-bar) { flex-wrap:wrap }
+@media(max-width:900px) {
+    #browse { display:block; padding-block:14px 24px; padding-inline:14px }
+    #browseSide { display:none }
+    #browse .hub-heading h1 { width:100% }
+    #browse .hub-tools { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+    #browse .hub-query { grid-column:1/-1 }
+    #browse .hub-tools [data-filter-open] { display:flex!important; align-items:center; justify-content:center; gap:6px; font-weight:600; color:#1e40af!important; border-color:#85a5e3!important }
+    #browse .hub-intro .hub-chips { display:flex!important; gap:7px; overflow:auto; padding:12px 0; scrollbar-width:none }
+    #browse .hub-chips a { flex:none; padding:7px 11px; border:1px solid #dce4ee; border-radius:24px; color:#24364f; background:white; font-size:13px }
+    #browse .hub-chips [aria-current] { color:white; background:#173661; border-color:#173661 }
+    #browse #filterFloat:not([hidden]) {
+        position:fixed; right:16px; bottom:calc(78px + env(safe-area-inset-bottom)); z-index:40;
+        width:46px!important; height:46px!important; display:grid; place-items:center; padding:0!important;
+        color:white; background:#1d4ed8; border:1px solid white; border-radius:50%!important; box-shadow:0 4px 14px #14347742!important;
+    }
+    html.filter-visible,html.filter-visible body { overflow:hidden!important }
+    #browseSheet[open] {
+        display:block; position:fixed; inset:auto 0 0; width:min(100%,520px); max-width:100%;
+        max-height:95dvh; margin:0 auto; padding:0; border:0; border-radius:20px 20px 0 0; color:inherit;
+    }
+    #browseSheet::backdrop { background:#0f172a77 }
+    #browseSheet #browseForm { max-height:88dvh; border:none; border-radius:0 }
+    #browseSheet #browseForm :is([data-close],.filter-order) { display:block!important }
+    #browseSheet #browseForm label { min-height:38px; font-size:15px!important }
+    #browseSheet .filter-end { padding-bottom:calc(12px + env(safe-area-inset-bottom)) }
+    #browseSheet .filter-top { padding:8px 14px }
+}
+@media(max-width:690px) {
+    #browse :is(.hub-products,.projects-cards-grid) { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:9px!important }
+    #browse .hub-product { padding:10px; gap:5px }
+    #browse .hub-product h3,#browse .hub-price strong { font-size:14px!important }
+    #browse .hub-price { align-items:stretch; flex-direction:column }
+    #browse .hub-buy .hub-buy-link { flex:1 }
+    #shop .hub-tabs a { padding:12px 7px; font-size:13px }
+}
+
+/* Home, address tools and mobile pickers */
+#landing .gh-hero-stats { border:0!important; padding-top:0!important; margin-top:0!important }
+#landing .gh-hero-cta { margin-bottom:14px!important; gap:9px!important }
+#landing .gh-hero-cta a {
+    box-sizing:border-box; display:flex; align-items:center; justify-content:center;
+    height:44px!important; min-height:44px!important; padding:0 14px!important;
+    margin:0!important; font-size:14px!important; line-height:1.25!important; border-radius:11px!important;
+}
+#landing .gh-ai-example { min-width:0 }
+#landing .gh-ai-example .gh-ai-actions { margin:12px 0 6px }
+#landing .gh-ai-actions a { width:100%; justify-content:center; box-sizing:border-box }
+#landing .gh-ai-example .gh-ai-chat-foot { line-height:1.5; padding:10px 14px }
+html body main :is([data-edit-address],[data-delete-address],.chk-remove-btn,.cart-del) {
+    display:inline-grid!important; place-items:center!important; flex:0 0 38px!important;
+    width:38px!important; min-width:38px!important; height:38px!important; padding:0!important;
+    color:#1d4ed8!important;
+}
+html body main :is([data-delete-address],.chk-remove-btn,.cart-del) { color:#b42335!important }
+html body main :is([data-edit-address],[data-delete-address],.chk-remove-btn,.cart-del) svg {
+    width:20px!important; height:20px!important; min-width:20px!important; stroke-width:2!important;
+}
+@media(max-width:768px) {
+    html body .sw-select-sheet-bar p.sw-select-sheet-title,html body button.sw-select-option {
+        font-size:16px!important; line-height:1.4!important;
+    }
+    #landing .gh-hero { background:linear-gradient(#eaf1ff,#f8fafc 94%)!important; padding-bottom:10px!important }
+    #landing .gh-hero + .gh-section { background:#f8fafc!important }
+    #landing .gh-hero-card { box-shadow:0 4px 12px #0f254b18!important; transform:none!important }
+    #landing .gh-hero-cta { display:grid!important; grid-template-columns:minmax(0,1fr); margin-top:13px!important }
+    #landing .gh-hero-cta a { width:100%!important; box-shadow:none!important }
+    #landing .gh-hero-stats { gap:8px!important }
+    #landing .gh-hero-left h1 { margin:12px 0!important }
+    #landing .gh-hero-desc { margin:0!important }
+    #landing :is(.gh-steps-grid,.gh-features-grid,.gh-ai-grid,.gh-testimonials-grid) {
+        display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:9px!important;
+    }
+    #landing :is(.gh-feature-card,.gh-step-card) {
+        display:grid!important; grid-template-columns:32px minmax(0,1fr)!important;
+        height:auto!important; min-height:0!important; padding:11px!important; gap:4px 9px!important;
+    }
+    #landing :is(.gh-feature-card,.gh-step-card) :is(h3,p) { margin:0!important }
+    #landing :is(.gh-feature-card,.gh-step-card) h3 { font-size:14px!important }
+    #landing :is(.gh-steps-header,.gh-section-head) { margin-bottom:12px!important; gap:4px!important }
+    #landing :is(.gh-step-foot,.gh-steps-header>p,.gh-ai-desc,.gh-step-ico) { display:none!important }
+    #landing .gh-ai-list li { align-items:center; padding:7px 10px!important; gap:8px }
+    #landing .gh-ai-list strong { margin:0; font-size:13px }
+    #landing .gh-testi-card { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px }
+    #landing .gh-testi-card p { grid-area:1/1/2/3 }
+    #landing .gh-testi-card .gh-stars { grid-area:2/2; margin:0; font-size:12px; letter-spacing:0; white-space:nowrap }
+    #landing .gh-author { grid-area:2/1; padding:0; margin:0; gap:7px; min-width:0 }
+    #landing .gh-author small { font-size:11px }
+    #shop :is(.catalog-guide,.catalog-request) { padding-block:14px!important }
+    #shop .catalog-guide .section-center-header { margin:0 auto 12px!important; padding:0!important }
+    #shop .catalog-guide h1,#shop .req-banner-text h1 { font-size:20px!important }
+    #shop .catalog-request .request-component-banner { padding:16px!important; gap:10px!important; min-height:0 }
+    #shop .req-banner-text p { margin:0!important }
+    #shop .req-banner-actions .btn-req-primary { width:100%; justify-content:center; box-sizing:border-box }
+}
+#antrean { scroll-margin-top:90px }
+#antrean .sw-inline-actions { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; text-align:left }
+#antrean .sw-inline-actions form { width:100%; margin:0 }
+#antrean .sw-inline-actions button[type=submit] { width:100% }
+html body main .chk-addr-item .chk-addr-card { padding-right:12px!important }
+html body main .chk-addr-item .chk-addr-name { padding-right:82px; min-height:38px; overflow-wrap:anywhere }
+html body main .chk-addr-info { min-width:0 }
+main:has(> #shop) { min-height:0!important }
+#shop,.projects-page-wrapper:has(> #browse) { padding-bottom:0!important }
+#shop .catalog-request .req-banner-text .req-eyebrow { margin-bottom:3px }
+#browseForm .filter-end button { min-height:42px!important; font-size:14px!important }
+#browse .hub-product .hub-buy-link { font-size:14px!important }
+#browse .hub-product .hub-cart { width:38px!important }
+#browse .hub-image img { aspect-ratio:1.45; max-width:100% }
+@media(max-width:768px) {
+    html body main .proposal-page :is(form.hub-card,.hub-field-row,.hub-stack) { gap:10px!important; align-content:start; height:auto!important }
+    html body main .proposal-page .hub-card .hub-field { padding:0!important; min-height:0!important; gap:5px!important }
+    html body main .proposal-page .hub-field > :is(span,input,textarea,.sw-select) { margin-block:0!important }
+    #shop .catalog-guide .step-guide-card p { margin:0!important }
+    #shop .catalog-guide .steps-three-grid { gap:9px!important; margin:0!important }
+}
+
+#browseForm #priceLimit { clear:both; display:block; width:100%!important; padding:0!important; min-height:28px!important; accent-color:#1d4ed8; cursor:pointer }
+#browse { box-sizing:border-box; max-width:1200px; width:100% }
+#browse .hub-image { grid-template-rows:minmax(0,1fr) }
+#browseForm .filter-top,#browseForm .filter-end { flex-shrink:0 }

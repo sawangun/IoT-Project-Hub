@@ -767,118 +767,16 @@
 @endphp
 
 <div class="projects-page-wrapper">
-    <div class="sw-filter-subnav" data-sw-filter-subnav>
-        <div class="sw-subnav-inner">
-            <button type="button" class="sw-subnav-filter-btn" data-ef-toggle="efProjectsLayout" aria-controls="projectSidebar" aria-expanded="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                    <line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/>
-                </svg>
-                <span data-ef-toggle-label>Filter</span>
-                @if($filterCount > 0)
-                    <span class="ef-badge-count">{{ $filterCount }}</span>
-                @endif
-            </button>
-            <div class="sw-subnav-pills">
-                <a class="sw-subnav-pill {{ $activeCategory === '' ? 'is-active' : '' }}"
-                   href="{{ request()->fullUrlWithoutQuery(['category', 'page']) }}">Semua</a>
-                @foreach($categoriesFromDb as $category)
-                    <a class="sw-subnav-pill {{ $activeCategory === (string) $category ? 'is-active' : '' }}"
-                       href="{{ request()->fullUrlWithQuery(['category' => $category, 'page' => 1]) }}">{{ $category }}</a>
-                @endforeach
-            </div>
-        </div>
-    </div>
-    <section class="projects-hero">
-        <div class="container">
-            <nav class="projects-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ url('/') }}">Beranda</a>
-                <span>/</span>
-                <span class="current">Jelajahi Project</span>
-            </nav>
-
-            <div class="projects-hero-header">
-                <div class="projects-badges-row">
-                    <span class="hero-pill-badge">
-                        <span class="dot-green"></span>
-                        Repositori Riset &amp; Prototipe Mahasiswa
-                    </span>
-                    <span class="hero-pill-badge blue">
-                        Hardware Siap Pinjam di Smart Locker
-                    </span>
-                </div>
-
-                <h1 class="projects-hero-title">
-                    Jelajahi <span class="text-gradient">Project IoT</span> Kampus
-                </h1>
-                <p class="projects-hero-subtitle">
-                    Cari referensi proyek, cek ketersediaan perangkat, dan pinjam langsung dari loker lab.
-                </p>
-            </div>
-
-            <div class="projects-search-box sw-pill-search" role="search">
-                <input form="projectOptions" type="search" name="q" value="{{ $searchQuery }}"
-                       class="projects-search-input" aria-label="Cari proyek" placeholder="Cari proyek, topik, atau board">
-                @if($searchQuery !== '')
-                    <a href="{{ request()->fullUrlWithoutQuery(['q', 'page']) }}" class="search-clear-btn" aria-label="Hapus pencarian">✕</a>
-                @endif
-                <button type="submit" form="projectOptions" class="sw-pill-search-btn" aria-label="Cari proyek">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <section class="projects-main-content">
-        <div class="container">
-            <div class="ef-layout" id="efProjectsLayout" data-ef-layout>
-                <div class="ef-backdrop" aria-hidden="true"></div>
-                <aside class="ef-sidebar" id="projectSidebar" aria-label="Filter proyek">
-                    <form action="{{ url()->current() }}" method="GET" id="projectOptions">
-                        <div class="ef-sidebar-head">
-                            <h3 class="ef-sidebar-title">Filter Proyek</h3>
-                            <div class="ef-sidebar-head-actions">
-                                <a href="{{ url()->current() }}" class="ef-reset-link">Reset</a>
-                                <button type="button" class="ef-sidebar-close" data-ef-close aria-label="Tutup filter">✕</button>
-                            </div>
-                        </div>
-                        @foreach($projectFilters as $field => [$label, $selected, $options])
-                            @php
-                                $expanded = $loop->index < 2 || $selected !== (string) array_key_first($options);
-                            @endphp
-                            <div class="ef-group {{ $expanded ? 'is-open' : '' }}">
-                                <button type="button" class="ef-group-trigger" aria-expanded="{{ $expanded ? 'true' : 'false' }}">
-                                    {{ $label }}
-                                    <svg class="ef-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                        <path d="m6 9 6 6 6-6"/>
-                                    </svg>
-                                </button>
-                                <div class="ef-group-body">
-                                    @foreach($options as $value => $option)
-                                        <label class="ef-option">
-                                            <span class="ef-option-left">
-                                                <input type="radio" name="{{ $field }}" value="{{ $value }}" @checked($selected === (string) $value)>
-                                                {{ $field === 'difficulty' ? ucfirst($option) : $option }}
-                                            </span>
-                                        </label>
-                                    @endforeach
-                                </div>
-                            </div>
-                        @endforeach
-                        <div class="ef-sidebar-foot">
-                            <button type="submit" class="ef-apply-btn">Terapkan Filter</button>
-                        </div>
-                    </form>
-                </aside>
-                <div class="project-results">
+    <div class="gh-container hub-browse" id="browse">
+        @include('partials.browse', ['shop' => false, 'filters' => $projectFilters, 'countActive' => $filterCount])
+        <div class="project-results hub-results">
                     <p class="project-results-count">Menampilkan <strong>{{ $paginatedProjects->count() }}</strong> dari <strong>{{ $filteredCount }}</strong> proyek</p>
                     @if($paginatedProjects->count() > 0)
                         <div class="projects-cards-grid">
                             @foreach($paginatedProjects as $project)
                                 @php
                                     $projId = $project->id ?? null;
-                                    $projSlug = $project->slug ?? $projId;
+                                    $projSlug = $projId;
                                     $projTitle = $project->title ?? $project->name ?? 'Proyek IoT Kampus';
                                     $projDesc = $project->description ?? $project->summary ?? 'Prototipe sistem Internet of Things terintegrasi sensor dan mikrokontroler.';
                                     $projCategory = strtoupper((string) ($project->category ?? 'IOT SYSTEM'));
@@ -1030,9 +928,7 @@
                             <a href="{{ url()->current() }}" class="btn-reset-empty">Tampilkan Semua Proyek</a>
                         </div>
                     @endif
-                </div>
-            </div>
         </div>
-    </section>
+    </div>
 </div>
 @endsection

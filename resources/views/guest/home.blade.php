@@ -24,7 +24,7 @@
 {{-- NAVBAR SERAGAM --}}
 @include('partials.navbar')
 
-<main>
+<main id="landing">
     {{-- HERO SECTION --}}
     <section class="gh-hero">
         <div class="gh-container gh-hero-grid">
@@ -166,7 +166,7 @@
             <div class="gh-section-head center">
                 <span class="gh-eyebrow">EKOSISTEM LAB MODERN & TERINTEGRASI</span>
                 <h2>Mengapa Memilih IoT Project Hub?</h2>
-                <p>Kami menyederhanakan proses peminjaman peralatan praktikum dari pengajuan daring hingga serah terima di loker lab agar riset mahasiswa berjalan lebih cepat.</p>
+                <p>Cek stok, ajukan peminjaman, lalu ambil kit di loker lab.</p>
             </div>
 
             <div class="gh-features-grid">
@@ -177,7 +177,7 @@
                         </svg>
                     </div>
                     <h3>Pengajuan Online Praktis</h3>
-                    <p>Cek ketersediaan stok secara real-time dan ajukan peminjaman kit dari mana saja tanpa perlu mengisi formulir kertas manual.</p>
+                    <p>Ajukan pinjaman langsung dari katalog.</p>
                 </div>
 
                 <div class="gh-feature-card">
@@ -187,7 +187,7 @@
                         </svg>
                     </div>
                     <h3>Kit Terkalibrasi & Teruji</h3>
-                    <p>Setiap mikrokontroler dan sensor melewati pengecekan fungsi berkala sebelum masuk loker untuk meminimalkan error komponen.</p>
+                    <p>Tim lab memeriksa board dan sensor secara berkala.</p>
                 </div>
 
                 <div class="gh-feature-card">
@@ -197,7 +197,7 @@
                         </svg>
                     </div>
                     <h3>Repositori & Asisten AI</h3>
-                    <p>Akses diagram wiring, kode sumber Arduino/ESP32, serta bantuan Asisten AI untuk rekomendasi rangkaian dan daftar BOM proyek.</p>
+                    <p>Temukan kode, diagram kabel, dan saran komponen.</p>
                 </div>
 
                 <div class="gh-feature-card">
@@ -208,7 +208,7 @@
                         </svg>
                     </div>
                     <h3>Verifikasi QR Smart Locker</h3>
-                    <p>Setiap pintu loker dilengkapi QR statis yang dipindai petugas untuk menggerakkan kunci modifikasi servo dan mencatat serah terima.</p>
+                    <p>Petugas memindai QR untuk mencatat serah terima.</p>
                 </div>
             </div>
         </div>
@@ -251,8 +251,8 @@
             <div class="gh-ai-grid">
                 <div class="gh-ai-copy">
                     <span class="gh-ai-badge">ASISTEN AI · TERSEDIA SETELAH MASUK</span>
-                    <h2>Ada Asisten AI yang Siap Membantu Rancang Prototipe Anda</h2>
-                    <p>Setelah masuk ke akun, Anda bisa mengobrol langsung dengan Asisten AI IoT Hub di dalam portal. Ia membaca katalog proyek, kit, dan stok komponen yang ada, sehingga sarannya sesuai dengan yang benar-benar tersedia di lab.</p>
+                    <h2>Rancang prototipe bersama Asisten AI</h2>
+                    <p>Tanyakan rangkaian, harga, dan stok komponen di lab.</p>
 
                     <ul class="gh-ai-list">
                         <li>
@@ -269,12 +269,9 @@
                         </li>
                     </ul>
 
-                    <div class="gh-ai-actions">
-                        <a href="{{ route('login') }}" class="gh-btn-primary gh-btn-lg">Gunakan Asisten AI</a>
-                    </div>
-                    <p class="gh-ai-note">Jawaban AI berupa saran awal. Periksa kembali sebelum merangkai atau membeli komponen.</p>
                 </div>
 
+                <div class="gh-ai-example">
                 <div class="gh-ai-chat" aria-label="Contoh tampilan Asisten AI">
                     <div class="gh-ai-chat-bar"><span>Asisten AI IoT Hub</span><small>Contoh tampilan</small></div>
                     <div class="gh-ai-chat-body">
@@ -282,10 +279,12 @@
                         <div class="gh-ai-msg bot">Untuk monitoring suhu dasar, Anda butuh ESP32 DevKit, sensor suhu DHT22, resistor pull-up 10 kΩ, dan breadboard. Mau saya cek kit yang tersedia di katalog?</div>
                         <div class="gh-ai-msg user">Boleh, sekalian wiring-nya.</div>
                     </div>
-                    <div class="gh-ai-chat-foot">
-                        <span class="gh-ai-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Masuk untuk mulai mengobrol</span>
-                        <span>Ilustrasi, bukan percakapan nyata</span>
+                    <div class="gh-ai-chat-foot">Data percakapan ini hanya contoh. Riwayat obrolan tersimpan di akunmu setelah masuk.</div>
+                </div>
+                    <div class="gh-ai-actions">
+                        <a href="{{ auth()->check() ? route('ai.index') : route('login') }}" class="gh-btn-primary gh-btn-lg">Gunakan Asisten AI</a>
                     </div>
+                    <p class="gh-ai-note">Jawaban AI berupa saran awal. Periksa kembali sebelum merangkai atau membeli komponen.</p>
                 </div>
             </div>
         </div>
@@ -440,7 +439,7 @@
                             </span>
                         </div>
                         <h3>Pilih Proyek / Kit</h3>
-                        <p>Tentukan kebutuhan perangkat melalui katalog atau gunakan Asisten AI untuk mengecek ketersediaan komponen di loker.</p>
+                        <p>Cek stok kit di katalog proyek.</p>
                         <div class="gh-step-foot">● Estimasi: 1–2 Menit</div>
                     </div>
 
@@ -454,7 +453,7 @@
                             </span>
                         </div>
                         <h3>Ajukan & Tunggu Persetujuan</h3>
-                        <p>Kirim pengajuan peminjaman dari akun mahasiswa dan dapatkan nomor kabinet loker beserta tiket pengambilan di dashboard.</p>
+                        <p>Kirim pengajuan dan tunggu tiket di dasbor.</p>
                         <div class="gh-step-foot">● Notifikasi Dashboard</div>
                     </div>
 
@@ -469,7 +468,7 @@
                             </span>
                         </div>
                         <h3>Validasi QR oleh Petugas</h3>
-                        <p>Datang ke lokasi Smart Locker, petugas memindai QR statis pada kabinet untuk verifikasi tiket dan membuka kunci servo.</p>
+                        <p>Tunjukkan tiket agar petugas membuka loker.</p>
                         <div class="gh-step-foot">● Verifikasi Akurat</div>
                     </div>
 
@@ -483,7 +482,7 @@
                             </span>
                         </div>
                         <h3>Ambil Kit & Kembalikan</h3>
-                        <p>Gunakan paket kit untuk membangun prototipe risetmu, lalu kembalikan ke loker dengan konfirmasi QR petugas setelah selesai.</p>
+                        <p>Kembalikan kit ke petugas sebelum tenggat.</p>
                         <div class="gh-step-foot">● Riwayat Tercatat</div>
                     </div>
                 </div>
@@ -559,7 +558,6 @@
                         @endif
                     </div>
                 @else
-                    <span class="gh-cta-pill">AKSES GRATIS UNTUK CIVITAS UNSAP</span>
                     <h2>Punya Ide Riset IoT atau Butuh Hardware untuk Tugas Akhir?</h2>
                     <p>Mahasiswa dan dosen UNSAP cukup masuk dengan Google memakai email kampus untuk mengakses lab, smart locker, dan Asisten AI tanpa biaya tambahan. Masyarakat umum juga bisa mendaftar untuk melihat proyek dan membeli komponen.</p>
                     <div class="gh-cta-actions">
@@ -576,7 +574,9 @@
 {{-- FOOTER SERAGAM --}}
 @include('partials.footer')
 
-<script src="{{ asset('js/ui-polish.js') }}?v=3" defer></script>
+<script src="{{ asset('js/ui-polish.js') }}?v=5" defer></script>
 @include('partials.ui-dialog')
+<link rel="stylesheet" href="{{ asset('css/sawangun-mobile-compact.css') }}?v=5">
+<link rel="stylesheet" href="{{ asset('css/hub-ui.css') }}?v=1">
 </body>
 </html>

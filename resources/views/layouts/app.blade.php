@@ -69,5 +69,6 @@
     <script src="{{ asset('js/ui-polish.js') }}?v=5" defer></script>
     @include('partials.ui-dialog')
     <link rel="stylesheet" href="{{ asset('css/sawangun-mobile-compact.css') }}?v=5">
+<link rel="stylesheet" href="{{ asset('css/hub-ui.css') }}?v=1">
 </body>
 </html>
