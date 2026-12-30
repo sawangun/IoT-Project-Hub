@@ -1,0 +1,101 @@
+/* IoT Hub — navigation feedback, independent of the content layout. */
+#hubTransit {
+    position:fixed; inset:0; z-index:2147483600; pointer-events:none!important;
+    visibility:hidden; transition:visibility 0s linear .24s; color:#102245;
+    font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+#hubTransit[hidden] { display:none!important }
+#hubTransit.is-pending { visibility:visible; transition-delay:0s }
+#hubTransit .transit-line {
+    position:absolute; inset:0 0 auto; z-index:1; height:3px; background:linear-gradient(90deg,#244bd9,#1589f7 68%,#03c9ae);
+    box-shadow:0 0 9px #2e91fa77; transform-origin:left; opacity:0; transition:opacity .22s;
+}
+#hubTransit.is-pending .transit-line { opacity:1; animation:hubTravel 3.6s cubic-bezier(.12,.78,.23,1) both }
+#hubTransit .transit-panel {
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:radial-gradient(ellipse at 52% 42%,#fff 0%,#f4f8ff 50%,#ebf5ff 100%);
+    opacity:0; transition:opacity .22s ease;
+}
+#hubTransit .transit-panel::before {
+    content:""; position:absolute; inset:0; background-image:radial-gradient(#93baf977 1px,transparent 1px);
+    background-size:19px 19px; mask-image:radial-gradient(ellipse,transparent 14%,#000 68%,transparent);
+}
+#hubTransit.show-board .transit-panel { opacity:1; transition:opacity .18s ease }
+#hubTransit .transit-board { position:relative; display:grid; place-items:center; width:min(320px,86vw); aspect-ratio:16/7 }
+#hubTransit .transit-board svg { width:100%!important; height:100%!important; position:absolute; inset:0 }
+#hubTransit .transit-board img { width:18%; height:auto; filter:drop-shadow(0 7px 10px #1d4ed83a) }
+#hubTransit strong { font-size:24px; letter-spacing:-.045em; font-weight:800; line-height:1.3 }
+#hubTransit .transit-panel>span { font-size:13px; color:#526785; margin-top:5px; font-weight:600 }
+#hubTransit .transit-dots { position:absolute }
+#hubTransit .transit-signals { stroke-dasharray:22 124 }
+#hubTransit .transit-orbit { transform-origin:160px 70px }
+#hubTransit.show-board .transit-signals { animation:hubTrace 1.15s linear infinite }
+#hubTransit.show-board .transit-orbit { animation:hubOrbit 1.8s linear infinite }
+#hubTransit.show-board img { animation:hubPulse 1.4s ease-in-out infinite alternate }
+#hubTransit.show-board .transit-dots { animation:hubDots 1.2s steps(4) infinite }
+@keyframes hubTravel { from { transform:scaleX(.04) } to { transform:scaleX(.95) } }
+@keyframes hubTrace { from { stroke-dashoffset:24 } to { stroke-dashoffset:-122 } }
+@keyframes hubOrbit { to { transform:rotate(360deg) } }
+@keyframes hubPulse { from { transform:scale(.94) } to { transform:scale(1.06) } }
+@keyframes hubDots { from { clip-path:inset(0 100% 0 0) } to { clip-path:inset(0 0 0 0) } }
+@keyframes hubEnter { from { opacity:.35; translate:0 9px } to { opacity:1; translate:0 0 } }
+@keyframes hubSheet { from { opacity:0; translate:0 32px } to { opacity:1; translate:0 0 } }
+@keyframes hubPop { from { opacity:.2; scale:.955 } to { opacity:1; scale:1 } }
+@keyframes hubDim { from { opacity:0 } to { opacity:1 } }
+@keyframes hubSweep { from { translate:-165% 0 } to { translate:165% 0 } }
+@media (prefers-reduced-motion:no-preference) {
+    body main { animation:hubDim .26s ease-out }
+    #browse .product-info[open],#browseSheet[open] { animation:hubSheet .32s cubic-bezier(.16,1,.3,1) }
+    #browse :is(.product-info,#browseSheet)[open]::backdrop { animation:hubDim .22s ease-out }
+    #hubFooter details[open] nav,#browse .filter-options[open] label,
+    .ai-messages .ai-msg:last-child .ai-bubble,.gh-navbar .gh-dropdown-menu { animation:hubEnter .26s ease-out }
+    #browse #filterFloat:not([hidden]) { animation:hubPop .32s ease-out }
+    #hubFooter summary::after,#browse .filter-options summary::after { transition:transform .2s ease }
+    #browse .product-photo img,.project-card-media img,.gh-proj-thumb img { transition:scale .42s cubic-bezier(.2,.85,.25,1) }
+    #browse .open-product, #browse .info-end a,.gh-hero-cta .gh-btn-primary { position:relative; overflow:hidden; isolation:isolate }
+    :is(#browse .open-product,#browse .info-end a,.gh-hero-cta .gh-btn-primary)::after {
+        content:""; position:absolute; pointer-events:none; inset:0;
+        background:linear-gradient(112deg,transparent 24%,#ffffff42 50%,transparent 76%);
+        translate:-165% 0;
+    }
+    :is(#browse .open-product,#browse .info-end a,.gh-hero-cta .gh-btn-primary):focus-visible::after { animation:hubSweep .72s ease }
+}
+@media (min-width:691px) and (prefers-reduced-motion:no-preference) {
+    #browse .product-info[open] { animation:hubPop .26s cubic-bezier(.22,.85,.3,1) }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    #browse .hub-product:hover .product-photo img,.project-item-card:hover .project-card-media img,
+    .gh-project-card:hover .gh-proj-thumb img { scale:1.055 }
+    :is(#browse .open-product,#browse .info-end a,.gh-hero-cta .gh-btn-primary):hover::after { animation:hubSweep .72s ease }
+    :is(.landing-steps li,.story-grid article,.stat-card,.dbm-glance-card,.bp-stat-card) {
+        transition:translate .23s ease,box-shadow .23s ease;
+    }
+    :is(.landing-steps li,.story-grid article,.stat-card,.dbm-glance-card,.bp-stat-card):hover {
+        translate:0 -4px; box-shadow:0 10px 26px #174f9a18;
+    }
+}
+@media (prefers-reduced-motion:reduce) {
+    #hubTransit,#hubTransit * { animation:none!important; transition:none!important }
+    #hubTransit.is-pending .transit-panel { opacity:0 }
+    #hubTransit.is-pending .transit-line { opacity:1 }
+}
+@keyframes hubScan {
+    0% { top:3%; opacity:0 }
+    15%,80% { opacity:1 }
+    100% { top:97%; opacity:0 }
+}
+@media (prefers-reduced-motion:no-preference) {
+    #landing .gh-hero-card::after {
+        content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+        background:radial-gradient(190px circle at var(--light-x,50%) var(--light-y,50%),#79e6ff28,transparent);
+        opacity:0; transition:opacity .32s;
+    }
+    #landing .gh-hero-card:is(:hover,:active)::after { opacity:1 }
+    #landing .gh-iot-photo-card { position:relative; overflow:hidden }
+    #landing .gh-iot-photo-card::after {
+        content:""; pointer-events:none; position:absolute; left:0; right:0; height:2px;
+        background:linear-gradient(90deg,transparent,#76fff0 28%,#dbffff 50%,#76fff0 72%,transparent);
+        opacity:0; box-shadow:0 0 15px #34f9ef; animation:hubScan 1.8s .4s ease-in-out 2;
+    }
+    #landing .gh-hero-card:is(:hover,:active) .gh-iot-photo-card::after { animation:hubScan 1.35s ease-in-out infinite }
+}

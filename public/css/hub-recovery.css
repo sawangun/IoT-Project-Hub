@@ -47,3 +47,14 @@
 #recovery .rst-hint { margin:5px 0 0; font-size:12px!important; color:#50627c }
 #recovery .field-valid { color:#047857 }
 #recovery .field-error { color:#b42335 }
+#recovery .recovery-brand { display:none }
+@media(max-width:900px) {
+    #recovery .recovery-brand { display:block; width:100%; max-width:420px; margin:0 auto 16px }
+    #recovery .recovery-brand a { display:inline-flex; align-items:center; background:white; border:1px solid #e2e8f0; color:#12203a; text-decoration:none; box-shadow:0 2px 6px #14284a0a; font-size:12px; font-weight:700; border-radius:9px; min-height:34px; padding:5px 10px }
+    #recovery .recovery-brand div { display:flex; justify-content:center; align-items:center; gap:8px; font-weight:800; font-size:18px; margin:13px 0 4px }
+    #recovery .recovery-brand p { text-align:center; font-size:14px!important; margin:0; color:#64748b }
+    #recovery .recovery-icon { width:46px; height:46px; border-radius:14px }
+    #recovery h1 { margin:12px 0 7px }
+    #recovery section>p { margin-bottom:16px }
+    #recovery nav { margin-top:16px; padding-top:14px }
+}

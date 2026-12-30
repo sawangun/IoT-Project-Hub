@@ -3,11 +3,16 @@
 @section('title', 'Lupa Kata Sandi — IoT Project Hub')
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('css/hub-recovery.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('css/hub-recovery.css') }}?v=2">
 @endpush
 
 @section('content')
 <div id="recovery">
+    <div class="recovery-brand">
+        <a href="{{ route('home') }}">← &nbsp; Kembali ke Beranda</a>
+        <div><img src="{{ asset('logo/logo-iot-hub-loker.svg') }}" width="28" height="28" alt=""> IoT Hub</div>
+        <p>Platform IoT Universitas Sebelas April</p>
+    </div>
     <section aria-labelledby="recovery-title">
         <div class="recovery-icon" aria-hidden="true">
             <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">

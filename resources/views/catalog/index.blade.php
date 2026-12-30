@@ -1207,9 +1207,10 @@
             'name' => $k->name ?? 'Bundle Kit IoT',
             'sku' => $k->code ?? ('KIT-' . str_pad($k->id ?? 1, 3, '0', STR_PAD_LEFT)),
             'category' => $k->category ?? 'Bundle Kit Project',
-            'description' => $k->description ?? 'Paket komponen IoT siap rakit lengkap untuk prototipe dan tugas akhir mahasiswa.',
+            'description' => $k->description ?? $k->project_description ?? 'Paket komponen IoT siap rakit lengkap untuk prototipe dan tugas akhir mahasiswa.',
             'price' => (float) ($k->price ?? $k->price_daily ?? 0),
             'stock' => (int) ($k->stock ?? $k->available_stock ?? 0),
+            'rating' => $k->catalog_rating ?? null,
             'purchases' => (int) ($k->purchase_count ?? 0),
             'image_url' => $resolvedKImg,
             'created_at' => (string) ($k->created_at ?? ''),
@@ -1228,9 +1229,11 @@
             'name' => $c->name ?? 'Komponen IoT',
             'sku' => $c->sku ?? ('CMP-' . str_pad($c->id ?? 1, 3, '0', STR_PAD_LEFT)),
             'category' => $c->category ?? 'Sensor & Modul',
+            'spec' => $c->spec ?? null,
             'description' => $c->description ?? $c->spec ?? 'Modul komponen elektronik teruji untuk integrasi mikrokontroler IoT.',
             'price' => (float) ($c->price ?? 0),
             'stock' => (int) ($c->stock ?? 0),
+            'rating' => $c->catalog_rating ?? null,
             'purchases' => (int) ($c->purchase_count ?? 0),
             'image_url' => $resolvedCImg,
             'created_at' => (string) ($c->created_at ?? ''),
@@ -1349,64 +1352,97 @@
                         @php
                             $itemQueryParam = ($item->item_type === 'kit' ? 'kit_id=' : 'component_id=') . $item->id;
                             $itemCheckoutUrl = $checkoutBaseUrl . '?' . $itemQueryParam;
+                            $detailId = 'product-'.$item->item_type.'-'.$item->id;
+                            $canBuy = $item->stock > 0 && $item->price > 0;
+                            $amount = $item->price > 0 ? 'Rp '.number_format($item->price, 0, ',', '.') : 'Harga belum tersedia';
+                            $score = number_format((float) ($item->rating ?? 5), 1, ',', '.');
                         @endphp
                         <article class="hub-product">
-                            <div class="hub-image">
+                            <div class="product-photo">
                                 @if($item->image_url !== '')
-                                    <img src="{{ $item->image_url }}" alt="{{ $item->name }}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                                    <img src="{{ $item->image_url }}" alt="{{ $item->name }}" loading="lazy" onerror="this.hidden=true">
                                 @endif
-                                <span @if($item->image_url !== '') hidden @endif>{{ $item->sku }}</span>
+                                <span>{{ $item->category }}</span>
                             </div>
-                            <small>{{ $item->category }} · {{ $item->sku }}</small>
                             <h3>{{ $item->name }}</h3>
-                            <span class="hub-stock" @if($item->stock <= 0) data-empty @endif>
-                                {{ $item->stock > 0 ? '● Stok '.$item->stock : 'Stok habis' }}
-                                @if($item->purchases > 0) · {{ $item->purchases }} terjual @endif
-                            </span>
-                            <div class="hub-price">
-                                <strong>{{ $item->price > 0 ? 'Rp '.number_format($item->price, 0, ',', '.') : 'Harga belum tersedia' }}</strong>
-                                <div class="hub-buy">
+                            <div class="product-summary">
+                                <span class="product-score" title="{{ $item->rating === null ? 'Nilai bawaan, belum ada penilaian' : 'Rating produk' }}">
+                                    <span aria-hidden="true">★</span> {{ $score }}{{ $item->rating === null ? '*' : '' }}
+                                </span>
+                                <strong>{{ $amount }}</strong>
+                            </div>
+                            <div class="hub-buy">
+                                @if($canBuy)
                                     @auth
-                                        @if($item->stock > 0 && $item->price > 0)
-                                            <a href="{{ $itemCheckoutUrl }}" class="hub-buy-link">
-                                                Beli
-                                            </a>
-                                            <form method="POST" action="{{ route('cart.store') }}" data-cart-add data-no-loading>
-                                                @csrf
-                                                <input type="hidden" name="type" value="{{ $item->item_type }}">
-                                                <input type="hidden" name="id" value="{{ $item->id }}">
-                                                <button type="submit" class="hub-cart" title="Tambah ke keranjang" aria-label="Tambah {{ $item->name }} ke keranjang">
-                                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                        <circle cx="9" cy="20" r="1.5"></circle>
-                                                        <circle cx="18" cy="20" r="1.5"></circle>
-                                                        <path d="M2 3h3l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.5L22 8h-3"></path>
-                                                        <path d="M14 4v6"></path>
-                                                        <path d="M11 7h6"></path>
-                                                    </svg>
-                                                </button>
-                                            </form>
-                                        @else
-                                            <button type="button" class="btn-item-disabled" disabled>Stok Habis</button>
-                                        @endif
+                                        <form method="POST" action="{{ route('cart.store') }}" data-cart-add data-no-loading>
+                                            @csrf
+                                            <input type="hidden" name="type" value="{{ $item->item_type }}">
+                                            <input type="hidden" name="id" value="{{ $item->id }}">
+                                            <button type="submit" class="hub-cart" title="Tambah ke keranjang" aria-label="Tambah {{ $item->name }} ke keranjang">
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <circle cx="9" cy="20" r="1.5"></circle>
+                                                    <circle cx="18" cy="20" r="1.5"></circle>
+                                                    <path d="M2 3h3l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.5L22 8h-3"></path>
+                                                    <path d="M14 4v6"></path>
+                                                    <path d="M11 7h6"></path>
+                                                </svg>
+                                            </button>
+                                        </form>
                                     @else
-                                        <a href="{{ $loginUrl }}" class="hub-buy-link">
-                                            Beli
-                                        </a>
-                                        <a href="{{ $loginUrl }}" class="hub-cart" title="Masuk untuk tambah ke keranjang" aria-label="Masuk untuk tambah ke keranjang">
-                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <circle cx="9" cy="20" r="1.5"></circle>
-                                                <circle cx="18" cy="20" r="1.5"></circle>
-                                                <path d="M2 3h3l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.5L22 8h-3"></path>
-                                                <path d="M14 4v6"></path>
-                                                <path d="M11 7h6"></path>
-                                            </svg>
+                                        <a class="hub-cart" href="{{ $loginUrl }}" aria-label="Masuk untuk menambah ke keranjang">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h3l3 12h11l3-7H7M9 20h1m7 0h1"/></svg>
                                         </a>
                                     @endauth
-                                </div>
+                                @endif
+                                <button type="button" class="open-product" aria-haspopup="dialog" aria-controls="{{ $detailId }}">
+                                    {{ $canBuy ? 'Beli Sekarang' : 'Lihat Detail' }}
+                                </button>
                             </div>
+                            <dialog class="product-info" id="{{ $detailId }}" aria-labelledby="{{ $detailId }}-title">
+                                <div class="info-layout">
+                                    <div class="info-top">
+                                        <strong>Detail produk</strong>
+                                        <button type="button" data-dismiss aria-label="Tutup detail produk" autofocus>×</button>
+                                    </div>
+                                    <div class="info-scroll">
+                                        @if($item->image_url !== '')
+                                            <img loading="lazy" src="{{ $item->image_url }}" alt="{{ $item->name }}" onerror="this.hidden=true">
+                                        @endif
+                                        <div class="info-copy">
+                                            <small>{{ $item->category }}</small>
+                                            <h2 id="{{ $detailId }}-title">{{ $item->name }}</h2>
+                                            <strong>{{ $amount }}</strong>
+                                            <dl>
+                                                <dt>Kode produk</dt><dd>{{ $item->sku }}</dd>
+                                                <dt>Stok</dt><dd>{{ $item->stock > 0 ? $item->stock.' unit' : 'Habis' }}</dd>
+                                                <dt>Terjual dalam</dt><dd>{{ number_format($item->purchases, 0, ',', '.') }} pesanan</dd>
+                                                <dt>Rating</dt><dd>★ {{ $score }} / 5 @if($item->rating === null) · Nilai bawaan @endif</dd>
+                                            </dl>
+                                            <h3>Deskripsi produk</h3>
+                                            <p>{{ $item->description }}</p>
+                                            @if(!empty($item->spec) && $item->spec !== $item->description)
+                                                <h3>Spesifikasi</h3>
+                                                <p>{{ $item->spec }}</p>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    <div class="info-end">
+                                        @if($canBuy)
+                                            <a href="{{ auth()->check() ? $itemCheckoutUrl : $loginUrl }}">Lanjutkan Pembelian →</a>
+                                        @else
+                                            <strong>{{ $item->stock <= 0 ? 'Stok habis' : 'Harga belum tersedia' }}</strong>
+                                        @endif
+                                    </div>
+                                </div>
+                            </dialog>
                         </article>
                     @endforeach
                 </div>
+
+                @if($paginatedItems->getCollection()->contains(fn ($item) => $item->rating === null))
+                    <p class="rating-note">* Nilai awal 5,0 untuk produk yang belum dinilai.</p>
+                @endif
+                <script src="{{ asset('js/product-info.js') }}?v=1" defer></script>
 
                 {{-- PAGINASI DI BAWAH GRID --}}
                 @if($paginatedItems->hasPages())

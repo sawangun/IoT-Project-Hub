@@ -382,12 +382,6 @@
             color: var(--pj-primary);
         }
 
-        .project-desc {
-            font-size: 13px;
-            line-height: 1.6;
-            color: var(--pj-muted);
-            margin: 0 0 14px;
-        }
 
         /* Spec chips inside card */
         .project-specs-chips {
@@ -778,7 +772,6 @@
                                     $projId = $project->id ?? null;
                                     $projSlug = $projId;
                                     $projTitle = $project->title ?? $project->name ?? 'Proyek IoT Kampus';
-                                    $projDesc = $project->description ?? $project->summary ?? 'Prototipe sistem Internet of Things terintegrasi sensor dan mikrokontroler.';
                                     $projCategory = strtoupper((string) ($project->category ?? 'IOT SYSTEM'));
                                     $projAuthor = $project->author_name ?? $project->creator ?? 'Mahasiswa Periset UNSAP';
                                     $projSaves = (int) ($project->saves_count ?? 0);
@@ -845,7 +838,6 @@
                                             <a href="{{ $detailUrl }}">{{ $projTitle }}</a>
                                         </h3>
 
-                                        <p class="project-desc">{{ \Illuminate\Support\Str::limit($projDesc, 105) }}</p>
 
                                         <div class="project-specs-chips">
                                             @if($projMcu)<span class="spec-chip mcu">{{ $projMcu }}</span>@endif

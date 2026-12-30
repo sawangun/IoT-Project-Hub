@@ -237,15 +237,15 @@ main:has(> #shop) { min-height:0!important }
     font-weight:700; white-space:nowrap; line-height:1.4;
 }
 #landing .loan-panel { background:linear-gradient(120deg,#eef6ff,#e5edff); border:1px solid #dae6fa; border-radius:22px; padding:28px }
-#landing .loan-steps,#landing .story-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:0; list-style:none; padding:0 }
-#landing .loan-steps li,#landing .story-grid article {
+#landing .landing-steps,#landing .story-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:0; list-style:none; padding:0 }
+#landing .landing-steps li,#landing .story-grid article {
     border:1px solid #dce6f3; border-radius:15px; background:white; padding:18px;
     min-width:0; box-shadow:0 3px 9px #143a6806; overflow-wrap:anywhere;
 }
-#landing .loan-steps li>div { display:flex; align-items:center; justify-content:space-between; color:#2960cb }
-#landing .loan-steps li span { display:grid; place-items:center; height:30px; width:30px; border-radius:9px; background:#eff5ff; font-size:14px; font-weight:800 }
-#landing .loan-steps h3 { color:#152640; font-size:16px; margin:12px 0 5px; line-height:1.35 }
-#landing .loan-steps p { color:#52647c; font-size:14px!important; line-height:1.5!important; margin:0 }
+#landing .landing-steps li>div { display:flex; align-items:center; justify-content:space-between; color:#2960cb }
+#landing .landing-steps li span { display:grid; place-items:center; height:30px; width:30px; border-radius:9px; background:#eff5ff; font-size:14px; font-weight:800 }
+#landing .landing-steps h3 { color:#152640; font-size:16px; margin:12px 0 5px; line-height:1.35 }
+#landing .landing-steps p { color:#52647c; font-size:14px!important; line-height:1.5!important; margin:0 }
 #landing .story-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
 #landing .story-person { display:grid; grid-template-columns:36px minmax(0,1fr) auto; gap:2px 9px; align-items:center; margin-bottom:12px }
 #landing .story-person span:first-child {
@@ -261,21 +261,21 @@ main:has(> #shop) { min-height:0!important }
 #hubStories [hidden] { display:none!important }
 #hubStories button { width:100%; min-height:42px; margin-top:12px; font-family:inherit; font-size:14px; font-weight:700; background:white; border:1px solid #c9dafa; color:#194fb6; border-radius:12px; cursor:pointer }
 @media(max-width:980px) {
-    #landing .loan-steps { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    #landing .landing-steps { grid-template-columns:repeat(2,minmax(0,1fr)) }
     #landing .story-person [role=img] { letter-spacing:0; font-size:12px }
 }
 @media(max-width:768px) {
-    #landing :is(.gh-section,.hub-band,.gh-cta-section) { padding-block:24px!important }
-    #landing .gh-hero { padding-bottom:22px!important }
+    #landing :is(.gh-section,.hub-band,.gh-cta-section) { padding-block:30px!important }
+    #landing .gh-hero { padding-bottom:28px!important }
     #landing .gh-section-row { flex-wrap:wrap; gap:10px!important }
     #landing .gh-section-row>div { min-width:0; width:100% }
     #landing .gh-section-row h2 { margin:7px 0 0!important; line-height:1.35!important; white-space:normal!important }
     #landing .hub-band header { margin-bottom:16px }
     #landing .loan-panel { padding:16px 10px 10px; border-radius:17px }
-    #landing .loan-steps { gap:9px }
-    #landing .loan-steps li { padding:12px 10px; border-radius:12px }
-    #landing .loan-steps h3 { font-size:14px!important; margin:9px 0 5px }
-    #landing .loan-steps p { font-size:13px!important; line-height:1.45!important }
+    #landing .landing-steps { gap:9px }
+    #landing .landing-steps li { padding:12px 10px; border-radius:12px }
+    #landing .landing-steps h3 { font-size:14px!important; margin:9px 0 5px }
+    #landing .landing-steps p { font-size:13px!important; line-height:1.45!important }
     #landing .story-grid article { padding:15px }
     #landing .story-grid blockquote { font-size:13.5px; line-height:1.55 }
 }
@@ -283,9 +283,140 @@ main:has(> #shop) { min-height:0!important }
     #landing .story-grid { grid-template-columns:minmax(0,1fr); gap:12px }
 }
 @media(max-width:350px) {
-    #landing .loan-steps { grid-template-columns:1fr }
-    #landing .loan-steps li { display:grid; grid-template-columns:30px 1fr; gap:3px 10px }
-    #landing .loan-steps li div { grid-row:1/3; align-self:start }
-    #landing .loan-steps svg { display:none }
-    #landing .loan-steps h3 { margin:0 }
+    #landing .landing-steps { grid-template-columns:1fr }
+    #landing .landing-steps li { display:grid; grid-template-columns:30px 1fr; gap:3px 10px }
+    #landing .landing-steps li div { grid-row:1/3; align-self:start }
+    #landing .landing-steps svg { display:none }
+    #landing .landing-steps h3 { margin:0 }
+}
+
+/* Account screens share a single mobile layout. */
+@media(max-width:900px) {
+    html body main :is(.auth-shell,.reg-shell,#recovery) {
+        display:block!important; padding:14px 14px 24px!important; min-height:100svh!important;
+        background:#f4f8ff!important; box-sizing:border-box;
+    }
+    html body main :is(.auth-wrapper,.reg-wrapper,#recovery section) {
+        max-width:420px!important; width:100%!important; margin:0 auto!important;
+    }
+    html body main :is(.auth-topbar,.reg-topbar) { margin:0 0 13px!important; padding:0!important }
+    html body main :is(.auth-back-btn,.reg-back-btn) { min-height:34px!important; font-size:12px!important; padding:5px 10px!important }
+    html body main :is(.auth-mobile-brand,.reg-mobile-brand) { margin:0 0 16px!important; gap:4px!important; padding:0!important }
+    html body main :is(.auth-mobile-brand,.reg-mobile-brand) p { font-size:14px!important; margin:0!important }
+    html body main :is(.auth-mobile-brand,.reg-mobile-brand) img { width:28px!important; height:28px!important }
+    html body main :is(.auth-card,.reg-card,#recovery section) {
+        border:1px solid #dce4ef!important; border-radius:16px!important; padding:0!important;
+        box-shadow:0 8px 24px #2035530e!important;
+    }
+    html body main :is(.auth-form-panel,.reg-form-panel,#recovery section) { padding:clamp(15px,4.5vw,20px)!important }
+    html body main :is(.auth-mobile-tabs,.reg-mobile-tabs) { margin:0 0 14px!important }
+    html body main :is(.auth-mtab,.reg-mtab) { min-height:34px!important; font-size:13px!important }
+    html body main :is(.auth-mquick-btn,.reg-mquick-btn) { min-height:38px!important; font-size:12.5px!important }
+    html body main :is(.auth-mobile-quick-wrap,.reg-mobile-quick-wrap) { margin:0!important }
+    html body main :is(.auth-divider,.reg-divider) { margin:14px 0!important }
+    html body main :is(.auth-form-panel form,.reg-form-panel form,.reg-grid,#recovery form) { display:grid; gap:12px!important; margin:0!important }
+    html body main :is(.reg-field,.auth-field,.auth-remember,.reg-terms,.reg-submit-btn,.auth-submit-btn) { margin:0!important }
+    html body main :is(.auth-field,.reg-field,#recovery) label { font-size:13px!important; margin:0 0 5px!important }
+    html body main .auth-label-row { margin:0 0 5px!important }
+    html body main .auth-label-row label { margin:0!important }
+    html body main :is(.auth-input-group input,.reg-input-wrap input,.reg-field .sw-phone-group,#recovery form input) {
+        min-height:42px!important; height:42px!important; font-size:15px!important; margin:0!important; border-radius:10px!important;
+    }
+    html body main .reg-field .sw-phone-group input { min-height:0!important; height:100%!important; font-size:15px!important }
+    html body main :is(.reg-submit-btn,.auth-submit-btn,#recovery button[type=submit]) { min-height:44px!important; font-size:14px!important }
+    html body main :is(.reg-login-line,.auth-register-line) { margin:14px 0 0!important; font-size:13px!important }
+    html body main :is(.reg-card-foot,.auth-mobile-sec-foot) { padding-top:12px!important; margin-top:16px!important }
+}
+#landing .gh-section-head,#landing .gh-section-row { margin-bottom:20px!important }
+#landing .story-person { row-gap:4px }
+#landing .story-grid blockquote { margin-top:13px }
+#landing .gh-ai-section .gh-ai-list { margin:16px 0!important; gap:10px!important }
+#landing .gh-ai-actions { margin-top:16px!important }
+#browse .project-card-body { min-height:0!important; padding:15px }
+#browse .project-title { overflow-wrap:anywhere; margin:0 0 8px }
+#browse .project-specs-chips:not(:has(.spec-chip)) { display:none }
+@media(max-width:768px) {
+    #landing :is(.gh-features-grid,.gh-testimonials-grid,.gh-ai-grid,.gh-hero-grid,.story-grid) { gap:15px!important }
+    #landing .landing-steps { gap:11px }
+    #landing .gh-hero-cta { margin-block:18px!important; gap:11px!important }
+    #landing .gh-hero-stats { gap:10px!important }
+}
+
+/* Product cards and purchase preview */
+#browse .hub-products { gap:24px 16px!important }
+#browse .hub-product { padding:0; gap:9px; border:0; border-radius:0; background:transparent; box-shadow:none }
+#browse .product-photo {
+    position:relative; display:grid; place-items:center; aspect-ratio:1.16;
+    background:#edf1f6; border:1px solid #e4eaf1; border-radius:15px; overflow:hidden;
+}
+#browse .product-photo::before { content:""; position:absolute; width:23%; aspect-ratio:1; background:center/contain no-repeat url('../logo/logo-iot-hub-loker.svg'); opacity:.2 }
+#browse .product-photo img {
+    position:absolute; inset:0; width:100%; height:100%; background:white; object-fit:contain;
+}
+#browse .product-photo span {
+    position:absolute; top:9px; right:9px; max-width:88%; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;
+    font-size:11px; line-height:1.45; font-weight:650; color:#244379; padding:3px 9px;
+    background:#fffffff5; border:1px solid #dfE7f1; border-radius:30px;
+}
+#browse .hub-product>h3 { margin:2px 0 0; letter-spacing:-.02em; color:#122039 }
+#browse .product-summary { display:flex; align-items:center; gap:3px 6px; flex-wrap:wrap; justify-content:space-between; margin-top:auto }
+#browse .product-score { color:#52627c; font-size:13px; white-space:nowrap }
+#browse .product-score span { color:#e58b09; font-size:16px }
+#browse .product-summary strong { font-size:16px; font-weight:800; letter-spacing:-.025em }
+#browse .hub-product .hub-buy { flex:0 0 auto; display:flex; gap:8px; margin:0 }
+#browse .hub-product .open-product,#browse .product-info .info-end a {
+    flex:1; color:white!important; background:#1d4ed8!important; font-size:14px!important; line-height:1.25;
+    display:flex; align-items:center; justify-content:center; text-align:center; font-weight:700;
+    border:0; min-height:39px!important; border-radius:10px!important; padding:8px!important;
+}
+#browse .open-product:hover,#browse .info-end a:hover { filter:brightness(.93) }
+#browse .rating-note { margin:16px 0 0; font-size:12px!important; color:#586780 }
+html.product-visible,html.product-visible body { overflow:hidden!important }
+#browse dialog.product-info:not([open]) { display:none!important }
+#browse .product-info {
+    margin:auto; background:white; color:#172641; border:0; padding:0; width:min(740px,94vw);
+    max-width:100%; max-height:92vh; max-height:92dvh; overflow:hidden; border-radius:20px; box-shadow:0 20px 60px #06183140;
+}
+#browse .product-info::backdrop { background:rgba(10,24,47,.52) }
+#browse .info-layout { display:grid; grid-template-rows:auto minmax(0,1fr) auto; max-height:92vh; max-height:92dvh }
+#browse .info-top,#browse .info-end { display:flex; align-items:center; justify-content:space-between; padding:13px 22px; border-bottom:1px solid #e3eaf3 }
+#browse .info-top strong { font-size:16px }
+#browse .info-top button {
+    padding:0!important; height:36px; width:36px; font-size:23px!important;
+    border:0; background:#edf2f9!important; color:#233c67!important; border-radius:50%!important;
+}
+#browse .info-scroll {
+    display:flex; align-items:flex-start; gap:22px; padding:22px; min-height:0;
+    overflow-y:auto; overscroll-behavior:contain;
+}
+#browse .info-scroll img { width:40%; aspect-ratio:1; object-fit:contain; border-radius:14px; border:1px solid #e4ebf4 }
+#browse .info-copy { flex:1; min-width:0; overflow-wrap:anywhere }
+#browse .info-copy h2 { font-size:21px!important; line-height:1.3; margin:5px 0 8px }
+#browse .info-copy>strong { font-size:19px; color:#1d4ed8 }
+#browse .info-copy dl {
+    display:grid; grid-template-columns:auto minmax(0,1fr); margin:16px 0; gap:7px 12px;
+    padding:13px; font-size:13px; background:#f3f7fc; border-radius:12px;
+}
+#browse .info-copy dt { color:#526580 }
+#browse .info-copy dd { margin:0; font-weight:700; text-align:right }
+#browse .info-copy h3 { margin:12px 0 5px; font-size:14px!important }
+#browse .info-copy p { white-space:pre-line; color:#455671; font-size:14px!important; line-height:1.55!important; margin:0 }
+#browse .info-end { border:0; border-top:1px solid #e3eaf3; justify-content:flex-end }
+#browse .product-info .info-end a { max-width:300px; min-height:44px!important }
+@media(max-width:690px) {
+    #browse .hub-products { gap:20px 12px!important }
+    #browse .hub-product { gap:6px }
+    #browse .product-photo { aspect-ratio:1; border-radius:12px }
+    #browse .product-photo span { top:6px; right:6px; padding:2px 7px; font-size:10px }
+    #browse .product-summary strong { font-size:14px }
+    #browse .product-score { font-size:12px }
+    #browse .hub-product .hub-buy { gap:5px }
+    #browse .hub-product .open-product { padding:6px 3px!important; font-size:clamp(12px,3.3vw,14px)!important }
+    #browse .product-info { width:100%; margin:auto auto 0; border-radius:19px 19px 0 0 }
+    #browse .info-top { padding:9px 16px }
+    #browse .info-scroll { display:block; padding:14px 16px }
+    #browse .info-scroll img { display:block; width:100%; height:clamp(110px,23vh,190px); margin-bottom:14px }
+    #browse .info-copy h2 { font-size:19px!important }
+    #browse .info-end { padding:12px 16px calc(12px + env(safe-area-inset-bottom)) }
+    #browse .product-info .info-end a { max-width:none }
 }

@@ -32,8 +32,11 @@
     @include('partials.sawangun-responsive-ui')
     <link rel="stylesheet" href="{{ asset('css/sawangun-design-system.css') }}?v=5">
     <link rel="stylesheet" href="{{ asset('css/sawangun-theme.css') }}?v=5">
+    <link rel="stylesheet" href="{{ asset('css/hub-motion.css') }}?v=1">
+    <script defer src="{{ asset('js/hub-motion.js') }}?v=1"></script>
 </head>
 <body>
+    @include('partials.hub-motion')
     @unless(request()->routeIs('login', 'register', 'password.request', 'password.email', 'password.reset'))
         @include('partials.navbar')
     @else
@@ -69,6 +72,6 @@
     <script src="{{ asset('js/ui-polish.js') }}?v=5" defer></script>
     @include('partials.ui-dialog')
     <link rel="stylesheet" href="{{ asset('css/sawangun-mobile-compact.css') }}?v=5">
-<link rel="stylesheet" href="{{ asset('css/hub-ui.css') }}?v=2">
+<link rel="stylesheet" href="{{ asset('css/hub-ui.css') }}?v=3">
 </body>
 </html>

@@ -24,14 +24,17 @@
             'Komponen Satuan' => route('catalog.index', ['type' => 'component']),
         ],
     ];
+    if (auth()->guest()) {
+        $hubLinks = ['Layanan Peminjaman' => $hubLinks['Layanan Peminjaman']];
+    }
     $hubIcons = [
         'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z',
         'M10 11a6 6 0 1 1 4 4L11 18H8v3H3v-4ZM17 7h.01',
         'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
     ];
 @endphp
-<link rel="stylesheet" href="{{ asset('css/hub-footer.css') }}?v=1">
-<footer id="hubFooter">
+<link rel="stylesheet" href="{{ asset('css/hub-footer.css') }}?v=2">
+<footer id="hubFooter" @guest class="hf-guest" @endguest>
     <div class="hf-grid">
         <div class="hf-status"><strong>IoT Smart Locker System Online</strong><span>Gedung FTI UNSAP · Sumedang, Jawa Barat</span></div>
         <div class="hf-brand">
@@ -44,7 +47,7 @@
         @foreach($hubLinks as $group => $links)
             <details>
                 <summary>
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="{{ $hubIcons[$loop->index] }}"/></svg>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="{{ $hubIcons[auth()->guest() ? 1 : $loop->index] }}"/></svg>
                     {{ $group }}
                 </summary>
                 <nav aria-label="{{ $group }}">
